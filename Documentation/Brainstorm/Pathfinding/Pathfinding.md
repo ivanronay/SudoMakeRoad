@@ -31,3 +31,23 @@
 ></details>
 
 > [Hasznos videó (innen vannak a képek is)](https://www.youtube.com/watch?v=i0x5fj4PqP4) 
+
+>#### Algoritmus működése falakkal:
+><details>
+>  <summary>Levezetés</summary>
+>  
+>  
+>  ![Pathfinding Sketch](images/Fal_nulladik_lepes.jpg)
+>  ![Pathfinding Sketch](images/Fal_elso_lepes.jpg)
+>  ### Látható, hogyha 2 azonos F érték van, akkor a közelebbit kell választani.
+>  ![Pathfinding Sketch](images/Fal_masodik_harmadk_lepes.jpg)
+>  ### Itt nincs közelebbi. Ilyenkor randomot választunk.
+>  ![Pathfinding Sketch](images/Fal_negyedik_lepes.jpg)
+>  ![Pathfinding Sketch](images/Fal_otodik_lepes.jpg)
+>  ### Itt van egy érdekesség.
+>  ### Az itteni számjtás alapján az egyik node a másiktól 10 értékkel van távolabb, ha átlósan megyünk, akkor 14-el ((gyök 2)*10)
+>  ### A nyíllal jelölt 68 értékű node G értéke 38, de ő 30-ra van az A-tól.
+>  ### Ez azért lehetséges, mert a mellette lévő 54-et még nem fedeztük fel, így azon keresztül még nem érhetjuk el 68-at. (Látsd, egy képpel ez alatt.)
+>  ![Pathfinding Sketch](images/Fal_erdekesseg.jpg)
+>  ![Pathfinding Sketch](images/Fal_erdekesseg2.jpg)
+></details>
