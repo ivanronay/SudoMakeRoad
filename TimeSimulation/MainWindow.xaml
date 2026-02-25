@@ -5,20 +5,29 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TimeSimulation"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="800" Width="1200">
     <Grid>
         <Border>
             <Border.Background>
-                <ImageBrush ImageSource="Assets/grass.png" Stretch="None" TileMode="Tile" Viewport="0,0,64,64" ViewportUnits="Absolute"></ImageBrush>
+                <ImageBrush ImageSource="Assets/grass.png" Stretch="None" TileMode="Tile" Viewport="0,0,32,32" ViewportUnits="Absolute"></ImageBrush>
             </Border.Background>
         </Border>
 
-        <Canvas>
-            <Image Source="Assets/Car.png"
-                       Width="64"
-                       RenderOptions.BitmapScalingMode="NearestNeighbor">
-                
-            </Image>
-        </Canvas>
+        <ItemsControl ItemsSource="{Binding Cars}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas></Canvas>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Image Source="Assets/Car.png" Width="32" Height="32">
+                        <Image.RenderTransform>
+                            <TranslateTransform X="{Binding X}" Y="{Binding Y}"/>
+                        </Image.RenderTransform>
+                    </Image>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
     </Grid>
 </Window>

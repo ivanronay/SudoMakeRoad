@@ -1,6 +1,7 @@
 ﻿using System.Configuration;
 using System.Data;
 using System.Windows;
+using Timer = System.Timers.Timer;
 
 namespace TimeSimulation
 {
@@ -11,16 +12,12 @@ namespace TimeSimulation
     {
         public App()
         {
-            Logic logic = new Logic();
+            Logic logic = new Logic(30, 1200, 800);
+            ViewModel viewModel = new ViewModel(logic);
+            MainWindow view = new MainWindow();
 
-            // small simulation
-            for(int  i = 0; i < 5; i++)
-            {
-                System.Diagnostics.Debug.WriteLine($"{i+1}. epoch");
-                logic.Refresh(0.2f);
-                logic.PrintCars();
-                System.Diagnostics.Debug.WriteLine("----");
-            }
+            view.DataContext = viewModel;
+            view.Show();
         }
     }
 

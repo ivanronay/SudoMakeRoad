@@ -12,6 +12,9 @@ namespace TimeSimulation
         public Vector<float> Position { get; private set; }
         public Vector<float> Speed { get; private set; }
 
+        public float X { get { return Position.x; } }
+        public float Y { get { return Position.y; } }
+
         public Car(Vector<float> position, Vector<float> speed)
         {
             Position = position;
