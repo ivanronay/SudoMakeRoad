@@ -9,28 +9,32 @@ namespace TimeSimulation
 {
     class Car
     {
-        private Random rnd = new Random();
+        private Random rng = new Random();
         public Vector<float> Position { get; private set; }
         public Vector<float> Speed { get; private set; }
 
         public float X { get { return Position.x; } }
         public float Y { get { return Position.y; } }
 
-        public Car(Vector<float> position, Vector<float> speed)
+        private SimulationSettings _settings;
+
+        public Car(Vector<float> position, Vector<float> speed, SimulationSettings settings)
         {
             Position = position;
             Speed = speed;
+            _settings = settings;
         }
-        public Car(float x,float y,float vx, float vy)
+        public Car(float x,float y,float vx, float vy, SimulationSettings settings)
         {
             Position = new Vector<float>(x, y);
             Speed = new Vector<float>(vx, vy);
+            _settings = settings;
         }
         
         public void Move(float dtime)
         {
-            // simple moving strategy: 50% chance to keep going, 25% chance to turn left or right
-            int decision = rnd.Next(0,5);
+            // simple moving strategy: 66% chance to keep going, 16% chance to turn left or right
+            int decision = rng.Next(0,7);
             switch (decision)
             {
                 case 0:
@@ -42,8 +46,12 @@ namespace TimeSimulation
                     Speed = Speed.RotateRight(3);
                     break;
             }
+
             // advance
-            Position += Speed * dtime;
+            var newPos = Position + Speed * dtime;
+            float x = Math.Clamp(newPos.x, 0, _settings.window_width);
+            float y = Math.Clamp(newPos.y, 0, _settings.window_height - 2*_settings.car_height);
+            Position = new Vector<float>(x, y);
         }
 
     }

@@ -16,10 +16,11 @@ namespace TimeSimulation
         private MainWindow _view;
 
         private PeriodicTimer _timer;
+        private SimulationSettings _settings = new SimulationSettings();
         public App()
         {
-            _logic = new Logic(10, 1200, 600);
-            _viewModel = new VM(_logic);
+            _logic = new Logic(_settings);
+            _viewModel = new VM(_logic, _settings);
             _view = new MainWindow();
 
             _view.DataContext = _viewModel;

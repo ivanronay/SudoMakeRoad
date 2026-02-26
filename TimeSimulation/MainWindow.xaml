@@ -5,11 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TimeSimulation"
         mc:Ignorable="d"
-        Title="MainWindow" Height="600" Width="1200">
+        Title="MainWindow" Height="{Binding Settings.window_height}" Width="{Binding Settings.window_width}">
     <Grid>
         <Border>
             <Border.Background>
-                <ImageBrush ImageSource="Assets/grass.png" Stretch="None" TileMode="Tile" Viewport="0,0,32,32" ViewportUnits="Absolute"></ImageBrush>
+                <ImageBrush ImageSource="Assets/grass.png" Stretch="None" TileMode="Tile" Viewport="{Binding Viewport}" ViewportUnits="Absolute"></ImageBrush>
             </Border.Background>
         </Border>
 
@@ -29,7 +29,7 @@
 
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Image Source="Assets/Car.png" Width="32" Height="32"/>
+                    <Image Source="Assets/Car.png" Width="{Binding Settings.car_width}" Height="{Binding Settings.car_height}"/>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
