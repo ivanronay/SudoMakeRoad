@@ -8,7 +8,7 @@ namespace TimeSimulation
 {
     internal class SimulationSettings
     {
-        public int number_of_cars { get; set; } = 50;
+        public int number_of_cars { get; set; } = 500;
         public int car_width { get; set; } = 32;
         public int car_height { get; set; } = 32;
         public int car_max_speed { get; set; } = 100;
@@ -16,6 +16,6 @@ namespace TimeSimulation
         public int window_height { get; set; } = 600;
         public int tile_width { get; set; } = 64;
         public int tile_height { get; set; } = 64;
-        public int fps { get; set; } = 30;
+        public int fps { get; set; } = 75;
     }
 }

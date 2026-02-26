@@ -17,6 +17,9 @@ namespace TimeSimulation
 
         private PeriodicTimer _timer;
         private SimulationSettings _settings = new SimulationSettings();
+
+        private long now;
+        private long lasttime;
         public App()
         {
             _logic = new Logic(_settings);
@@ -26,7 +29,8 @@ namespace TimeSimulation
             _view.DataContext = _viewModel;
             _view.Show();
 
-            _timer = new PeriodicTimer(TimeSpan.FromMilliseconds(32)); // ~30 FPS
+            _timer = new PeriodicTimer(TimeSpan.FromSeconds(1f / _settings.fps)); // ~30 FPS
+            lasttime = Stopwatch.GetTimestamp();
             GameLoop();
         }
 
@@ -36,8 +40,11 @@ namespace TimeSimulation
             {
                 while (await _timer.WaitForNextTickAsync())
                 {
-                    _logic.Update(0.032f);
+                    now = Stopwatch.GetTimestamp();
+                    float dtime = (float)(now - lasttime) / Stopwatch.Frequency;
+                    _logic.Update(dtime);
                     _viewModel.Update();
+                    lasttime = now;
                 }
             });
         }
