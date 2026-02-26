@@ -1,7 +1,8 @@
 ﻿using System.Configuration;
 using System.Data;
+using System.Diagnostics;
 using System.Windows;
-using Timer = System.Timers.Timer;
+using TimeSimulation.ViewModel;
 
 namespace TimeSimulation
 {
@@ -10,14 +11,34 @@ namespace TimeSimulation
     /// </summary>
     public partial class App : Application
     {
+        private Logic _logic;
+        private VM _viewModel;
+        private MainWindow _view;
+
+        private PeriodicTimer _timer;
         public App()
         {
-            Logic logic = new Logic(30, 1200, 800);
-            ViewModel viewModel = new ViewModel(logic);
-            MainWindow view = new MainWindow();
+            _logic = new Logic(10, 1200, 600);
+            _viewModel = new VM(_logic);
+            _view = new MainWindow();
 
-            view.DataContext = viewModel;
-            view.Show();
+            _view.DataContext = _viewModel;
+            _view.Show();
+
+            _timer = new PeriodicTimer(TimeSpan.FromMilliseconds(32)); // ~30 FPS
+            GameLoop();
+        }
+
+        public void GameLoop()
+        {
+            Task.Run(async () =>
+            {
+                while (await _timer.WaitForNextTickAsync())
+                {
+                    _logic.Update(0.032f);
+                    _viewModel.Update();
+                }
+            });
         }
     }
 

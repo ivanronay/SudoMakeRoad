@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TimeSimulation"
         mc:Ignorable="d"
-        Title="MainWindow" Height="800" Width="1200">
+        Title="MainWindow" Height="600" Width="1200">
     <Grid>
         <Border>
             <Border.Background>
@@ -16,16 +16,20 @@
         <ItemsControl ItemsSource="{Binding Cars}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <Canvas></Canvas>
+                    <Canvas/>
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemContainerStyle>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="Canvas.Left" Value="{Binding X}" />
+                    <Setter Property="Canvas.Top"  Value="{Binding Y}" />
+                </Style>
+            </ItemsControl.ItemContainerStyle>
+
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Image Source="Assets/Car.png" Width="32" Height="32">
-                        <Image.RenderTransform>
-                            <TranslateTransform X="{Binding X}" Y="{Binding Y}"/>
-                        </Image.RenderTransform>
-                    </Image>
+                    <Image Source="Assets/Car.png" Width="32" Height="32"/>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

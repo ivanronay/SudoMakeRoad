@@ -12,15 +12,17 @@ namespace TimeSimulation
         private Car[] _cars;
         private Random rng = new Random();
 
+        // n is the number of cars, width and height are the dimensions of the window
         public Logic(int n = 5, int width = 800, int height = 600)
         {
+            
             _cars = new Car[n];
             for(int i = 0; i < n; i++)
             {
                 float x = (float)rng.NextDouble() * width;
                 float y = (float)rng.NextDouble() * height;
-                float vx = (float)rng.NextDouble() * 10 - 5;
-                float vy = (float)rng.NextDouble() * 10 - 5;
+                float vx = ((float)rng.NextDouble()+5f) * 10 - 5;
+                float vy = ((float)rng.NextDouble()+5f) * 10 - 5;
                 _cars[i] = new Car(x,y,vx,vy);
             }
         }
@@ -29,7 +31,7 @@ namespace TimeSimulation
             return _cars;
         }
 
-        public void Refresh(float dtime)
+        public void Update(float dtime)
         {
             // simple refresh strategy: just move all cars given delte time
             foreach (var car in _cars)
