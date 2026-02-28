@@ -11,16 +11,16 @@ namespace TimeSimulation
     {
         private Car[] _cars;
         private Random rng = new Random();
-
-        // n is the number of cars, width and height are the dimensions of the window
         public Logic(SimulationSettings _settings)
         {
             int n = _settings.number_of_cars;
             _cars = new Car[n];
             for(int i = 0; i < n; i++)
             {
+                // Generate random position
                 float x = (float)rng.NextDouble() * _settings.window_width;
                 float y = (float)rng.NextDouble() * _settings.window_height;
+                // Generate random velocity
                 float vx = ((float)rng.NextDouble()) * _settings.car_max_speed * 2 - _settings.car_max_speed;
                 float vy = ((float)rng.NextDouble()) * _settings.car_max_speed * 2 - _settings.car_max_speed;
                 _cars[i] = new Car(x,y,vx,vy, _settings);

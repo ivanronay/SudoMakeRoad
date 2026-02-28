@@ -17,17 +17,17 @@ namespace TimeSimulation
         public float Y { get { return Position.y; } }
 
         private SimulationSettings _settings;
+        public Car(float x,float y,float vx, float vy, SimulationSettings settings)
+        {
+            Position = new Vector<float>(x, y);
+            Speed = new Vector<float>(vx, vy);
+            _settings = settings;
+        }
 
         public Car(Vector<float> position, Vector<float> speed, SimulationSettings settings)
         {
             Position = position;
             Speed = speed;
-            _settings = settings;
-        }
-        public Car(float x,float y,float vx, float vy, SimulationSettings settings)
-        {
-            Position = new Vector<float>(x, y);
-            Speed = new Vector<float>(vx, vy);
             _settings = settings;
         }
         

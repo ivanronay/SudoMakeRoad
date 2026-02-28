@@ -1,6 +1,4 @@
-﻿using System.Configuration;
-using System.Data;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Windows;
 using TimeSimulation.ViewModel;
 
@@ -15,39 +13,63 @@ namespace TimeSimulation
         private VM _viewModel;
         private MainWindow _view;
 
+        // CancalletionTokens are used for notifying a thread to stop.
+        // CancelletionTokenSources are a wrapper to manage these automatically
+        private CancellationTokenSource _token_source;
+
+        // A PeriodicTimer is a multithreading timer that is not reentrant (can be awaited)
+        // It also interacts well with CancellationTokens automatically
         private PeriodicTimer _timer;
         private SimulationSettings _settings = new SimulationSettings();
 
-        private long now;
-        private long lasttime;
-        public App()
+        protected override void OnStartup(StartupEventArgs e)
         {
+            base.OnStartup(e);
+
             _logic = new Logic(_settings);
             _viewModel = new VM(_logic, _settings);
             _view = new MainWindow();
 
+
             _view.DataContext = _viewModel;
             _view.Show();
 
+            _token_source = new CancellationTokenSource();
             _timer = new PeriodicTimer(TimeSpan.FromSeconds(1f / _settings.fps)); // ~30 FPS
-            lasttime = Stopwatch.GetTimestamp();
-            GameLoop();
+            GameLoopAsync(_token_source.Token);
         }
 
-        public void GameLoop()
+        public void GameLoopAsync(CancellationToken token)
         {
+            long last_time = Stopwatch.GetTimestamp();
+            long now;
             Task.Run(async () =>
             {
-                while (await _timer.WaitForNextTickAsync())
+                while (await _timer.WaitForNextTickAsync(token))
                 {
-                    now = Stopwatch.GetTimestamp();
-                    float dtime = (float)(now - lasttime) / Stopwatch.Frequency;
-                    _logic.Update(dtime);
-                    _viewModel.Update();
-                    lasttime = now;
+                    try
+                    {
+                        now = Stopwatch.GetTimestamp();
+                        float dtime = (float)(now - last_time) / Stopwatch.Frequency;
+                        _logic.Update(dtime);
+                        await Dispatcher.InvokeAsync(() => _viewModel.Update());
+                        last_time = now;
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        // Timer was cancelled, exit the loop
+                        break;
+                    }
                 }
             });
         }
-    }
 
+        protected override void OnExit(ExitEventArgs e)
+        {
+            _token_source.Cancel(); // Notify the game loop to stop
+            _token_source.Dispose();
+            _timer.Dispose();
+            base.OnExit(e);
+        }
+    }
 }
