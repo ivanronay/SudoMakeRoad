@@ -2,6 +2,7 @@
 
 namespace TimeSimulation
 {
+    // A simple 2D vector struct that supports common Vector operations
     public readonly struct Vector<T> where T : INumber<T>
     {
         private readonly T _x, _y;
@@ -17,12 +18,10 @@ namespace TimeSimulation
         public static Vector<T> operator +(Vector<T> a, Vector<T> b) => new Vector<T>(a.x + b.x, a.y + b.y);
         public static Vector<T> operator -(Vector<T> a, Vector<T> b) => new Vector<T>(a.x - b.x, a.y - b.y);
         public static Vector<T> operator *(Vector<T> a, T b) => new Vector<T>(a.x * b, a.y * b);
-        public static Vector<T> dynamic_scale<S>(Vector<T> a, S c) where S : INumber<T> => new Vector<T>((dynamic)a.x * c, (dynamic)a.y * c);
-        // C# runtime dark magic
         public static bool operator ==(Vector<T> a, Vector<T> b) => a.x == b.x && a.y == b.y;
         public static bool operator !=(Vector<T> a, Vector<T> b) => !(a == b);
 
-        public String ToString() => $"({_x.ToString()}, {_y.ToString()})";
+        public override String ToString() => $"({_x.ToString()}, {_y.ToString()})";
         public override bool Equals(object? obj)
         {
             if (obj == null) return false;
@@ -39,18 +38,14 @@ namespace TimeSimulation
             X = x;
             Y = y;
         }
-        public Vector<T> RotateRight(int times)
+        public Vector<T> Rotate(bool toRight)
         {
-            times = times % 4;
             T a = x; T b = y; // Fooling C# ...
-            return times switch
-            {
-                0 => this,
-                1 => new Vector<T>(b, -a),
-                2 => new Vector<T>(-a, -b),
-                3 => new Vector<T>(-b, a),
-            };
+            if(toRight) return new Vector<T>(b, -a);
+            else return new Vector<T>(-b, a);
         }
+
+        public T dot(Vector<T> other) => x * other.x + y * other.y;
     }
 }
 

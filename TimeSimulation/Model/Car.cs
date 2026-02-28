@@ -39,11 +39,11 @@ namespace TimeSimulation
             {
                 case 0:
                     // turn right
-                    Speed = Speed.RotateRight(1);
+                    Speed = Speed.Rotate(true);
                     break;
                 case 1:
                     // turn left
-                    Speed = Speed.RotateRight(3);
+                    Speed = Speed.Rotate(false);
                     break;
             }
 
