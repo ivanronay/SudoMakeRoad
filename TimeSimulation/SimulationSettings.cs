@@ -3,7 +3,7 @@
     // This class is used to store all the parameters for the simulation
     internal class SimulationSettings
     {
-        public int number_of_cars { get; set; } = 1000;
+        public int number_of_cars { get; set; } = 500;
         public int car_width { get; set; } = 32;
         public int car_height { get; set; } = 32;
         public int car_max_speed { get; set; } = 100;

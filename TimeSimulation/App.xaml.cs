@@ -13,8 +13,8 @@ namespace TimeSimulation
         private VM _viewModel;
         private MainWindow _view;
 
-        // CancalletionTokens are used for notifying a thread to stop.
-        // CancelletionTokenSources are a wrapper to manage these automatically
+        // CancellationTokens are used for notifying a thread to stop.
+        // CancellationTokenSources are a wrapper to manage these automatically
         private CancellationTokenSource _token_source;
 
         // A PeriodicTimer is a multithreading timer that is not reentrant (can be awaited)
@@ -30,13 +30,14 @@ namespace TimeSimulation
             _viewModel = new VM(_logic, _settings);
             _view = new MainWindow();
 
-
             _view.DataContext = _viewModel;
             _view.Show();
 
             _token_source = new CancellationTokenSource();
             _timer = new PeriodicTimer(TimeSpan.FromSeconds(1f / _settings.fps));
-            GameLoopAsync(_token_source.Token);
+            
+            // Call main loop only after window is rendered
+            _view.ContentRendered += (o, args) => { GameLoopAsync(_token_source.Token); };   
         }
 
         public void GameLoopAsync(CancellationToken token)
