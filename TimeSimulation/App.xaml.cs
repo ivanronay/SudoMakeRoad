@@ -35,7 +35,7 @@ namespace TimeSimulation
             _view.Show();
 
             _token_source = new CancellationTokenSource();
-            _timer = new PeriodicTimer(TimeSpan.FromSeconds(1f / _settings.fps)); // ~30 FPS
+            _timer = new PeriodicTimer(TimeSpan.FromSeconds(1f / _settings.fps));
             GameLoopAsync(_token_source.Token);
         }
 

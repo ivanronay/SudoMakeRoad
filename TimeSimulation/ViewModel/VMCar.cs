@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using TimeSimulation.Model;
 
 
 namespace TimeSimulation.ViewModel
@@ -7,23 +8,23 @@ namespace TimeSimulation.ViewModel
     internal class VMCar : INotifyPropertyChanged
     {
         public SimulationSettings Settings { get; }
-        private Car _car;
-        public float X => _car.Position.x;
-        public float Y => _car.Position.y;
+        public float X { get; private set; }
+        public float Y { get; private set; }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public VMCar(Car car, SimulationSettings settings)
+        public VMCar(SimulationSettings settings)
         {
-            _car = car;
             Settings = settings;
         }
         protected void OnPropertyChanged([CallerMemberName] string? name = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
-        public void Update()
+        public void Update(CarState car_state)
         {
+            X = car_state.x;
+            Y = car_state.y;
             OnPropertyChanged(nameof(X));
             OnPropertyChanged(nameof(Y));
         }

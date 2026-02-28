@@ -1,12 +1,14 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
+using TimeSimulation.Model;
 
 namespace TimeSimulation.ViewModel
 {
     internal class VM : INotifyPropertyChanged
     {
         private Logic _logic;
+        private CarState[] _carStateBuffer;
         public SimulationSettings Settings { get; }
         public ObservableCollection<VMCar> Cars { get; set; }
 
@@ -19,7 +21,7 @@ namespace TimeSimulation.ViewModel
             Cars = new ObservableCollection<VMCar>();
             foreach (var car in _logic.GetCars())
             {
-                Cars.Add(new VMCar(car,settings));
+                Cars.Add(new VMCar(settings));
             }
 
             Settings = settings;
@@ -27,9 +29,10 @@ namespace TimeSimulation.ViewModel
 
         public void Update()
         {
-            foreach(var car in Cars)
+            _carStateBuffer = _logic.AtomicGetCarState();
+            for (int i = 0; i < Cars.Count; i++)
             {
-                car.Update();
+                Cars[i].Update(_carStateBuffer[i]);
             }
         }
 
