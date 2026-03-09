@@ -131,6 +131,8 @@ $RECYCLE.BIN/
 .DS_Store
 
 _NCrunch*
+./.vs
+
 
 #WPF
 Sudo_Make_Road_UI/bin/Release/Sudo_Make_Road_UI.exe
