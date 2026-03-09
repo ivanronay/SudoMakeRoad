@@ -23,7 +23,11 @@ namespace Sudo_Make_Road_UI.ViewModel
     public class GameViewModel : ViewModelBase
     {
         private readonly GameModel _model;
-        private Dictionary<TileType, BitmapImage> _textureCache;
+        //Textures
+        private Dictionary<TileType, BitmapImage> _tileTextureCache;
+        private Dictionary<OtherType, BitmapImage> _otherTextureCache;
+        public BitmapImage CarTexture => _otherTextureCache[OtherType.Car];
+        public BitmapImage Generate_button_texture => _otherTextureCache[OtherType.Generate_btn];
 
         public ObservableCollection<MapTile> Board { get; set; }
         public ObservableCollection<RoadTool> RoadToolbar { get; set; }
@@ -31,7 +35,6 @@ namespace Sudo_Make_Road_UI.ViewModel
         private int _boardSize;
         public int BoardSize { get => _boardSize; set { _boardSize = value; OnPropertyChanged(); } }
 
-        public BitmapImage CarIcon { get; }
 
         private RoadTool _selectedRoadTool;
         public RoadTool SelectedRoadTool
@@ -51,28 +54,35 @@ namespace Sudo_Make_Road_UI.ViewModel
             RoadToolbar = new ObservableCollection<RoadTool>();
 
             // Képek betöltése memóriába (gyorsítás nélkül)
-            _textureCache = new Dictionary<TileType, BitmapImage>
+            _tileTextureCache = new Dictionary<TileType, BitmapImage>
             {
                 { TileType.Grass,   LoadImage("Images/grass.png") },
                 { TileType.City,    LoadImage("Images/city.png") },
+
+
                 { TileType.Road_H,  LoadImage("Images/road_h.png") },
                 { TileType.Road_V,  LoadImage("Images/road_v.png") },
                 { TileType.Road_TL, LoadImage("Images/road_tl.png") },
                 { TileType.Road_TR, LoadImage("Images/road_tr.png") },
                 { TileType.Road_BR, LoadImage("Images/road_br.png") },
-                { TileType.Road_BL, LoadImage("Images/road_bl.png") }
+                { TileType.Road_BL, LoadImage("Images/road_bl.png") },
+
             };
 
-            CarIcon = LoadImage("Images/car.png");
+            _otherTextureCache = new Dictionary<OtherType, BitmapImage>
+            {
+                { OtherType.Car,    LoadImage("Images/car.png") },
+                { OtherType.Generate_btn,    LoadImage("Images/Generate_button.png") }
+            };
 
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
             // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[TileType.Road_H] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[TileType.Road_V] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[TileType.Road_TL] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[TileType.Road_TR] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[TileType.Road_BL] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[TileType.Road_BR] });
+            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_H] });
+            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_V] });
+            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_TL] });
+            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_TR] });
+            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_BL] });
+            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_BR] });
 
 
             SelectedRoadTool = RoadToolbar[0];
@@ -90,7 +100,7 @@ namespace Sudo_Make_Road_UI.ViewModel
                 for (int x = 0; x < _model.Width; x++)
                 {
                     TileType type = _model.Map[x, y];
-                    BitmapImage texture = _textureCache.TryGetValue(type, out var img) ? img : _textureCache[TileType.Grass];
+                    BitmapImage texture = _tileTextureCache.TryGetValue(type, out var img) ? img : _tileTextureCache[TileType.Grass];
 
                     Board.Add(new MapTile { Texture = texture });
                 }

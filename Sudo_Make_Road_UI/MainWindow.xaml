@@ -6,8 +6,8 @@
         xmlns:local="clr-namespace:Sudo_Make_Road_UI"
         xmlns:vm="clr-namespace:Sudo_Make_Road_UI.ViewModel"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-
+        Title="MainWindow" Height="1080" Width="1920" ResizeMode="NoResize">
+    
 	<DockPanel LastChildFill="True">
 
 		<!-- 1. FELSŐ MENÜ -->
@@ -21,17 +21,17 @@
 				<!-- Legördülő menü, egyenlőre ezek a binding-ek még NEM működnek -->
 				<ComboBox ItemsSource="{Binding RoadToolbar}"
                           SelectedItem="{Binding SelectedRoadTool}"
-                          Width="60" Height="45" Margin="0,0,10,0"
-                          VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
-					<ComboBox.ItemTemplate>
+                          Width="64" Height="64" Margin="0"
+                          VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="Transparent" BorderBrush="Transparent">
+                    <ComboBox.ItemTemplate>
 						<DataTemplate>
-							<Image Source="{Binding Image}" Width="32" Height="32" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                            <Image Source="{Binding Image}" Width="32" Height="32" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" Margin="0" />
 						</DataTemplate>
 					</ComboBox.ItemTemplate>
 				</ComboBox>
 
-				<Button Width="60" Height="45" Margin="0,0,10,0" ToolTip="Jármű lehelyezése">
-					<Image Source="{Binding CarIcon}" Width="32" Height="32" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+				<Button Width="64" Height="64" Margin="0" ToolTip="Jármű lehelyezése" Background="Transparent" BorderBrush="Transparent">
+                    <Image Source="{Binding CarTexture}" Width="64" Height="64" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" Margin="0"/>
 
 				</Button>
 				<TextBlock Text="Zoom: Mouse Wheel | Pan: Left Click + Drag"

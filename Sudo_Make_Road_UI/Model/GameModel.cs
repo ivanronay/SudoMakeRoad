@@ -4,6 +4,10 @@
     {
         Grass, City, Road_H, Road_V, Road_TL, Road_TR, Road_BR, Road_BL
     }
+    public enum OtherType
+    {
+        Generate_btn, Car
+    }
 
     public class GameModel
     {
