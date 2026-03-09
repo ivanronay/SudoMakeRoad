@@ -8,8 +8,16 @@
         mc:Ignorable="d"
         Title="GenerationSettings" Height="1080" Width="1920">
     <Grid>
-        <Button HorizontalAlignment="Center" VerticalAlignment="Center" Height="66" Width="216">
-            <Image Source="{Binding Generate_button_texture}" Stretch="Fill"/>
+        <Button HorizontalAlignment="Center" VerticalAlignment="Center" Height="66" Width="216" BorderBrush="Transparent">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="45"/>
+                </Style>
+            </Button.Resources>
+
+            <Button.Background>
+                <ImageBrush ImageSource="{Binding Generate_button_texture}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+            </Button.Background>    
         </Button>
 
     </Grid>

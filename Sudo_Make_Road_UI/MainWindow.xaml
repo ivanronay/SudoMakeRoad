@@ -29,7 +29,6 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ComboBoxItem">
-                                        <!-- We add a slight transparent padding between items -->
                                         <Border Background="Transparent" Padding="0,2,0,2">
                                             <ContentPresenter HorizontalAlignment="Center"/>
                                         </Border>
@@ -72,7 +71,7 @@
                     
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
-                            <Border Width="64" Height="64" CornerRadius="32">
+                            <Border Width="64" Height="64" CornerRadius="28">
                                 <Border.Background>
                                     <ImageBrush ImageSource="{Binding Image}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
                                 </Border.Background>
@@ -85,7 +84,7 @@
                     <!-- Rounded borders -->
                     <Button.Resources>
                         <Style TargetType="Border">
-                            <Setter Property="CornerRadius" Value="45"/>
+                            <Setter Property="CornerRadius" Value="28"/>
                         </Style>
                     </Button.Resources>
 
