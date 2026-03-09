@@ -17,6 +17,7 @@ namespace Sudo_Make_Road_UI.ViewModel
     }
 
     public class RoadTool { public BitmapImage Image { get; set; } }//Dropdown-hoz
+    public class BridgeTool { public BitmapImage Image { get; set; } }//Ez nem muszáj, RoadTool-t is lehetne hasznáni, de így átláthatóbb
 
     public class MapTile { public BitmapImage Texture { get; set; } }//Tile image load (egyenlőre statikus lesz, de használható majd a dinamikushoz is)
 
@@ -31,6 +32,7 @@ namespace Sudo_Make_Road_UI.ViewModel
 
         public ObservableCollection<MapTile> Board { get; set; }
         public ObservableCollection<RoadTool> RoadToolbar { get; set; }
+        public ObservableCollection<BridgeTool> BridgeToolbar { get; set; }
 
         private int _boardSize;
         public int BoardSize { get => _boardSize; set { _boardSize = value; OnPropertyChanged(); } }
@@ -43,6 +45,13 @@ namespace Sudo_Make_Road_UI.ViewModel
             set { _selectedRoadTool = value; OnPropertyChanged(); }
         }
 
+        private BridgeTool _selectedBridgeTool;
+        public BridgeTool SelectedBridgeTool
+        {
+            get => _selectedBridgeTool;
+            set { _selectedBridgeTool = value; OnPropertyChanged(); }
+        }
+
         public DelegateCommand<string> NewGameCommand { get; set; }
 
         public GameViewModel()
@@ -52,6 +61,7 @@ namespace Sudo_Make_Road_UI.ViewModel
 
             Board = new ObservableCollection<MapTile>();
             RoadToolbar = new ObservableCollection<RoadTool>();
+            BridgeToolbar = new ObservableCollection<BridgeTool>();
 
             // Képek betöltése memóriába (gyorsítás nélkül)
             _tileTextureCache = new Dictionary<TileType, BitmapImage>
@@ -67,12 +77,16 @@ namespace Sudo_Make_Road_UI.ViewModel
                 { TileType.Road_BR, LoadImage("Images/road_br.png") },
                 { TileType.Road_BL, LoadImage("Images/road_bl.png") },
 
+
+                { TileType.Bridge_weak_short,   LoadImage("Images/bridge_weak_short.png") },
+                { TileType.Bridge_strong_short, LoadImage("Images/bridge_strong_short.png") },
+                { TileType.Bridge_strong_long,  LoadImage("Images/bridge_strong_long.png") },
             };
 
             _otherTextureCache = new Dictionary<OtherType, BitmapImage>
             {
-                { OtherType.Car,    LoadImage("Images/car.png") },
-                { OtherType.Generate_btn,    LoadImage("Images/Generate_button.png") }
+                { OtherType.Car,            LoadImage("Images/car.png") },
+                { OtherType.Generate_btn,   LoadImage("Images/Generate_button.png") }
             };
 
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
@@ -83,9 +97,12 @@ namespace Sudo_Make_Road_UI.ViewModel
             RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_TR] });
             RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_BL] });
             RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_BR] });
-
-
             SelectedRoadTool = RoadToolbar[0];
+
+            BridgeToolbar.Add(new BridgeTool { Image = _tileTextureCache[TileType.Bridge_weak_short] });
+            BridgeToolbar.Add(new BridgeTool { Image = _tileTextureCache[TileType.Bridge_strong_short] });
+            BridgeToolbar.Add(new BridgeTool { Image = _tileTextureCache[TileType.Bridge_strong_long] });
+            SelectedBridgeTool = BridgeToolbar[0];
 
             NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(int.Parse(sizeStr)));
         }

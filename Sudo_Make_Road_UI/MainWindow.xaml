@@ -19,6 +19,7 @@
                         VerticalAlignment="Center" Padding="10,5" Margin="0,0,20,0"/>
 
 				<!-- Legördülő menü, egyenlőre ezek a binding-ek még NEM működnek -->
+                <!--- BETON UTAK -->
                 <ComboBox ItemsSource="{Binding RoadToolbar}"
                           SelectedItem="{Binding SelectedRoadTool}"
                           Width="64" Height="64" Margin="0,0,10,0"
@@ -79,8 +80,69 @@
                         </DataTemplate>
 					</ComboBox.ItemTemplate>
 				</ComboBox>
+                
+                <ComboBox ItemsSource="{Binding BridgeToolbar}"
+                          SelectedItem="{Binding SelectedBridgeTool}"
+                          Width="64" Height="64" Margin="0,0,10,0"
+                          VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
 
-				<Button Width="64" Height="64" Margin="0" ToolTip="Jármű lehelyezése" BorderBrush="Transparent">
+                    <ComboBox.Resources>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ComboBoxItem">
+                                        <Border Background="Transparent" Padding="0,2,0,2">
+                                            <ContentPresenter HorizontalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+
+                        <ControlTemplate x:Key="NoArrowComboBox" TargetType="ComboBox">
+                            <Grid>
+                                <ToggleButton IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Background="Transparent" BorderThickness="0">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border Background="Transparent">
+                                                <ContentPresenter/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <ContentPresenter IsHitTestVisible="False" 
+                                  Content="{TemplateBinding SelectionBoxItem}"
+                                  ContentTemplate="{TemplateBinding ItemTemplate}"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                                <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" Focusable="False" AllowsTransparency="True">
+                                    <Border Background="Transparent" CornerRadius="8" Margin="0,5,0,0" Padding="5">
+                                        <ItemsPresenter />
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                        </ControlTemplate>
+
+                    </ComboBox.Resources>
+
+                    <ComboBox.Template>
+                        <StaticResource ResourceKey="NoArrowComboBox"/>
+                    </ComboBox.Template>
+
+
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="64" Height="64" CornerRadius="28">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="{Binding Image}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                </Border.Background>
+                            </Border>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <Button Width="64" Height="64" Margin="0" ToolTip="Jármű lehelyezése" BorderBrush="Transparent">
                     <!-- Rounded borders -->
                     <Button.Resources>
                         <Style TargetType="Border">

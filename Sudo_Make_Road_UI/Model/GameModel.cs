@@ -2,7 +2,7 @@
 {
     public enum TileType
     {
-        Grass, City, Road_H, Road_V, Road_TL, Road_TR, Road_BR, Road_BL
+        Grass, City, Road_H, Road_V, Road_TL, Road_TR, Road_BR, Road_BL, Bridge_weak_short, Bridge_strong_short, Bridge_strong_long
     }
     public enum OtherType
     {
