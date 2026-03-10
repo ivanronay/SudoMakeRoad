@@ -84,11 +84,11 @@ namespace Sudo_Make_Road.ViewModel
         private void OnMapGenerated(object sender, EventArgs e)
         {
             Board.Clear();
-            BoardSize = _model.Width;
+            BoardSize = _model.Map.Width;
 
-            for (int y = 0; y < _model.Height; y++)
+            for (int y = 0; y < _model.Map.Height; y++)
             {
-                for (int x = 0; x < _model.Width; x++)
+                for (int x = 0; x < _model.Map.Width; x++)
                 {
                     TileType type = _model.Map[x, y];
                     BitmapImage texture = _textureCache.TryGetValue(type, out var img) ? img : _textureCache[TileType.Grass];

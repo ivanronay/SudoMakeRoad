@@ -47,7 +47,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Model\Map\" />
     <Folder Include="Model\Vehicles\" />
   </ItemGroup>
 
