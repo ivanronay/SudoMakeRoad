@@ -1,5 +1,6 @@
-﻿using System.Numerics;
+﻿
 using System.Security.Policy;
+using Sudo_Make_Road_UI.Model;
 
 namespace Sudo_Make_Road_UI.Model
 {
@@ -60,6 +61,9 @@ public class Road : StaticStructure
 public class GameModel
     {
         public TileType[,] Map { get; private set; }
+
+        public List<Structure> Structures { get; private set; } = new List<Structure>();
+
         public int Width { get; private set; }
         public int Height { get; private set; }
 
@@ -70,6 +74,7 @@ public class GameModel
             Width = size;
             Height = size;
             Map = new TileType[Width, Height];
+            Structures.Clear();
 
             // Pálya feltöltése fűvel
             for (int y = 0; y < Height; y++)
@@ -82,16 +87,18 @@ public class GameModel
 
             for (int i = 0; i < numberOfCities; i++)
             {
-                int x = rnd.Next(1, Width - 3);
-                int y = rnd.Next(1, Height - 3);
-                PlaceCityWithRoads(x, y);
+            Vector<int> pozicio = new Vector<int>( rnd.Next(1, Width - 3), rnd.Next(1, Height - 3));
+            PlaceCityWithRoads(pozicio);
             }
 
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
 
-        private void PlaceCityWithRoads(int x, int y)
+        private void PlaceCityWithRoads(Vector<int> pos)
         {
+            int x = pos.x;
+            int y = pos.y;
+
             // Város
             Map[x, y] = TileType.City;
             Map[x + 1, y] = TileType.City;
