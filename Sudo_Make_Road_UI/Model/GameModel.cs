@@ -1,6 +1,22 @@
-﻿namespace Sudo_Make_Road_UI.Model
+﻿using System.Numerics;
+
+namespace Sudo_Make_Road_UI.Model
 {
-    public enum TileType
+
+    public record struct Vector<T>(T X, T Y) where T : INumber<T>
+    {
+        public static Vector<T> operator +(Vector<T> a, Vector<T> b) => new(a.X + b.X, a.Y + b.Y);
+        public static Vector<T> operator -(Vector<T> a, Vector<T> b) => new(a.X - b.X, a.Y - b.Y);
+        public static Vector<T> operator *(Vector<T> a, T scalar) => new(a.X * scalar, a.Y * scalar);
+
+        public override string ToString() => $"({X}, {Y})";
+
+        // Segédfüggvény a rotációhoz (opcionális a későbbiekben)
+        public Vector<T> Rotate(bool toRight) => toRight ? new Vector<T>(Y, -X) : new Vector<T>(-Y, X);
+        public T Dot(Vector<T> other) => (X * other.X) + (Y * other.Y);
+    }
+}
+public enum TileType
     {
         Grass, City, Road_H, Road_V, Road_TL, Road_TR, Road_BR, Road_BL
     }
