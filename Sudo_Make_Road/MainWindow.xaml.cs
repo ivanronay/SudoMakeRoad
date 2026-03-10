@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Input;
 
-namespace Sudo_Make_Road_UI
+namespace Sudo_Make_Road
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

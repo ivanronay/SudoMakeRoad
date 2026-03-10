@@ -5,7 +5,7 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Sudo_Make_Road_UI.Model
+namespace Sudo_Make_Road.Model.Types
 {
     // A simple 2D vector struct that supports common Vector operations
     public readonly struct Vector<T> where T : INumber<T>
@@ -26,7 +26,7 @@ namespace Sudo_Make_Road_UI.Model
         public static bool operator ==(Vector<T> a, Vector<T> b) => a.x == b.x && a.y == b.y;
         public static bool operator !=(Vector<T> a, Vector<T> b) => !(a == b);
 
-        public override String ToString() => $"({_x.ToString()}, {_y.ToString()})";
+        public override string ToString() => $"({_x.ToString()}, {_y.ToString()})";
         public override bool Equals(object? obj)
         {
             if (obj == null) return false;

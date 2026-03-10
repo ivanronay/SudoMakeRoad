@@ -1,7 +1,7 @@
-﻿using Sudo_Make_Road_UI.ViewModel;
+﻿using Sudo_Make_Road.ViewModel;
 using System.Windows;
 
-namespace Sudo_Make_Road_UI
+namespace Sudo_Make_Road
 {
     /// <summary>
     /// Interaction logic for App.xaml

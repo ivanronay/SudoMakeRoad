@@ -1,10 +1,11 @@
-﻿using ELTE.ImageDownloader.ViewModel;
-using Sudo_Make_Road_UI.Model;
+﻿using Sudo_Make_Road.Model;
+using Sudo_Make_Road.Model.Types;
+using ELTE.ImageDownloader.ViewModel;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road_UI.ViewModel
+namespace Sudo_Make_Road.ViewModel
 {
     // Egyszerűsített parancskezelő
     public class DelegateCommand<T> : ICommand
