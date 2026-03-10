@@ -1,27 +1,63 @@
 ﻿using System.Numerics;
+using System.Security.Policy;
 
 namespace Sudo_Make_Road_UI.Model
 {
 
-    public record struct Vector<T>(T X, T Y) where T : INumber<T>
-    {
-        public static Vector<T> operator +(Vector<T> a, Vector<T> b) => new(a.X + b.X, a.Y + b.Y);
-        public static Vector<T> operator -(Vector<T> a, Vector<T> b) => new(a.X - b.X, a.Y - b.Y);
-        public static Vector<T> operator *(Vector<T> a, T scalar) => new(a.X * scalar, a.Y * scalar);
-
-        public override string ToString() => $"({X}, {Y})";
-
-        // Segédfüggvény a rotációhoz (opcionális a későbbiekben)
-        public Vector<T> Rotate(bool toRight) => toRight ? new Vector<T>(Y, -X) : new Vector<T>(-Y, X);
-        public T Dot(Vector<T> other) => (X * other.X) + (Y * other.Y);
-    }
+#region Model Enums
 }
 public enum TileType
     {
         Grass, City, Road_H, Road_V, Road_TL, Road_TR, Road_BR, Road_BL
     }
 
-    public class GameModel
+#endregion
+
+#region Abstract Structure classes
+
+public abstract class Structure
+{
+    public Vector<int> Position { get; private set; }
+
+    public Structure(Vector<int> position) // could be protected?
+    {
+        Position = position;
+    }
+}
+
+public abstract class StaticStructure : Structure
+{
+    public StaticStructure(Vector<int> position) : base(position) { } // could be protected?
+}
+
+#endregion
+
+#region Child classes of StaticStructure
+
+public class City : StaticStructure
+{
+    public int Population { get; private set; }
+    public City(Vector<int> position,  int population): base(position)
+    {
+        Population = population;
+    }
+}
+
+public class Road : StaticStructure
+{
+    public bool IsLocked { get; private set; }
+    public double SpeedMultiplier { get; private set;}
+
+    public Road(Vector<int> position, bool isLocked, double speedmultiplier): base(position) 
+    { 
+        IsLocked = isLocked;
+        SpeedMultiplier = speedmultiplier;
+    }
+}
+#endregion
+
+
+public class GameModel
     {
         public TileType[,] Map { get; private set; }
         public int Width { get; private set; }
@@ -79,4 +115,3 @@ public enum TileType
             Map[x + 2, y + 1] = TileType.Road_V;
         }
     }
-}
