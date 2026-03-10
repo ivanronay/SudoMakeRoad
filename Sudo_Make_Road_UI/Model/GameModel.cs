@@ -31,6 +31,12 @@ public abstract class StaticStructure : Structure
     public StaticStructure(Vector<int> position) : base(position) { } // could be protected?
 }
 
+public abstract class InteractiveStructure : Structure
+{
+    public InteractiveStructure(Vector<int> position) : base(position) { }
+
+    public abstract void Interact();
+}
 #endregion
 
 #region Child classes of StaticStructure
@@ -55,6 +61,34 @@ public class Road : StaticStructure
         SpeedMultiplier = speedmultiplier;
     }
 }
+#endregion
+
+#region Child classes of InteractiveStructure
+
+public class Station : InteractiveStructure
+{
+    private Structure _boundStructure;
+
+    public Station(Vector<int> position, Structure boundStructure): base(position)
+    {
+        _boundStructure = boundStructure;
+    }
+
+    public override void Interact()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void LoadGoods(object Vehicle)
+    {
+
+    }
+    public void UnloadGoods(object Vehicle)
+    {
+
+    }
+}
+
 #endregion
 
 
