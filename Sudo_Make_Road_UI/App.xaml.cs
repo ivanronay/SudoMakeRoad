@@ -22,6 +22,8 @@ namespace Sudo_Make_Road_UI
             {
                 DataContext = viewModel,
             };
+            
+
             view.Show();
         }
     }

@@ -15,11 +15,11 @@ using System.Windows.Shapes;
 namespace Sudo_Make_Road_UI
 {
     /// <summary>
-    /// Interaction logic for GenerationSettings.xaml
+    /// Interaction logic for GenerationSettingsWindow.xaml
     /// </summary>
-    public partial class GenerationSettings : Window
+    public partial class GenerationSettingsWindow : Window
     {
-        public GenerationSettings()
+        public GenerationSettingsWindow()
         {
             InitializeComponent();
         }
