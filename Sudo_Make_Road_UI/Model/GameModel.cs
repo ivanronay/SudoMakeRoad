@@ -12,6 +12,8 @@ public enum TileType
         Grass, City, Road_H, Road_V, Road_TL, Road_TR, Road_BR, Road_BL
     }
 
+public enum GoodsType { Wood, Paper, IronOre, Iron, Rail, Grain, Bread }
+
 #endregion
 
 #region Abstract Structure classes
@@ -36,6 +38,24 @@ public abstract class InteractiveStructure : Structure
     public InteractiveStructure(Vector<int> position) : base(position) { }
 
     public abstract void Interact();
+}
+
+public abstract class IndustrialBuilding : InteractiveStructure
+{
+    protected Dictionary<GoodsType, int> _storage = new Dictionary<GoodsType, int>();
+    protected int _productionRate;
+
+    protected IndustrialBuilding(Vector<int> position, int productionRate) : base(position)
+    {
+        _productionRate = productionRate;
+    }
+
+    public abstract void Produce();
+
+    public override void Interact()
+    {
+        throw new NotImplementedException();
+    }
 }
 #endregion
 
@@ -88,6 +108,24 @@ public class Station : InteractiveStructure
 
     }
 }
+
+#endregion
+
+#region Child classes of IndustrialBuilding
+
+public class Mine : IndustrialBuilding
+{
+    public Mine(Vector<int> position) : base(position, 10)
+    {
+        _storage[GoodsType.IronOre] += _productionRate;
+    }
+
+    public override void Produce()
+    {
+        throw new NotImplementedException();
+    }
+}
+
 
 #endregion
 
