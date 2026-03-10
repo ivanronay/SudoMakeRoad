@@ -37,6 +37,10 @@ namespace Sudo_Make_Road.Model.MapRelated
                 throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             Tiles[x, y] = type;
         }
+        public void SetTile(Vector<int> pos, TileType type)
+            {
+                SetTile(pos.x, pos.y, type);
+        }
         public TileType this[int x, int y]
         {
             get => GetTile(x, y);
@@ -47,6 +51,10 @@ namespace Sudo_Make_Road.Model.MapRelated
             if (x < 0 || x >= Width || y < 0 || y >= Height)
                 throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             return Tiles[x, y];
+        }
+        public TileType GetTile(Vector<int> pos)
+        {
+            return GetTile(pos.x, pos.y);
         }
 
         private void PlaceCityWithRoads(Vector<int> pos)
