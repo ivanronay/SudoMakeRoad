@@ -20,6 +20,7 @@ namespace Sudo_Make_Road.Model.Generators
             int attempts = 0;
             int maxAttempts = 10 * numberOfCities;
             int padding = 2;
+            int minDistance = 8;
 
             List<Vector<int>> placedCities = new List<Vector<int>>();
 
@@ -41,13 +42,28 @@ namespace Sudo_Make_Road.Model.Generators
 
                 Vector<int> position = possibleLocations[randomIdx];
 
-                // Improvement- TODO: Remove the index possible placements so we dont try again
+                // Improvement- : Remove the index possible placements so we dont try again
                 possibleLocations.RemoveAt(randomIdx);
                 if (IsValidCityLocation(map, position, placedCities))
                 {
                     PlaceCityWithRoads(map, position);
                     placedCities.Add(position);
                     placed++;
+
+                    // Improvement: Remove all the positions that are impossible because of the city's radius
+
+                    int startX = Math.Max(padding, position.x - minDistance);
+                    int endX = Math.Min(map.Width - padding - 1, position.x + minDistance);
+                    int startY = Math.Max(padding, position.y - minDistance);
+                    int endY = Math.Max(map.Height - padding - 1, position.y + minDistance);
+
+                    for (int ix = startX; ix <= endX; ix++)
+                    {
+                        for (int iy = startY ; iy <= endY; iy++)
+                        {
+                            possibleLocations.Remove(new Vector<int>(ix, iy));
+                        }
+                    }
                 }
             }
 
@@ -86,6 +102,8 @@ namespace Sudo_Make_Road.Model.Generators
             return true;
         }
 
+
+        // Improvement: TO-DO: Implement different City Structures
         private void PlaceCityWithRoads(Map map, Vector<int> pos)
         {
             int x = pos.x;
