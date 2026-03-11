@@ -30,7 +30,7 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ComboBoxItem">
-                                        <Border Background="Transparent" Padding="0,2,0,2">
+                                        <Border Background="Gray" Padding="0,2,0,2">
                                             <ContentPresenter HorizontalAlignment="Center"/>
                                         </Border>
                                     </ControlTemplate>
@@ -68,8 +68,8 @@
                     <ComboBox.Template>
                         <StaticResource ResourceKey="NoArrowComboBox"/>
                     </ComboBox.Template>
-                    
-                    
+
+
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
                             <Border Width="64" Height="64" CornerRadius="28">
@@ -80,7 +80,8 @@
                         </DataTemplate>
 					</ComboBox.ItemTemplate>
 				</ComboBox>
-                
+
+                <!--- Hidak -->
                 <ComboBox ItemsSource="{Binding BridgeToolbar}"
                           SelectedItem="{Binding SelectedBridgeTool}"
                           Width="64" Height="64" Margin="0,0,10,0"
@@ -91,7 +92,7 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ComboBoxItem">
-                                        <Border Background="Transparent" Padding="0,2,0,2">
+                                        <Border Background="LightSkyBlue" Padding="0,2,0,2">
                                             <ContentPresenter HorizontalAlignment="Center"/>
                                         </Border>
                                     </ControlTemplate>
