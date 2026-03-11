@@ -3,6 +3,8 @@
     public enum TileType
     {
         Grass,
+        Water,
+        Forest,
         City,
         Road_H,
         Road_V,

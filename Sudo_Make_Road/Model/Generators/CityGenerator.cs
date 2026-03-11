@@ -1,0 +1,106 @@
+﻿using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.Types;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Sudo_Make_Road.Model.Generators
+{
+    public class CityGenerator
+    {
+        private Random _rnd = new Random();
+
+        public void GenerateCities(Map map, int numberOfCities)
+        {
+            int placed = 0;
+            int attempts = 0;
+            int maxAttempts = 10;
+            int padding = 2;
+
+            List<Vector<int>> placedCities = new List<Vector<int>>();
+
+            while (placed < maxAttempts && placed < maxAttempts)
+            {
+                attempts++;
+
+                int x = _rnd.Next(padding, map.Width - padding - 1);
+                int y = _rnd.Next(padding, map.Height - padding - 1);
+
+                Vector<int> position = new Vector<int>(x, y);
+
+                if (IsValidCityLocation(map, position, placedCities))
+                {
+                    PlaceCityWithRoads(map, position);
+                    placedCities.Add(position);
+                    placed++;
+                }
+            }
+
+
+        }
+
+        private bool IsValidCityLocation(Map map, Vector<int> pos, List<Vector<int>> placedCities)
+        {
+            int x = pos.x;
+            int y = pos.y;
+
+            for (int dx = -1; dx <= 2; dx++)
+            {
+                for (int dy = -1; dy <= 2; dy++)
+                {
+                    TileType tile = map.GetTile(x + dx, y + dy);
+
+                    if (tile != TileType.Grass)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            // Distance from other cities
+            int minDistance = 8;
+
+            foreach (var cityPos in placedCities)
+            {
+                int dist = Math.Max(Math.Abs(cityPos.x - pos.x), Math.Abs(cityPos.y - pos.y));
+                if (dist < minDistance)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private void PlaceCityWithRoads(Map map, Vector<int> pos)
+        {
+            int x = pos.x;
+            int y = pos.y;
+
+            // Város
+            map.SetTile(x + 1, y, TileType.City);
+            map.SetTile(x, y + 1, TileType.City);
+            map.SetTile(x + 1, y + 1, TileType.City);
+            map.SetTile(x, y, TileType.City);
+
+            // Kanyarok
+            map.SetTile(x - 1, y - 1, TileType.Road_TL);
+            map.SetTile(x + 2, y - 1, TileType.Road_TR);
+            map.SetTile(x + 2, y + 2, TileType.Road_BR);
+            map.SetTile(x - 1, y + 2, TileType.Road_BL);
+
+            // Egyenesek (- |)
+            map.SetTile(x, y - 1, TileType.Road_H);
+            map.SetTile(x + 1, y - 1, TileType.Road_H);
+            map.SetTile(x, y + 2, TileType.Road_H);
+            map.SetTile(x + 1, y + 2, TileType.Road_H);
+            map.SetTile(x - 1, y, TileType.Road_V);
+            map.SetTile(x - 1, y + 1, TileType.Road_V);
+            map.SetTile(x + 2, y, TileType.Road_V);
+            map.SetTile(x + 2, y + 1, TileType.Road_V);
+        }
+    }
+}

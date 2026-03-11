@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.Model.Structures;
+﻿using Sudo_Make_Road.Model.Generators;
+using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 
 namespace Sudo_Make_Road.Model.MapRelated
@@ -16,20 +17,30 @@ namespace Sudo_Make_Road.Model.MapRelated
             Tiles = new TileType[Width, Height];
             Structures = new List<Structure>();
 
-            // Pálya feltöltése fűvel
+            // # 1 Fill with grass 
             for (int y = 0; y < Height; y++)
                 for (int x = 0; x < Width; x++)
                     this[x, y] = TileType.Grass;
 
-            // Néhány város lerakása véletlenszerűen
-            Random rnd = new Random();
-            int numberOfCities = (width + height) / 10;
+            // # 2 Lakes: TODO
+            // Random seed points for water and grow them into clumps (cellular approach)
 
-            for (int i = 0; i < numberOfCities; i++)
-            {
-                Vector<int> pozicio = new Vector<int>(rnd.Next(1, Width - 3), rnd.Next(1, Height - 3));
-                PlaceCityWithRoads(pozicio);
-            }
+
+            // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
+
+
+            // # 4 Forests: Scatter forests across the map (can be in clusters)
+
+
+            // # 5 Cities: Place them on open grass terrain spaced apart
+
+
+            // # 6 Resource Structures: Scattered across the map
+
+            // Néhány város lerakása véletlenszerűen
+            int numberOfCities = 10;
+            CityGenerator cityGen = new CityGenerator();
+            cityGen.GenerateCities(this, numberOfCities);
         }
         public void SetTile(int x, int y, TileType type)
         {
@@ -57,32 +68,6 @@ namespace Sudo_Make_Road.Model.MapRelated
             return GetTile(pos.x, pos.y);
         }
 
-        private void PlaceCityWithRoads(Vector<int> pos)
-        {
-            int x = pos.x;
-            int y = pos.y;
-
-            // Város
-            this[x, y] = TileType.City;
-            this[x + 1, y] = TileType.City;
-            this[x, y + 1] = TileType.City;
-            this[x + 1, y + 1] = TileType.City;
-
-            // Kanyarok
-            this[x - 1, y - 1] = TileType.Road_TL;
-            this[x + 2, y - 1] = TileType.Road_TR;
-            this[x + 2, y + 2] = TileType.Road_BR;
-            this[x - 1, y + 2] = TileType.Road_BL;
-
-            // Egyenesek (- |)
-            this[x, y - 1] = TileType.Road_H;
-            this[x + 1, y - 1] = TileType.Road_H;
-            this[x, y + 2] = TileType.Road_H;
-            this[x + 1, y + 2] = TileType.Road_H;
-            this[x - 1, y] = TileType.Road_V;
-            this[x - 1, y + 1] = TileType.Road_V;
-            this[x + 2, y] = TileType.Road_V;
-            this[x + 2, y + 1] = TileType.Road_V;
-        }
+        
     }
 }
