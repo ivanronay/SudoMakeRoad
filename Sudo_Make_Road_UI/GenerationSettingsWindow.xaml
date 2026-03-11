@@ -12,7 +12,7 @@
 
     <Grid>
         <Grid.Background>
-            <ImageBrush ImageSource="/Images/Generation_background.png" Stretch="Fill"/>
+            <ImageBrush ImageSource="/Images/LogoBackground_Field_Wheat.png" Stretch="Fill"/>
         </Grid.Background>
         
         
@@ -29,9 +29,9 @@
         </Button>
 
 
-        <Rectangle Height="300" Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="400" RenderTransformOrigin="0.513,0.487">
+        <Rectangle Height="300" Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="400">
             <Rectangle.Fill>
-                <ImageBrush ImageSource="/Images/LogoBackground_Field_Wheat.png" Stretch="Fill"/>
+                <ImageBrush ImageSource="/Images/grass.png" Stretch="Fill"/>
             </Rectangle.Fill>
         </Rectangle>
         <Rectangle Height="300" Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="400">
