@@ -8,40 +8,69 @@
         mc:Ignorable="d"
         Title="GenerationSettingsWindow" Height="1080" Width="1920">
 
-    
-
-    <Grid>
-        <Grid.Background>
+    <StackPanel>
+        <StackPanel.Background>
             <ImageBrush ImageSource="/Images/LogoBackground_Field_Wheat.png" Stretch="Fill"/>
-        </Grid.Background>
-        
-        
-        <Button HorizontalAlignment="Center" VerticalAlignment="Center" Height="66" Width="216" BorderBrush="Transparent">
-            <Button.Resources>
-                <Style TargetType="Border">
-                    <Setter Property="CornerRadius" Value="45"/>
-                </Style>
-            </Button.Resources>
+        </StackPanel.Background>
 
-            <Button.Background>
-                <ImageBrush ImageSource="{Binding Generate_button_texture}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-            </Button.Background>
-        </Button>
-
-
-        <Rectangle Height="300" Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="400">
-            <Rectangle.Fill>
-                <ImageBrush ImageSource="/Images/grass.png" Stretch="Fill"/>
-            </Rectangle.Fill>
-        </Rectangle>
-        <Rectangle Height="300" Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="400">
+        <Rectangle Height="450" Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="600">
             <Rectangle.Fill>
                 <ImageBrush ImageSource="/Images/Logo.png" Stretch="Fill"/>
             </Rectangle.Fill>
         </Rectangle>
 
 
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+            <GroupBox Header="Map Size" FontSize="30" FontFamily="Firlest Regular" Background="Tan"
+                      Margin="0,0,0,0" Padding="20" BorderBrush="Tan" BorderThickness="2">
+                <StackPanel>
+                    <RadioButton Content="Small" GroupName="MapSize" FontSize="24" IsChecked="True"/>
+                    <RadioButton Content="Medium" GroupName="MapSize" FontSize="24" />
+                    <RadioButton Content="Large" GroupName="MapSize" FontSize="24" />
+                </StackPanel>
+            </GroupBox>
+            
+            <GroupBox Header="Map Size" FontSize="30" FontFamily="Firlest Regular" Background="Sienna"
+                      Margin="30,0,0,0" Padding="20" BorderBrush="Sienna" BorderThickness="2">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton Content="Small" GroupName="MapSize" FontSize="24" IsChecked="True"/>
+                    <RadioButton Content="Medium" GroupName="MapSize" FontSize="24" />
+                    <RadioButton Content="Large" GroupName="MapSize" FontSize="24" />
+                </StackPanel>
+            </GroupBox>
 
-    </Grid>
+            <GroupBox Header="Gamemode" FontSize="30" FontFamily="Firlest Regular" Background="Peru"
+                      Margin="30,0,0,0" Padding="20,10,20,10" BorderBrush="Peru" BorderThickness="2">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton Content="Sandbox" GroupName="Gamemode" FontSize="24" IsChecked="True" Padding="0,0,10,0"/>
+                    <RadioButton Content="Standard" GroupName="Gamemode" FontSize="24" />
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Gamemode" FontSize="30" FontFamily="Firlest Regular" Background="Coral"
+                      Margin="30,0,0,0" Padding="20,10,20,10" BorderBrush="Coral" BorderThickness="2">
+                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                    <RadioButton Content="Sandbox" GroupName="Gamemode" FontSize="24" IsChecked="True" Padding="0,0,10,0"/>
+                    <RadioButton Content="Standard" GroupName="Gamemode" FontSize="24" />
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Gamemode" FontSize="30" FontFamily="Firlest Regular" Background="DarkGoldenrod"
+                      Margin="30,0,0,0" Padding="20,10,20,10" BorderBrush="DarkGoldenrod" BorderThickness="2">
+                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                    <RadioButton Content="Sandbox" GroupName="Gamemode" FontSize="24" IsChecked="True" Padding="0,0,10,0"/>
+                    <RadioButton Content="Standard" GroupName="Gamemode" FontSize="24" />
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+
+        <Button Content="Generate" FontSize="50" Background="Chocolate" FontFamily="Firlest Regular" HorizontalAlignment="Center" VerticalAlignment="Center" Height="100" Width="250" BorderBrush="Transparent">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="45"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+
+
+    </StackPanel>
     
 </Window>
