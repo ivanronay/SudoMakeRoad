@@ -18,20 +18,31 @@ namespace Sudo_Make_Road.Model.Generators
         {
             int placed = 0;
             int attempts = 0;
-            int maxAttempts = 10;
+            int maxAttempts = 10 * numberOfCities;
             int padding = 2;
 
             List<Vector<int>> placedCities = new List<Vector<int>>();
 
-            while (placed < maxAttempts && placed < maxAttempts)
+            List<Vector<int>> possibleLocations = new List<Vector<int>>();
+            for (int x = padding; x < map.Width - padding - 1; x++)
+            {
+                for (int y = padding; y < map.Height - padding - 1; y++)
+                {
+                    possibleLocations.Add(new Vector<int>(x, y));
+                }
+            }
+
+
+            while (placed < numberOfCities && attempts < maxAttempts && possibleLocations.Count > 0)
             {
                 attempts++;
 
-                int x = _rnd.Next(padding, map.Width - padding - 1);
-                int y = _rnd.Next(padding, map.Height - padding - 1);
+                int randomIdx = _rnd.Next(possibleLocations.Count);
 
-                Vector<int> position = new Vector<int>(x, y);
+                Vector<int> position = possibleLocations[randomIdx];
 
+                // Improvement- TODO: Remove the index possible placements so we dont try again
+                possibleLocations.RemoveAt(randomIdx);
                 if (IsValidCityLocation(map, position, placedCities))
                 {
                     PlaceCityWithRoads(map, position);
