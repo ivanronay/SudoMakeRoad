@@ -27,7 +27,7 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
                                 <Trigger.EnterActions>
-                                    <BeginStoryboard>
+                                    <BeginStoryboard x:Name="BlinkingAnim">
                                         <Storyboard>
                                             <!-- NOW THE SELCTED ITEM WILL BLINK BACK AND WHITE (finally) -->
                                             <ColorAnimation Storyboard.TargetName="RadioText"
@@ -39,6 +39,9 @@
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <StopStoryboard BeginStoryboardName="BlinkingAnim" />
+                                </Trigger.ExitActions>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

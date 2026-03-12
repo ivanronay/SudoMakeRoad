@@ -19,23 +19,26 @@ namespace Sudo_Make_Road_UI
         private void App_Startup(object sender, StartupEventArgs e)
         {
             settingVM = new GenerationSettingsViewModel();
-            var settingsWindow = new GenerationSettingsWindow
+            var settingsView = new GenerationSettingsWindow
             {
                 DataContext = settingVM
             };
-            bool? result = settingsWindow.ShowDialog();
+            bool? result = settingsView.ShowDialog();
             if (result == true)
             {
                 int chosenSize = settingVM.MapSize;
                 int chosenMoney = settingVM.StartingMoney;
 
                 GameViewModel mainVM = new GameViewModel(chosenSize, chosenMoney);
-                MainWindow mainWindow = new MainWindow
+                MainWindow mainView = new MainWindow
                 {
                     DataContext = mainVM
                 };
 
-                mainWindow.Show();
+                //MAGIC TO CLOSE SETUP WINDOW, BUT DO NOT END THE PROGRAM
+                MainWindow.Closed += (s, args) => Application.Current.Shutdown();
+
+                mainView.Show();
             }
             else
             {

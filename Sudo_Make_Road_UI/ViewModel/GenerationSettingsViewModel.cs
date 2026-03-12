@@ -96,6 +96,8 @@ namespace Sudo_Make_Road_UI.ViewModel
         
         public GenerationSettingsViewModel()
         {
+            IsMediumSelected = true;
+            IsStandardSelected = true;
             _textureCache = new Dictionary<string, BitmapImage>
             {
                 {"Logo", ImageLoader.Load("Images/Logo.png") },

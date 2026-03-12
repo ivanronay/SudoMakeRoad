@@ -16,6 +16,9 @@
     <None Remove="Images\city.png" />
     <None Remove="Images\Generate_button.png" />
     <None Remove="Images\grass.png" />
+    <None Remove="Images\Logo.png" />
+    <None Remove="Images\LogoBackground_Field_Grass.png" />
+    <None Remove="Images\LogoBackground_Field_Wheat.png" />
     <None Remove="Images\road.png" />
     <None Remove="Images\road_bl.png" />
     <None Remove="Images\road_br.png" />
@@ -46,6 +49,15 @@
     </Resource>
     <Resource Include="Images\grass.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\LogoBackground_Field_Grass.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\LogoBackground_Field_Wheat.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\road.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
