@@ -24,7 +24,6 @@ namespace Sudo_Make_Road_UI.ViewModel
     public class GameViewModel : ViewModelBase
     {
         private readonly GameModel _model;
-        public int MapSize { get; private set; }
         public int StartingMoney { get; private set; }
         //Textures
         private Dictionary<TileType, BitmapImage> _tileTextureCache;
@@ -56,10 +55,10 @@ namespace Sudo_Make_Road_UI.ViewModel
 
         public DelegateCommand<string> NewGameCommand { get; set; }
 
-        public GameViewModel(int MapSize, int StartingMoney)
+        public GameViewModel(int mapSize, int startingMoney)
         {
-            this.MapSize = MapSize;
-            this.StartingMoney = StartingMoney;
+            BoardSize = mapSize;
+            this.StartingMoney = startingMoney;
 
             _model = new GameModel();
             _model.MapGenerated += OnMapGenerated;
@@ -68,6 +67,7 @@ namespace Sudo_Make_Road_UI.ViewModel
             RoadToolbar = new ObservableCollection<RoadTool>();
             BridgeToolbar = new ObservableCollection<BridgeTool>();
 
+            #region Image caching
             // Képek betöltése memóriába (gyorsítás nélkül)
             _tileTextureCache = new Dictionary<TileType, BitmapImage>
             {
@@ -93,7 +93,8 @@ namespace Sudo_Make_Road_UI.ViewModel
                 { OtherType.Car,            ImageLoader.Load("Images/car.png") },
                 { OtherType.Generate_btn,   ImageLoader.Load("Images/Generate_button.png") }
             };
-
+            #endregion
+            #region Toolbar setups
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
             // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
             RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_H] });
@@ -108,8 +109,10 @@ namespace Sudo_Make_Road_UI.ViewModel
             BridgeToolbar.Add(new BridgeTool { Image = _tileTextureCache[TileType.Bridge_strong_short] });
             BridgeToolbar.Add(new BridgeTool { Image = _tileTextureCache[TileType.Bridge_strong_long] });
             SelectedBridgeTool = BridgeToolbar[0];
+            #endregion
 
-            NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(MapSize, StartingMoney));
+            _model.GenerateMap(BoardSize, startingMoney);
+            //NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(MapSize, StartingMoney));
         }
 
         private void OnMapGenerated(object sender, EventArgs e)

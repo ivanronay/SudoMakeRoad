@@ -14,9 +14,8 @@
 		<Border DockPanel.Dock="Top" Background="#DDDDDD" BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="10">
 			<StackPanel Orientation="Horizontal">
 
-				<Button Content="Generate Map (100x100)"
-                        Command="{Binding NewGameCommand}" CommandParameter="100"
-                        VerticalAlignment="Center" Padding="10,5" Margin="0,0,20,0"/>
+				<!-- TO DO: FIXING NEW GAME COMMAND -->
+                
 
 				<!-- Legördülő menü, egyenlőre ezek a binding-ek még NEM működnek -->
                 <!--- BETON UTAK -->

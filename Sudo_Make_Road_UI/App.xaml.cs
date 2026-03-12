@@ -35,7 +35,7 @@ namespace Sudo_Make_Road_UI
                     DataContext = mainVM
                 };
 
-                //MAGIC TO CLOSE SETUP WINDOW, BUT DO NOT END THE PROGRAM
+                //MAGIC TO CLOSE SETUP WINDOW, BUT DO NOT END THE PROGRAM (Other part is in app.xaml)
                 MainWindow.Closed += (s, args) => Application.Current.Shutdown();
 
                 mainView.Show();

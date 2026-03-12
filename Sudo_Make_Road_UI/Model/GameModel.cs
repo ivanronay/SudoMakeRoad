@@ -11,6 +11,8 @@
 
     public class GameModel
     {
+        private System.Timers.Timer _gameTimer;
+        private int elapsedTime = 0;
         public TileType[,] Map { get; private set; }
         public int Money { get; private set; }
         public int Width { get; private set; }
@@ -41,7 +43,17 @@
                 PlaceCityWithRoads(x, y);
             }
 
+            _gameTimer = new System.Timers.Timer(500);
+            _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);            
+            _gameTimer.Start();
             MapGenerated?.Invoke(this, EventArgs.Empty);
+        }
+
+        //THIS ONE IS JUST FOR REFERANCE. WE MAY NOT NEED IT
+        void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
+        {
+            Console.WriteLine(_gameTimer);
+            elapsedTime++;
         }
 
         private void PlaceCityWithRoads(int x, int y)
@@ -68,5 +80,13 @@
             Map[x + 2, y] = TileType.Road_V;
             Map[x + 2, y + 1] = TileType.Road_V;
         }
+        public void PauseSimulation()
+        {
+            if(_gameTimer != null)
+            {
+                _gameTimer.Stop();
+            }
+        }
     }
+
 }
