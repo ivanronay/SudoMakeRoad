@@ -6,11 +6,11 @@
         xmlns:local="clr-namespace:Sudo_Make_Road_UI"
         xmlns:vm="clr-namespace:Sudo_Make_Road_UI.ViewModel"
         mc:Ignorable="d"
-        Title="GenerationSettingsWindow" Height="1080" Width="1920">
+        Title="GenerationSettingsWindow" Height="1080" Width="1920" ResizeMode="NoResize">
 
     <!--Added fonts: -->
     <!--  - Righteous (Pixelart + medival) -->
-    <!--  - Firlest-Regular (medival) -->
+    <!--  - Firlest Regular (medival) -->
 
     <Window.Resources>
         <Style x:Key="BlinkingRadioStyle" TargetType="RadioButton">
@@ -63,7 +63,7 @@
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
             <GroupBox Header="Map Size" FontSize="40" FontFamily="Firlest Regular" Background="Tan"
                       Margin="0,0,0,0" Padding="20" BorderBrush="Tan" BorderThickness="2">
-                <StackPanel>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                     <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Small" GroupName="MapSize" FontSize="30" IsChecked="True" />
                     <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Medium" GroupName="MapSize" FontSize="30" />
                     <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Large" GroupName="MapSize" FontSize="30" />
@@ -72,9 +72,9 @@
 
             <GroupBox Header="Gamemode" FontSize="40" FontFamily="Firlest Regular" Background="Peru"
                       Margin="20,0,0,0" Padding="20,10,20,10" BorderBrush="Peru" BorderThickness="2">
-                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Sandbox" GroupName="Gamemode" FontSize="30" IsChecked="True" Padding="0,0,10,0"/>
-                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Standard" GroupName="Gamemode" FontSize="30" />
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Standard" GroupName="Gamemode" FontSize="30" IsChecked="True"/>
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Sandbox" GroupName="Gamemode" FontSize="30" Padding="0,0,10,0"/>
                 </StackPanel>
             </GroupBox>
             
