@@ -8,6 +8,46 @@
         mc:Ignorable="d"
         Title="GenerationSettingsWindow" Height="1080" Width="1920">
 
+    <!--Added fonts: -->
+    <!--  - Righteous (Pixelart + medival) -->
+    <!--  - Firlest-Regular (medival) -->
+
+    <Window.Resources>
+        <Style x:Key="BlinkingRadioStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <!-- DOT DELETE -->
+                        <TextBlock x:Name="RadioText" 
+                               Text="{TemplateBinding Content}" 
+                               Foreground="{TemplateBinding Foreground}" />
+
+                        <!-- LOGIC IS HERE -->
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <!-- NOW THE SELCTED ITEM WILL BLINK BACK AND WHITE (finally) -->
+                                            <ColorAnimation Storyboard.TargetName="RadioText"
+                                                        Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+                                                        To="White" 
+                                                        Duration="0:0:1" 
+                                                        AutoReverse="True" 
+                                                        RepeatBehavior="Forever" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+
     <StackPanel>
         <StackPanel.Background>
             <ImageBrush ImageSource="/Images/LogoBackground_Field_Wheat.png" Stretch="Fill"/>
@@ -21,45 +61,23 @@
 
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
-            <GroupBox Header="Map Size" FontSize="20" FontFamily="Righteous" Background="Tan"
+            <GroupBox Header="Map Size" FontSize="40" FontFamily="Firlest Regular" Background="Tan"
                       Margin="0,0,0,0" Padding="20" BorderBrush="Tan" BorderThickness="2">
                 <StackPanel>
-                    <RadioButton Content="Small" GroupName="MapSize" FontSize="14" IsChecked="True"/>
-                    <RadioButton Content="Medium" GroupName="MapSize" FontSize="14" />
-                    <RadioButton Content="Large" GroupName="MapSize" FontSize="14" />
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Small" GroupName="MapSize" FontSize="30" IsChecked="True" />
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Medium" GroupName="MapSize" FontSize="30" />
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Large" GroupName="MapSize" FontSize="30" />
                 </StackPanel>
             </GroupBox>
 
-            <GroupBox Header="Map Size" FontSize="30" FontFamily="Firlest Regular" Background="Sienna"
-                      Margin="20,0,0,0" Padding="20" BorderBrush="Sienna" BorderThickness="2">
-                <StackPanel Orientation="Horizontal">
-                    <RadioButton Content="Small" GroupName="MapSize" FontSize="24" IsChecked="True"/>
-                    <RadioButton Content="Medium" GroupName="MapSize" FontSize="24" />
-                    <RadioButton Content="Large" GroupName="MapSize" FontSize="24" />
-                </StackPanel>
-            </GroupBox>
-
-            <GroupBox Header="Gamemode" FontSize="20" FontFamily="Righteous" Background="Peru"
+            <GroupBox Header="Gamemode" FontSize="40" FontFamily="Firlest Regular" Background="Peru"
                       Margin="20,0,0,0" Padding="20,10,20,10" BorderBrush="Peru" BorderThickness="2">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <RadioButton Content="Sandbox" GroupName="Gamemode" FontSize="14" IsChecked="True" Padding="0,0,10,0"/>
-                    <RadioButton Content="Standard" GroupName="Gamemode" FontSize="14" />
-                </StackPanel>
-            </GroupBox>
-            <GroupBox Header="Gamemode" FontSize="20" FontFamily="Righteous" Background="Coral"
-                      Margin="20,0,0,0" Padding="20,10,20,10" BorderBrush="Coral" BorderThickness="2">
                 <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                    <RadioButton Content="Sandbox" GroupName="Gamemode" FontSize="14" IsChecked="True" Padding="0,0,10,0"/>
-                    <RadioButton Content="Standard" GroupName="Gamemode" FontSize="14" />
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Sandbox" GroupName="Gamemode" FontSize="30" IsChecked="True" Padding="0,0,10,0"/>
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Standard" GroupName="Gamemode" FontSize="30" />
                 </StackPanel>
             </GroupBox>
-            <GroupBox Header="Gamemode" FontSize="20" FontFamily="Righteous" Background="DarkGoldenrod"
-                      Margin="20,0,0,0" Padding="20,10,20,10" BorderBrush="DarkGoldenrod" BorderThickness="2">
-                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                    <RadioButton Content="Sandbox" GroupName="Gamemode" FontSize="14" IsChecked="True" Padding="0,0,10,0"/>
-                    <RadioButton Content="Standard" GroupName="Gamemode" FontSize="14" />
-                </StackPanel>
-            </GroupBox>
+            
         </StackPanel>
 
         <Button Content="Generate" FontSize="20" Background="Chocolate" FontFamily="Righteous" HorizontalAlignment="Center" VerticalAlignment="Center" Height="100" Width="250" BorderBrush="Transparent">
