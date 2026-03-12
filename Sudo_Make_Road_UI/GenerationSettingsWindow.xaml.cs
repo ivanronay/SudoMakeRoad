@@ -23,5 +23,9 @@ namespace Sudo_Make_Road_UI
         {
             InitializeComponent();
         }
+        private void GenerateButton_Click(object sender, RoutedEventArgs e)
+        {
+            this.DialogResult = true;
+        }
     }
 }

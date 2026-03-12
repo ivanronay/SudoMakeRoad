@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road_UI.GameViewModel
+namespace Sudo_Make_Road_UI.ViewModel
 {
     public static class ImageLoader
     {

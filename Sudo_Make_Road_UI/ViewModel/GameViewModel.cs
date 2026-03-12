@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road_UI.GameViewModel
+namespace Sudo_Make_Road_UI.ViewModel
 {
     // Egyszerűsített parancskezelő
     public class DelegateCommand<T> : ICommand
@@ -24,6 +24,8 @@ namespace Sudo_Make_Road_UI.GameViewModel
     public class GameViewModel : ViewModelBase
     {
         private readonly GameModel _model;
+        public int MapSize { get; private set; }
+        public int StartingMoney { get; private set; }
         //Textures
         private Dictionary<TileType, BitmapImage> _tileTextureCache;
         private Dictionary<OtherType, BitmapImage> _otherTextureCache;
@@ -54,8 +56,11 @@ namespace Sudo_Make_Road_UI.GameViewModel
 
         public DelegateCommand<string> NewGameCommand { get; set; }
 
-        public GameViewModel()
+        public GameViewModel(int MapSize, int StartingMoney)
         {
+            this.MapSize = MapSize;
+            this.StartingMoney = StartingMoney;
+
             _model = new GameModel();
             _model.MapGenerated += OnMapGenerated;
 
@@ -104,7 +109,7 @@ namespace Sudo_Make_Road_UI.GameViewModel
             BridgeToolbar.Add(new BridgeTool { Image = _tileTextureCache[TileType.Bridge_strong_long] });
             SelectedBridgeTool = BridgeToolbar[0];
 
-            NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(int.Parse(sizeStr)));
+            NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(MapSize, StartingMoney));
         }
 
         private void OnMapGenerated(object sender, EventArgs e)

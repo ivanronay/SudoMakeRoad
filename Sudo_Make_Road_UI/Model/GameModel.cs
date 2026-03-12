@@ -12,15 +12,17 @@
     public class GameModel
     {
         public TileType[,] Map { get; private set; }
+        public int Money { get; private set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
 
         public event EventHandler MapGenerated;
 
-        public void GenerateMap(int size)
+        public void GenerateMap(int size, int money)
         {
             Width = size;
             Height = size;
+            Money = money;
             Map = new TileType[Width, Height];
 
             // Pálya feltöltése fűvel

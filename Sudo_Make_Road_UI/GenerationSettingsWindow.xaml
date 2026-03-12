@@ -50,12 +50,12 @@
 
     <StackPanel>
         <StackPanel.Background>
-            <ImageBrush ImageSource="/Images/LogoBackground_Field_Wheat.png" Stretch="Fill"/>
+            <ImageBrush ImageSource="{Binding BackgroundTexture}" Stretch="Fill"/>
         </StackPanel.Background>
 
         <Rectangle Height="450" Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="600">
             <Rectangle.Fill>
-                <ImageBrush ImageSource="/Images/Logo.png" Stretch="Fill"/>
+                <ImageBrush ImageSource="{Binding LogoTexture}" Stretch="Fill"/>
             </Rectangle.Fill>
         </Rectangle>
 
@@ -64,23 +64,25 @@
             <GroupBox Header="Map Size" FontSize="40" FontFamily="Firlest Regular" Background="Tan"
                       Margin="0,0,0,0" Padding="20" BorderBrush="Tan" BorderThickness="2">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Small" GroupName="MapSize" FontSize="30" IsChecked="True" />
-                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Medium" GroupName="MapSize" FontSize="30" />
-                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Large" GroupName="MapSize" FontSize="30" />
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" IsChecked="{Binding IsSmallSelected}" Content="Small" GroupName="MapSize" FontSize="30" />
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" IsChecked="{Binding IsMediumSelected}" Content="Medium" GroupName="MapSize" FontSize="30" />
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" IsChecked="{Binding IsLargeSelected}" Content="Large" GroupName="MapSize" FontSize="30" />
                 </StackPanel>
             </GroupBox>
 
             <GroupBox Header="Gamemode" FontSize="40" FontFamily="Firlest Regular" Background="Peru"
                       Margin="20,0,0,0" Padding="20,10,20,10" BorderBrush="Peru" BorderThickness="2">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Standard" GroupName="Gamemode" FontSize="30" IsChecked="True"/>
-                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" Content="Sandbox" GroupName="Gamemode" FontSize="30" Padding="0,0,10,0"/>
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" IsChecked="{Binding IsStandardSelected}" Content="Standard" GroupName="Gamemode" FontSize="30" />
+                    <RadioButton Style="{StaticResource BlinkingRadioStyle}" IsChecked="{Binding IsSandboxSelected}" Content="Sandbox" GroupName="Gamemode" FontSize="30" Padding="0,0,10,0"/>
                 </StackPanel>
             </GroupBox>
             
         </StackPanel>
 
-        <Button Content="Generate" FontSize="20" Background="Chocolate" FontFamily="Righteous" HorizontalAlignment="Center" VerticalAlignment="Center" Height="100" Width="250" BorderBrush="Transparent">
+        <Button Content="Generate" FontSize="20" Background="Chocolate" FontFamily="Righteous" 
+                HorizontalAlignment="Center" VerticalAlignment="Center" Height="100" Width="250" 
+                BorderBrush="Transparent" Click="GenerateButton_Click">
             <Button.Resources>
                 <Style TargetType="Border">
                     <Setter Property="CornerRadius" Value="45"/>

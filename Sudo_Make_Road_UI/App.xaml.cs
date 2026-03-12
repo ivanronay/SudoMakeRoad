@@ -9,6 +9,7 @@ namespace Sudo_Make_Road_UI
     public partial class App : Application
     {
         private GameViewModel viewModel = null!;
+        private GenerationSettingsViewModel settingVM = null!;
         private MainWindow view = null!;
         public App()
         {
@@ -17,22 +18,31 @@ namespace Sudo_Make_Road_UI
 
         private void App_Startup(object sender, StartupEventArgs e)
         {
-            viewModel = new GameViewModel();
-            view = new MainWindow
+            settingVM = new GenerationSettingsViewModel();
+            var settingsWindow = new GenerationSettingsWindow
             {
-                DataContext = viewModel,
+                DataContext = settingVM
             };
-            var generationSettingsWindow = new GenerationSettingsWindow
-            {
-                DataContext = viewModel
-            };
-            bool? result = generationSettingsWindow.ShowDialog();
+            bool? result = settingsWindow.ShowDialog();
             if (result == true)
             {
-               
+                int chosenSize = settingVM.MapSize;
+                int chosenMoney = settingVM.StartingMoney;
+
+                GameViewModel mainVM = new GameViewModel(chosenSize, chosenMoney);
+                MainWindow mainWindow = new MainWindow
+                {
+                    DataContext = mainVM
+                };
+
+                mainWindow.Show();
+            }
+            else
+            {
+                Application.Current.Shutdown();
             }
 
-            view.Show();
+            
         }
     }
 
