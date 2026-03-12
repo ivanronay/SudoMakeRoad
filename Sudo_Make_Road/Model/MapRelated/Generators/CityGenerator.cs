@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Sudo_Make_Road.Model.Generators
+namespace Sudo_Make_Road.Model.MapRelated.Generators
 {
     public class CityGenerator
     {
