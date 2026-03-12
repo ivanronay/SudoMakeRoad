@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road_UI.ViewModel
+namespace Sudo_Make_Road_UI.GameViewModel
 {
     // Egyszerűsített parancskezelő
     public class DelegateCommand<T> : ICommand
@@ -66,27 +66,27 @@ namespace Sudo_Make_Road_UI.ViewModel
             // Képek betöltése memóriába (gyorsítás nélkül)
             _tileTextureCache = new Dictionary<TileType, BitmapImage>
             {
-                { TileType.Grass,   LoadImage("Images/grass.png") },
-                { TileType.City,    LoadImage("Images/city.png") },
+                { TileType.Grass,   ImageLoader.Load("Images/grass.png") },
+                { TileType.City,    ImageLoader.Load("Images/city.png") },
 
 
-                { TileType.Road_H,  LoadImage("Images/road_h.png") },
-                { TileType.Road_V,  LoadImage("Images/road_v.png") },
-                { TileType.Road_TL, LoadImage("Images/road_tl.png") },
-                { TileType.Road_TR, LoadImage("Images/road_tr.png") },
-                { TileType.Road_BR, LoadImage("Images/road_br.png") },
-                { TileType.Road_BL, LoadImage("Images/road_bl.png") },
+                { TileType.Road_H,  ImageLoader.Load("Images/road_h.png") },
+                { TileType.Road_V,  ImageLoader.Load("Images/road_v.png") },
+                { TileType.Road_TL, ImageLoader.Load("Images/road_tl.png") },
+                { TileType.Road_TR, ImageLoader.Load("Images/road_tr.png") },
+                { TileType.Road_BR, ImageLoader.Load("Images/road_br.png") },
+                { TileType.Road_BL, ImageLoader.Load("Images/road_bl.png") },
 
 
-                { TileType.Bridge_weak_short,   LoadImage("Images/bridge_weak_short.png") },
-                { TileType.Bridge_strong_short, LoadImage("Images/bridge_strong_short.png") },
-                { TileType.Bridge_strong_long,  LoadImage("Images/bridge_strong_long.png") },
+                { TileType.Bridge_weak_short,   ImageLoader.Load("Images/bridge_weak_short.png") },
+                { TileType.Bridge_strong_short, ImageLoader.Load("Images/bridge_strong_short.png") },
+                { TileType.Bridge_strong_long,  ImageLoader.Load("Images/bridge_strong_long.png") },
             };
 
             _otherTextureCache = new Dictionary<OtherType, BitmapImage>
             {
-                { OtherType.Car,            LoadImage("Images/car.png") },
-                { OtherType.Generate_btn,   LoadImage("Images/Generate_button.png") }
+                { OtherType.Car,            ImageLoader.Load("Images/car.png") },
+                { OtherType.Generate_btn,   ImageLoader.Load("Images/Generate_button.png") }
             };
 
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
@@ -123,19 +123,6 @@ namespace Sudo_Make_Road_UI.ViewModel
                 }
             }
         }
-
-        private BitmapImage LoadImage(string path) // Assuming path is "Images/grass.png"
-        {
-            try
-            {
-                // Just point directly to the root of the current application
-                var uri = new Uri($"pack://application:,,,/{path}");
-
-                var img = new BitmapImage(uri);
-                img.Freeze();
-                return img;
-            }
-            catch { return null; }
-        }
+        
     }
 }

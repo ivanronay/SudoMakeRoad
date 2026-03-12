@@ -22,7 +22,15 @@ namespace Sudo_Make_Road_UI
             {
                 DataContext = viewModel,
             };
-            
+            var generationSettingsWindow = new GenerationSettingsWindow
+            {
+                DataContext = viewModel
+            };
+            bool? result = generationSettingsWindow.ShowDialog();
+            if (result == true)
+            {
+               
+            }
 
             view.Show();
         }
