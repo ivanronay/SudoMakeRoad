@@ -48,7 +48,13 @@ namespace Sudo_Make_Road_UI
                 Application.Current.Shutdown();
             }
 
-
+            //GameViewModel mainVM = new GameViewModel(100, 100);
+            //MainWindow mainView = new MainWindow
+            //{
+            //    DataContext = mainVM
+            //};
+            //mainView.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            //mainView.Show();
         }
     }
 

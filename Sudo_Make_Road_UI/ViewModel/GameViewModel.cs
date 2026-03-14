@@ -151,7 +151,7 @@ namespace Sudo_Make_Road_UI.ViewModel
 
             if (result == true)
             {
-                Board.Clear();
+                //Board.Clear();
                 _model.GenerateMap(setupViewModel.MapSize, setupViewModel.StartingMoney);
                 _model.StartSimulation();
             }
