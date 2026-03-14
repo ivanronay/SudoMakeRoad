@@ -15,11 +15,41 @@
     
     
     
-    <DockPanel LastChildFill="True">
+    <Grid>
 
-		<!-- 1. FELSŐ MENÜ -->
-		<Border DockPanel.Dock="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">
-            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Orientation="Horizontal" Background="Black" Margin="0">
+        <!-- 2. TÉRKÉP TILE-ok -->
+        <ScrollViewer x:Name="MapScrollViewer" Background="#333333" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+              PreviewMouseWheel="MapScrollViewer_PreviewMouseWheel" PreviewMouseLeftButtonDown="MapScrollViewer_PreviewMouseLeftButtonDown"
+              PreviewMouseMove="MapScrollViewer_PreviewMouseMove" PreviewMouseLeftButtonUp="MapScrollViewer_PreviewMouseLeftButtonUp">
+
+            <ItemsControl ItemsSource="{Binding Board}">
+                <ItemsControl.LayoutTransform>
+                    <ScaleTransform x:Name="MapScaleTransform" ScaleX="0.8" ScaleY="0.8"/>
+                </ItemsControl.LayoutTransform>
+
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="{Binding BoardSize}" Columns="{Binding BoardSize}"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="Transparent">
+                            <Grid Width="32" Height="32">
+                                <!-- Csak az alap textúra, semmi performance optimalizálás -->
+                                <Image Source="{Binding Texture}" RenderOptions.BitmapScalingMode="NearestNeighbor" Stretch="Fill"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+
+        <!-- 1. FELSŐ MENÜ -->
+		<Border HorizontalAlignment="Center" VerticalAlignment="Top" DockPanel.Dock="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Orientation="Horizontal" Background="Transparent" Margin="0">
                 <!-- TO DO: NewGame button.png -->
                 <!--<Button Width="128" Height="64" ToolTip="Új játék kezdés" Content="New Game" 
                         FontFamily="{StaticResource Firlest_Regular}" FontSize="25" Foreground="#FFEFB3" 
@@ -181,34 +211,7 @@
 			</StackPanel>
 		</Border>
 
-		<!-- 2. TÉRKÉP TILE-ok -->
-		<ScrollViewer x:Name="MapScrollViewer" Background="#333333" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
-                      PreviewMouseWheel="MapScrollViewer_PreviewMouseWheel" PreviewMouseLeftButtonDown="MapScrollViewer_PreviewMouseLeftButtonDown"
-                      PreviewMouseMove="MapScrollViewer_PreviewMouseMove" PreviewMouseLeftButtonUp="MapScrollViewer_PreviewMouseLeftButtonUp">
+		
 
-			<ItemsControl ItemsSource="{Binding Board}">
-				<ItemsControl.LayoutTransform>
-					<ScaleTransform x:Name="MapScaleTransform" ScaleX="0.8" ScaleY="0.8"/>
-				</ItemsControl.LayoutTransform>
-
-				<ItemsControl.ItemsPanel>
-					<ItemsPanelTemplate>
-						<UniformGrid Rows="{Binding BoardSize}" Columns="{Binding BoardSize}"/>
-					</ItemsPanelTemplate>
-				</ItemsControl.ItemsPanel>
-
-				<ItemsControl.ItemTemplate>
-					<DataTemplate>
-						<Border Background="Transparent">
-							<Grid Width="32" Height="32">
-								<!-- Csak az alap textúra, semmi performance optimalizálás -->
-								<Image Source="{Binding Texture}" RenderOptions.BitmapScalingMode="NearestNeighbor" Stretch="Fill"/>
-							</Grid>
-						</Border>
-					</DataTemplate>
-				</ItemsControl.ItemTemplate>
-			</ItemsControl>
-		</ScrollViewer>
-
-	</DockPanel>
+	</Grid>
 </Window>
