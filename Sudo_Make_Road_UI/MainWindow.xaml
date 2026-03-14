@@ -6,24 +6,45 @@
         xmlns:local="clr-namespace:Sudo_Make_Road_UI"
         xmlns:vm="clr-namespace:Sudo_Make_Road_UI.ViewModel"
         mc:Ignorable="d"
-        Title="MainWindow" Height="1080" Width="1920" ResizeMode="NoResize">
+        Title="MainWindow" Height="1080" Width="1920" ResizeMode="NoResize"
+        Background="Black">
 
+    <Window.Resources>
+        <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
+    </Window.Resources>
+    
+    
+    
     <DockPanel LastChildFill="True">
 
 		<!-- 1. FELSŐ MENÜ -->
-		<Border DockPanel.Dock="Top" Background="#DDDDDD" BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="10">
-			<StackPanel Orientation="Horizontal">
+		<Border DockPanel.Dock="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Orientation="Horizontal" Background="Black" Margin="0">
+                <!-- TO DO: NewGame button.png -->
+                <!--<Button Width="128" Height="64" ToolTip="Új játék kezdés" Content="New Game" 
+                        FontFamily="{StaticResource Firlest_Regular}" FontSize="25" Foreground="#FFEFB3" 
+                        Background="#013E37" BorderBrush="#00302b" BorderThickness="1,0,1,5" Margin="0,0,15,0">-->
+                <Button Width="128" Height="64" ToolTip="Új játék kezdés" Content="New Game" 
+                        FontFamily="{StaticResource Firlest_Regular}" FontSize="25" Foreground="Black" 
+                        Background="#824a3c" BorderBrush="#5d352b" BorderThickness="1,0,1,5" Margin="0,0,15,0"
+                        Command="{Binding NewGameCommand}">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="28"/>
+                        </Style>
+                    </Button.Resources>
+                    
+                </Button>
 
-				<!-- TO DO: FIXING NEW GAME COMMAND -->
-                
 
-				<!-- Legördülő menü, egyenlőre ezek a binding-ek még NEM működnek -->
+                <!-- Legördülő menü, egyenlőre ezek a binding-ek még NEM működnek -->
                 <!--- BETON UTAK -->
                 <ComboBox ItemsSource="{Binding RoadToolbar}"
                           SelectedItem="{Binding SelectedRoadTool}"
                           Width="64" Height="64" Margin="0,0,10,0"
                           VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
 
+                    <!--#region custom combo box style setup for roads-->
                     <ComboBox.Resources>
                         <Style TargetType="ComboBoxItem">
                             <Setter Property="Template">
@@ -63,10 +84,10 @@
                         </ControlTemplate>
 
                     </ComboBox.Resources>
-
                     <ComboBox.Template>
                         <StaticResource ResourceKey="NoArrowComboBox"/>
                     </ComboBox.Template>
+                    <!--#endregion-->
 
 
                     <ComboBox.ItemTemplate>
@@ -86,6 +107,7 @@
                           Width="64" Height="64" Margin="0,0,10,0"
                           VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
 
+                    <!--#region custom combo box style setup for bridges-->
                     <ComboBox.Resources>
                         <Style TargetType="ComboBoxItem">
                             <Setter Property="Template">
@@ -129,7 +151,7 @@
                     <ComboBox.Template>
                         <StaticResource ResourceKey="NoArrowComboBox"/>
                     </ComboBox.Template>
-
+                    <!--#endregion -->
 
                     <ComboBox.ItemTemplate>
                         <DataTemplate>

@@ -23,6 +23,8 @@ namespace Sudo_Make_Road_UI
             {
                 DataContext = settingVM
             };
+
+            settingsView.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             bool? result = settingsView.ShowDialog();
             if (result == true)
             {
@@ -34,6 +36,7 @@ namespace Sudo_Make_Road_UI
                 {
                     DataContext = mainVM
                 };
+                mainView.WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
                 //MAGIC TO CLOSE SETUP WINDOW, BUT DO NOT END THE PROGRAM (Other part is in app.xaml)
                 MainWindow.Closed += (s, args) => Application.Current.Shutdown();
@@ -45,7 +48,7 @@ namespace Sudo_Make_Road_UI
                 Application.Current.Shutdown();
             }
 
-            
+
         }
     }
 

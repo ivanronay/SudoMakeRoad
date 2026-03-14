@@ -6,7 +6,7 @@
     }
     public enum OtherType
     {
-        Generate_btn, Car
+        Car, Newgame
     }
 
     public class GameModel
@@ -17,6 +17,7 @@
         public int Money { get; private set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
+        public bool IsPaused { get; private set; }
 
         public event EventHandler MapGenerated;
 
@@ -44,8 +45,7 @@
             }
 
             _gameTimer = new System.Timers.Timer(500);
-            _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);            
-            _gameTimer.Start();
+            _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
 
@@ -80,11 +80,34 @@
             Map[x + 2, y] = TileType.Road_V;
             Map[x + 2, y + 1] = TileType.Road_V;
         }
+        public void StartSimulation()
+        {
+            _gameTimer.Start();
+            elapsedTime = 0;
+            IsPaused = false;
+        }
         public void PauseSimulation()
         {
-            if(_gameTimer != null)
+            if (_gameTimer != null)
             {
                 _gameTimer.Stop();
+
+                //PAUSE AND UNPAUSE 
+                //if (IsPaused == false)
+                //{
+                //    _gameTimer.Stop();
+                //}
+                //else
+                //{
+                //    _gameTimer.Start();
+                //}
+            }
+        }
+        public void UnPauseSimulation()
+        {
+            if (_gameTimer != null)
+            {
+                _gameTimer.Start();
             }
         }
     }

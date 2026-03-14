@@ -9,12 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Firlest-Regular.otf" />
+    <None Remove="Fonts\Firlest-Regular.otf" />
     <None Remove="Images\bridge_strong_long.png" />
     <None Remove="Images\bridge_strong_short.png" />
     <None Remove="Images\bridge_weak_short.png" />
     <None Remove="Images\car.png" />
     <None Remove="Images\city.png" />
-    <None Remove="Images\Generate_button.png" />
+    <None Remove="Images\Generate_btn.png" />
     <None Remove="Images\grass.png" />
     <None Remove="Images\Logo.png" />
     <None Remove="Images\LogoBackground_Field_Grass.png" />
@@ -29,6 +31,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Firlest-Regular.otf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Fonts\Firlest-Regular.otf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Images\bridge_strong_long.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -44,8 +52,8 @@
     <Resource Include="Images\city.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\Generate_button.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    <Resource Include="Images\Generate_btn.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\grass.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

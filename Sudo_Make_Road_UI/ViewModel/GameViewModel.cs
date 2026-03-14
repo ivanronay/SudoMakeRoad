@@ -1,6 +1,7 @@
 ﻿using ELTE.ImageDownloader.ViewModel;
 using Sudo_Make_Road_UI.Model;
 using System.Collections.ObjectModel;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
@@ -29,7 +30,7 @@ namespace Sudo_Make_Road_UI.ViewModel
         private Dictionary<TileType, BitmapImage> _tileTextureCache;
         private Dictionary<OtherType, BitmapImage> _otherTextureCache;
         public BitmapImage CarTexture => _otherTextureCache[OtherType.Car];
-        public BitmapImage Generate_button_texture => _otherTextureCache[OtherType.Generate_btn];
+        public BitmapImage NewGameTexture => _otherTextureCache[OtherType.Newgame];
 
         public ObservableCollection<MapTile> Board { get; set; }
         public ObservableCollection<RoadTool> RoadToolbar { get; set; }
@@ -53,7 +54,7 @@ namespace Sudo_Make_Road_UI.ViewModel
             set { _selectedBridgeTool = value; OnPropertyChanged(); }
         }
 
-        public DelegateCommand<string> NewGameCommand { get; set; }
+        public DelegateCommand NewGameCommand { get; set; }
 
         public GameViewModel(int mapSize, int startingMoney)
         {
@@ -91,7 +92,7 @@ namespace Sudo_Make_Road_UI.ViewModel
             _otherTextureCache = new Dictionary<OtherType, BitmapImage>
             {
                 { OtherType.Car,            ImageLoader.Load("Images/car.png") },
-                { OtherType.Generate_btn,   ImageLoader.Load("Images/Generate_button.png") }
+                { OtherType.Newgame,   ImageLoader.Load("Images/NewGame_button.png") }
             };
             #endregion
             #region Toolbar setups
@@ -112,6 +113,10 @@ namespace Sudo_Make_Road_UI.ViewModel
             #endregion
 
             _model.GenerateMap(BoardSize, startingMoney);
+            NewGameCommand = new DelegateCommand((_) =>
+            {
+                OpenNewGameMenu();
+            });
             //NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(MapSize, StartingMoney));
         }
 
@@ -131,6 +136,26 @@ namespace Sudo_Make_Road_UI.ViewModel
                 }
             }
         }
-        
+
+        private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
+        {
+            _model.PauseSimulation();
+            GenerationSettingsViewModel setupViewModel = new GenerationSettingsViewModel();
+            GenerationSettingsWindow setupWindow = new GenerationSettingsWindow
+            {
+                DataContext = setupViewModel,
+            };
+            bool? result = setupWindow.ShowDialog();
+
+            setupWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+
+            if (result == true)
+            {
+                Board.Clear();
+                _model.GenerateMap(setupViewModel.MapSize, setupViewModel.StartingMoney);
+                _model.StartSimulation();
+            }
+            _model.UnPauseSimulation();
+        }
     }
 }
