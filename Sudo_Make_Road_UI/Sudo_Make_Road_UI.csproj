@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Firlest-Regular.otf" />
     <None Remove="Fonts\Firlest-Regular.otf" />
     <None Remove="Images\bridge_strong_long.png" />
     <None Remove="Images\bridge_strong_short.png" />
@@ -31,9 +30,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Firlest-Regular.otf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
     <Resource Include="Fonts\Firlest-Regular.otf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
