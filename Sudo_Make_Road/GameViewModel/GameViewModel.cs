@@ -61,7 +61,8 @@ namespace Sudo_Make_Road.ViewModel
                 { TileType.Road_TL, LoadImage("Images/road_tl.png") },
                 { TileType.Road_TR, LoadImage("Images/road_tr.png") },
                 { TileType.Road_BR, LoadImage("Images/road_br.png") },
-                { TileType.Road_BL, LoadImage("Images/road_bl.png") }
+                { TileType.Road_BL, LoadImage("Images/road_bl.png") },
+                { TileType.Forest, LoadImage("Images/tree_with_bgr.png") }
             };
 
             CarIcon = LoadImage("Images/car.png");

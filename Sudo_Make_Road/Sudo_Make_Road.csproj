@@ -10,6 +10,8 @@
 
   <ItemGroup>
     <None Remove="Images\car.png" />
+    <None Remove="Images\Fog.png" />
+    <None Remove="Images\grass.png" />
     <None Remove="Images\road.png" />
     <None Remove="Images\road_bl.png" />
     <None Remove="Images\road_br.png" />
@@ -17,10 +19,18 @@
     <None Remove="Images\road_tl.png" />
     <None Remove="Images\road_tr.png" />
     <None Remove="Images\road_v.png" />
+    <None Remove="Images\tree.png" />
+    <None Remove="Images\tree_with_bgr.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Images\car.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Fog.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\grass.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\road.png">
@@ -42,6 +52,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\road_v.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\tree.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\tree_with_bgr.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

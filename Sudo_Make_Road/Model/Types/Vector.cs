@@ -19,7 +19,9 @@ namespace Sudo_Make_Road.Model.Types
             _x = x;
             _y = y;
         }
-
+        public static Vector<double> VectorFromPolar(double angle, double magnitude){
+            return new Vector<double>(Math.Cos(angle)*magnitude,Math.Sin(angle)*magnitude);
+        }
         public static Vector<T> operator +(Vector<T> a, Vector<T> b) => new Vector<T>(a.x + b.x, a.y + b.y);
         public static Vector<T> operator -(Vector<T> a, Vector<T> b) => new Vector<T>(a.x - b.x, a.y - b.y);
         public static Vector<T> operator *(Vector<T> a, T b) => new Vector<T>(a.x * b, a.y * b);

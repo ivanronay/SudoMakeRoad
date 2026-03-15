@@ -30,7 +30,8 @@ namespace Sudo_Make_Road.Model.MapRelated
 
 
             // # 4 Forests: Scatter forests across the map (can be in clusters)
-
+            ForestGenerator fg = new ForestGenerator(new ForestConfig(seed: 12346, Density: 0.005, BaseSize: 20, SizeVariance: 10,ClusterRadius:10));
+            fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
 
