@@ -10,17 +10,32 @@ using System.Threading.Tasks;
 
 namespace Sudo_Make_Road.Model.Generators
 {
+    public record CityConfig
+ (
+     int seed,
+     int numberOfCities,
+     int padding = 2,
+     int minDistance = 8
+
+ );
     public class CityGenerator
     {
-        private Random _rnd = new Random();
+        public CityConfig Config {  get; set; }
+        private Random _rnd;
 
-        public void GenerateCities(Map map, int numberOfCities)
+        public CityGenerator(CityConfig cfg)
         {
+            Config = cfg;
+            _rnd = new Random(cfg.seed);
+        }
+ 
+        public void GenerateCities(Map map)
+        {   
             int placed = 0;
             int attempts = 0;
-            int maxAttempts = 10 * numberOfCities;
-            int padding = 2;
-            int minDistance = 8;
+            int maxAttempts = 10 * Config.numberOfCities;
+            int padding = Config.padding;
+            int minDistance = Config.minDistance;
 
             List<Vector<int>> placedCities = new List<Vector<int>>();
 
@@ -34,7 +49,7 @@ namespace Sudo_Make_Road.Model.Generators
             }
 
 
-            while (placed < numberOfCities && attempts < maxAttempts && possibleLocations.Count > 0)
+            while (placed < Config.numberOfCities && attempts < maxAttempts && possibleLocations.Count > 0)
             {
                 attempts++;
 
@@ -42,7 +57,7 @@ namespace Sudo_Make_Road.Model.Generators
 
                 Vector<int> position = possibleLocations[randomIdx];
 
-                // Improvement- : Remove the index possible placements so we dont try again
+                // Improvement : Remove the index possible placements so we dont try again
                 possibleLocations.RemoveAt(randomIdx);
                 if (IsValidCityLocation(map, position, placedCities))
                 {

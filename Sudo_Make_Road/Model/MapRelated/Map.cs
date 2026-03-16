@@ -34,14 +34,13 @@ namespace Sudo_Make_Road.Model.MapRelated
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
-
+            CityGenerator cityGen = new CityGenerator(new CityConfig(seed: 12346, numberOfCities: 10);
+            cityGen.GenerateCities(this);
 
             // # 6 Resource Structures: Scattered across the map
 
             // Néhány város lerakása véletlenszerűen
-            int numberOfCities = 10;
-            CityGenerator cityGen = new CityGenerator();
-            cityGen.GenerateCities(this, numberOfCities);
+
         }
         public void SetTile(int x, int y, TileType type)
         {
