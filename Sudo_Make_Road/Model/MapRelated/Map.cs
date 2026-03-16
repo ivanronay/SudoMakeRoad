@@ -1,6 +1,7 @@
-﻿using Sudo_Make_Road.Model.Generators;
+﻿using Sudo_Make_Road.Model.MapRelated.Generators;
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
+using System.Security.Cryptography;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
@@ -9,13 +10,16 @@ namespace Sudo_Make_Road.Model.MapRelated
         public TileType[,] Tiles { get; private set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
+        public int Seed { get; private set; }
         public List<Structure> Structures { get; private set; } = new List<Structure>();
+        private Random _rng;
         public Map(int width, int height)
         {
             Width = width;
             Height = height;
             Tiles = new TileType[Width, Height];
             Structures = new List<Structure>();
+            _rng = new Random(Seed);
 
             // # 1 Fill with grass 
             for (int y = 0; y < Height; y++)
@@ -30,7 +34,7 @@ namespace Sudo_Make_Road.Model.MapRelated
 
 
             // # 4 Forests: Scatter forests across the map (can be in clusters)
-            ForestGenerator fg = new ForestGenerator(new ForestConfig(seed: 12346, Density: 0.005, BaseSize: 20, SizeVariance: 10,ClusterRadius:10));
+            ForestGenerator fg = new ForestGenerator(new ForestConfig(Rng: _rng, Density: 0.005, BaseSize: 20, SizeVariance: 10,ClusterRadius:10));
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
