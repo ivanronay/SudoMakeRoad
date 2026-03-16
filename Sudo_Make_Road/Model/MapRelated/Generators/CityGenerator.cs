@@ -12,7 +12,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 {
     public record CityConfig
  (
-     int seed,
+     Random rng,
      int numberOfCities,
      int padding = 2,
      int minDistance = 8
@@ -21,12 +21,11 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
     public class CityGenerator
     {
         public CityConfig Config {  get; set; }
-        private Random _rnd;
+        private Random rng;
 
-        public CityGenerator(CityConfig cfg)
+        public CityGenerator( CityConfig cfg)
         {
             Config = cfg;
-            _rnd = new Random(cfg.seed);
         }
  
         public void GenerateCities(Map map)
@@ -53,7 +52,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             {
                 attempts++;
 
-                int randomIdx = _rnd.Next(possibleLocations.Count);
+                int randomIdx = Config.rng.Next(possibleLocations.Count);
 
                 Vector<int> position = possibleLocations[randomIdx];
 

@@ -38,7 +38,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
-            CityGenerator cityGen = new CityGenerator(new CityConfig(seed: 12346, numberOfCities: 10);
+            CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, numberOfCities: 10));
             cityGen.GenerateCities(this);
 
             // # 6 Resource Structures: Scattered across the map
