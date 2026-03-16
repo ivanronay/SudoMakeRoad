@@ -6,7 +6,7 @@
     }
     public enum OtherType
     {
-        Car, Newgame
+        Car, Car_btn, Newgame
     }
 
     public class GameModel

@@ -39,7 +39,9 @@ namespace Sudo_Make_Road_UI.ViewModel
         //Textures
         private Dictionary<TileType, BitmapImage> _tileTextureCache;
         private Dictionary<OtherType, BitmapImage> _otherTextureCache;
+        private Dictionary<TileType, byte[]> _bakedTilePixels;
         public BitmapImage CarTexture => _otherTextureCache[OtherType.Car];
+        public BitmapImage Car_buttonTexture => _otherTextureCache[OtherType.Car_btn];
         public BitmapImage NewGameTexture => _otherTextureCache[OtherType.Newgame];
 
         public ObservableCollection<MapTile> Board { get; set; }
@@ -72,7 +74,7 @@ namespace Sudo_Make_Road_UI.ViewModel
             this.StartingMoney = startingMoney;
 
             _model = new GameModel();
-            _model.MapGenerated += OnMapGenerated;
+            _model.MapGenerated += OnMapGenerated_Async;
 
             Board = new ObservableCollection<MapTile>();
             RoadToolbar = new ObservableCollection<RoadTool>();
@@ -101,8 +103,9 @@ namespace Sudo_Make_Road_UI.ViewModel
 
             _otherTextureCache = new Dictionary<OtherType, BitmapImage>
             {
-                { OtherType.Car,            ImageLoader.Load("Images/car.png") },
-                { OtherType.Newgame,   ImageLoader.Load("Images/NewGame_button.png") }
+                { OtherType.Car,     ImageLoader.Load("Images/car.png") },
+                { OtherType.Car_btn, ImageLoader.Load("Images/car_transparent.png") },
+                { OtherType.Newgame, ImageLoader.Load("Images/NewGame_button.png") }
             };
             #endregion
             #region Toolbar setups
@@ -122,11 +125,14 @@ namespace Sudo_Make_Road_UI.ViewModel
             SelectedBridgeTool = BridgeToolbar[0];
             #endregion
 
-            _model.GenerateMap(BoardSize, startingMoney);
             NewGameCommand = new DelegateCommand((_) =>
             {
                 OpenNewGameMenu();
             });
+
+            BakeTextures();
+            _model.GenerateMap(BoardSize, startingMoney);
+
             //NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(MapSize, StartingMoney));
         }
 
@@ -146,6 +152,50 @@ namespace Sudo_Make_Road_UI.ViewModel
         //        }
         //    }
         //}
+
+        // Notice the 'async' keyword here
+        private async void OnMapGenerated_Async(object sender, EventArgs e)
+        {
+            int width = _model.Width;
+            int height = _model.Height;
+            int pixelWidth = width * TILE_SIZE;
+            int pixelHeight = height * TILE_SIZE;
+
+            // IMPORTANT: THIS IS ON UI THRED!!!!
+            // blank canvas
+            WriteableBitmap bitmap = new WriteableBitmap(pixelWidth, pixelHeight, 96, 96, PixelFormats.Bgra32, null);
+
+            // THIS IS ON BACKGROUND THRED
+            byte[] giantMapArray = await System.Threading.Tasks.Task.Run(() =>
+            {
+                int giantStride = pixelWidth * 4;
+                byte[] mapData = new byte[pixelHeight * giantStride];
+                int tileStride = TILE_SIZE * 4;
+
+                for (int y = 0; y < height; y++)
+                {
+                    for (int x = 0; x < width; x++)
+                    {
+                        TileType type = _model.Map[x, y];
+                        byte[] tilePixels = _bakedTilePixels.ContainsKey(type) ? _bakedTilePixels[type] : _bakedTilePixels[TileType.Grass];
+
+                        for (int tileY = 0; tileY < TILE_SIZE; tileY++)
+                        {
+                            int targetIndex = ((y * TILE_SIZE + tileY) * giantStride) + (x * tileStride);
+                            int sourceIndex = tileY * tileStride;
+                            Buffer.BlockCopy(tilePixels, sourceIndex, mapData, targetIndex, tileStride);
+                        }
+                    }
+                }
+                return mapData;
+            });
+
+            // We copy one, not in every iteration
+            bitmap.WritePixels(new Int32Rect(0, 0, pixelWidth, pixelHeight), giantMapArray, pixelWidth * 4, 0);
+            MapBitmap = bitmap;
+        }
+
+        #region Map drawing no async
         private void OnMapGenerated(object sender, EventArgs e)
         {
             int pixelWidth = _model.Width * TILE_SIZE;
@@ -166,8 +216,6 @@ namespace Sudo_Make_Road_UI.ViewModel
             MapBitmap = bitmap;
         }
 
-        //TO DO Pre-Bake Textures
-        //Async load
         private void DrawTileOntoBitmap(WriteableBitmap targetBitmap, BitmapSource tileImage, int pixelX, int pixelY)
         {
             if (tileImage == null) return;
@@ -205,13 +253,26 @@ namespace Sudo_Make_Road_UI.ViewModel
             targetBitmap.WritePixels(rect, pixelData, stride, 0);
         }
 
-        public void HandleMapOnteraction(int x, int y)
+        public void HandleMapOnteraction_default(int x, int y)
         {
             if (x < 0 || x >= _model.Width || y < 0 || y >= _model.Height) return;
             TileType clcikedTileType = _model.Map[x, y];
             if (SelectedRoadTool != null)
             {
                 DrawTileOntoBitmap(MapBitmap, SelectedRoadTool.Image, x * TILE_SIZE, y * TILE_SIZE);
+            }
+        }
+        #endregion
+
+        public void HandleMapOnteraction(int x, int y)
+        {
+            if (x < 0 || x >= _model.Width || y < 0 || y >= _model.Height) return;
+            if (SelectedRoadTool != null)
+            {
+                byte[] roadBytes = _bakedTilePixels[TileType.Road_H];
+
+                Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                MapBitmap.WritePixels(rect, roadBytes, TILE_SIZE * 4, 0);
             }
         }
 
@@ -234,6 +295,41 @@ namespace Sudo_Make_Road_UI.ViewModel
                 _model.StartSimulation();
             }
             _model.UnPauseSimulation();
+        }
+
+        private void BakeTextures()
+        {
+            _bakedTilePixels = new Dictionary<TileType, byte[]>();
+
+
+            //foreach ((TileType, BitmapImage)  item in _tileTextureCache)
+            foreach (var item in _tileTextureCache)
+            {
+                BitmapSource src = item.Value;
+
+                if (src.PixelWidth != TILE_SIZE || src.PixelHeight != TILE_SIZE)
+                {
+                    src = new TransformedBitmap(src, new ScaleTransform((double)TILE_SIZE / src.PixelWidth, (double)TILE_SIZE / src.PixelHeight));
+                }
+
+
+                if (src.Format != PixelFormats.Bgra32)
+                {
+                    src = new FormatConvertedBitmap(src, PixelFormats.Bgra32, null, 0);
+                }
+
+                //Length of 1 row of pixels
+                //We use Bgr32, which means 4 * 8 bits, where 4 is
+                //Blue               (B)
+                //Green              (G)
+                //Red                (R)
+                //Alpha/Transparency (A)
+                int stride = TILE_SIZE * 4;
+                byte[] pixels = new byte[TILE_SIZE * stride];
+                src.CopyPixels(pixels, stride, 0);
+
+                _bakedTilePixels[item.Key] = pixels;
+            }
         }
     }
 }

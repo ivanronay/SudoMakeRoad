@@ -14,6 +14,7 @@
     <None Remove="Images\bridge_strong_short.png" />
     <None Remove="Images\bridge_weak_short.png" />
     <None Remove="Images\car.png" />
+    <None Remove="Images\car_transparent.png" />
     <None Remove="Images\city.png" />
     <None Remove="Images\Generate_btn.png" />
     <None Remove="Images\grass.png" />
@@ -44,6 +45,9 @@
     </Resource>
     <Resource Include="Images\car.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\car_transparent.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\city.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

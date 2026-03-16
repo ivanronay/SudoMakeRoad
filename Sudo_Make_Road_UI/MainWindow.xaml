@@ -62,7 +62,8 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ComboBoxItem">
-                                        <Border Background="Gray" Padding="0,2,0,2">
+                                        <!--Combobox background change-->
+                                        <Border Background="Transparent" Padding="0,2,0,2">
                                             <ContentPresenter HorizontalAlignment="Center"/>
                                         </Border>
                                     </ControlTemplate>
@@ -125,7 +126,7 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ComboBoxItem">
-                                        <Border Background="LightSkyBlue" Padding="0,2,0,2">
+                                        <Border Background="Transparent" Padding="0,2,0,2">
                                             <ContentPresenter HorizontalAlignment="Center"/>
                                         </Border>
                                     </ControlTemplate>
@@ -186,7 +187,7 @@
                     </Button.Resources>
 
                     <Button.Background>
-                        <ImageBrush ImageSource="{Binding CarTexture}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                        <ImageBrush ImageSource="{Binding Car_buttonTexture}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                     </Button.Background>
                 </Button>
             </StackPanel>
