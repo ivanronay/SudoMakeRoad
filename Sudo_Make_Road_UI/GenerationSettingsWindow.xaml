@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Sudo_Make_Road_UI"
         xmlns:vm="clr-namespace:Sudo_Make_Road_UI.ViewModel"
         mc:Ignorable="d"
-        Title="GenerationSettingsWindow" Height="1080" Width="1920" ResizeMode="NoResize">
+        Title="GenerationSettingsWindow" Height="1080" Width="1920" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
 
     <!--Added fonts: -->
     <!--  - Righteous (Pixelart + medival) -->

@@ -1,5 +1,6 @@
 ﻿using ELTE.ImageDownloader.ViewModel;
-using Sudo_Make_Road_UI.Model;
+using Sudo_Make_Road.Model;
+using Sudo_Make_Road.Model.Structures;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
@@ -37,12 +38,9 @@ namespace Sudo_Make_Road_UI.ViewModel
             set { _mapBitmap = value; OnPropertyChanged(); }
         }
         //Textures
-        private Dictionary<TileType, BitmapImage> _tileTextureCache;
-        private Dictionary<OtherType, BitmapImage> _otherTextureCache;
-        private Dictionary<TileType, byte[]> _bakedTilePixels;
-        public BitmapImage CarTexture => _otherTextureCache[OtherType.Car];
-        public BitmapImage Car_buttonTexture => _otherTextureCache[OtherType.Car_btn];
-        public BitmapImage NewGameTexture => _otherTextureCache[OtherType.Newgame];
+        private Dictionary<string, BitmapImage> _textureCache;
+        private Dictionary<string, byte[]> _bakedTilePixels;
+        public BitmapImage CarTexture => _textureCache["Car"];
 
         public ObservableCollection<MapTile> Board { get; set; }
         public ObservableCollection<RoadTool> RoadToolbar { get; set; }
@@ -82,46 +80,42 @@ namespace Sudo_Make_Road_UI.ViewModel
 
             #region Image caching
             // Képek betöltése memóriába (gyorsítás nélkül)
-            _tileTextureCache = new Dictionary<TileType, BitmapImage>
+            _textureCache = new Dictionary<string, BitmapImage>
             {
-                { TileType.Grass,   ImageLoader.Load("Images/grass.png") },
-                { TileType.City,    ImageLoader.Load("Images/city.png") },
+                { "Grass",   ImageLoader.Load("Images/grass.png") },
+                { "City",    ImageLoader.Load("Images/city.png") },
 
 
-                { TileType.Road_H,  ImageLoader.Load("Images/road_h.png") },
-                { TileType.Road_V,  ImageLoader.Load("Images/road_v.png") },
-                { TileType.Road_TL, ImageLoader.Load("Images/road_tl.png") },
-                { TileType.Road_TR, ImageLoader.Load("Images/road_tr.png") },
-                { TileType.Road_BR, ImageLoader.Load("Images/road_br.png") },
-                { TileType.Road_BL, ImageLoader.Load("Images/road_bl.png") },
+                { "Road_H",  ImageLoader.Load("Images/road_h.png") },
+                { "Road_V",  ImageLoader.Load("Images/road_v.png") },
+                { "Road_TL", ImageLoader.Load("Images/road_tl.png") },
+                { "Road_TR", ImageLoader.Load("Images/road_tr.png") },
+                { "Road_BR", ImageLoader.Load("Images/road_br.png") },
+                { "Road_BL", ImageLoader.Load("Images/road_bl.png") },
 
 
-                { TileType.Bridge_weak_short,   ImageLoader.Load("Images/bridge_weak_short.png") },
-                { TileType.Bridge_strong_short, ImageLoader.Load("Images/bridge_strong_short.png") },
-                { TileType.Bridge_strong_long,  ImageLoader.Load("Images/bridge_strong_long.png") },
-            };
+                { "Bridge_weak_short",   ImageLoader.Load("Images/bridge_weak_short.png") },
+                { "Bridge_strong_short", ImageLoader.Load("Images/bridge_strong_short.png") },
+                { "Bridge_strong_long",  ImageLoader.Load("Images/bridge_strong_long.png") },
 
-            _otherTextureCache = new Dictionary<OtherType, BitmapImage>
-            {
-                { OtherType.Car,     ImageLoader.Load("Images/car.png") },
-                { OtherType.Car_btn, ImageLoader.Load("Images/car_transparent.png") },
-                { OtherType.Newgame, ImageLoader.Load("Images/NewGame_button.png") }
+                { "Car", ImageLoader.Load("Images/car_transparent.png") },
+
             };
             #endregion
             #region Toolbar setups
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
             // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
-            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_H] });
-            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_V] });
-            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_TL] });
-            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_TR] });
-            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_BL] });
-            RoadToolbar.Add(new RoadTool { Image = _tileTextureCache[TileType.Road_BR] });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_H"]  });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_V"]  });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_TL"] });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_TR"] });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_BL"] });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_BR"] });
             SelectedRoadTool = RoadToolbar[0];
 
-            BridgeToolbar.Add(new BridgeTool { Image = _tileTextureCache[TileType.Bridge_weak_short] });
-            BridgeToolbar.Add(new BridgeTool { Image = _tileTextureCache[TileType.Bridge_strong_short] });
-            BridgeToolbar.Add(new BridgeTool { Image = _tileTextureCache[TileType.Bridge_strong_long] });
+            BridgeToolbar.Add(new BridgeTool { Image = _textureCache["Bridge_weak_short"] });
+            BridgeToolbar.Add(new BridgeTool { Image = _textureCache["Bridge_strong_short"] });
+            BridgeToolbar.Add(new BridgeTool { Image = _textureCache["Bridge_strong_long"] });
             SelectedBridgeTool = BridgeToolbar[0];
             #endregion
 
@@ -146,18 +140,17 @@ namespace Sudo_Make_Road_UI.ViewModel
         //        for (int x = 0; x < _model.Width; x++)
         //        {
         //            TileType type = _model.Map[x, y];
-        //            BitmapImage texture = _tileTextureCache.TryGetValue(type, out var img) ? img : _tileTextureCache[TileType.Grass];
+        //            BitmapImage texture = _tileTextureCache.TryGetValue(type, out var img) ? img : _tileTextureCache["Grass];
 
         //            Board.Add(new MapTile { Texture = texture });
         //        }
         //    }
         //}
 
-        // Notice the 'async' keyword here
         private async void OnMapGenerated_Async(object sender, EventArgs e)
         {
-            int width = _model.Width;
-            int height = _model.Height;
+            int width = _model.Map.Width;
+            int height = _model.Map.Height;
             int pixelWidth = width * TILE_SIZE;
             int pixelHeight = height * TILE_SIZE;
 
@@ -176,8 +169,8 @@ namespace Sudo_Make_Road_UI.ViewModel
                 {
                     for (int x = 0; x < width; x++)
                     {
-                        TileType type = _model.Map[x, y];
-                        byte[] tilePixels = _bakedTilePixels.ContainsKey(type) ? _bakedTilePixels[type] : _bakedTilePixels[TileType.Grass];
+                        string type = _model.Map[x, y].TextureKey;
+                        byte[] tilePixels = _bakedTilePixels.ContainsKey(type) ? _bakedTilePixels[type] : _bakedTilePixels["Grass"];
 
                         for (int tileY = 0; tileY < TILE_SIZE; tileY++)
                         {
@@ -196,80 +189,80 @@ namespace Sudo_Make_Road_UI.ViewModel
         }
 
         #region Map drawing no async
-        private void OnMapGenerated(object sender, EventArgs e)
-        {
-            int pixelWidth = _model.Width * TILE_SIZE;
-            int pixelHeight = _model.Height * TILE_SIZE;
+        //private void OnMapGenerated(object sender, EventArgs e)
+        //{
+        //    int pixelWidth = _model.Width * TILE_SIZE;
+        //    int pixelHeight = _model.Height * TILE_SIZE;
 
-            WriteableBitmap bitmap = new WriteableBitmap(pixelWidth, pixelHeight, 96, 96, PixelFormats.Bgra32, null);
+        //    WriteableBitmap bitmap = new WriteableBitmap(pixelWidth, pixelHeight, 96, 96, PixelFormats.Bgra32, null);
 
-            for (int y = 0; y < _model.Height; y++)
-            {
-                for (int x = 0; x < _model.Width; x++)
-                {
-                    TileType type = _model.Map[x, y];
-                    BitmapSource texture = _tileTextureCache.TryGetValue(type, out var img) ? img : _tileTextureCache[TileType.Grass];
-                    DrawTileOntoBitmap(bitmap, texture, x * TILE_SIZE, y * TILE_SIZE);
-                }
-            }
+        //    for (int y = 0; y < _model.Height; y++)
+        //    {
+        //        for (int x = 0; x < _model.Width; x++)
+        //        {
+        //            TileType type = _model.Map[x, y];
+        //            BitmapSource texture = _textureCache.TryGetValue(type, out var img) ? img : _textureCache["Grass];
+        //            DrawTileOntoBitmap(bitmap, texture, x * TILE_SIZE, y * TILE_SIZE);
+        //        }
+        //    }
 
-            MapBitmap = bitmap;
-        }
+        //    MapBitmap = bitmap;
+        //}
 
-        private void DrawTileOntoBitmap(WriteableBitmap targetBitmap, BitmapSource tileImage, int pixelX, int pixelY)
-        {
-            if (tileImage == null) return;
+        //private void DrawTileOntoBitmap(WriteableBitmap targetBitmap, BitmapSource tileImage, int pixelX, int pixelY)
+        //{
+        //    if (tileImage == null) return;
 
-            //If the image is bigger than 32x32, than we down scale it.
-            if (tileImage.PixelWidth != TILE_SIZE || tileImage.PixelHeight != TILE_SIZE)
-            {
-                double scaleX = (double)TILE_SIZE / tileImage.PixelWidth;
-                double scaleY = (double)TILE_SIZE / tileImage.PixelHeight;
+        //    //If the image is bigger than 32x32, than we down scale it.
+        //    if (tileImage.PixelWidth != TILE_SIZE || tileImage.PixelHeight != TILE_SIZE)
+        //    {
+        //        double scaleX = (double)TILE_SIZE / tileImage.PixelWidth;
+        //        double scaleY = (double)TILE_SIZE / tileImage.PixelHeight;
 
-                tileImage = new TransformedBitmap(tileImage, new ScaleTransform(scaleX, scaleY));
-            }
+        //        tileImage = new TransformedBitmap(tileImage, new ScaleTransform(scaleX, scaleY));
+        //    }
 
-            if (tileImage.Format != PixelFormats.Bgr32)
-            {
-                tileImage = new FormatConvertedBitmap(tileImage, PixelFormats.Bgr32, null, 0);
-            }
+        //    if (tileImage.Format != PixelFormats.Bgr32)
+        //    {
+        //        tileImage = new FormatConvertedBitmap(tileImage, PixelFormats.Bgr32, null, 0);
+        //    }
 
-            //Length of 1 row of pixels
-            //We use Bgr32, which means 4 * 8 bits, where 4 is
-            //Blue               (B)
-            //Green              (G)
-            //Red                (R)
-            //Alpha/Transparency (A)
-            int stride = tileImage.PixelWidth * 4;
-            byte[] pixelData = new byte[tileImage.PixelHeight * stride];
-            tileImage.CopyPixels(pixelData, stride, 0);
+        //    //Length of 1 row of pixels
+        //    //We use Bgr32, which means 4 * 8 bits, where 4 is
+        //    //Blue               (B)
+        //    //Green              (G)
+        //    //Red                (R)
+        //    //Alpha/Transparency (A)
+        //    int stride = tileImage.PixelWidth * 4;
+        //    byte[] pixelData = new byte[tileImage.PixelHeight * stride];
+        //    tileImage.CopyPixels(pixelData, stride, 0);
 
-            //This is a ractangular (or Target Box).
-            //pixelX, pixelY -> these are the top left corner
-            //Hight, Width   -> these wil tell how many pixel we need to draw onto the canvas
-            Int32Rect rect = new Int32Rect(pixelX, pixelY, tileImage.PixelWidth, tileImage.PixelHeight);
-            //First  param -> tell where to draw
-            //Second param -> tell what  to draw
-            targetBitmap.WritePixels(rect, pixelData, stride, 0);
-        }
+        //    //This is a ractangular (or Target Box).
+        //    //pixelX, pixelY -> these are the top left corner
+        //    //Hight, Width   -> these wil tell how many pixel we need to draw onto the canvas
+        //    Int32Rect rect = new Int32Rect(pixelX, pixelY, tileImage.PixelWidth, tileImage.PixelHeight);
+        //    //First  param -> tell where to draw
+        //    //Second param -> tell what  to draw
+        //    targetBitmap.WritePixels(rect, pixelData, stride, 0);
+        //}
 
-        public void HandleMapOnteraction_default(int x, int y)
-        {
-            if (x < 0 || x >= _model.Width || y < 0 || y >= _model.Height) return;
-            TileType clcikedTileType = _model.Map[x, y];
-            if (SelectedRoadTool != null)
-            {
-                DrawTileOntoBitmap(MapBitmap, SelectedRoadTool.Image, x * TILE_SIZE, y * TILE_SIZE);
-            }
-        }
+        //public void HandleMapOnteraction_default(int x, int y)
+        //{
+        //    if (x < 0 || x >= _model.Width || y < 0 || y >= _model.Height) return;
+        //    TileType clcikedTileType = _model.Map[x, y];
+        //    if (SelectedRoadTool != null)
+        //    {
+        //        DrawTileOntoBitmap(MapBitmap, SelectedRoadTool.Image, x * TILE_SIZE, y * TILE_SIZE);
+        //    }
+        //}
         #endregion
 
         public void HandleMapOnteraction(int x, int y)
         {
-            if (x < 0 || x >= _model.Width || y < 0 || y >= _model.Height) return;
+            if (x < 0 || x >= _model.Map.Width || y < 0 || y >= _model.Map.Height) return;
             if (SelectedRoadTool != null)
             {
-                byte[] roadBytes = _bakedTilePixels[TileType.Road_H];
+                byte[] roadBytes = _bakedTilePixels["Road_H"];
 
                 Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
                 MapBitmap.WritePixels(rect, roadBytes, TILE_SIZE * 4, 0);
@@ -299,11 +292,11 @@ namespace Sudo_Make_Road_UI.ViewModel
 
         private void BakeTextures()
         {
-            _bakedTilePixels = new Dictionary<TileType, byte[]>();
+            _bakedTilePixels = new Dictionary<string, byte[]>();
 
 
             //foreach ((TileType, BitmapImage)  item in _tileTextureCache)
-            foreach (var item in _tileTextureCache)
+            foreach (var item in _textureCache)
             {
                 BitmapSource src = item.Value;
 

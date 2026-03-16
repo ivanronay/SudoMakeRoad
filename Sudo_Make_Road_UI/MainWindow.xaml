@@ -187,7 +187,7 @@
                     </Button.Resources>
 
                     <Button.Background>
-                        <ImageBrush ImageSource="{Binding Car_buttonTexture}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                        <ImageBrush ImageSource="{Binding CarTexture}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                     </Button.Background>
                 </Button>
             </StackPanel>
@@ -195,7 +195,7 @@
 
         <Button HorizontalAlignment="Center" VerticalAlignment="Top" Width="128" Height="64" ToolTip="Új játék kezdés" Content="New Game" 
                         FontFamily="{StaticResource Firlest_Regular}" FontSize="25" Foreground="Black" 
-                        Background="#824a3c" BorderBrush="#5d352b" BorderThickness="1,0,1,5" Margin="10,10,0,0"
+                        Background="#824a3c" BorderBrush="#5d352b" BorderThickness="1,0,1,5" Margin="10,20,0,0"
                         Command="{Binding NewGameCommand}">
             <Button.Resources>
                 <Style TargetType="Border">
