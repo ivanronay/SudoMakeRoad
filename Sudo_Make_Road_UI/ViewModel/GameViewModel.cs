@@ -1,11 +1,16 @@
 ﻿using ELTE.ImageDownloader.ViewModel;
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.Types.Interfaces;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Sudo_Make_Road_UI.Model.Structures;
+using Sudo_Make_Road_UUI.Model.Structures;
+using System.ComponentModel.DataAnnotations;
 
 namespace Sudo_Make_Road_UI.ViewModel
 {
@@ -38,9 +43,9 @@ namespace Sudo_Make_Road_UI.ViewModel
             set { _mapBitmap = value; OnPropertyChanged(); }
         }
         //Textures
-        private Dictionary<string, BitmapImage> _textureCache;
-        private Dictionary<string, byte[]> _bakedTilePixels;
-        public BitmapImage CarTexture => _textureCache["Car"];
+        private Dictionary<Type, BitmapImage> _textureCache;
+        private Dictionary<Type, byte[]> _bakedTilePixels;
+        public BitmapImage CarTexture => _textureCache[typeof(Car)];
 
         public ObservableCollection<MapTile> Board { get; set; }
         public ObservableCollection<RoadTool> RoadToolbar { get; set; }
@@ -80,42 +85,42 @@ namespace Sudo_Make_Road_UI.ViewModel
 
             #region Image caching
             // Képek betöltése memóriába (gyorsítás nélkül)
-            _textureCache = new Dictionary<string, BitmapImage>
+            _textureCache = new Dictionary<Type, BitmapImage>
             {
-                { "Grass",   ImageLoader.Load("Images/grass.png") },
-                { "City",    ImageLoader.Load("Images/city.png") },
+                { typeof(Grass),   ImageLoader.Load("Images/grass.png") },
+                { typeof(City),    ImageLoader.Load("Images/city.png") },
 
 
-                { "Road_H",  ImageLoader.Load("Images/road_h.png") },
-                { "Road_V",  ImageLoader.Load("Images/road_v.png") },
-                { "Road_TL", ImageLoader.Load("Images/road_tl.png") },
-                { "Road_TR", ImageLoader.Load("Images/road_tr.png") },
-                { "Road_BR", ImageLoader.Load("Images/road_br.png") },
-                { "Road_BL", ImageLoader.Load("Images/road_bl.png") },
+                { typeof(Road_H),  ImageLoader.Load("Images/road_h.png") },
+                { typeof(Road_V),  ImageLoader.Load("Images/road_v.png") },
+                { typeof(Road_TL), ImageLoader.Load("Images/road_tl.png") },
+                { typeof(Road_TR), ImageLoader.Load("Images/road_tr.png") },
+                { typeof(Road_BR), ImageLoader.Load("Images/road_br.png") },
+                { typeof(Road_BL), ImageLoader.Load("Images/road_bl.png") },
 
 
-                { "Bridge_weak_short",   ImageLoader.Load("Images/bridge_weak_short.png") },
-                { "Bridge_strong_short", ImageLoader.Load("Images/bridge_strong_short.png") },
-                { "Bridge_strong_long",  ImageLoader.Load("Images/bridge_strong_long.png") },
+                { typeof(Bridge_weak_short),   ImageLoader.Load("Images/bridge_weak_short.png") },
+                { typeof(Bridge_strong_short), ImageLoader.Load("Images/bridge_strong_short.png") },
+                { typeof(Bridge_strong_long),  ImageLoader.Load("Images/bridge_strong_long.png") },
 
-                { "Car", ImageLoader.Load("Images/car_transparent.png") },
+                { typeof(Car), ImageLoader.Load("Images/car_transparent.png") },
 
             };
             #endregion
             #region Toolbar setups
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
             // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
-            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_H"]  });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_V"]  });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_TL"] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_TR"] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_BL"] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache["Road_BR"] });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_H)]  });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_V)]  });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_TL)] });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_TR)] });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_BL)] });
+            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_BR)] });
             SelectedRoadTool = RoadToolbar[0];
 
-            BridgeToolbar.Add(new BridgeTool { Image = _textureCache["Bridge_weak_short"] });
-            BridgeToolbar.Add(new BridgeTool { Image = _textureCache["Bridge_strong_short"] });
-            BridgeToolbar.Add(new BridgeTool { Image = _textureCache["Bridge_strong_long"] });
+            BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_weak_short)] });
+            BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_short)] });
+            BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_long)] });
             SelectedBridgeTool = BridgeToolbar[0];
             #endregion
 
@@ -169,8 +174,8 @@ namespace Sudo_Make_Road_UI.ViewModel
                 {
                     for (int x = 0; x < width; x++)
                     {
-                        string type = _model.Map[x, y].TextureKey;
-                        byte[] tilePixels = _bakedTilePixels.ContainsKey(type) ? _bakedTilePixels[type] : _bakedTilePixels["Grass"];
+                        Type type = _model.Map[x, y].StaticObject.GetType();
+                        byte[] tilePixels = _bakedTilePixels.ContainsKey(type) ? _bakedTilePixels[type] : _bakedTilePixels[typeof(Grass)];
 
                         for (int tileY = 0; tileY < TILE_SIZE; tileY++)
                         {
@@ -262,7 +267,7 @@ namespace Sudo_Make_Road_UI.ViewModel
             if (x < 0 || x >= _model.Map.Width || y < 0 || y >= _model.Map.Height) return;
             if (SelectedRoadTool != null)
             {
-                byte[] roadBytes = _bakedTilePixels["Road_H"];
+                byte[] roadBytes = _bakedTilePixels[typeof(Road_H)];
 
                 Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
                 MapBitmap.WritePixels(rect, roadBytes, TILE_SIZE * 4, 0);
@@ -292,7 +297,7 @@ namespace Sudo_Make_Road_UI.ViewModel
 
         private void BakeTextures()
         {
-            _bakedTilePixels = new Dictionary<string, byte[]>();
+            _bakedTilePixels = new Dictionary<Type, byte[]>();
 
 
             //foreach ((TileType, BitmapImage)  item in _tileTextureCache)

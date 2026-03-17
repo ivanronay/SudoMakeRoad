@@ -1,14 +1,14 @@
-﻿using Sudo_Make_Road.Model.Types;
+﻿using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model
 {
     public class Economy
     {
-        public bool Affords(IPurchasable item)
+        public bool Affords(int price)
         {
             return true;
         }
-        public void Buy(IPurchasable item)
+        public void Pay(int price)
         {
         }
     }

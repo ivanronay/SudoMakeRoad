@@ -1,13 +1,13 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
 
-namespace Sudo_Make_Road.Model.Types
+namespace Sudo_Make_Road.Model.Types.Interfaces
 {
     /*
         Represents any game element that can be removed from the map
         by the Player
      */
-    public interface IRemovable : ITile
+    public interface IRemovable : IStaticObject
     {
-        bool CanRemoveFrom(Vector<int> position, Map map);
+        int CostOfRemoval { get; }
     }
 }

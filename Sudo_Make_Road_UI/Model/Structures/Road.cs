@@ -1,17 +1,17 @@
 ﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.Structures
 {
-    public abstract class Road : StaticStructure
+    public class Road : StaticStructure, IStaticObject
     {
         public bool IsLocked { get; private set; }
-        public double speedMultiplier { get; private set; }
+        public double SpeedMultiplier { get; private set; }
 
-
-        public Road(Vector<int> position, bool isLocked, double speedMultiplier) : base(position)
+        public Road(Vector<int> position, bool isLocked, double speedmultiplier = 1) : base(position)
         {
             IsLocked = isLocked;
-            speedMultiplier = speedMultiplier;
+            SpeedMultiplier = speedmultiplier;
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
-using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model
 {
@@ -22,48 +22,30 @@ namespace Sudo_Make_Road.Model
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
-        //THIS ONE IS JUST FOR REFERANCE. WE MAY NOT NEED IT
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
             Console.WriteLine(_gameTimer);
             elapsedTime++;
         }
-
-        //I dont understad logic here 
         public bool PlaceObject(IPlaceable obj, Vector<int> position)
         {
-            if (obj.CanPlaceOn(position, Map))
+            if(obj.CanPlaceOn(position, Map))
             {
-                if (obj is Structure structure)
-                {
-                    Map.SetTile(position, structure);
-                }
+                Map.SetTile(position, obj);
                 return true;
             }
             return false;
         }
-        public bool RemoveObject(IRemovable obj, Vector<int> position)
+        public void RemoveObject(IRemovable obj, Vector<int> position)
         {
-            if (obj.CanRemoveFrom(position, Map))
-            {
-                if (obj is Structure structure)
-                {
-                    Map.SetTile(position, structure);
-                }
-                return true;
-            }
-            return false;
+            Map.SetTile(position, new Grass());
         }
-        public bool BuyAndPlaceObject<T>(T obj, Vector<int> position)
-        where T : IPurchasable, IPlaceable
+        public bool BuyAndPlaceObject(IPlaceable obj, Vector<int> position)
         {
-            if(Economy.Affords(obj) && obj.CanPlaceOn(position, Map))
+            if(Economy.Affords(obj.CostOfPlacement) && obj.CanPlaceOn(position, Map))
             {
-                if (obj is Structure structure)
-                {
-                    Economy.Buy(obj);
-                    Map.SetTile(position, structure);
-                }
+                Economy.Pay(obj.CostOfPlacement);
+                Map.SetTile(position, obj);
                 return true;
             }
             return false;

@@ -4,7 +4,6 @@ namespace Sudo_Make_Road.Model.Structures
 {
     public class Station : InteractiveStructure
     {
-        public override string TextureKey => "Station";
         private Structure _boundStructure;
 
         public Station(Vector<int> position, Structure boundStructure) : base(position)

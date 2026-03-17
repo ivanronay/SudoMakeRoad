@@ -10,8 +10,7 @@ namespace Sudo_Make_Road_UI.Model.Structures
 {
     internal class Road_BR : Road
     {
-        public override string TextureKey => "Road_BR";
-        public Road_BR(Vector<int> position, bool isLocked, double speedMultiplier) : base(position, isLocked, speedMultiplier)
+        public Road_BR(Vector<int> position, bool isLocked, double speedMultiplier = 1) : base(position, isLocked, speedMultiplier)
         {
         }
     }
