@@ -5,9 +5,9 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
-    public class Map
+    public sealed class Map
     {
-        public IStaticObject[,] Tiles { get; private set; }
+        public Tile[,] Tiles { get; private set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
         public List<Structure> Structures { get; private set; } = new List<Structure>();
@@ -15,13 +15,13 @@ namespace Sudo_Make_Road.Model.MapRelated
         {
             Width = width;
             Height = height;
-            Tiles = new IStaticObject[Width, Height];
+            Tiles = new Tile[Width, Height];
             Structures = new List<Structure>();
 
             // # 1 Fill with grass 
             for (int y = 0; y < Height; y++)
                 for (int x = 0; x < Width; x++)
-                    this[x, y] = new Grass();
+                    this[x, y] = new Tile(new Grass());
 
             // # 2 Lakes: TODO
             // Random seed points for water and grow them into clumps (cellular approach)
@@ -43,30 +43,34 @@ namespace Sudo_Make_Road.Model.MapRelated
             CityGenerator cityGen = new CityGenerator();
             cityGen.GenerateCities(this, numberOfCities);
         }
-        public void SetTile(int x, int y, IStaticObject type)
+        public void SetTile(int x, int y, IStaticObject type, Vector<int> relativeOffset = default)
         {
             if (x < 0 || x >= Width || y < 0 || y >= Height)
                 throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
-            Tiles[x, y] = type;
+            Tiles[x, y] = new Tile(type, relativeOffset);
         }
-        public void SetTile(Vector<int> pos, IStaticObject type)
-            {
-                SetTile(pos.x, pos.y, type);
-        }
-        public IStaticObject this[int x, int y]
+        public void SetTile(Vector<int> pos, IStaticObject type, Vector<int> relativeOffset = default)
         {
-            get => GetTile(x, y);
-            set => SetTile(x, y, value);
+            SetTile(pos.x, pos.y, type, relativeOffset);
         }
-        public IStaticObject GetTile(int x, int y)
+        public void SetTile(int x, int y, Tile tile)
+        {
+            SetTile(x, y, tile.StaticObject, tile.RelativeOffset);
+        }
+        public Tile GetTile(int x, int y)
         {
             if (x < 0 || x >= Width || y < 0 || y >= Height)
                 throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             return Tiles[x, y];
         }
-        public IStaticObject GetTile(Vector<int> pos)
+        public Tile GetTile(Vector<int> pos)
         {
             return GetTile(pos.x, pos.y);
+        }
+        public Tile this[int x, int y]
+        {
+            get => GetTile(x, y);
+            set => SetTile(x, y, value);
         }
 
         
