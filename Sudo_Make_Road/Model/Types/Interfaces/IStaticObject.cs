@@ -6,6 +6,6 @@
      */
     public interface IStaticObject
     {
-        public Vector<int> Position { get; } // Top Left Corner
+        //public Vector<int> Position { get; } // Top Left Corner
     }
 }

@@ -3,8 +3,8 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
-    public sealed class Grass : IStaticObject, IConstructibleArea
+    public sealed class Forest: IStaticObject, IRemovable
     {
-        public TileType TileRepr { get; private set; } = TileType.Grass;
+        public int CostOfRemoval { get; private set; } = 3;
     }
 }

@@ -1,5 +1,4 @@
 ﻿using Sudo_Make_Road.Model;
-using Sudo_Make_Road.Model.Types;
 using ELTE.ImageDownloader.ViewModel;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
