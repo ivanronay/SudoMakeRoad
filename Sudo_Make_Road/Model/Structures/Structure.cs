@@ -1,12 +1,13 @@
 ﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.Structures
 {
-    public abstract class Structure
+    public abstract class Structure : IStaticObject
     {
-        public Vector<int> Position { get; private set; }
+        public Vector<int> Position { get; protected set; }
 
-        public Structure(Vector<int> position) // could be protected?
+        protected Structure(Vector<int> position)
         {
             Position = position;
         }
@@ -17,7 +18,7 @@ namespace Sudo_Make_Road.Model.Structures
         public StaticStructure(Vector<int> position) : base(position) { } // could be protected?
     }
 
-    public abstract class InteractiveStructure : Structure
+    public abstract class InteractiveStructure : Structure, IInteractive
     {
         public InteractiveStructure(Vector<int> position) : base(position) { }
 
