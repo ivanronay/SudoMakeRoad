@@ -42,8 +42,8 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
            { I,  I,  I,  I }
         };
 
-         public static readonly TileType[,] RailFactory =
-        {
+        public static readonly TileType[,] RailFactory =
+       {
            { R,  R,  R,  R },
            { R,  R,  R,  R },
            { R,  R,  R,  R },
@@ -66,7 +66,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
            { F,  F,  F,  F }
        };
 
-        public static readonly Dictionary<TileType[,], int > Blueprints = new Dictionary<TileType[,], int>
+        public static readonly Dictionary<TileType[,], int> Blueprints = new Dictionary<TileType[,], int>
         {
             { Farm, 3 },
             { Bakery, 1 },
@@ -74,7 +74,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             { IronSmelter, 3 },
             { Mine, 3 }
         };
-
+    }
         public class IndustrialGenerator
     {
         public IndustrialConfig Config { get; set; }
@@ -113,7 +113,39 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
         }
 
-        private bool IsValidLocation(Map map, Vector<int> pos, List<Vector<int>> cities, List<Vector<int>> industries)
+            private void PlaceIndustry(Map map, Vector<int> pos)
+            {
+                var blueprintDict = IndustrialBlueprints.Blueprints;
+
+                int totalWeight = blueprintDict.Values.Sum();
+
+                int diceroll = Config.rng.Next(totalWeight);
+
+                TileType[,] selected = null;
+
+                // Random choosing logic: We substract the weight from the random number
+                // until the remainder is smaller than the actual weight
+
+                foreach (var building in blueprintDict)
+                {
+                    if (diceroll < building.Value) // Weight
+                    {
+                        selected = building.Key; // Layout
+                        break;
+                    }
+                    diceroll -= building.Value;
+
+                }
+                for (int i = 0; i < 4; i++) // Horizontal (Y)
+                {
+                    for (int j = 0; j < 4; j++) // Vertical (X)
+                    {
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[i, j]);
+                    }
+                }
+        }
+
+            private bool IsValidLocation(Map map, Vector<int> pos, List<Vector<int>> cities, List<Vector<int>> industries)
         {
 
             // Grass check

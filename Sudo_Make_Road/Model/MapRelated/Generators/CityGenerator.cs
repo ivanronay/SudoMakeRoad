@@ -127,8 +127,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                         }
                     }
                 }
-                return placedCities;
+                
             }
+            return placedCities;
 
 
         }
