@@ -1,5 +1,6 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model
 {
@@ -18,27 +19,21 @@ namespace Sudo_Make_Road.Model
         {
             if(obj.CanPlaceOn(position, Map))
             {
-                Map.SetTile(position, obj.TileRepr);
+                Map.SetTile(position, obj);
                 return true;
             }
             return false;
         }
-        public bool RemoveObject(IRemovable obj, Vector<int> position)
+        public void RemoveObject(IRemovable obj, Vector<int> position)
         {
-            if(obj.CanRemoveFrom(position, Map))
-            {
-                Map.SetTile(position, obj.TileRepr);
-                return true;
-            }
-            return false;
+            Map.SetTile(position, new Grass());
         }
-        public bool BuyAndPlaceObject<T>(T obj, Vector<int> position)
-        where T : IPurchasable, IPlaceable
+        public bool BuyAndPlaceObject(IPlaceable obj, Vector<int> position)
         {
-            if(Economy.Affords(obj) && obj.CanPlaceOn(position, Map))
+            if(Economy.Affords(obj.CostOfPlacement) && obj.CanPlaceOn(position, Map))
             {
-                Economy.Buy(obj);
-                Map.SetTile(position, obj.TileRepr);
+                Economy.Pay(obj.CostOfPlacement);
+                Map.SetTile(position, obj);
                 return true;
             }
             return false;
