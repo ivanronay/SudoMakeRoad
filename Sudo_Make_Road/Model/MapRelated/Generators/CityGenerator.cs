@@ -20,16 +20,16 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
  );
     public class CityGenerator
     {
-        public CityConfig Config {  get; set; }
+        public CityConfig Config { get; set; }
         private Random rng;
 
-        public CityGenerator( CityConfig cfg)
+        public CityGenerator(CityConfig cfg)
         {
             Config = cfg;
         }
- 
+
         public void GenerateCities(Map map)
-        {   
+        {
             int placed = 0;
             int attempts = 0;
             int maxAttempts = 10 * Config.numberOfCities;
@@ -73,7 +73,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
                     for (int ix = startX; ix <= endX; ix++)
                     {
-                        for (int iy = startY ; iy <= endY; iy++)
+                        for (int iy = startY; iy <= endY; iy++)
                         {
                             possibleLocations.Remove(new Vector<int>(ix, iy));
                         }
@@ -118,32 +118,80 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
 
         // Improvement: TO-DO: Implement different City Structures
+
+
+        public static class CityBlueprints
+        {
+
+
+            // Segéd-nevek a rövidebb kódért
+            private const TileType C = TileType.City;
+            private const TileType H = TileType.Road_H;
+            private const TileType V = TileType.Road_V;
+            private const TileType TL = TileType.Road_TL;
+            private const TileType TR = TileType.Road_TR;
+            private const TileType BL = TileType.Road_BL;
+            private const TileType BR = TileType.Road_BR;
+
+            public static readonly TileType[,] T_Shape = {
+                { H,  H, H,  H }, // To be replaced with T shape road like this: { H, T, T, H},
+                { C,  V,  V,  C  },
+                { C,  V,  V,  C },
+                { C,  V,  V,  C  }
+            };
+
+            // Kör alakú (vagy lekerekített) város (4x4)
+            public static readonly TileType[,] Circle_Shape = {
+                { TL, H, H,  TR },
+                { V, C,  C,  V },
+                { V, C,  C,  V },
+                { BL, H, H, BR  }
+            };
+
+            // L alakú város (4x4)
+            public static readonly TileType[,] L_Shape = {
+                { C,  C,  C,  V  },
+                { C,  C,  C,  V  },
+                { C,  C,  C,  V  },
+                { H,  H,  H,  BR  }
+            };
+            public static readonly List<TileType[,]> Blueprints = new List<TileType[,]>
+    {
+        L_Shape,
+        Circle_Shape,
+        T_Shape
+    };
+
+
+
+        }
+
         private void PlaceCityWithRoads(Map map, Vector<int> pos)
         {
             int x = pos.x;
             int y = pos.y;
 
-            // Város
-            map.SetTile(x + 1, y, TileType.City);
-            map.SetTile(x, y + 1, TileType.City);
-            map.SetTile(x + 1, y + 1, TileType.City);
-            map.SetTile(x, y, TileType.City);
+            // Blueprint választása
+            var blueprints = CityBlueprints.Blueprints;
+            TileType[,] selected = blueprints[Config.rng.Next(blueprints.Count)];
 
-            // Kanyarok
-            map.SetTile(x - 1, y - 1, TileType.Road_TL);
-            map.SetTile(x + 2, y - 1, TileType.Road_TR);
-            map.SetTile(x + 2, y + 2, TileType.Road_BR);
-            map.SetTile(x - 1, y + 2, TileType.Road_BL);
+            for (int i = 0; i < 4; i++)
+            {
+                for (int j = 0; j <  4; j++)
+                {
+                    TileType toPlace = selected[i, j];
+                    map.SetTile(new Vector<int>(pos.x + j, pos.y + i), toPlace);
+                }
+            }
 
-            // Egyenesek (- |)
-            map.SetTile(x, y - 1, TileType.Road_H);
-            map.SetTile(x + 1, y - 1, TileType.Road_H);
-            map.SetTile(x, y + 2, TileType.Road_H);
-            map.SetTile(x + 1, y + 2, TileType.Road_H);
-            map.SetTile(x - 1, y, TileType.Road_V);
-            map.SetTile(x - 1, y + 1, TileType.Road_V);
-            map.SetTile(x + 2, y, TileType.Road_V);
-            map.SetTile(x + 2, y + 1, TileType.Road_V);
+            
+
+
+
         }
+
     }
+
+
+
 }
