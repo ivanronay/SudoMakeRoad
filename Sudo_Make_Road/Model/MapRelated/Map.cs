@@ -1,5 +1,4 @@
-﻿using Sudo_Make_Road.Model.MapRelated.Generators;
-using Sudo_Make_Road.Model.Structures;
+﻿using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
@@ -39,9 +38,6 @@ namespace Sudo_Make_Road.Model.MapRelated
             // # 6 Resource Structures: Scattered across the map
 
             // Néhány város lerakása véletlenszerűen
-            int numberOfCities = 10;
-            CityGenerator cityGen = new CityGenerator();
-            cityGen.GenerateCities(this, numberOfCities);
         }
         public void SetTile(int x, int y, IStaticObject type, Vector<int> relativeOffset = default)
         {
