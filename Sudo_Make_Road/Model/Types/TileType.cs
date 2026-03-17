@@ -11,6 +11,11 @@
         Road_TL,
         Road_TR,
         Road_BR,
-        Road_BL
+        Road_BL,
+        Mine,
+        IronSmelter,
+        RailFactory,
+        Bakery,
+        Farm
     }
 }

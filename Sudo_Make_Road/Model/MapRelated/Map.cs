@@ -28,6 +28,8 @@ namespace Sudo_Make_Road.Model.MapRelated
 
             // # 2 Lakes: TODO
             // Random seed points for water and grow them into clumps (cellular approach)
+            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, NumberOfLakes: 6, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.4));
+            lg.Generate(this);
 
 
             // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
@@ -38,11 +40,12 @@ namespace Sudo_Make_Road.Model.MapRelated
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
-            CityGenerator cityGen = new CityGenerator(new CityConfig(seed: 12346, numberOfCities: 10);
-            cityGen.GenerateCities(this);
+            CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, numberOfCities: 10));
+            var placedCities = cityGen.GenerateCities(this); // We take
 
             // # 6 Resource Structures: Scattered across the map
-
+            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
+            industrialGen.Generate(this, placedCities);
             // Néhány város lerakása véletlenszerűen
 
         }
