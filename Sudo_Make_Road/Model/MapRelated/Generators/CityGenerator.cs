@@ -15,7 +15,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
  (
      Random rng,
      int numberOfCities,
-     int padding = 2,
+     int padding = 4,
      int minDistance = 8
 
  );
@@ -61,8 +61,6 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
         T_Shape
     };
 
-
-
     }
 
     public class CityGenerator
@@ -75,7 +73,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             Config = cfg;
         }
 
-        public void GenerateCities(Map map)
+        public List<Vector<int>> GenerateCities(Map map)
         {
             int placed = 0;
             int attempts = 0;
@@ -129,6 +127,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                         }
                     }
                 }
+                return placedCities;
             }
 
 
@@ -171,12 +170,6 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             }
             return true;
         }
-
-
-  
-
-
-       
 
         private void PlaceCityWithRoads(Map map, Vector<int> pos)
         {

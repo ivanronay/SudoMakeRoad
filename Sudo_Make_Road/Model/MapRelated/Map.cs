@@ -39,10 +39,11 @@ namespace Sudo_Make_Road.Model.MapRelated
 
             // # 5 Cities: Place them on open grass terrain spaced apart
             CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, numberOfCities: 10));
-            cityGen.GenerateCities(this);
+            var placedCities = cityGen.GenerateCities(this); // We take
 
             // # 6 Resource Structures: Scattered across the map
-
+            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
+            industrialGen.Generate(this, placedCities);
             // Néhány város lerakása véletlenszerűen
 
         }
