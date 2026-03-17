@@ -19,6 +19,10 @@ namespace Sudo_Make_Road.Model.Types
             _x = x;
             _y = y;
         }
+        public Vector()
+        {
+            _x = T.Zero; _y = T.Zero;
+        }
 
         public static Vector<T> operator +(Vector<T> a, Vector<T> b) => new Vector<T>(a.x + b.x, a.y + b.y);
         public static Vector<T> operator -(Vector<T> a, Vector<T> b) => new Vector<T>(a.x - b.x, a.y - b.y);
