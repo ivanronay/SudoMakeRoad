@@ -36,11 +36,11 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             foreach (var center in centerLocations)
             {
                 double varianceCoeff = Config.Rng.NextDouble() - .5d; // -0.5 to 0.5
-                int clusterSize = (int)(Config.BaseSize + varianceCoeff * Config.SizeVariance);
+                int clusterSize = (int)(Config.BaseSize + varianceCoeff * Config.SizeVariance); // generate this number of trees around the center
                 for (int i = 0; i < clusterSize; i++)
                 {
-                    Vector<double> offset = Vector<double>.VectorFromPolar(Config.Rng.NextDouble() * 2 * Math.PI, Config.Rng.NextDouble() * Config.ClusterRadius);
-                    Vector<int> treePos = new Vector<int>(center.x + (int)offset.x, center.y + (int)offset.y);
+                    Vector<double> offset = Vector.VectorFromPolar(Config.Rng.NextDouble() * 2 * Math.PI, Config.Rng.NextDouble() * Config.ClusterRadius);
+                    Vector<int> treePos = center + Vector.DoubleToInt(offset);
                     if (treePos.x >= 0 && treePos.x < map.Width && treePos.y >= 0 && treePos.y < map.Height)
                     {
                         if (map.GetTile(treePos) == TileType.Grass)

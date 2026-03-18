@@ -53,10 +53,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 }
             }
         }
-        // Static directions
-        private static readonly Vector<int>[] Directions = {
-        new (0, 1), new (0, -1), new (1, 0), new (-1, 0)
-        };
+
         private void GrowLake(Map map, Vector<int> startpos)
         {
             // Queue based lake gen, aiming for blob like structure
@@ -70,12 +67,11 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             {
                 Vector<int> current = targets.Dequeue();
 
-                foreach (var dir in Directions)
+                foreach (var dir in Vector.Directions)
                 {
-                    Vector<int> next = new Vector<int>(current.x + dir.x, current.y + dir.y);
+                    Vector<int> next = current + dir;
 
-                    if (next.x > 0 && next.x < map.Width && next.y > 0 && next.y < map.Height
-                        && map.GetTile(next) == TileType.Grass) // This doesnt break with greedy eval
+                    if (!map.OutOfBounds(next) && map.GetTile(next) == TileType.Grass) // This doesnt break with greedy eval
                     {
                         if (Config.rng.NextDouble() < Config.GrowthChance)
                         {

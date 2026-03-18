@@ -1,9 +1,4 @@
 ﻿using Sudo_Make_Road.Model.Types;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
 {
@@ -66,7 +61,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
            { F,  F,  F,  F }
        };
 
-        public static readonly Dictionary<TileType[,], int> Blueprints = new Dictionary<TileType[,], int>
+        public static readonly Dictionary<TileType[,], int> Distribution = new Dictionary<TileType[,], int>
         {
             { Farm, 3 },
             { Bakery, 1 },
@@ -96,8 +91,8 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             {
                 attempts++;
 
-                int x = Config.rng.Next(4, map.Width - 5);
-                int y = Config.rng.Next(4, map.Height - 5);
+                int x = Config.rng.Next(Config.padding, map.Width - Config.padding - 1);
+                int y = Config.rng.Next(Config.padding, map.Height - Config.padding - 1);
 
                 var pos = new Vector<int>(x,y);
 
@@ -115,9 +110,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             private void PlaceIndustry(Map map, Vector<int> pos)
             {
-                var blueprintDict = IndustrialBlueprints.Blueprints;
+                var distributionDict = IndustrialBlueprints.Distribution;
 
-                int totalWeight = blueprintDict.Values.Sum();
+                int totalWeight = distributionDict.Values.Sum();
 
                 int diceroll = Config.rng.Next(totalWeight);
 
@@ -126,7 +121,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 // Random choosing logic: We substract the weight from the random number
                 // until the remainder is smaller than the actual weight
 
-                foreach (var building in blueprintDict)
+                foreach (var building in distributionDict)
                 {
                     if (diceroll < building.Value) // Weight
                     {
@@ -136,9 +131,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     diceroll -= building.Value;
 
                 }
-                for (int i = 0; i < 4; i++) // Horizontal (Y)
+                for (int i = 0; i < selected?.GetLength(1); i++) // Horizontal (Y)
                 {
-                    for (int j = 0; j < 4; j++) // Vertical (X)
+                    for (int j = 0; j < selected?.GetLength(0); j++) // Vertical (X)
                     {
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[i, j]);
                     }
@@ -164,7 +159,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             // City distance check
             foreach (var city in cities)
             {
-                int dist = Math.Max(Math.Abs(city.x - pos.x), Math.Abs(city.y - pos.y));
+                int dist = (city - pos).InfNorm();
                 if (dist < Config.minDistanceFromCity)
                 {
                     return false;
@@ -175,7 +170,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             foreach (var ind in industries)
             {
-                int dist = Math.Max(Math.Abs(ind.x - pos.x), Math.Abs(ind.y - pos.y));
+                int dist = (ind - pos).InfNorm();
                 if (dist < Config.minDistanceToSelf) return false;
             }
 

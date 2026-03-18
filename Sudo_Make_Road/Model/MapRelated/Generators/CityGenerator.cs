@@ -66,7 +66,6 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
     public class CityGenerator
     {
         public CityConfig Config { get; set; }
-        private Random rng;
 
         public CityGenerator(CityConfig cfg)
         {
@@ -139,6 +138,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             int x = pos.x;
             int y = pos.y;
 
+            // padding for edges, might use 4 + 1?
             for (int dx = -1; dx <= 4; dx++)
             {
                 for (int dy = -1; dy <= 4; dy++)
@@ -163,7 +163,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             foreach (var cityPos in placedCities)
             {
-                int dist = Math.Max(Math.Abs(cityPos.x - pos.x), Math.Abs(cityPos.y - pos.y));
+                int dist = (cityPos - pos).InfNorm();
                 if (dist < Config.minDistance)
                 {
                     return false;
