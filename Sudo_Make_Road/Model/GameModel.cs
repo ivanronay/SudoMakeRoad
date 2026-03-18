@@ -5,10 +5,9 @@ namespace Sudo_Make_Road.Model
 {
     public class GameModel
     {
-        public Map Map { get; private set; }
+        public Map? Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
-
-        public event EventHandler MapGenerated;
+        public event EventHandler? MapGenerated;
         public void GenerateMap(int size)
         {
             Map = new Map(size,size);

@@ -2,6 +2,7 @@
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using System.Security.Cryptography;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
@@ -49,32 +50,37 @@ namespace Sudo_Make_Road.Model.MapRelated
             // Néhány város lerakása véletlenszerűen
 
         }
+        
+        public bool OutOfBounds(Vector<int> pos)
+        {
+            return pos.x < 0 || pos.x >= Width || pos.y < 0 || pos.y >= Height;
+        }
+        public bool OutOfBounds(int x, int y)
+        {
+            return x < 0 || x >= Width || y < 0 || y >= Height;
+        }
         public void SetTile(int x, int y, TileType type)
         {
-            if (x < 0 || x >= Width || y < 0 || y >= Height)
-                throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
+            if (OutOfBounds(x,y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             Tiles[x, y] = type;
         }
         public void SetTile(Vector<int> pos, TileType type)
-            {
-                SetTile(pos.x, pos.y, type);
-        }
-        public TileType this[int x, int y]
         {
-            get => GetTile(x, y);
-            set => SetTile(x, y, value);
+                SetTile(pos.x, pos.y, type);
         }
         public TileType GetTile(int x, int y)
         {
-            if (x < 0 || x >= Width || y < 0 || y >= Height)
-                throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
+            if (OutOfBounds(x,y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             return Tiles[x, y];
         }
         public TileType GetTile(Vector<int> pos)
         {
             return GetTile(pos.x, pos.y);
         }
-
-        
+        public TileType this[int x, int y]
+        {
+            get => GetTile(x, y);
+            set => SetTile(x, y, value);
+        }
     }
 }
