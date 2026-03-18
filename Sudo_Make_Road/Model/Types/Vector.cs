@@ -66,7 +66,7 @@ namespace Sudo_Make_Road.Model.Types
         #endregion
     }
 
-    public class Vector
+    public static class Vector
     {
         #region Const types
         public static readonly Vector<int> ZERO = new Vector<int>();
