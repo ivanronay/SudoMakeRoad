@@ -1,7 +1,7 @@
 ﻿using ELTE.ImageDownloader.ViewModel;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road_UI.ViewModel
+namespace Sudo_Make_Road.ViewModel
 {
     internal class GenerationSettingsViewModel : ViewModelBase
     {

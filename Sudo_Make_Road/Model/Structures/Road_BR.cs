@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Sudo_Make_Road_UI.Model.Structures
+namespace Sudo_Make_Road.Model.Structures
 {
     internal class Road_BR : Road
     {

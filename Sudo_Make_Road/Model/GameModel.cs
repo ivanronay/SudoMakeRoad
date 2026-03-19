@@ -6,18 +6,30 @@ namespace Sudo_Make_Road.Model
 {
     public class GameModel
     {
+        private System.Timers.Timer _gameTimer;
+        private int elapsedTime = 0;
+        public bool IsPaused { get; private set; }
+        public int Money { get; private set; }
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
 
         public event EventHandler MapGenerated;
-        public void GenerateMap(int size)
+        public void GenerateMap(int size, int money)
         {
-            Map = new Map(size,size);
+            Money = money;
+            Map = new Map(size, size);
+            _gameTimer = new System.Timers.Timer(500);
+            _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
             MapGenerated?.Invoke(this, EventArgs.Empty);
+        }
+        void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
+        {
+            Console.WriteLine(_gameTimer);
+            elapsedTime++;
         }
         public bool PlaceObject(IPlaceable obj, Vector<int> position)
         {
-            if(obj.CanPlaceOn(position, Map))
+            if (obj.CanPlaceOn(position, Map))
             {
                 Map.SetTile(position, obj);
                 return true;
@@ -30,13 +42,33 @@ namespace Sudo_Make_Road.Model
         }
         public bool BuyAndPlaceObject(IPlaceable obj, Vector<int> position)
         {
-            if(Economy.Affords(obj.CostOfPlacement) && obj.CanPlaceOn(position, Map))
+            if (Economy.Affords(obj.CostOfPlacement) && obj.CanPlaceOn(position, Map))
             {
                 Economy.Pay(obj.CostOfPlacement);
                 Map.SetTile(position, obj);
                 return true;
             }
             return false;
+        }
+        public void StartSimulation()
+        {
+            _gameTimer.Start();
+            elapsedTime = 0;
+            IsPaused = false;
+        }
+        public void PauseSimulation()
+        {
+            if (_gameTimer != null)
+            {
+                _gameTimer.Stop();
+            }
+        }
+        public void UnPauseSimulation()
+        {
+            if (_gameTimer != null)
+            {
+                _gameTimer.Start();
+            }
         }
     }
 }

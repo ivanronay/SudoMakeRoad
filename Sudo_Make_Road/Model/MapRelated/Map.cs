@@ -1,15 +1,8 @@
-<<<<<<< HEAD:Sudo_Make_Road/Model/MapRelated/Map.cs
-﻿using Sudo_Make_Road.Model.MapRelated.Generators;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
-=======
-﻿using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Structures;
-using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.Model.Types.Interfaces;
-using Sudo_Make_Road_UI.Model.Structures;
->>>>>>> New_Game:Sudo_Make_Road_UI/Model/MapRelated/Map.cs
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
@@ -19,10 +12,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         public int Width { get; private set; }
         public int Height { get; private set; }
         public List<Structure> Structures { get; private set; } = new List<Structure>();
-<<<<<<< HEAD:Sudo_Make_Road/Model/MapRelated/Map.cs
-=======
         Random rnd = new Random();
->>>>>>> New_Game:Sudo_Make_Road_UI/Model/MapRelated/Map.cs
         public Map(int width, int height)
         {
             Width = width;
@@ -52,10 +42,6 @@ namespace Sudo_Make_Road.Model.MapRelated
 
             // Néhány város lerakása véletlenszerűen
             int numberOfCities = 10;
-<<<<<<< HEAD:Sudo_Make_Road/Model/MapRelated/Map.cs
-            CityGenerator cityGen = new CityGenerator();
-            cityGen.GenerateCities(this, numberOfCities);
-=======
             for (int i = 0; i < numberOfCities; i++)
             {
                 Vector<int> pozicio = new Vector<int>(rnd.Next(1, Width - 3), rnd.Next(1, Height - 3));
@@ -63,7 +49,6 @@ namespace Sudo_Make_Road.Model.MapRelated
             }
             //CityGenerator cityGen = new CityGenerator();
             //cityGen.GenerateCities(this, numberOfCities);
->>>>>>> New_Game:Sudo_Make_Road_UI/Model/MapRelated/Map.cs
         }
         public void SetTile(int x, int y, IStaticObject type, Vector<int> relativeOffset = default)
         {
@@ -95,9 +80,6 @@ namespace Sudo_Make_Road.Model.MapRelated
             set => SetTile(x, y, value);
         }
 
-<<<<<<< HEAD:Sudo_Make_Road/Model/MapRelated/Map.cs
-        
-=======
         private void PlaceCityWithRoads(Vector<int> pos)
         {
             int x = pos.x;
@@ -128,6 +110,5 @@ namespace Sudo_Make_Road.Model.MapRelated
             this[x + 2, y + 1] = new Tile(new Road_V(new Vector<int>(x + 2, y + 1), isLocked: true, speedMultiplier: 1));
         }
 
->>>>>>> New_Game:Sudo_Make_Road_UI/Model/MapRelated/Map.cs
     }
 }
