@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace Sudo_Make_Road_UI
+namespace Sudo_Make_Road
 {
     /// <summary>
     /// Interaction logic for GenerationSettingsWindow.xaml

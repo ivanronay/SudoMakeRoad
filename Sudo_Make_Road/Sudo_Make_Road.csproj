@@ -9,39 +9,155 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Images\AllRoad.png" />
+    <None Remove="Images\Bridges\bridge_strong_long.png" />
+    <None Remove="Images\Bridges\bridge_strong_short.png" />
+    <None Remove="Images\Bridges\bridge_weak_short.png" />
     <None Remove="Images\car.png" />
-    <None Remove="Images\road.png" />
-    <None Remove="Images\road_bl.png" />
-    <None Remove="Images\road_br.png" />
-    <None Remove="Images\road_h.png" />
-    <None Remove="Images\road_tl.png" />
-    <None Remove="Images\road_tr.png" />
-    <None Remove="Images\road_v.png" />
+    <None Remove="Images\car_transparent.png" />
+    <None Remove="Images\character.gif" />
+    <None Remove="Images\character.png" />
+    <None Remove="Images\final_floor.png" />
+    <None Remove="Images\final_player.gif" />
+    <None Remove="Images\floor.png" />
+    <None Remove="Images\Fog.png" />
+    <None Remove="Images\Generate_btn.png" />
+    <None Remove="Images\Generation_background.png" />
+    <None Remove="Images\karate_torch.gif" />
+    <None Remove="Images\Logo.png" />
+    <None Remove="Images\LogoBackground_Field_Grass.png" />
+    <None Remove="Images\LogoBackground_Field_Wheat.png" />
+    <None Remove="Images\mixel_hero.gif" />
+    <None Remove="Images\Roads\road_1.png" />
+    <None Remove="Images\Roads\road_10.png" />
+    <None Remove="Images\Roads\road_11.png" />
+    <None Remove="Images\Roads\road_12.png" />
+    <None Remove="Images\Roads\road_13.png" />
+    <None Remove="Images\Roads\road_14.png" />
+    <None Remove="Images\Roads\road_15.png" />
+    <None Remove="Images\Roads\road_2.png" />
+    <None Remove="Images\Roads\road_3.png" />
+    <None Remove="Images\Roads\road_4.png" />
+    <None Remove="Images\Roads\road_5.png" />
+    <None Remove="Images\Roads\road_6.png" />
+    <None Remove="Images\Roads\road_7.png" />
+    <None Remove="Images\Roads\road_8.png" />
+    <None Remove="Images\Roads\road_9.png" />
+    <None Remove="Images\SimpleTiles\city.png" />
+    <None Remove="Images\SimpleTiles\grass.png" />
+    <None Remove="Images\Wall.png" />
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Images\AllRoad.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Bridges\bridge_strong_long.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Bridges\bridge_strong_short.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Bridges\bridge_weak_short.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Images\car.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\road.png">
+    <Resource Include="Images\car_transparent.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\road_bl.png">
+    <Resource Include="Images\character.gif">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\road_br.png">
+    <Resource Include="Images\character.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\road_h.png">
+    <Resource Include="Images\final_floor.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\road_tl.png">
+    <Resource Include="Images\final_player.gif">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\road_tr.png">
+    <Resource Include="Images\floor.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\road_v.png">
+    <Resource Include="Images\Fog.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Generate_btn.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Generation_background.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\karate_torch.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\LogoBackground_Field_Grass.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\LogoBackground_Field_Wheat.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\mixel_hero.gif">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_10.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_11.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_12.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_13.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_14.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_15.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_6.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_7.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_8.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Roads\road_9.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\SimpleTiles\city.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\SimpleTiles\grass.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Wall.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

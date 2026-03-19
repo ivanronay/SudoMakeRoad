@@ -3,10 +3,13 @@ using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.MapRelated;
 using System.Collections.ObjectModel;
-using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
+using System.Windows;
+using Vector = Sudo_Make_Road.Model.Types.Vector;
 
 namespace Sudo_Make_Road.ViewModel
 {
@@ -21,9 +24,9 @@ namespace Sudo_Make_Road.ViewModel
     }
 
     // Lehet hogy ezeket egy ToolBase osztályba tenném
-    public class RoadTool { public BitmapImage Image { get; set; } }//Dropdown-hoz
-    public class BridgeTool { public BitmapImage Image { get; set; } }//Ez nem muszáj, RoadTool-t is lehetne hasznáni, de így átláthatóbb
-    public class MapTile { public BitmapImage Texture { get; set; } }//Tile image load (egyenlőre statikus lesz, de használható majd a dinamikushoz is)
+    public class RoadTool { public BitmapSource Image { get; set; } }//Dropdown-hoz
+    public class BridgeTool { public BitmapSource Image { get; set; } }//Ez nem muszáj, RoadTool-t is lehetne hasznáni, de így átláthatóbb
+    public class MapTile { public BitmapSource Texture { get; set; } }//Tile image load (egyenlőre statikus lesz, de használható majd a dinamikushoz is)
     
     public class GameViewModel : ViewModelBase
     {
@@ -39,9 +42,10 @@ namespace Sudo_Make_Road.ViewModel
             set { _mapBitmap = value; OnPropertyChanged(); }
         }
         //Textures
-        private Dictionary<Type, BitmapImage> _textureCache;
-        private Dictionary<Type, byte[]> _bakedTilePixels;
-        public BitmapImage CarTexture => _textureCache[typeof(Car)]; // not used
+        //private Dictionary<Type, BitmapImage> _textureCache;
+        //private Dictionary<Type, byte[]> _bakedTilePixels;
+        private TextureProvider _textureProvider;
+        //public BitmapImage CarTexture => _textureCache[typeof(Car)]; // not used
 
         public ObservableCollection<MapTile> Board { get; set; } // not used
         // Lehet ezeket is külön ToolBar osztályba tenném, de ez nem olyan vész
@@ -81,30 +85,37 @@ namespace Sudo_Make_Road.ViewModel
             RoadToolbar = new ObservableCollection<RoadTool>();
             BridgeToolbar = new ObservableCollection<BridgeTool>();
 
+            _textureProvider = new TextureProvider(TILE_SIZE);
+
             #region Toolbar setups
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
             // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_H)]  });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_V)]  });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_TL)] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_TR)] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_BL)] });
-            RoadToolbar.Add(new RoadTool { Image = _textureCache[typeof(Road_BR)] });
+            Road dummy = new Road(Vector.ZERO, false, 1.0, Connection.NONE);
+            dummy.Connections = Connection.LEFT | Connection.RIGHT;
+            RoadToolbar.Add(new RoadTool { Image = _textureProvider.GetTexture(dummy)});
+            dummy.Connections = Connection.UP | Connection.LEFT;
+            RoadToolbar.Add(new RoadTool { Image = _textureProvider.GetTexture(dummy)});
+            dummy.Connections = Connection.UP | Connection.LEFT | Connection.RIGHT;
+            RoadToolbar.Add(new RoadTool { Image = _textureProvider.GetTexture(dummy)});
+            dummy.Connections = Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT;
+            RoadToolbar.Add(new RoadTool { Image = _textureProvider.GetTexture(dummy)});
+
+
             SelectedRoadTool = RoadToolbar[0];
 
-            BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_weak_short)] });
-            BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_short)] });
-            BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_long)] });
-            SelectedBridgeTool = BridgeToolbar[0];
+            //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_weak_short)] });
+            //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_short)] });
+            //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_long)] });
+            //SelectedBridgeTool = BridgeToolbar[0];
             #endregion
 
             NewGameCommand = new DelegateCommand((_) =>
             {
-                OpenNewGameMenu();
+                //OpenNewGameMenu();
             });
 
-            BakeTextures();
-            _model.GenerateMap(BoardSize, startingMoney);
+            //BakeTextures();
+            _model.GenerateMap(mapSize);
 
             //NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(MapSize, StartingMoney));
         }
@@ -149,8 +160,8 @@ namespace Sudo_Make_Road.ViewModel
                 {
                     for (int x = 0; x < width; x++)
                     {
-                        Type type = _model.Map[x, y].StaticObject.GetType();
-                        byte[] tilePixels = _bakedTilePixels.ContainsKey(type) ? _bakedTilePixels[type] : _bakedTilePixels[typeof(Grass)];
+                        IStaticObject obj = _model.Map[x, y].StaticObject;
+                        byte[] tilePixels = _textureProvider.GetBakedTexture(obj);
 
                         for (int tileY = 0; tileY < TILE_SIZE; tileY++)
                         {
@@ -243,68 +254,69 @@ namespace Sudo_Make_Road.ViewModel
             if (x < 0 || x >= _model.Map.Width || y < 0 || y >= _model.Map.Height) return;
             if (SelectedRoadTool != null)
             {
-                byte[] roadBytes = _bakedTilePixels[typeof(Road_H)];
+                Road dummy = new Road(Vector.ZERO, false, 1.0, Connection.UP | Connection.DOWN);
+                byte[] roadBytes = _textureProvider.GetBakedTexture(dummy);
 
                 Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
                 MapBitmap.WritePixels(rect, roadBytes, TILE_SIZE * 4, 0);
             }
         }
 
-        private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
-        {
-            _model.PauseSimulation();
-            GenerationSettingsViewModel setupViewModel = new GenerationSettingsViewModel();
-            GenerationSettingsWindow setupWindow = new GenerationSettingsWindow
-            {
-                DataContext = setupViewModel,
-            };
-            bool? result = setupWindow.ShowDialog();
+        //private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
+        //{
+        //    _model.PauseSimulation();
+        //    GenerationSettingsViewModel setupViewModel = new GenerationSettingsViewModel();
+        //    GenerationSettingsWindow setupWindow = new GenerationSettingsWindow
+        //    {
+        //        DataContext = setupViewModel,
+        //    };
+        //    bool? result = setupWindow.ShowDialog();
 
-            setupWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        //    setupWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
-            if (result == true)
-            {
-                //Board.Clear();
-                _model.GenerateMap(setupViewModel.MapSize, setupViewModel.StartingMoney);
-                _model.StartSimulation();
-            }
-            _model.UnPauseSimulation();
-        }
+        //    if (result == true)
+        //    {
+        //        //Board.Clear();
+        //        _model.GenerateMap(setupViewModel.MapSize, setupViewModel.StartingMoney);
+        //        _model.StartSimulation();
+        //    }
+        //    _model.UnPauseSimulation();
+        //}
 
-        private void BakeTextures()
-        {
-            // I'd put this in TextureProvider
-            _bakedTilePixels = new Dictionary<Type, byte[]>();
-
-
-            //foreach ((TileType, BitmapImage)  item in _tileTextureCache)
-            foreach (var item in _textureCache)
-            {
-                BitmapSource src = item.Value;
-
-                if (src.PixelWidth != TILE_SIZE || src.PixelHeight != TILE_SIZE)
-                {
-                    src = new TransformedBitmap(src, new ScaleTransform((double)TILE_SIZE / src.PixelWidth, (double)TILE_SIZE / src.PixelHeight));
-                }
+        //private void BakeTextures()
+        //{
+        //    // I'd put this in TextureProvider
+        //    _bakedTilePixels = new Dictionary<Type, byte[]>();
 
 
-                if (src.Format != PixelFormats.Bgra32)
-                {
-                    src = new FormatConvertedBitmap(src, PixelFormats.Bgra32, null, 0);
-                }
+        //    //foreach ((TileType, BitmapImage)  item in _tileTextureCache)
+        //    foreach (var item in _textureCache)
+        //    {
+        //        BitmapSource src = item.Value;
 
-                //Length of 1 row of pixels
-                //We use Bgr32, which means 4 * 8 bits, where 4 is
-                //Blue               (B)
-                //Green              (G)
-                //Red                (R)
-                //Alpha/Transparency (A)
-                int stride = TILE_SIZE * 4;
-                byte[] pixels = new byte[TILE_SIZE * stride];
-                src.CopyPixels(pixels, stride, 0);
+        //        if (src.PixelWidth != TILE_SIZE || src.PixelHeight != TILE_SIZE)
+        //        {
+        //            src = new TransformedBitmap(src, new ScaleTransform((double)TILE_SIZE / src.PixelWidth, (double)TILE_SIZE / src.PixelHeight));
+        //        }
 
-                _bakedTilePixels[item.Key] = pixels;
-            }
-        }
+
+        //        if (src.Format != PixelFormats.Bgra32)
+        //        {
+        //            src = new FormatConvertedBitmap(src, PixelFormats.Bgra32, null, 0);
+        //        }
+
+        //        //Length of 1 row of pixels
+        //        //We use Bgr32, which means 4 * 8 bits, where 4 is
+        //        //Blue               (B)
+        //        //Green              (G)
+        //        //Red                (R)
+        //        //Alpha/Transparency (A)
+        //        int stride = TILE_SIZE * 4;
+        //        byte[] pixels = new byte[TILE_SIZE * stride];
+        //        src.CopyPixels(pixels, stride, 0);
+
+        //        _bakedTilePixels[item.Key] = pixels;
+        //    }
+        //}
     }
 }

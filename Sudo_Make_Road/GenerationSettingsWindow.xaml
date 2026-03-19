@@ -1,12 +1,12 @@
-﻿<Window x:Class="Sudo_Make_Road_UI.GenerationSettingsWindow"
+﻿<Window x:Class="Sudo_Make_Road.GenerationSettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Sudo_Make_Road_UI"
-        xmlns:vm="clr-namespace:Sudo_Make_Road_UI.ViewModel"
+        xmlns:local="clr-namespace:Sudo_Make_Road"
+        xmlns:vm="clr-namespace:Sudo_Make_Road.ViewModel"
         mc:Ignorable="d"
-        Title="GenerationSettingsWindow" Height="1080" Width="1920" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+        Title="GenerationSettingsWindow" Height="600" Width="800" ResizeMode="CanResize" WindowStartupLocation="CenterScreen">
 
     <!--Added fonts: -->
     <!--  - Righteous (Pixelart + medival) -->
@@ -60,7 +60,8 @@
             <ImageBrush ImageSource="{Binding BackgroundTexture}" Stretch="Fill"/>
         </StackPanel.Background>
 
-        <Rectangle Height="450" Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="600">
+        <Rectangle Height="200
+                   " Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="600">
             <Rectangle.Fill>
                 <ImageBrush ImageSource="{Binding LogoTexture}" Stretch="Fill"/>
             </Rectangle.Fill>
