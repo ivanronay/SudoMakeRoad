@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Sudo_Make_Road"
         xmlns:vm="clr-namespace:Sudo_Make_Road.ViewModel"
         mc:Ignorable="d"
-        Title="MainWindow" Height="1080" Width="1920" ResizeMode="CanResize"
+        Title="MainWindow" Width="1280" Height="720" ResizeMode="CanResize"
         Background="Black" WindowStartupLocation="CenterScreen">
 
     <Window.Resources>

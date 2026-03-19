@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Sudo_Make_Road"
         xmlns:vm="clr-namespace:Sudo_Make_Road.ViewModel"
         mc:Ignorable="d"
-        Title="GenerationSettingsWindow" Height="1080" Width="1920" ResizeMode="CanResize" WindowStartupLocation="CenterScreen">
+        Title="GenerationSettingsWindow" Width="1280" Height="720" ResizeMode="CanResize" WindowStartupLocation="CenterScreen">
 
     <!--Added fonts: -->
     <!--  - Righteous (Pixelart + medival) -->
@@ -60,7 +60,7 @@
             <ImageBrush ImageSource="{Binding BackgroundTexture}" Stretch="Fill"/>
         </StackPanel.Background>
 
-        <Rectangle Height="450" Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="600">
+        <Rectangle Stroke="Transparent" VerticalAlignment="Top" HorizontalAlignment="Center" Width="600" Height="300">
             <Rectangle.Fill>
                 <ImageBrush ImageSource="{Binding LogoTexture}" Stretch="Fill"/>
             </Rectangle.Fill>
