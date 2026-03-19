@@ -9,33 +9,33 @@ namespace Sudo_Make_Road.ViewModel
     public class TextureProvider
     {
         private int TILE_SIZE;
-        private static Dictionary<(Type,int), byte[]> _textureCache = new Dictionary<(Type,int), byte[]>();
+        private static Dictionary<(Type,int), BitmapSource> _textureCache = new Dictionary<(Type,int), BitmapSource>();
 
         public TextureProvider(int TILE_SIZE)
         {
             this.TILE_SIZE = TILE_SIZE;
             // Simple textures
-            _textureCache.Add((typeof(Grass), 0), BakeTile("Images/Simple/grass.png"));
-            _textureCache.Add((typeof(City), 0), BakeTile("Images/Simple/city.png"));
+            _textureCache.Add((typeof(Grass), 0), LoadTexture("Images/Simple/grass.png"));
+            _textureCache.Add((typeof(City), 0), LoadTexture("Images/Simple/city.png"));
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)
             for(int i = 1; i < 16; i++)
             {
-                _textureCache.Add((typeof(Road), i), BakeTile($"Images/Roads/road_{i}.png"));
+                _textureCache.Add((typeof(Road), i), LoadTexture($"Images/Roads/road_{i}.png"));
             }
         }
-        public static byte[] GetTexture(IStaticObject obj)
+        public static BitmapSource GetTexture(IStaticObject obj)
         {
             return _textureCache.ContainsKey((obj.GetType(),0)) ? _textureCache[(obj.GetType(),0)] : _textureCache[(typeof(Grass),0)];
         }
-        public static byte[] GetTexture(Road road)
+        public static BitmapSource GetTexture(Road road)
         {
 
             return _textureCache.ContainsKey((typeof(Road),(int)road.Connections)) ? _textureCache[(typeof(Road),(int)road.Connections)] : _textureCache[(typeof(Grass),0)];
         }
 
-        private byte[] BakeTile(string sourcePath)
+        private BitmapSource LoadTexture(string sourcePath)
         {
             // throws file not found exception
             // might load void tile on error in the future
@@ -61,10 +61,7 @@ namespace Sudo_Make_Road.ViewModel
             //Red                (R)
             //Alpha/Transparency (A)
             int stride = TILE_SIZE * 4;
-            byte[] pixels = new byte[TILE_SIZE * stride];
-            img.CopyPixels(pixels, stride, 0);
-
-            return pixels;
+            return new FormatConvertedBitmap(img, PixelFormats.Bgra32, null, 0);
         }
     }
 }
