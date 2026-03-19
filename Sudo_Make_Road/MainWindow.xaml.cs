@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using Sudo_Make_Road_UI.ViewModel;
+using System.Windows;
 using System.Windows.Input;
 
 namespace Sudo_Make_Road
@@ -20,6 +21,7 @@ namespace Sudo_Make_Road
             InitializeComponent();
         }
 
+        #region Navigation (zoom and drag)
         private void MapScrollViewer_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         {
             e.Handled = true; // Prevent default scrolling
@@ -38,7 +40,7 @@ namespace Sudo_Make_Road
             MapScaleTransform.ScaleY = newScaleY;
         }
 
-        private void MapScrollViewer_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        private void MapScrollViewer_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
             _startPoint = e.GetPosition(MapScrollViewer);
             _isDragging = false;
@@ -46,7 +48,7 @@ namespace Sudo_Make_Road
 
         private void MapScrollViewer_PreviewMouseMove(object sender, MouseEventArgs e)
         {
-            if (e.LeftButton == MouseButtonState.Pressed)
+            if (e.RightButton == MouseButtonState.Pressed)
             {
                 Point currentPos = e.GetPosition(MapScrollViewer);
                 Vector delta = _startPoint - currentPos;
@@ -70,7 +72,7 @@ namespace Sudo_Make_Road
             }
         }
 
-        private void MapScrollViewer_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        private void MapScrollViewer_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (_isDragging)
             {
@@ -81,6 +83,20 @@ namespace Sudo_Make_Road
             // Stop panning
             _isDragging = false;
             MapScrollViewer.ReleaseMouseCapture();
+        }
+        #endregion
+
+        private void MapDisplay_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (DataContext is GameViewModel vm)
+            {
+                Point clickPosition = e.GetPosition(MapDisplay);
+
+                int column = (int)(clickPosition.X / GameViewModel.TILE_SIZE);
+                int row = (int)(clickPosition.Y / GameViewModel.TILE_SIZE);
+
+                vm.HandleMapOnteraction(column, row);
+            }
         }
     }
 }

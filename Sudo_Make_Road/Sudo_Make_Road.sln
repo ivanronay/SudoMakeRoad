@@ -1,9 +1,16 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+<<<<<<< HEAD:Sudo_Make_Road/Sudo_Make_Road.sln
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36717.8
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sudo_Make_Road", "Sudo_Make_Road.csproj", "{91E716C2-9305-4760-B5F7-38E658A2E257}"
+=======
+# Visual Studio Version 18
+VisualStudioVersion = 18.4.11605.240 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sudo_Make_Road_UUI", "Sudo_Make_Road_UUI.csproj", "{91E716C2-9305-4760-B5F7-38E658A2E257}"
+>>>>>>> New_Game:Sudo_Make_Road_UI/Sudo_Make_Road.sln
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
