@@ -55,7 +55,6 @@ namespace Sudo_Make_Road.ViewModel
         private int _boardSize;
         public int BoardSize { get => _boardSize; set { _boardSize = value; OnPropertyChanged(); } } // should be in model?
 
-
         private RoadTool _selectedRoadTool;
         public RoadTool SelectedRoadTool
         {
