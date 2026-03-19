@@ -27,7 +27,7 @@ namespace Sudo_Make_Road.ViewModel
     public class RoadTool { public BitmapSource Image { get; set; } }//Dropdown-hoz
     public class BridgeTool { public BitmapSource Image { get; set; } }//Ez nem muszáj, RoadTool-t is lehetne hasznáni, de így átláthatóbb
     public class MapTile { public BitmapSource Texture { get; set; } }//Tile image load (egyenlőre statikus lesz, de használható majd a dinamikushoz is)
-    
+
     public class GameViewModel : ViewModelBase
     {
         public const int TILE_SIZE = 128;
@@ -41,6 +41,8 @@ namespace Sudo_Make_Road.ViewModel
             get => _mapBitmap;
             set { _mapBitmap = value; OnPropertyChanged(); }
         }
+        public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Images/Nontiles/check.png");
+        public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Images/Nontiles/discard.png");
         //Textures
         //private Dictionary<Type, BitmapImage> _textureCache;
         //private Dictionary<Type, byte[]> _bakedTilePixels;
@@ -70,6 +72,23 @@ namespace Sudo_Make_Road.ViewModel
         }
 
         public DelegateCommand NewGameCommand { get; set; }
+
+        private bool _isRoadDrawingEnded;
+        public bool IsRoadDrawingEnded 
+        {
+            get => _isRoadDrawingEnded;
+            set { _isRoadDrawingEnded = value; OnPropertyChanged(); }
+        }
+
+        private string _roadPopUp_text;
+
+        public string RoadPopUp_text
+        {
+            get => _roadPopUp_text;
+            set { _roadPopUp_text = value; OnPropertyChanged(); }
+        }
+        public DelegateCommand AcceptChanges { get; set; }
+        public DelegateCommand DiscardChanges { get; set; }
 
         public GameViewModel(int mapSize, int startingMoney)
         {
@@ -108,7 +127,17 @@ namespace Sudo_Make_Road.ViewModel
             //SelectedBridgeTool = BridgeToolbar[0];
             #endregion
 
+            IsRoadDrawingEnded = false;
+
             NewGameCommand = new DelegateCommand((_) =>
+            {
+                //OpenNewGameMenu();
+            });
+            AcceptChanges = new DelegateCommand((_) =>
+            {
+                //OpenNewGameMenu();
+            });
+            DiscardChanges = new DelegateCommand((_) =>
             {
                 //OpenNewGameMenu();
             });

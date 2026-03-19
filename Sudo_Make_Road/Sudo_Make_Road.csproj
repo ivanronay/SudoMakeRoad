@@ -28,6 +28,8 @@
     <None Remove="Images\LogoBackground_Field_Grass.png" />
     <None Remove="Images\LogoBackground_Field_Wheat.png" />
     <None Remove="Images\mixel_hero.gif" />
+    <None Remove="Images\Nontiles\check.png" />
+    <None Remove="Images\Nontiles\discard.png" />
     <None Remove="Images\Roads\road_1.png" />
     <None Remove="Images\Roads\road_10.png" />
     <None Remove="Images\Roads\road_11.png" />
@@ -105,6 +107,12 @@
     </Resource>
     <Resource Include="Images\mixel_hero.gif">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Nontiles\check.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Nontiles\discard.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\Roads\road_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

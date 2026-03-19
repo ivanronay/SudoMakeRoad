@@ -16,7 +16,7 @@ namespace Sudo_Make_Road.ViewModel
             this.TILE_SIZE = TILE_SIZE;
             // Simple textures
             _textureCache.Add((typeof(Grass), 0), LoadTexture("Images/SimpleTiles/grass.png"));
-            _textureCache.Add((typeof(City), 0), LoadTexture("Images/SimpleTiles/city.png"));
+            _textureCache.Add((typeof(City), 0),  LoadTexture("Images/SimpleTiles/city.png"));
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)
