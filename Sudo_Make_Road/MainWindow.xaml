@@ -30,11 +30,13 @@
 
 
                 <Image x:Name="MapDisplay"
-                       Source="{Binding MapBitmap}"
-                       RenderOptions.BitmapScalingMode="NearestNeighbor"
-                       Stretch="None"
-                       HorizontalAlignment="Left" VerticalAlignment="Top"
-                       MouseLeftButtonDown="MapDisplay_MouseDown"/>
+               Source="{Binding MapBitmap}"
+               RenderOptions.BitmapScalingMode="NearestNeighbor"
+               Stretch="None"
+               HorizontalAlignment="Left" VerticalAlignment="Top"
+               MouseLeftButtonDown="MapDisplay_MouseLeftButtonDown"
+               MouseLeftButtonUp="MapDisplay_MouseLeftButtonUp"
+               MouseMove="MapDisplay_MouseMove"/>
             </Grid>
         </ScrollViewer>
         <!--Popup for auto road creation-->

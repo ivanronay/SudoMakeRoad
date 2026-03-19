@@ -98,5 +98,29 @@ namespace Sudo_Make_Road
                 vm.HandleMapOnteraction(column, row);
             }
         }
+
+        private void MapDisplay_MouseMove(object sender, MouseEventArgs e)
+        {
+            if(DataContext is GameViewModel vm)
+            {
+                vm.RoadDrawingTool.OnMouseMove(sender, e);
+            }
+        }
+
+        private void MapDisplay_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (DataContext is GameViewModel vm)
+            {
+                vm.RoadDrawingTool.OnMouseLeftButtonUp(sender, e);
+            }
+        }
+
+        private void MapDisplay_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (DataContext is GameViewModel vm)
+            {
+                vm.RoadDrawingTool.OnMouseLeftButtonDown(sender, e);
+            }
+        }
     }
 }

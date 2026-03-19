@@ -18,9 +18,6 @@ namespace Sudo_Make_Road.ViewModel
         {
             _model = model;
             this.TILE_SIZE = TILE_SIZE;
-
-            Mouse.AddMouseDownHandler(Application.Current.MainWindow, (s, e) => OnMouseLeftButtonDown(s,e));
-            Mouse.AddMouseUpHandler(Application.Current.MainWindow, (s, e) => OnMouseLeftButtonUp(s,e));
         }
         public void OnMouseLeftButtonDown(object self, MouseEventArgs mouseEvent)
         {
@@ -46,13 +43,15 @@ namespace Sudo_Make_Road.ViewModel
         public void OnMouseLeftButtonUp(object self, MouseEventArgs mouseEvent)
         {
             _isDragging = false;
+            Accept();
+            _model.MapEvent();
         }
 
         private Vector<int> GetMousePositionOnMap(MouseEventArgs mouseEvent)
         {
             var position = mouseEvent.GetPosition(Application.Current.MainWindow);
-            position.X = position.X / TILE_SIZE;
-            position.Y = position.Y / TILE_SIZE;
+            position.X = position.X / TILE_SIZE + 1;
+            position.Y = position.Y / TILE_SIZE + 1;
             return new Vector<int>((int)position.X, (int)position.Y);
         }
     }

@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
@@ -13,6 +14,7 @@ namespace Sudo_Make_Road.Model
         public void GenerateMap(int size)
         {
             Map = new Map(size,size);
+            Map.SetTile(0,0, new Road(Connection.RIGHT|Connection.DOWN));
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
@@ -29,6 +31,10 @@ namespace Sudo_Make_Road.Model
                 return true;
             }
             return false;
+        }
+        public void MapEvent()
+        {
+            MapGenerated?.Invoke(this, EventArgs.Empty);
         }
     }
 }

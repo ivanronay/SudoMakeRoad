@@ -46,6 +46,10 @@ namespace Sudo_Make_Road.ViewModel
         }
         public byte[] GetBakedTexture(IStaticObject obj)
         {
+            if(obj is Road road)
+            {
+                return _bakedCache.ContainsKey((typeof(Road), (int)road.Connections)) ? _bakedCache[(typeof(Road), (int)road.Connections)] : _bakedCache[(typeof(Grass), 0)];
+            }
             return _bakedCache.ContainsKey((obj.GetType(),0)) ? _bakedCache[(obj.GetType(),0)] : _bakedCache[(typeof(Grass),0)];
         }
         public byte[] GetBakedTexture(Road road)
