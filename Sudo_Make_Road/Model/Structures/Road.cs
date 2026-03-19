@@ -28,7 +28,13 @@ namespace Sudo_Make_Road.Model.Structures
         }
         public bool CanPlaceOn(Vector<int> position, Map map)
         {
-            return (map.GetTile(position).StaticObject is Grass); // Is ConstructibleArea necessary?
+            return CanPlace(position, map);
         }
+        public static bool CanPlace(Vector<int> position, Map map)
+        {
+            // This is problematic => rethink IPlacable
+            return map.GetTile(position).StaticObject is Grass; // Is ConstructibleArea necessary?
+        }
+        
     }
 }
