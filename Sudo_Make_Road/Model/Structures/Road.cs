@@ -20,7 +20,7 @@ namespace Sudo_Make_Road.Model.Structures
         public int CostOfRemoval => 5;
         public Connection Connections { get; set; } // Represents which directions this road connects to other roads
 
-        public Road(Vector<int> position, bool isLocked, double speedmultiplier, Connection connections) : base(position)
+        public Road(Connection connections, Vector<int> position = default, bool isLocked = false, double speedmultiplier = 1.0) : base(position)
         {
             IsLocked = isLocked;
             SpeedMultiplier = speedmultiplier;

@@ -89,7 +89,7 @@ namespace Sudo_Make_Road.ViewModel
             #region Toolbar setups
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
             // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
-            Road dummy = new Road(Vector.ZERO, false, 1.0, Connection.NONE);
+            Road dummy = new Road(Connection.NONE);
             dummy.Connections = Connection.LEFT | Connection.RIGHT;
             RoadToolbar.Add(new RoadTool { Image = _textureProvider.GetTexture(dummy)});
             dummy.Connections = Connection.UP | Connection.LEFT;
@@ -253,7 +253,7 @@ namespace Sudo_Make_Road.ViewModel
             if (x < 0 || x >= _model.Map.Width || y < 0 || y >= _model.Map.Height) return;
             if (SelectedRoadTool != null)
             {
-                Road dummy = new Road(Vector.ZERO, false, 1.0, Connection.UP | Connection.DOWN);
+                Road dummy = new Road(Connection.UP | Connection.DOWN);
                 byte[] roadBytes = _textureProvider.GetBakedTexture(dummy);
 
                 Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
