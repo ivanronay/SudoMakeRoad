@@ -9,6 +9,9 @@ namespace Sudo_Make_Road
     /// </summary>
     public partial class MainWindow : Window
     {
+        private WindowStyle _previousWindowStyle = WindowStyle.SingleBorderWindow;
+        private WindowState _previousWindowState = WindowState.Normal;
+        private bool _isFullscreen = false;
         private bool _isPanning = false;
         private Point _lastMousePosition;
 
@@ -22,20 +25,77 @@ namespace Sudo_Make_Road
 
         private void MainWindow_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
-            if(e.OldValue is GameViewModel oldGameViewModel)
+            if(e.OldValue is GameViewModel oldViewModel)
             {
-                oldGameViewModel.RequestRedraw -= RedrawScreen;
+                oldViewModel.RequestRedraw -= RedrawScreen;
+                oldViewModel.RequestCameraRecenter -= RecenterCamera;
             }
-            if(e.NewValue is GameViewModel newGameViewModel)
+            if (e.NewValue is GameViewModel newViewModel)
             {
-                newGameViewModel.RequestRedraw -= RedrawScreen;
+                newViewModel.RequestRedraw += RedrawScreen;
+                newViewModel.RequestCameraRecenter += RecenterCamera;
+            }
+        }
+
+        private void RecenterCamera()
+        {
+            if(DataContext is  GameViewModel viewModel)
+            {
+                viewModel.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
             }
         }
 
         private void RedrawScreen()
         {
-            MapRenderer.InvalidateVisual();
+            Application.Current.Dispatcher.InvokeAsync(() =>
+            {
+                MapRenderer.InvalidateVisual();
+
+            }, System.Windows.Threading.DispatcherPriority.Render);
         }
+
+        #region Window resize
+        private void ViewportContainer_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (DataContext is GameViewModel vm && e.NewSize.Width > 0 && e.NewSize.Height > 0)
+            {
+                vm.ClampCamera(e.NewSize.Width, e.NewSize.Height);
+
+                RedrawScreen();
+            }
+        }
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            // F11 -> Fullscreen
+            if (e.Key == Key.F11)
+            {
+                ToggleFullscreen();
+            }
+        }
+        private void ToggleFullscreen()
+        {
+            if (_isFullscreen)
+            {
+                // Restore to windowed mode
+                WindowStyle = _previousWindowStyle;
+                WindowState = _previousWindowState;
+                ResizeMode = ResizeMode.CanResize;
+            }
+            else
+            {
+                // Save current state so we can restore it later
+                _previousWindowStyle = WindowStyle;
+                _previousWindowState = WindowState;
+
+                // Go True Fullscreen (Border-less Maximized)
+                WindowStyle = WindowStyle.None;
+                WindowState = WindowState.Maximized;
+                ResizeMode = ResizeMode.NoResize;
+            }
+
+            _isFullscreen = !_isFullscreen;
+        }
+        #endregion
 
         #region Navigation (zoom and drag)
         private void ViewportContainer_MouseWheel(object sender, MouseWheelEventArgs e)

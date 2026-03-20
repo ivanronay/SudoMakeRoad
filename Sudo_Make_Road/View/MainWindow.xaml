@@ -7,7 +7,7 @@
         xmlns:vm="clr-namespace:Sudo_Make_Road.ViewModel"
         mc:Ignorable="d"
         Title="MainWindow" Width="{Binding WindowWidth}" Height="{Binding WindowHeight}" ResizeMode="CanResize"
-        Background="Black" WindowStartupLocation="CenterScreen">
+        Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_KeyDown">
 
     <Window.Resources>
         <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
@@ -19,6 +19,7 @@
 
         <!-- 2. TÉRKÉP TILE-ok -->
         <Border x:Name="ViewportContainer" Background="#333333" ClipToBounds="True"
+                SizeChanged="ViewportContainer_SizeChanged"
                 MouseWheel="ViewportContainer_MouseWheel"
                 MouseRightButtonDown="Viewport_MouseRightButtonDown"
                 MouseRightButtonUp="Viewport_MouseRightButtonUp"

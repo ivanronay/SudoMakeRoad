@@ -56,6 +56,7 @@ namespace Sudo_Make_Road.ViewModel
         //Textures
         public Dictionary<Type, BitmapImage> TextureCache;
         public event Action RequestRedraw;
+        public event Action RequestCameraRecenter;
 
         public BitmapImage CarTexture => TextureCache[typeof(Car)];
         #endregion
@@ -157,6 +158,7 @@ namespace Sudo_Make_Road.ViewModel
             CameraX = 0;
             CameraY = 0;
             Zoom = 1;
+            RequestCameraRecenter?.Invoke();
             RequestRedraw?.Invoke();
         }
 
