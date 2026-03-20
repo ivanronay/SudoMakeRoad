@@ -39,7 +39,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 int clusterSize = (int)(Config.BaseSize + varianceCoeff * Config.SizeVariance); // generate this number of trees around the center
                 for (int i = 0; i < clusterSize; i++)
                 {
-                    Vector<double> offset = Vector.VectorFromPolar(Config.Rng.NextDouble() * 2 * Math.PI, Config.Rng.NextDouble() * Config.ClusterRadius);
+                    Vector<double> offset = Vector.FromPolar(Config.Rng.NextDouble() * 2 * Math.PI, Config.Rng.NextDouble() * Config.ClusterRadius);
                     Vector<int> treePos = center + Vector.DoubleToInt(offset);
                     if (treePos.x >= 0 && treePos.x < map.Width && treePos.y >= 0 && treePos.y < map.Height)
                     {
