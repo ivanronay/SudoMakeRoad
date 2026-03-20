@@ -17,18 +17,27 @@ namespace Sudo_Make_Road
         public MainWindow()
         {
             InitializeComponent();
+            this.DataContextChanged += MainWindow_DataContextChanged;
+        }
+
+        private void MainWindow_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if(e.OldValue is GameViewModel oldGameViewModel)
+            {
+                oldGameViewModel.RequestRedraw -= RedrawScreen;
+            }
+            if(e.NewValue is GameViewModel newGameViewModel)
+            {
+                newGameViewModel.RequestRedraw -= RedrawScreen;
+            }
+        }
+
+        private void RedrawScreen()
+        {
+            MapRenderer.InvalidateVisual();
         }
 
         #region Navigation (zoom and drag)
-        private void ViewportContainer_SizeChanged(object sender, SizeChangedEventArgs e)
-        {
-            if(DataContext is GameViewModel viewModel && e.NewSize.Width > 0 && e.NewSize.Height > 0)
-            {
-                viewModel.ViewportWidth  = (int)e.NewSize.Width;
-                viewModel.ViewportHeight = (int)e.NewSize.Height;
-                viewModel.RenderViewport();
-            }
-        }
         private void ViewportContainer_MouseWheel(object sender, MouseWheelEventArgs e)
         {
                 if (DataContext is GameViewModel viewModel)
@@ -41,8 +50,7 @@ namespace Sudo_Make_Road
                     double worldYBeforeZoom = (mousePos.Y / viewModel.Zoom) + viewModel.CameraY;
 
                     //Zoom in/out 10 percent
-                    double zoomChange = e.Delta > 0 ? 0.1 : -0.1;
-                    viewModel.Zoom += zoomChange;
+                    viewModel.Zoom += e.Delta > 0 ? 0.1 : -0.1;
 
                     if (viewModel.Zoom < 0.2) viewModel.Zoom = 0.2;//zoom out max
                     if (viewModel.Zoom > 3.0) viewModel.Zoom = 3.0;//zoom in max
@@ -50,7 +58,7 @@ namespace Sudo_Make_Road
                     viewModel.CameraX = worldXBeforeZoom - (mousePos.X / viewModel.Zoom);
                     viewModel.CameraY = worldXBeforeZoom - (mousePos.Y / viewModel.Zoom);
 
-                    viewModel.RenderViewport();
+                    RedrawScreen();
                 }
         }
         private void Viewport_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
@@ -68,28 +76,21 @@ namespace Sudo_Make_Road
         {
             if(DataContext is GameViewModel viewModel) 
             { 
-                if (_isPanning) {
+                if (_isPanning) 
+                {
                     Point currentPos = e.GetPosition(ViewportContainer);
 
                     //MATH
-                    //How far the mause moved
+                    //How far the mouse moved
                     double deltaX = (_lastMousePosition.X - currentPos.X) / viewModel.Zoom;
                     double deltaY = (_lastMousePosition.Y - currentPos.Y) / viewModel.Zoom;
 
                     viewModel.CameraX += deltaX;
                     viewModel.CameraY += deltaY;
 
-                    //Update the scrren
-                    viewModel.RenderViewport();
+                    RedrawScreen();
 
                     _lastMousePosition=currentPos;
-                }
-
-                // Auto road tool will go here :D
-                // Dont forget to use viewModel.GetGridPositionFromScreen(x,y)
-                if (e.LeftButton == MouseButtonState.Pressed && !_isPanning)
-                {
-
                 }
             }
         }
@@ -100,25 +101,10 @@ namespace Sudo_Make_Road
             {
                 Point clickPos = e.GetPosition(ViewportContainer);
                 var (gridX, gridY) = viewModel.GetGridPositionFromScreen(clickPos.X, clickPos.Y);
-                if (gridX >= 0 && gridX < 150 && gridY >= 0 && gridY < 150)
-                {
-                    viewModel.RenderViewport();
-                }
+                viewModel.HandleMapOnteraction(gridX, gridY);
             }
         }
 
         #endregion
-        private void MapDisplay_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (DataContext is GameViewModel viewModel)
-            {
-                Point clickPosition = e.GetPosition(MapDisplay);
-
-                int column = (int)(clickPosition.X / GameViewModel.TILE_SIZE);
-                int row = (int)(clickPosition.Y / GameViewModel.TILE_SIZE);
-
-                viewModel.HandleMapOnteraction(column, row);
-            }
-        }
     }
 }

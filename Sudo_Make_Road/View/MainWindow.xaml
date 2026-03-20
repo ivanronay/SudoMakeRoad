@@ -19,19 +19,15 @@
 
         <!-- 2. TÉRKÉP TILE-ok -->
         <Border x:Name="ViewportContainer" Background="#333333" ClipToBounds="True"
-                SizeChanged="ViewportContainer_SizeChanged"
                 MouseWheel="ViewportContainer_MouseWheel"
                 MouseRightButtonDown="Viewport_MouseRightButtonDown"
                 MouseRightButtonUp="Viewport_MouseRightButtonUp"
                 MouseMove="Viewport_MouseMove"
                 MouseLeftButtonDown="Viewport_MouseLeftButtonDown">
+
+            <!--THIS IS THE MAP NOW-->
+            <local:GameMapRenderer x:Name="MapRenderer" ViewModel="{Binding}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             
-                <!--NOW THIS IS A VIEWPORT BUFFER-->
-                <Image x:Name="MapDisplay"
-                       Source="{Binding MapBitmap}"
-                       RenderOptions.BitmapScalingMode="NearestNeighbor"
-                       Stretch="Fill"
-                       HorizontalAlignment="Left" VerticalAlignment="Top"/>
         </Border>
 
 
