@@ -116,7 +116,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     int startX = Math.Max(padding, position.x - minDistance);
                     int endX = Math.Min(map.Width - padding - 1, position.x + minDistance);
                     int startY = Math.Max(padding, position.y - minDistance);
-                    int endY = Math.Max(map.Height - padding - 1, position.y + minDistance);
+                    int endY = Math.Min(map.Height - padding - 1, position.y + minDistance);
 
                     for (int ix = startX; ix <= endX; ix++)
                     {
