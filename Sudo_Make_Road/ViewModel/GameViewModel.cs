@@ -179,13 +179,23 @@ namespace Sudo_Make_Road.ViewModel
         public void ClampCamera(double actualScreenWidth, double actualScreenHeight)
         {
             if (_model?.Map == null) return;
-
-            double visibleWorldWidth = actualScreenWidth / Zoom;
-            double visibleWorldHeight = actualScreenHeight / Zoom;
-
             double worldWidth = _model.Map.Width * TILE_SIZE;
             double worldHeight = _model.Map.Height * TILE_SIZE;
 
+            double minZoomX = actualScreenWidth / worldWidth;
+            double minZoomY = actualScreenHeight / worldHeight;
+
+            // fix too zoomed out in fullscrean + small map
+            double dynamicMinZoom = Math.Max(minZoomX, minZoomY);
+
+            dynamicMinZoom = Math.Max(dynamicMinZoom, 0.1);
+
+            if (Zoom < dynamicMinZoom) Zoom = dynamicMinZoom;
+            if (Zoom > 3.0) Zoom = 3.0;
+
+            double visibleWorldWidth = actualScreenWidth / Zoom;
+            double visibleWorldHeight = actualScreenHeight / Zoom;
+            
             if (worldWidth <= visibleWorldWidth)
                 CameraX = -(visibleWorldWidth - worldWidth) / 2;
             else
