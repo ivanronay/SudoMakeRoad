@@ -55,6 +55,7 @@ namespace Sudo_Make_Road.ViewModel
             _textureCache = new Dictionary<TileType, BitmapImage>
             {
                 { TileType.Grass,   LoadImage("Images/grass.png") },
+                { TileType.Water,   LoadImage("Images/Fog.png") },
                 { TileType.City,    LoadImage("Images/city.png") },
                 { TileType.Road_H,  LoadImage("Images/road_h.png") },
                 { TileType.Road_V,  LoadImage("Images/road_v.png") },

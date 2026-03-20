@@ -20,6 +20,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             Height = height;
             Tiles = new TileType[Width, Height];
             Structures = new List<Structure>();
+            Seed = 100;
             _rng = new Random(Seed);
 
             // # 1 Fill with grass 
@@ -34,7 +35,7 @@ namespace Sudo_Make_Road.Model.MapRelated
 
 
             // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
-
+            RiverGenerator.Generate(this,new RiverConfig(rng: _rng, MinNumberOfRivers: 5, MaxNumberOfRivers: 5, Width: 3, Speed: 1.5, directionMaxDeltaTheta: 0.7));
 
             // # 4 Forests: Scatter forests across the map (can be in clusters)
             ForestGenerator fg = new ForestGenerator(new ForestConfig(Rng: _rng, Density: 0.005, BaseSize: 20, SizeVariance: 10,ClusterRadius:10));
