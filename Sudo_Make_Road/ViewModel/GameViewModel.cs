@@ -157,7 +157,6 @@ namespace Sudo_Make_Road.ViewModel
             CameraX = 0;
             CameraY = 0;
             Zoom = 1;
-
             RequestRedraw?.Invoke();
         }
 
@@ -172,6 +171,28 @@ namespace Sudo_Make_Road.ViewModel
             int gridY = (int)(worldY/TILE_SIZE);
 
             return (gridX, gridY);
+        }
+
+        //This fixes too zoomed out and going out of the map
+        public void ClampCamera(double actualScreenWidth, double actualScreenHeight)
+        {
+            if (_model?.Map == null) return;
+
+            double visibleWorldWidth = actualScreenWidth / Zoom;
+            double visibleWorldHeight = actualScreenHeight / Zoom;
+
+            double worldWidth = _model.Map.Width * TILE_SIZE;
+            double worldHeight = _model.Map.Height * TILE_SIZE;
+
+            if (worldWidth <= visibleWorldWidth)
+                CameraX = -(visibleWorldWidth - worldWidth) / 2;
+            else
+                CameraX = Math.Clamp(CameraX, 0, worldWidth - visibleWorldWidth);
+
+            if (worldHeight <= visibleWorldHeight)
+                CameraY = -(visibleWorldHeight - worldHeight) / 2;
+            else
+                CameraY = Math.Clamp(CameraY, 0, worldHeight - visibleWorldHeight);
         }
 
         #region Map drawing no async

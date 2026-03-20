@@ -26,10 +26,18 @@ namespace Sudo_Make_Road
             get { return (GameViewModel)GetValue(ViewModelProperty); }
             set { SetValue(ViewModelProperty, value); } 
         }
+        public GameMapRenderer()
+        {
+            //IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
+            RenderOptions.SetEdgeMode(this, EdgeMode.Aliased);
+
+            // Disable blur
+            RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.NearestNeighbor);
+        }
 
         protected override void OnRender(DrawingContext dc)
         {
-            //Starta
+            //Startup
             base.OnRender(dc);
 
             if (ViewModel == null || ViewModel._model?.Map == null) return;
@@ -69,7 +77,8 @@ namespace Sudo_Make_Road
                     // We get only the bitmap. (math is deleted)
                     if (ViewModel.TextureCache.TryGetValue(type, out BitmapImage texture))
                     {
-                        dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                        //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                        dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
                     }
                 }
             }

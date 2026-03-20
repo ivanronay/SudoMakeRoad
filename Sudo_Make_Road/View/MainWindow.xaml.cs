@@ -57,7 +57,8 @@ namespace Sudo_Make_Road
 
                     viewModel.CameraX = worldXBeforeZoom - (mousePos.X / viewModel.Zoom);
                     viewModel.CameraY = worldXBeforeZoom - (mousePos.Y / viewModel.Zoom);
-
+                    
+                    viewModel.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
                     RedrawScreen();
                 }
         }
@@ -88,6 +89,7 @@ namespace Sudo_Make_Road
                     viewModel.CameraX += deltaX;
                     viewModel.CameraY += deltaY;
 
+                    viewModel.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
                     RedrawScreen();
 
                     _lastMousePosition=currentPos;
