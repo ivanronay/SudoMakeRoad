@@ -29,6 +29,30 @@ namespace Sudo_Make_Road
                 viewModel.RenderViewport();
             }
         }
+        private void ViewportContainer_MouseWheel(object sender, MouseWheelEventArgs e)
+        {
+                if (DataContext is GameViewModel viewModel)
+                {
+                    //Mouse position to know how zoom out on x y axis
+                    Point mousePos = e.GetPosition(ViewportContainer);
+
+                    //Before zoom world cordinates
+                    double worldXBeforeZoom = (mousePos.X / viewModel.Zoom) + viewModel.CameraX;
+                    double worldYBeforeZoom = (mousePos.Y / viewModel.Zoom) + viewModel.CameraY;
+
+                    //Zoom in/out 10 percent
+                    double zoomChange = e.Delta > 0 ? 0.1 : -0.1;
+                    viewModel.Zoom += zoomChange;
+
+                    if (viewModel.Zoom < 0.2) viewModel.Zoom = 0.2;//zoom out max
+                    if (viewModel.Zoom > 3.0) viewModel.Zoom = 3.0;//zoom in max
+
+                    viewModel.CameraX = worldXBeforeZoom - (mousePos.X / viewModel.Zoom);
+                    viewModel.CameraY = worldXBeforeZoom - (mousePos.Y / viewModel.Zoom);
+
+                    viewModel.RenderViewport();
+                }
+        }
         private void Viewport_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
             _isPanning = true;
@@ -49,8 +73,8 @@ namespace Sudo_Make_Road
 
                     //MATH
                     //How far the mause moved
-                    double deltaX = _lastMousePosition.X - currentPos.X;
-                    double deltaY = _lastMousePosition.Y - currentPos.Y;
+                    double deltaX = (_lastMousePosition.X - currentPos.X) / viewModel.Zoom;
+                    double deltaY = (_lastMousePosition.Y - currentPos.Y) / viewModel.Zoom;
 
                     viewModel.CameraX += deltaX;
                     viewModel.CameraY += deltaY;

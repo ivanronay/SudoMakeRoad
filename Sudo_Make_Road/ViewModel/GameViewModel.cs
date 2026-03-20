@@ -55,6 +55,7 @@ namespace Sudo_Make_Road.ViewModel
         }
         public double CameraX { get; set; }
         public double CameraY { get; set; }
+        public double Zoom { get; set; }
         public int ViewportWidth { get; set; }
         public int ViewportHeight { get; set; }
         //Textures
@@ -157,13 +158,14 @@ namespace Sudo_Make_Road.ViewModel
         {
             CameraX = 0;
             CameraY = 0;
+            Zoom = 3;
             RenderViewport();
         }
         public (int gridX, int gridY) GetGridPositionFromScreen(double screenX, double screenY)
         {
             // Camera offset to figure out where the mouse is in the "World"
-            double worldX = screenX + CameraX;
-            double worldY = screenY + CameraY;
+            double worldX = (screenX/Zoom) + CameraX;
+            double worldY = (screenY/Zoom) + CameraY;
 
             // Get the position in map's array
             int gridX = (int)(worldX/TILE_SIZE);
@@ -179,6 +181,12 @@ namespace Sudo_Make_Road.ViewModel
             //Therefore we want to create 0x0 size WritableBitmap, wich not possibel, so it will crash.
             //So we need this line
             if(ViewportWidth <=0 || ViewportHeight <= 0) return;
+
+            int bufferWidth = (int)(ViewportWidth / Zoom);
+            int bufferHeight = (int)(ViewportHeight / Zoom);
+
+            //If too zoomed out we return to not burn PC
+            if (bufferWidth > 16000 || bufferHeight > 16000) return;
 
             if (MapBitmap == null || MapBitmap.PixelWidth != ViewportWidth || MapBitmap.PixelHeight != ViewportHeight)
             {
@@ -211,12 +219,34 @@ namespace Sudo_Make_Road.ViewModel
                     int drawWidth  = TILE_SIZE;
                     int drawHeight = TILE_SIZE;
 
-                    if (screenX < 0) { sourceX = -screenX; drawWidth += screenX; screenX = 0; }
-                    if (screenY < 0) { sourceY = -screenY; drawHeight += screenY; screenY = 0; }
-                    if (screenX + drawWidth > ViewportWidth) { drawWidth = ViewportWidth - screenX; }
-                    if (screenY + drawHeight > ViewportHeight) { drawHeight = ViewportHeight - screenY; }
+                    if (screenX < 0) 
+                    { 
+                        sourceX = -screenX; 
+                        drawWidth -= screenX;
+                        screenX = 0; }
 
-                    if (drawWidth <= 0 || drawHeight <= 0) continue;
+                    if (screenY < 0) 
+                    { 
+                        sourceY = -screenY; 
+                        drawHeight -= screenY; 
+                        screenY = 0; 
+                    }
+                    if (screenX + drawWidth > MapBitmap.PixelWidth) 
+                    { 
+                        drawWidth = MapBitmap.PixelWidth - screenX; 
+                    }
+                    if (screenY + drawHeight > MapBitmap.PixelHeight) 
+                    { 
+                        drawHeight = MapBitmap.PixelHeight - screenY; 
+                    }
+
+                    if (drawWidth <= 0 || drawHeight <= 0 ||
+                        sourceX < 0 || sourceY < 0 ||
+                        sourceX + drawWidth > TILE_SIZE ||
+                        sourceY + drawHeight > TILE_SIZE)
+                    {
+                        continue;
+                    }
 
                     // This part is what it was before.
                     int sourceStride = TILE_SIZE * 4;
