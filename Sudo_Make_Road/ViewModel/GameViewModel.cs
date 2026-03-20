@@ -31,6 +31,23 @@ namespace Sudo_Make_Road.ViewModel
 
     public class GameViewModel : ViewModelBase
     {
+        private int _windowHeight;
+
+        public int WindowHeight
+        {
+            get { return _windowHeight; }
+            set { _windowHeight = value; OnPropertyChanged(); }
+        }
+
+        private int _windowWidth;
+
+        public int WindowWidth
+        {
+            get { return _windowWidth; }
+            set { _windowWidth = value; OnPropertyChanged(); }
+        }
+
+
         public const int TILE_SIZE = 128;
 
         private readonly GameModel _model;
@@ -73,6 +90,8 @@ namespace Sudo_Make_Road.ViewModel
 
         public GameViewModel(int mapSize, int startingMoney)
         {
+            WindowHeight = 720;
+            WindowWidth  = 1280;
             BoardSize = mapSize;
             this.StartingMoney = startingMoney;
 
