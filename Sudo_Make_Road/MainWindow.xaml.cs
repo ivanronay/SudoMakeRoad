@@ -9,10 +9,8 @@ namespace Sudo_Make_Road
     /// </summary>
     public partial class MainWindow : Window
     {
-        private Point _scrollMousePoint;
-        private double _scrollHorizontalOffset;
-        private double _scrollVerticalOffset;
-        private bool _isDragging;
+        private bool _isPanning = false;
+        private Point _lastMousePosition;
 
         private Point _startPoint;
 
@@ -22,80 +20,80 @@ namespace Sudo_Make_Road
         }
 
         #region Navigation (zoom and drag)
-        private void MapScrollViewer_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+        private void ViewportContainer_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            e.Handled = true; // Prevent default scrolling
-            double zoomFactor = e.Delta > 0 ? 1.1 : 1 / 1.1; // 10% zoom in/out
-
-            var newScaleX = MapScaleTransform.ScaleX * zoomFactor;
-            var newScaleY = MapScaleTransform.ScaleY * zoomFactor;
-
-            // Clamp zoom level between 20% and 500%
-            if (newScaleX < 0.2) newScaleX = 0.2;
-            if (newScaleX > 5.0) newScaleX = 5.0;
-            if (newScaleY < 0.2) newScaleY = 0.2;
-            if (newScaleY > 5.0) newScaleY = 5.0;
-
-            MapScaleTransform.ScaleX = newScaleX;
-            MapScaleTransform.ScaleY = newScaleY;
-        }
-
-        private void MapScrollViewer_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            _startPoint = e.GetPosition(MapScrollViewer);
-            _isDragging = false;
-        }
-
-        private void MapScrollViewer_PreviewMouseMove(object sender, MouseEventArgs e)
-        {
-            if (e.RightButton == MouseButtonState.Pressed)
+            if(DataContext is GameViewModel viewModel && e.NewSize.Width > 0 && e.NewSize.Height > 0)
             {
-                Point currentPos = e.GetPosition(MapScrollViewer);
-                Vector delta = _startPoint - currentPos;
+                viewModel.ViewportWidth  = (int)e.NewSize.Width;
+                viewModel.ViewportHeight = (int)e.NewSize.Height;
+                viewModel.RenderViewport();
+            }
+        }
+        private void Viewport_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            _isPanning = true;
+            _lastMousePosition = e.GetPosition(ViewportContainer);
+            ViewportContainer.CaptureMouse();
+        }
+        private void Viewport_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            _isPanning = false;
+            ViewportContainer.ReleaseMouseCapture();
+        }
+        private void Viewport_MouseMove(object sender, MouseEventArgs e)
+        {
+            if(DataContext is GameViewModel viewModel) 
+            { 
+                if (_isPanning) {
+                    Point currentPos = e.GetPosition(ViewportContainer);
 
-                // Only start dragging if the mouse moved more than 5 pixels
-                // This prevents small "jitters" from blocking your road placement
-                if (!_isDragging && delta.Length > 5)
-                {
-                    _isDragging = true;
-                    _scrollHorizontalOffset = MapScrollViewer.HorizontalOffset;
-                    _scrollVerticalOffset = MapScrollViewer.VerticalOffset;
-                    MapScrollViewer.CaptureMouse();
+                    //MATH
+                    //How far the mause moved
+                    double deltaX = _lastMousePosition.X - currentPos.X;
+                    double deltaY = _lastMousePosition.Y - currentPos.Y;
+
+                    viewModel.CameraX += deltaX;
+                    viewModel.CameraY += deltaY;
+
+                    //Update the scrren
+                    viewModel.RenderViewport();
+
+                    _lastMousePosition=currentPos;
                 }
 
-                if (_isDragging)
+                // Auto road tool will go here :D
+                // Dont forget to use viewModel.GetGridPositionFromScreen(x,y)
+                if (e.LeftButton == MouseButtonState.Pressed && !_isPanning)
                 {
-                    MapScrollViewer.ScrollToHorizontalOffset(_scrollHorizontalOffset + delta.X);
-                    MapScrollViewer.ScrollToVerticalOffset(_scrollVerticalOffset + delta.Y);
-                    e.Handled = true; // Tell WPF we are dragging, don't click anything
+
+                }
+            }
+        }
+        private void Viewport_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            //THIS IS JUST DUMMY CODE
+            if (DataContext is GameViewModel viewModel)
+            {
+                Point clickPos = e.GetPosition(ViewportContainer);
+                var (gridX, gridY) = viewModel.GetGridPositionFromScreen(clickPos.X, clickPos.Y);
+                if (gridX >= 0 && gridX < 150 && gridY >= 0 && gridY < 150)
+                {
+                    viewModel.RenderViewport();
                 }
             }
         }
 
-        private void MapScrollViewer_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            if (_isDragging)
-            {
-                _isDragging = false;
-                MapScrollViewer.ReleaseMouseCapture();
-                e.Handled = true; // Drag finished, don't trigger a "click" on the tile
-            }
-            // Stop panning
-            _isDragging = false;
-            MapScrollViewer.ReleaseMouseCapture();
-        }
         #endregion
-
         private void MapDisplay_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            if (DataContext is GameViewModel vm)
+            if (DataContext is GameViewModel viewModel)
             {
                 Point clickPosition = e.GetPosition(MapDisplay);
 
                 int column = (int)(clickPosition.X / GameViewModel.TILE_SIZE);
                 int row = (int)(clickPosition.Y / GameViewModel.TILE_SIZE);
 
-                vm.HandleMapOnteraction(column, row);
+                viewModel.HandleMapOnteraction(column, row);
             }
         }
     }

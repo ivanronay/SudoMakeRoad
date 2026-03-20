@@ -31,8 +31,8 @@ namespace Sudo_Make_Road.ViewModel
 
     public class GameViewModel : ViewModelBase
     {
+        #region UI elements
         private int _windowHeight;
-
         public int WindowHeight
         {
             get { return _windowHeight; }
@@ -46,24 +46,24 @@ namespace Sudo_Make_Road.ViewModel
             get { return _windowWidth; }
             set { _windowWidth = value; OnPropertyChanged(); }
         }
-
-
         public const int TILE_SIZE = 128;
-
-        private readonly GameModel _model;
-        public int StartingMoney { get; private set; }
-
         private WriteableBitmap _mapBitmap;
         public WriteableBitmap MapBitmap
         {
             get => _mapBitmap;
             set { _mapBitmap = value; OnPropertyChanged(); }
         }
+        public double CameraX { get; set; }
+        public double CameraY { get; set; }
+        public int ViewportWidth { get; set; }
+        public int ViewportHeight { get; set; }
         //Textures
         private Dictionary<Type, BitmapImage> _textureCache;
         private Dictionary<Type, byte[]> _bakedTilePixels;
         public BitmapImage CarTexture => _textureCache[typeof(Car)];
-
+        #endregion
+        private readonly GameModel _model;
+        public int StartingMoney { get; private set; }
         public ObservableCollection<MapTile> Board { get; set; }
         public ObservableCollection<RoadTool> RoadToolbar { get; set; }
         public ObservableCollection<BridgeTool> BridgeToolbar { get; set; }
@@ -153,63 +153,74 @@ namespace Sudo_Make_Road.ViewModel
 
             //NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(MapSize, StartingMoney));
         }
-
-        //private void OnMapGenerated(object sender, EventArgs e)
-        //{
-        //    Board.Clear();
-        //    BoardSize = _model.Width;
-
-        //    for (int y = 0; y < _model.Height; y++)
-        //    {
-        //        for (int x = 0; x < _model.Width; x++)
-        //        {
-        //            TileType type = _model.Map[x, y];
-        //            BitmapImage texture = _tileTextureCache.TryGetValue(type, out var img) ? img : _tileTextureCache["Grass];
-
-        //            Board.Add(new MapTile { Texture = texture });
-        //        }
-        //    }
-        //}
-
         private async void OnMapGenerated_Async(object sender, EventArgs e)
         {
-            int width = _model.Map.Width;
-            int height = _model.Map.Height;
-            int pixelWidth = width * TILE_SIZE;
-            int pixelHeight = height * TILE_SIZE;
+            CameraX = 0;
+            CameraY = 0;
+            RenderViewport();
+        }
+        public (int gridX, int gridY) GetGridPositionFromScreen(double screenX, double screenY)
+        {
+            // Camera offset to figure out where the mouse is in the "World"
+            double worldX = screenX + CameraX;
+            double worldY = screenY + CameraY;
 
-            // IMPORTANT: THIS IS ON UI THRED!!!!
-            // blank canvas
-            WriteableBitmap bitmap = new WriteableBitmap(pixelWidth, pixelHeight, 96, 96, PixelFormats.Bgra32, null);
+            // Get the position in map's array
+            int gridX = (int)(worldX/TILE_SIZE);
+            int gridY = (int)(worldY/TILE_SIZE);
 
-            // THIS IS ON BACKGROUND THRED
-            byte[] giantMapArray = await System.Threading.Tasks.Task.Run(() =>
+            return (gridX, gridY);
+        }
+        public void RenderViewport()
+        {
+            if (_model.Map == null) return;
+
+            if (MapBitmap == null || MapBitmap.PixelWidth != ViewportWidth || MapBitmap.PixelHeight != ViewportHeight)
             {
-                int giantStride = pixelWidth * 4;
-                byte[] mapData = new byte[pixelHeight * giantStride];
-                int tileStride = TILE_SIZE * 4;
+                MapBitmap = new WriteableBitmap(ViewportWidth, ViewportHeight, 96, 96, PixelFormats.Bgra32, null);
+            }
 
-                for (int y = 0; y < height; y++)
+            //THE MATH
+            //We calculate what is on the screen.
+            int startCol = Math.Max(0, (int)(CameraX / TILE_SIZE));
+            int startRow = Math.Max(0, (int)(CameraY / TILE_SIZE));
+
+            int endCol = Math.Min(_model.Map.Width - 1, (int)((CameraX + ViewportWidth) / TILE_SIZE));
+            int endRow = Math.Min(_model.Map.Height - 1, (int)((CameraY + ViewportHeight) / TILE_SIZE));
+
+            for(int y = startRow; y<= endRow; y++)
+            {
+                for(int x = startCol; x<= endCol; x++)
                 {
-                    for (int x = 0; x < width; x++)
-                    {
-                        Type type = _model.Map[x, y].StaticObject.GetType();
-                        byte[] tilePixels = _bakedTilePixels.ContainsKey(type) ? _bakedTilePixels[type] : _bakedTilePixels[typeof(Grass)];
+                    Type type = _model.Map[x,y].GetType();
+                    byte[] tilePixels = _bakedTilePixels.ContainsKey(type) ? _bakedTilePixels[type] : _bakedTilePixels[typeof(Grass)];
 
-                        for (int tileY = 0; tileY < TILE_SIZE; tileY++)
-                        {
-                            int targetIndex = ((y * TILE_SIZE + tileY) * giantStride) + (x * tileStride);
-                            int sourceIndex = tileY * tileStride;
-                            Buffer.BlockCopy(tilePixels, sourceIndex, mapData, targetIndex, tileStride);
-                        }
-                    }
+                    //Where this tile belong on the screen
+                    int screenX = (x * TILE_SIZE) - (int)CameraX;
+                    int screenY = (y * TILE_SIZE) - (int)CameraY;
+
+                    // THE HALF IMAGE IS NOT IN THE SCREEN PROBLEM.
+                    // WE SOLVE IT WITH CROP (for now)
+                    int sourceX = 0;
+                    int sourceY = 0;
+                    int drawWidth  = TILE_SIZE;
+                    int drawHeight = TILE_SIZE;
+
+                    if (screenX < 0) { sourceX = -screenX; drawWidth += screenX; screenX = 0; }
+                    if (screenY < 0) { sourceY = -screenY; drawHeight += screenY; screenY = 0; }
+                    if (screenX + drawWidth > ViewportWidth) { drawWidth = ViewportWidth - screenX; }
+                    if (screenY + drawHeight > ViewportHeight) { drawHeight = ViewportHeight - screenY; }
+
+                    if (drawWidth <= 0 || drawHeight <= 0) continue;
+
+                    // This part is what it was before.
+                    int sourceStride = TILE_SIZE * 4;
+                    int offset = (sourceY * sourceStride) + (sourceX * 4);
+
+                    Int32Rect destRect = new Int32Rect(screenX, screenY, drawWidth, drawHeight);
+                    MapBitmap.WritePixels(destRect, tilePixels, sourceStride, offset);
                 }
-                return mapData;
-            });
-
-            // We copy one, not in every iteration
-            bitmap.WritePixels(new Int32Rect(0, 0, pixelWidth, pixelHeight), giantMapArray, pixelWidth * 4, 0);
-            MapBitmap = bitmap;
+            }
         }
 
         #region Map drawing no async

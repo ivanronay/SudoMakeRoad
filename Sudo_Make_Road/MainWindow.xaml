@@ -18,27 +18,22 @@
     <Grid>
 
         <!-- 2. TÉRKÉP TILE-ok -->
-        <ScrollViewer x:Name="MapScrollViewer"  Focusable="False" Background="#333333" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
-              PreviewMouseWheel="MapScrollViewer_PreviewMouseWheel" PreviewMouseRightButtonDown="MapScrollViewer_PreviewMouseRightButtonDown"
-              PreviewMouseMove ="MapScrollViewer_PreviewMouseMove"  PreviewMouseRightButtonUp  ="MapScrollViewer_PreviewMouseRightButtonUp">
-
-            <Grid>
-                <Grid.LayoutTransform>
-                    <ScaleTransform x:Name="MapScaleTransform" ScaleX="0.8" ScaleY="0.8"/>
-                </Grid.LayoutTransform>
-
+        <Border x:Name="ViewportContainer" Background="#333333" ClipToBounds="True"
+                SizeChanged="ViewportContainer_SizeChanged"
+                MouseRightButtonDown="Viewport_MouseRightButtonDown"
+                MouseRightButtonUp="Viewport_MouseRightButtonUp"
+                MouseMove="Viewport_MouseMove"
+                MouseLeftButtonDown="Viewport_MouseLeftButtonDown">
+            
+                <!--NOW THIS IS A VIEWPORT BUFFER-->
                 <Image x:Name="MapDisplay"
-               Source="{Binding MapBitmap}"
-               RenderOptions.BitmapScalingMode="NearestNeighbor"
-               Stretch="None"
-               HorizontalAlignment="Left" VerticalAlignment="Top"
-               MouseLeftButtonDown="MapDisplay_MouseDown"/>
+                       Source="{Binding MapBitmap}"
+                       RenderOptions.BitmapScalingMode="NearestNeighbor"
+                       Stretch="None"
+                       HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        </Border>
 
 
-
-
-            </Grid>
-        </ScrollViewer>
 
 
         <!-- 1. FELSŐ MENÜ -->
