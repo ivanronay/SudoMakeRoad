@@ -173,7 +173,12 @@ namespace Sudo_Make_Road.ViewModel
         }
         public void RenderViewport()
         {
-            if (_model.Map == null) return;
+            if (_model?.Map == null) return;
+
+            //If we declare the window, but not open, it has 0 size.
+            //Therefore we want to create 0x0 size WritableBitmap, wich not possibel, so it will crash.
+            //So we need this line
+            if(ViewportWidth <=0 || ViewportHeight <= 0) return;
 
             if (MapBitmap == null || MapBitmap.PixelWidth != ViewportWidth || MapBitmap.PixelHeight != ViewportHeight)
             {
