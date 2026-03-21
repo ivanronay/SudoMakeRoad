@@ -32,7 +32,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             RiverGenerator.Generate(this,new RiverConfig(rng: _rng, MinNumberOfRivers: 3, MaxNumberOfRivers: 3, Width: 3));
 
             // Random seed points for water and grow them into clumps (cellular approach)
-            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, NumberOfLakes: 6, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.5));
+            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, NumberOfLakes: 6, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.6));
             lg.Generate(this);
 
 
