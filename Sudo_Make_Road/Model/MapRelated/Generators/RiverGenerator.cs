@@ -26,7 +26,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             // The point where the river heads towards
             // The ideal point will move linearly in the direction of deltaIdeal
             Vector<int> idealPoint = new Vector<int>(config.rng.Next(map.Width),config.rng.Next(map.Height));
-            Vector<int> deltaIdeal = new Vector<int>(config.rng.Next(-1,2), config.rng.Next(-1,2));
+            Vector<int> deltaIdeal = Vector.DoubleToInt(Vector.FromPolar(2 * Math.PI * config.rng.NextDouble(), 1.99));
 
             int edge = config.rng.Next(4); // 0: top, 1: right, 2: bottom, 3: left
             Vector<int> pos = edge switch
@@ -59,10 +59,11 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 // if we run into another river we stop
                 if(occupiedTiles?.TryGetValue(pos, out int i) == true && i != index ||
                    occupiedTiles?.TryGetValue(pos + Vector.LEFT, out int j) == true && j != index ||
-                   occupiedTiles?.TryGetValue(pos + Vector.RIGHT, out int k) == true && k != index) break;
+                   occupiedTiles?.TryGetValue(pos + Vector.RIGHT, out int k) == true && k != index)
+                    break;
                 // move river head
+                occupiedTiles?.TryAdd(pos, index);
                 pos += direction;
-                occupiedTiles?.TryAdd(pos,index);
                 // by moving the idealPoint we can create more interesting dynamic systems
                 idealPoint += 2*deltaIdeal;
             } while (!map.OutOfBounds(pos));

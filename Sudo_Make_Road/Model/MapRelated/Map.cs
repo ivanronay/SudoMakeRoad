@@ -20,7 +20,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             Height = height;
             Tiles = new TileType[Width, Height];
             Structures = new List<Structure>();
-            Seed = 100;
+            Seed = 101;
             _rng = new Random(Seed);
 
             // # 1 Fill with grass 
