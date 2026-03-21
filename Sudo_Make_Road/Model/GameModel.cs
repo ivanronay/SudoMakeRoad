@@ -9,14 +9,13 @@ namespace Sudo_Make_Road.Model
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
         public bool IsPaused { get; private set; }
-        public int Money { get; private set; }
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
 
         public event EventHandler MapGenerated;
         public void GenerateMap(int size, int money)
         {
-            Money = money;
+            Economy.Init(money);
             Map = new Map(size, size);
             _gameTimer = new System.Timers.Timer(500);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
@@ -42,11 +41,11 @@ namespace Sudo_Make_Road.Model
         }
         public bool BuyAndPlaceObject(IPlaceable obj, Vector<int> position)
         {
-            if (Economy.Affords(obj.CostOfPlacement) && obj.CanPlaceOn(position, Map))
+            if (obj.CanPlaceOn(position, Map) && Economy.TrySpend(obj.CostOfPlacement))
             {
-                Economy.Pay(obj.CostOfPlacement);
                 Map.SetTile(position, obj);
                 return true;
+                
             }
             return false;
         }
