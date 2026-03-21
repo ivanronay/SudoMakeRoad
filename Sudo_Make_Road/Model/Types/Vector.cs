@@ -20,20 +20,29 @@ namespace Sudo_Make_Road.Model.Types
         }
         public Vector()
         {
-            _x = T.Zero; _y = T.Zero;
+            _x = T.Zero;
+            _y = T.Zero;
         }
         #endregion
 
         #region Operators
         public static Vector<T> operator +(Vector<T> a, Vector<T> b) => new Vector<T>(a.x + b.x, a.y + b.y);
         public static Vector<T> operator -(Vector<T> a, Vector<T> b) => new Vector<T>(a.x - b.x, a.y - b.y);
+        public static Vector<T> operator -(Vector<T> a) => new Vector<T>(-a.x, -a.y);
         public static Vector<T> operator *(Vector<T> a, T b) => new Vector<T>(a.x * b, a.y * b);
         public static Vector<T> operator *(T b, Vector<T> a) => new Vector<T>(a.x * b, a.y * b);
+<<<<<<< HEAD
         public static Vector<T> operator /(Vector<T> a, T b) => new Vector<T>(a.x / b, a.y / b);
         public static bool operator ==(Vector<T> a, Vector<T> b) => a.x == b.x && a.y == b.y;
         public static bool operator !=(Vector<T> a, Vector<T> b) => !(a == b);
         public T dot(Vector<T> other) => x * other.x + y * other.y;
         public Vector<T> Rotate90(bool toRight)
+=======
+        public static bool operator ==(Vector<T> a, Vector<T> b) => a.x == b.x && a.y == b.y;
+        public static bool operator !=(Vector<T> a, Vector<T> b) => !(a == b);
+        public T dot(Vector<T> other) => x * other.x + y * other.y;
+        public Vector<T> Rotate(bool toRight)
+>>>>>>> Road
         {
             T a = x; T b = y; // Fooling C# ...
             if (toRight) return new Vector<T>(b, -a);
@@ -79,6 +88,7 @@ namespace Sudo_Make_Road.Model.Types
         #endregion
 
         #region Factories and Conversion
+<<<<<<< HEAD
         public static Vector<double> FromPolar(double angle, double magnitude) => new Vector<double>(Math.Cos(angle) * magnitude, Math.Sin(angle) * magnitude);
         public static Vector<double> Rotate(Vector<double> vec, double angleInRadians)
         {
@@ -88,6 +98,9 @@ namespace Sudo_Make_Road.Model.Types
             double newY = (vec.x * sin + vec.y * cos);
             return new Vector<double>(newX, newY);
         }
+=======
+        public static Vector<double> VectorFromPolar(double angle, double magnitude) => new Vector<double>(Math.Cos(angle) * magnitude, Math.Sin(angle) * magnitude);
+>>>>>>> Road
         public static Vector<int> DoubleToInt(Vector<double> vec) => new Vector<int>((int)vec.x, (int)vec.y);
         public static Vector<int> FloatToInt(Vector<float> v) => new Vector<int>((int)v.x, (int)v.y);
         public static Vector<double> IntToDouble(Vector<int> v) => new Vector<double>((double)v.x, (double)v.y);
@@ -100,9 +113,12 @@ namespace Sudo_Make_Road.Model.Types
         public static double TwoNorm(Vector<double> vec) => Math.Sqrt(vec.x * vec.x + vec.y * vec.y);
         public static double TwoNorm(Vector<float> vec) => Math.Sqrt(vec.x * vec.x + vec.y * vec.y);
         public static double TwoNorm(Vector<int> vec) => Math.Sqrt(vec.x * vec.x + vec.y * vec.y);
+<<<<<<< HEAD
         public static double TwoNormSquared(Vector<double> vec) => vec.x * vec.x + vec.y * vec.y;
         public static double TwoNormSquared(Vector<float> vec) => vec.x * vec.x + vec.y * vec.y;
         public static double TwoNormSquared(Vector<int> vec) => vec.x * vec.x + vec.y * vec.y;
+=======
+>>>>>>> Road
         public static double PNorm(int p, Vector<double> vec) => Math.Pow(Math.Pow(Math.Abs(vec.x), p) + Math.Pow(Math.Abs(vec.y), p), 1.0d / p);
         public static double PNorm(int p, Vector<float> vec) => Math.Pow(Math.Pow(Math.Abs(vec.x), p) + Math.Pow(Math.Abs(vec.y), p), 1.0d / p);
         public static double PNorm(int p, Vector<int> vec) => Math.Pow(Math.Pow(Math.Abs(vec.x), p) + Math.Pow(Math.Abs(vec.y), p), 1.0d / p);

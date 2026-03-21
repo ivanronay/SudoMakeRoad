@@ -1,0 +1,79 @@
+﻿using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.Types;
+
+namespace Sudo_Make_Road.Model.MapRelated
+{
+    /*
+    This class helps with the Drawing Roads functionality.
+
+    CONSTRUCTION:
+    After the player clicks on a tile with the drawing tool,
+    VM can create a RoadGenerator instance with the starting position.
+
+    STEP FUNCTION:
+    Then, as the player drags the mouse, VM can call Step()
+    with the direction of movement (e.g., UP, DOWN, LEFT, RIGHT).
+    The RoadGenerator will keep track of the current position and the path of roads being drawn.
+
+    ACCEPT / DISCARD:
+    When the player releases the mouse button, VM can call Accept()
+    to finalize the road placement on the map or Discard() to cancel it.
+    */
+    public class RoadGenerator
+    {
+        public Vector<int> CurrentPosition { get; private set; }
+        public Dictionary<Vector<int>,Road> RoadPath { get; private set; }
+        public bool IsFinished { get; private set; } = false;
+
+        private Map _map;
+        public RoadGenerator(Map map,Vector<int> startPosition)
+        {
+            _map = map;
+            CurrentPosition = startPosition;
+            RoadPath = new Dictionary<Vector<int>, Road>();
+        }
+        public void Step(Vector<int> stepDirection)
+        {
+            if(IsFinished) return;
+
+            var FuturePosition = CurrentPosition + stepDirection;
+            if (Road.CanPlace(CurrentPosition, _map))
+            {
+                if (!RoadPath.ContainsKey(CurrentPosition))
+                    RoadPath.Add(CurrentPosition, new Road(Connection.NONE, CurrentPosition));
+                RoadPath[CurrentPosition].Connections |= GetConnectionFromDirection(stepDirection);
+            }
+            if(Road.CanPlace(FuturePosition, _map))
+            {
+                if (!RoadPath.ContainsKey(FuturePosition))
+                    RoadPath.Add(FuturePosition, new Road(Connection.NONE, FuturePosition));
+                RoadPath[FuturePosition].Connections |= GetConnectionFromDirection(-stepDirection);
+            }
+            else
+            {
+                IsFinished = true;
+            }
+            CurrentPosition = FuturePosition;
+        }
+        public void Accept()
+        {
+            IsFinished = true;
+            foreach (var kvp in RoadPath)
+            {
+                _map.SetTile(kvp.Key, kvp.Value);
+            }
+        }
+        public void Discard()
+        {
+            IsFinished = true;
+        }
+        private Connection GetConnectionFromDirection(Vector<int> dir)
+        {
+            if (dir == Vector.UP) return Connection.UP;
+            else if (dir == Vector.LEFT) return Connection.LEFT;
+            else if (dir == Vector.DOWN) return Connection.DOWN;
+            else if (dir == Vector.RIGHT) return Connection.RIGHT;
+            else throw new ArgumentException("Invalid direction vector for road connection.");
+        }
+    }
+}

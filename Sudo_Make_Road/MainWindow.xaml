@@ -6,12 +6,22 @@
         xmlns:local="clr-namespace:Sudo_Make_Road"
         xmlns:vm="clr-namespace:Sudo_Make_Road.ViewModel"
         mc:Ignorable="d"
+<<<<<<< HEAD
         Title="MainWindow" Width="1280" Height="720" ResizeMode="CanResize"
         Background="Black" WindowStartupLocation="CenterScreen">
 
     <Window.Resources>
         <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
     </Window.Resources>
+=======
+        Title="MainWindow" Height="600" Width="800" ResizeMode="CanResize"
+        Background="Black">
+
+    <Window.Resources>
+        <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        </Window.Resources>
+>>>>>>> Road
     
     
     
@@ -27,11 +37,16 @@
                     <ScaleTransform x:Name="MapScaleTransform" ScaleX="0.8" ScaleY="0.8"/>
                 </Grid.LayoutTransform>
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> Road
                 <Image x:Name="MapDisplay"
                Source="{Binding MapBitmap}"
                RenderOptions.BitmapScalingMode="NearestNeighbor"
                Stretch="None"
                HorizontalAlignment="Left" VerticalAlignment="Top"
+<<<<<<< HEAD
                MouseLeftButtonDown="MapDisplay_MouseDown"/>
 
 
@@ -40,6 +55,33 @@
             </Grid>
         </ScrollViewer>
 
+=======
+               MouseLeftButtonDown="MapDisplay_MouseLeftButtonDown"
+               MouseLeftButtonUp="MapDisplay_MouseLeftButtonUp"
+               MouseMove="MapDisplay_MouseMove"/>
+            </Grid>
+        </ScrollViewer>
+        <!--Popup for auto road creation-->
+        <Grid Background="#66000000" Visibility="{Binding IsRoadDrawingEnded, Converter={StaticResource BoolToVis}}">
+            <Border BorderThickness="1" BorderBrush="Black" Height="55" Width="150">
+                <StackPanel >
+                    <TextBlock Text="{Binding RoadPopUp_text}" Width="150" FontSize="20" FontFamily="{StaticResource Firlest_Regular}"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                        <Button Height="30" Width="30" BorderBrush="Transparent" BorderThickness="0" Command="{Binding AcceptChanges}">
+                            <Button.Background>
+                                <ImageBrush ImageSource="{Binding RoadPopUp_acceptBtnTexture}"/>
+                            </Button.Background>
+                        </Button>
+                        <Button Height="30" Width="30" BorderBrush="Transparent" BorderThickness="0" Command="{Binding DiscardChanges}">
+                            <Button.Background>
+                                <ImageBrush ImageSource="{Binding RoadPopUp_cancelBtnTexture}"/>
+                            </Button.Background>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+>>>>>>> Road
 
         <!-- 1. FELSŐ MENÜ -->
 		<Border Margin="10,10,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">
