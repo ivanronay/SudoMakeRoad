@@ -6,6 +6,7 @@ namespace Sudo_Make_Road.Model
 {
     public class GameModel
     {
+<<<<<<< HEAD
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
         public bool IsPaused { get; private set; }
@@ -15,6 +16,12 @@ namespace Sudo_Make_Road.Model
 
         public event EventHandler MapGenerated;
         public void GenerateMap(int size, int money)
+=======
+        public Map? Map { get; private set; }
+        public Economy Economy { get; private set; } = new Economy();
+        public event EventHandler? MapGenerated;
+        public void GenerateMap(int size)
+>>>>>>> MapLogic
         {
             Money = money;
             Map = new Map(size, size);
