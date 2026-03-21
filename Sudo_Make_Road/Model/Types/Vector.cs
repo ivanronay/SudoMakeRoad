@@ -20,15 +20,9 @@ namespace Sudo_Make_Road.Model.Types
         }
         public Vector()
         {
-<<<<<<< HEAD
             _x = T.Zero; _y = T.Zero;
         }
-=======
-            _x = T.Zero;
-            _y = T.Zero;
-        }
         #endregion
->>>>>>> MapLogic
 
         #region Operators
         public static Vector<T> operator +(Vector<T> a, Vector<T> b) => new Vector<T>(a.x + b.x, a.y + b.y);

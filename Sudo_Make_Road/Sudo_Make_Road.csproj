@@ -14,7 +14,6 @@
     <None Remove="Images\bridge_strong_short.png" />
     <None Remove="Images\bridge_weak_short.png" />
     <None Remove="Images\car.png" />
-<<<<<<< HEAD
     <None Remove="Images\car_transparent.png" />
     <None Remove="Images\city.png" />
     <None Remove="Images\Generate_btn.png" />
@@ -22,10 +21,6 @@
     <None Remove="Images\Logo.png" />
     <None Remove="Images\LogoBackground_Field_Grass.png" />
     <None Remove="Images\LogoBackground_Field_Wheat.png" />
-=======
-    <None Remove="Images\Fog.png" />
-    <None Remove="Images\grass.png" />
->>>>>>> MapLogic
     <None Remove="Images\road.png" />
     <None Remove="Images\road_bl.png" />
     <None Remove="Images\road_br.png" />
@@ -53,7 +48,6 @@
     <Resource Include="Images\car.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-<<<<<<< HEAD
     <Resource Include="Images\car_transparent.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
@@ -75,14 +69,6 @@
     <Resource Include="Images\LogoBackground_Field_Wheat.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
-=======
-    <Resource Include="Images\Fog.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\grass.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
->>>>>>> MapLogic
     <Resource Include="Images\road.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
