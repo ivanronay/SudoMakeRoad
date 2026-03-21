@@ -28,14 +28,14 @@ namespace Sudo_Make_Road.Model.MapRelated
                 for (int x = 0; x < Width; x++)
                     this[x, y] = TileType.Grass;
 
-            // # 2 Lakes: TODO
+            // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
+            RiverGenerator.Generate(this,new RiverConfig(rng: _rng, MinNumberOfRivers: 3, MaxNumberOfRivers: 3, Width: 3));
+
             // Random seed points for water and grow them into clumps (cellular approach)
-            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, NumberOfLakes: 6, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.4));
+            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, NumberOfLakes: 6, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.5));
             lg.Generate(this);
 
 
-            // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
-            RiverGenerator.Generate(this,new RiverConfig(rng: _rng, MinNumberOfRivers: 5, MaxNumberOfRivers: 5, Width: 3, Speed: 1.5, directionMaxDeltaTheta: 0.7));
 
             // # 4 Forests: Scatter forests across the map (can be in clusters)
             ForestGenerator fg = new ForestGenerator(new ForestConfig(Rng: _rng, Density: 0.005, BaseSize: 20, SizeVariance: 10,ClusterRadius:10));
