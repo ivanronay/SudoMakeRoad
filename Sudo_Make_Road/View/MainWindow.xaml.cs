@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.ViewModel;
+﻿using Sudo_Make_Road.ViewModel.ForViews;
 using System.Windows;
 using System.Windows.Input;
 
@@ -27,13 +27,13 @@ namespace Sudo_Make_Road
         {
             if(e.OldValue is GameViewModel oldViewModel)
             {
-                oldViewModel.RequestRedraw -= RedrawScreen;
-                oldViewModel.RequestCameraRecenter -= RecenterCamera;
+                oldViewModel.MapVM.RequestRedraw -= RedrawScreen;
+                oldViewModel.MapVM.RequestCameraRecenter -= RecenterCamera;
             }
             if (e.NewValue is GameViewModel newViewModel)
             {
-                newViewModel.RequestRedraw += RedrawScreen;
-                newViewModel.RequestCameraRecenter += RecenterCamera;
+                newViewModel.MapVM.RequestRedraw += RedrawScreen;
+                newViewModel.MapVM.RequestCameraRecenter += RecenterCamera;
             }
         }
 
@@ -41,7 +41,7 @@ namespace Sudo_Make_Road
         {
             if(DataContext is  GameViewModel viewModel)
             {
-                viewModel.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
+                viewModel.MapVM.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
             }
         }
 
@@ -59,7 +59,7 @@ namespace Sudo_Make_Road
         {
             if (DataContext is GameViewModel vm && e.NewSize.Width > 0 && e.NewSize.Height > 0)
             {
-                vm.ClampCamera(e.NewSize.Width, e.NewSize.Height);
+                vm.MapVM.ClampCamera(e.NewSize.Width, e.NewSize.Height);
 
                 RedrawScreen();
             }
@@ -106,19 +106,19 @@ namespace Sudo_Make_Road
                     Point mousePos = e.GetPosition(ViewportContainer);
 
                     //Before zoom world cordinates
-                    double worldXBeforeZoom = (mousePos.X / viewModel.Zoom) + viewModel.CameraX;
-                    double worldYBeforeZoom = (mousePos.Y / viewModel.Zoom) + viewModel.CameraY;
+                    double worldXBeforeZoom = (mousePos.X / viewModel.MapVM.Zoom) + viewModel.MapVM.CameraX;
+                    double worldYBeforeZoom = (mousePos.Y / viewModel.MapVM.Zoom) + viewModel.MapVM.CameraY;
 
                     //Zoom in/out 10 percent
-                    viewModel.Zoom += e.Delta > 0 ? 0.1 : -0.1;
+                    viewModel.MapVM.Zoom += e.Delta > 0 ? 0.1 : -0.1;
 
-                    if (viewModel.Zoom < 0.2) viewModel.Zoom = 0.2;//zoom out max
-                    if (viewModel.Zoom > 3.0) viewModel.Zoom = 3.0;//zoom in max
+                    if (viewModel.MapVM.Zoom < 0.2) viewModel.MapVM.Zoom = 0.2;//zoom out max
+                    if (viewModel.MapVM.Zoom > 3.0) viewModel.MapVM.Zoom = 3.0;//zoom in max
 
-                    viewModel.CameraX = worldXBeforeZoom - (mousePos.X / viewModel.Zoom);
-                    viewModel.CameraY = worldXBeforeZoom - (mousePos.Y / viewModel.Zoom);
+                    viewModel.MapVM.CameraX = worldXBeforeZoom - (mousePos.X / viewModel.MapVM.Zoom);
+                    viewModel.MapVM.CameraY = worldXBeforeZoom - (mousePos.Y / viewModel.MapVM.Zoom);
                     
-                    viewModel.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
+                    viewModel.MapVM.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
                     RedrawScreen();
                 }
         }
@@ -143,13 +143,13 @@ namespace Sudo_Make_Road
 
                     //MATH
                     //How far the mouse moved
-                    double deltaX = (_lastMousePosition.X - currentPos.X) / viewModel.Zoom;
-                    double deltaY = (_lastMousePosition.Y - currentPos.Y) / viewModel.Zoom;
+                    double deltaX = (_lastMousePosition.X - currentPos.X) / viewModel.MapVM.Zoom;
+                    double deltaY = (_lastMousePosition.Y - currentPos.Y) / viewModel.MapVM.Zoom;
 
-                    viewModel.CameraX += deltaX;
-                    viewModel.CameraY += deltaY;
+                    viewModel.MapVM.CameraX += deltaX;
+                    viewModel.MapVM.CameraY += deltaY;
 
-                    viewModel.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
+                    viewModel.MapVM.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
                     RedrawScreen();
 
                     _lastMousePosition=currentPos;
@@ -162,8 +162,8 @@ namespace Sudo_Make_Road
             if (DataContext is GameViewModel viewModel)
             {
                 Point clickPos = e.GetPosition(ViewportContainer);
-                var (gridX, gridY) = viewModel.GetGridPositionFromScreen(clickPos.X, clickPos.Y);
-                viewModel.HandleMapOnteraction(gridX, gridY);
+                var (gridX, gridY) = viewModel.MapVM.GetGridPositionFromScreen(clickPos.X, clickPos.Y);
+                viewModel.MapVM.HandleMapOnteraction(gridX, gridY);
             }
         }
 

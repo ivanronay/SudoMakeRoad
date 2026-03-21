@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace ELTE.ImageDownloader.ViewModel
+namespace Sudo_Make_Road.ViewModel.Core
 {
     public abstract class ViewModelBase : INotifyPropertyChanged
     {

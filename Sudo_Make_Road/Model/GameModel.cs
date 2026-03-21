@@ -10,11 +10,15 @@ namespace Sudo_Make_Road.Model
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
         public bool IsPaused { get; private set; }
-        public int Money { get; private set; }
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
 
         public event EventHandler? MapGenerated;
+
+        public GameModel()
+        {
+
+        }
         public void GenerateMap(int size)
         {
             Map = new Map(size, size);

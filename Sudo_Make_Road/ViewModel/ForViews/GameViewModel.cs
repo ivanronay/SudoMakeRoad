@@ -1,29 +1,12 @@
-using ELTE.ImageDownloader.ViewModel;
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
-using Sudo_Make_Road.Model.MapRelated;
-using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.ViewModel.Core;
 using System.Collections.ObjectModel;
 using System.Windows;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using Sudo_Make_Road.Model.Types.Interfaces;
-using System.Windows;
-using Vector = Sudo_Make_Road.Model.Types.Vector;
 
-namespace Sudo_Make_Road.ViewModel
+namespace Sudo_Make_Road.ViewModel.ForViews
 {
-    // Egyszerűsített parancskezelő
-    public class DelegateCommand<T> : ICommand // not used
-    {
-        private readonly Action<T> _execute;
-        public DelegateCommand(Action<T> execute) => _execute = execute;
-        public event EventHandler? CanExecuteChanged;
-        public bool CanExecute(object? parameter) => true;
-        public void Execute(object? parameter) => _execute((T)parameter!);
-    }
-
     // Lehet hogy ezeket egy ToolBase osztályba tenném
     public class RoadTool { public BitmapSource Image { get; set; } }//Dropdown-hoz
     public class BridgeTool { public BitmapSource Image { get; set; } }//Ez nem muszáj, RoadTool-t is lehetne hasznáni, de így átláthatóbb
@@ -31,58 +14,21 @@ namespace Sudo_Make_Road.ViewModel
 
     public class GameViewModel : ViewModelBase
     {
-        public const int TILE_SIZE = 128;
 
         public readonly GameModel _model;
-        public int StartingMoney { get; private set; } // should be in model
-
-        private WriteableBitmap _mapBitmap; // refactor into its own MapVM class?
-        public WriteableBitmap MapBitmap;
+        public  MapViewModel MapVM { get; private set; }
 
         #region UI elements
-        private int _windowHeight;
-        public int WindowHeight
-
-        {
-            get { return _windowHeight; }
-            set { _windowHeight = value; OnPropertyChanged(); }
-        }
 
         public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Images/Nontiles/check.png");
         public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Images/Nontiles/discard.png");
-        //Textures
-        //private Dictionary<Type, BitmapImage> _textureCache;
-        //private Dictionary<Type, byte[]> _bakedTilePixels;
-        private TextureProvider _textureProvider;
-        //public BitmapImage CarTexture => _textureCache[typeof(Car)]; // not used
 
-        // Lehet ezeket is külön ToolBar osztályba tenném, de ez nem olyan vész
-
-        private int _windowWidth;
-
-        public int WindowWidth
-        {
-            get { return _windowWidth; }
-            set { _windowWidth = value; OnPropertyChanged(); }
-        }
-        public double CameraX { get; set; }
-        public double CameraY { get; set; }
-        public double Zoom { get; set; }
-        //These are mybe useless and we can use WindowWidth, Height instead
-        public int ViewportWidth { get; set; }
-        public int ViewportHeight { get; set; }
-        //Textures
-        public Dictionary<Type, BitmapImage> TextureCache;
-        public event Action RequestRedraw;
-        public event Action RequestCameraRecenter;
+        public TextureProvider _textureProvider;
 
         #endregion
-        public ObservableCollection<MapTile> Board { get; set; }
+        public ObservableCollection<MapTile> Board { get; set; } // not used?
         public ObservableCollection<RoadTool> RoadToolbar { get; set; }
         public ObservableCollection<BridgeTool> BridgeToolbar { get; set; }
-
-        private int _boardSize;
-        public int BoardSize { get => _boardSize; set { _boardSize = value; OnPropertyChanged(); } } // should be in model?
 
         public RoadDrawingTool RoadDrawingTool;
         private RoadTool _selectedRoadTool;
@@ -99,7 +45,6 @@ namespace Sudo_Make_Road.ViewModel
             set { _selectedBridgeTool = value; OnPropertyChanged(); }
         }
 
-        public DelegateCommand NewGameCommand { get; set; }
 
         private bool _isRoadDrawingEnded;
         public bool IsRoadDrawingEnded 
@@ -115,25 +60,21 @@ namespace Sudo_Make_Road.ViewModel
             get => _roadPopUp_text;
             set { _roadPopUp_text = value; OnPropertyChanged(); }
         }
+        public DelegateCommand NewGameCommand { get; set; }
         public DelegateCommand AcceptChanges { get; set; }
         public DelegateCommand DiscardChanges { get; set; }
 
-        public GameViewModel(int mapSize, int startingMoney)
+        public GameViewModel(GameModel model)
         {
-            WindowHeight = 720;
-            WindowWidth  = 1280;
-            BoardSize = mapSize;
-            this.StartingMoney = startingMoney;
-
-            _model = new GameModel();
-            _model.MapGenerated += OnMapGenerated;
+            MapVM = new MapViewModel(model, this);
+            _model = model;
 
             Board = new ObservableCollection<MapTile>();
             RoadToolbar = new ObservableCollection<RoadTool>();
             BridgeToolbar = new ObservableCollection<BridgeTool>();
-            RoadDrawingTool = new RoadDrawingTool(_model, TILE_SIZE);
+            RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
 
-            _textureProvider = new TextureProvider(TILE_SIZE);
+            _textureProvider = new TextureProvider(MapVM.TILE_SIZE);
 
             #region Toolbar setups
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
@@ -180,7 +121,7 @@ namespace Sudo_Make_Road.ViewModel
             });
 
             //BakeTextures();
-            _model.GenerateMap(mapSize);
+            _model.GenerateMap(100);
 
             NewGameCommand = new DelegateCommand((_) =>
             {
@@ -188,70 +129,11 @@ namespace Sudo_Make_Road.ViewModel
             });
         }
 
-        private void OnMapGenerated(object? sender, EventArgs e)
-        {
-            // I'd put this in MapVM
-            int width = _model.Map.Width;
-            int height = _model.Map.Height;
-            int pixelWidth = width * TILE_SIZE;
-            int pixelHeight = height * TILE_SIZE;
-            CameraX = 0;
-            CameraY = 0;
-            Zoom = 1;
-            RequestCameraRecenter?.Invoke();
-            RequestRedraw?.Invoke();
-        }
-
-        public (int gridX, int gridY) GetGridPositionFromScreen(double screenX, double screenY)
-        {
-            // Camera offset to figure out where the mouse is in the "World"
-            double worldX = (screenX / Zoom) + CameraX;
-            double worldY = (screenY / Zoom) + CameraY;
-
-            // Get the position in map's array
-            int gridX = (int)(worldX/TILE_SIZE);
-            int gridY = (int)(worldY/TILE_SIZE);
-
-            return (gridX, gridY);
-        }
-
-        //This fixes too zoomed out and going out of the map
-        public void ClampCamera(double actualScreenWidth, double actualScreenHeight)
-        {
-            if (_model?.Map == null) return;
-            double worldWidth = _model.Map.Width * TILE_SIZE;
-            double worldHeight = _model.Map.Height * TILE_SIZE;
-
-            double minZoomX = actualScreenWidth / worldWidth;
-            double minZoomY = actualScreenHeight / worldHeight;
-
-            // fix too zoomed out in fullscrean + small map
-            double dynamicMinZoom = Math.Max(minZoomX, minZoomY);
-
-            dynamicMinZoom = Math.Max(dynamicMinZoom, 0.1);
-
-            if (Zoom < dynamicMinZoom) Zoom = dynamicMinZoom;
-            if (Zoom > 3.0) Zoom = 3.0;
-
-            double visibleWorldWidth = actualScreenWidth / Zoom;
-            double visibleWorldHeight = actualScreenHeight / Zoom;
-            
-            if (worldWidth <= visibleWorldWidth)
-                CameraX = -(visibleWorldWidth - worldWidth) / 2;
-            else
-                CameraX = Math.Clamp(CameraX, 0, worldWidth - visibleWorldWidth);
-
-            if (worldHeight <= visibleWorldHeight)
-                CameraY = -(visibleWorldHeight - worldHeight) / 2;
-            else
-                CameraY = Math.Clamp(CameraY, 0, worldHeight - visibleWorldHeight);
-        }
-
         #region Map drawing no async
         //private void OnMapGenerated(object sender, EventArgs e)
         //{
-        //    int pixelWidth = _model.Width * TILE_SIZE;
-        //    int pixelHeight = _model.Height * TILE_SIZE;
+        //    int pixelWidth = _model.Width * _mapVM.TILE_SIZE;
+        //    int pixelHeight = _model.Height * _mapVM.TILE_SIZE;
 
         //    WriteableBitmap bitmap = new WriteableBitmap(pixelWidth, pixelHeight, 96, 96, PixelFormats.Bgra32, null);
 
@@ -261,7 +143,7 @@ namespace Sudo_Make_Road.ViewModel
         //        {
         //            TileType type = _model.Map[x, y];
         //            BitmapSource texture = _textureCache.TryGetValue(type, out var img) ? img : _textureCache["Grass];
-        //            DrawTileOntoBitmap(bitmap, texture, x * TILE_SIZE, y * TILE_SIZE);
+        //            DrawTileOntoBitmap(bitmap, texture, x * _mapVM.TILE_SIZE, y * _mapVM.TILE_SIZE);
         //        }
         //    }
 
@@ -273,10 +155,10 @@ namespace Sudo_Make_Road.ViewModel
         //    if (tileImage == null) return;
 
         //    //If the image is bigger than 32x32, than we down scale it.
-        //    if (tileImage.PixelWidth != TILE_SIZE || tileImage.PixelHeight != TILE_SIZE)
+        //    if (tileImage.PixelWidth != _mapVM.TILE_SIZE || tileImage.PixelHeight != _mapVM.TILE_SIZE)
         //    {
-        //        double scaleX = (double)TILE_SIZE / tileImage.PixelWidth;
-        //        double scaleY = (double)TILE_SIZE / tileImage.PixelHeight;
+        //        double scaleX = (double)_mapVM.TILE_SIZE / tileImage.PixelWidth;
+        //        double scaleY = (double)_mapVM.TILE_SIZE / tileImage.PixelHeight;
 
         //        tileImage = new TransformedBitmap(tileImage, new ScaleTransform(scaleX, scaleY));
         //    }
@@ -311,25 +193,12 @@ namespace Sudo_Make_Road.ViewModel
         //    TileType clcikedTileType = _model.Map[x, y];
         //    if (SelectedRoadTool != null)
         //    {
-        //        DrawTileOntoBitmap(MapBitmap, SelectedRoadTool.Image, x * TILE_SIZE, y * TILE_SIZE);
+        //        DrawTileOntoBitmap(MapBitmap, SelectedRoadTool.Image, x * _mapVM.TILE_SIZE, y * _mapVM.TILE_SIZE);
         //    }
         //}
         #endregion
 
-        public void HandleMapOnteraction(int x, int y)
-        {
-            // I'd put this in MapVM
-            if (x < 0 || x >= _model.Map.Width || y < 0 || y >= _model.Map.Height) return;
-            if (SelectedRoadTool != null)
-            {
-                Road dummy = new Road(Connection.UP | Connection.DOWN);
-                byte[] roadBytes = _textureProvider.GetBakedTexture(dummy);
 
-                Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-                MapBitmap.WritePixels(rect, roadBytes, TILE_SIZE * 4, 0);
-                RequestRedraw?.Invoke();
-            }
-        }
 
         private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
         {
@@ -351,41 +220,5 @@ namespace Sudo_Make_Road.ViewModel
             }
             _model.UnPauseSimulation();
         }
-
-        //private void BakeTextures()
-        //{
-        //    // I'd put this in TextureProvider
-        //    _bakedTilePixels = new Dictionary<Type, byte[]>();
-
-
-        //    //foreach ((TileType, BitmapImage)  item in _tileTextureCache)
-        //    foreach (var item in _textureCache)
-        //    {
-        //        BitmapSource src = item.Value;
-
-        //        if (src.PixelWidth != TILE_SIZE || src.PixelHeight != TILE_SIZE)
-        //        {
-        //            src = new TransformedBitmap(src, new ScaleTransform((double)TILE_SIZE / src.PixelWidth, (double)TILE_SIZE / src.PixelHeight));
-        //        }
-
-
-        //        if (src.Format != PixelFormats.Bgra32)
-        //        {
-        //            src = new FormatConvertedBitmap(src, PixelFormats.Bgra32, null, 0);
-        //        }
-
-        //        //Length of 1 row of pixels
-        //        //We use Bgr32, which means 4 * 8 bits, where 4 is
-        //        //Blue               (B)
-        //        //Green              (G)
-        //        //Red                (R)
-        //        //Alpha/Transparency (A)
-        //        int stride = TILE_SIZE * 4;
-        //        byte[] pixels = new byte[TILE_SIZE * stride];
-        //        src.CopyPixels(pixels, stride, 0);
-
-        //        _bakedTilePixels[item.Key] = pixels;
-        //    }
-        //}
     }
 }

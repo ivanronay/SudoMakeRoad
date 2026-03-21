@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.ViewModel;
+﻿using Sudo_Make_Road.Model;
+using Sudo_Make_Road.ViewModel.ForViews;
 using System.Windows;
 
 namespace Sudo_Make_Road
@@ -31,7 +32,8 @@ namespace Sudo_Make_Road
                 int chosenSize = settingVM.MapSize;
                 int chosenMoney = settingVM.StartingMoney;
 
-                GameViewModel mainVM = new GameViewModel(chosenSize, chosenMoney);
+                GameModel model = new GameModel();
+                GameViewModel mainVM = new GameViewModel(model);
                 MainWindow mainView = new MainWindow
                 {
                     DataContext = mainVM

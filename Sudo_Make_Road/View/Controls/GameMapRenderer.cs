@@ -10,7 +10,7 @@ using System;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using Sudo_Make_Road.ViewModel; // Ensure your namespaces match
+using Sudo_Make_Road.ViewModel.ForViews; // Ensure your namespaces match
 
 namespace Sudo_Make_Road
 {
@@ -50,32 +50,30 @@ namespace Sudo_Make_Road
 
             //This will do any (Affin) transformation (Translate, Scale, Rotate)
             //DirectX has fix for zoom 😁
-            dc.PushTransform(new ScaleTransform(ViewModel.Zoom, ViewModel.Zoom));
-            dc.PushTransform(new TranslateTransform(-ViewModel.CameraX, -ViewModel.CameraY));
+            dc.PushTransform(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
+            dc.PushTransform(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
 
             //Im not sure this copy is worth it.
-            int tileSize = GameViewModel.TILE_SIZE;
+            int tileSize = ViewModel.MapVM.TILE_SIZE;
             var map = ViewModel._model.Map;
 
             // Calculate what is on the screen
-            double visibleWorldWidth = ActualWidth / ViewModel.Zoom;
-            double visibleWorldHeight = ActualHeight / ViewModel.Zoom;
+            double visibleWorldWidth = ActualWidth / ViewModel.MapVM.Zoom;
+            double visibleWorldHeight = ActualHeight / ViewModel.MapVM.Zoom;
 
-            int startCol = Math.Max(0, (int)(ViewModel.CameraX / tileSize));
-            int startRow = Math.Max(0, (int)(ViewModel.CameraY / tileSize));
+            int startCol = Math.Max(0, (int)(ViewModel.MapVM.CameraX / tileSize));
+            int startRow = Math.Max(0, (int)(ViewModel.MapVM.CameraY / tileSize));
 
-            int endCol = Math.Min(map.Width - 1, (int)((ViewModel.CameraX + visibleWorldWidth) / tileSize));
-            int endRow = Math.Min(map.Height - 1, (int)((ViewModel.CameraY + visibleWorldHeight) / tileSize));
+            int endCol = Math.Min(map.Width - 1, (int)((ViewModel.MapVM.CameraX + visibleWorldWidth) / tileSize));
+            int endRow = Math.Min(map.Height - 1, (int)((ViewModel.MapVM.CameraY + visibleWorldHeight) / tileSize));
 
             // 4. DRAW!
             for (int y = startRow; y <= endRow; y++)
             {
                 for (int x = startCol; x <= endCol; x++)
                 {
-                    Type type = map[x, y].StaticObject.GetType();
-
                     // We get only the bitmap. (math is deleted)
-                    if (ViewModel.TextureCache.TryGetValue(type, out BitmapImage texture))
+                    BitmapSource texture = ViewModel._textureProvider.GetTexture(map[x, y].StaticObject);
                     {
                         //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
                         dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));

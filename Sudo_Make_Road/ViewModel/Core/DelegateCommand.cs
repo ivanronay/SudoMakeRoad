@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Input;
 
-namespace ELTE.ImageDownloader.ViewModel
+namespace Sudo_Make_Road.ViewModel.Core
 {
     public class DelegateCommand : ICommand
     {
