@@ -4,12 +4,31 @@ namespace Sudo_Make_Road.Model
 {
     public class Economy
     {
-        public bool Affords(int price)
+        public int CurrentBalance { get; private set; }
+        public event EventHandler<int>? BalanceChanged;
+
+        public void Init(int startingBalance)
         {
-            return true;
+            CurrentBalance = startingBalance;
+            BalanceChanged?.Invoke(this, CurrentBalance);
         }
-        public void Pay(int price)
+        
+        public bool TrySpend(int price)
         {
+            if (CurrentBalance >= price)
+            {
+                CurrentBalance -= price;
+                BalanceChanged?.Invoke(this, CurrentBalance);
+                return true;
+            }
+            return false;
         }
+
+        public void Earn(int amount)
+        {
+            CurrentBalance += amount;
+            BalanceChanged?.Invoke(this, CurrentBalance);
+        }
+
     }
 }
