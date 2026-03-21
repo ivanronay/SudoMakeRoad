@@ -44,7 +44,6 @@ namespace Sudo_Make_Road.ViewModel
         {
             _isDragging = false;
             Accept();
-            _model.MapEvent();
         }
 
         private Vector<int> GetMousePositionOnMap(MouseEventArgs mouseEvent)

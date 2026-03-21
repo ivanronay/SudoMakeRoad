@@ -39,7 +39,7 @@ namespace Sudo_Make_Road
                 mainView.WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
                 //MAGIC TO CLOSE SETUP WINDOW, BUT DO NOT END THE PROGRAM (Other part is in app.xaml)
-                MainWindow.Closed += (s, args) => Application.Current.Shutdown();
+                mainView.Closed += (s, args) => Application.Current.Shutdown();
 
                 mainView.Show();
             }
