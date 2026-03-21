@@ -1,10 +1,6 @@
-<<<<<<< HEAD
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.MapRelated.Generators;
 using Sudo_Make_Road.Model.Structures;
-=======
-﻿using Sudo_Make_Road.Model.Structures;
->>>>>>> Road
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.Model.Structures;
@@ -55,7 +51,6 @@ namespace Sudo_Make_Road.Model.MapRelated
             IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
             industrialGen.Generate(this, placedCities);
             // Néhány város lerakása véletlenszerűen
-<<<<<<< HEAD
 
         }
         
@@ -66,8 +61,6 @@ namespace Sudo_Make_Road.Model.MapRelated
         public bool OutOfBounds(int x, int y)
         {
             return x < 0 || x >= Width || y < 0 || y >= Height;
-=======
->>>>>>> Road
         }
         public void SetTile(int x, int y, IStaticObject type, Vector<int> relativeOffset = default)
         {
@@ -96,7 +89,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             get => GetTile(x, y);
             set => SetTile(x, y, value);
         }
- 
 
+        
     }
 }

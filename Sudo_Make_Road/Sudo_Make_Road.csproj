@@ -9,42 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-<<<<<<< HEAD
-    <None Remove="Fonts\Firlest-Regular.otf" />
-    <None Remove="Images\bridge_strong_long.png" />
-    <None Remove="Images\bridge_strong_short.png" />
-    <None Remove="Images\bridge_weak_short.png" />
-    <None Remove="Images\car.png" />
-    <None Remove="Images\car_transparent.png" />
-    <None Remove="Images\city.png" />
-    <None Remove="Images\Generate_btn.png" />
-    <None Remove="Images\grass.png" />
-    <None Remove="Images\Logo.png" />
-    <None Remove="Images\LogoBackground_Field_Grass.png" />
-    <None Remove="Images\LogoBackground_Field_Wheat.png" />
-    <None Remove="Images\road.png" />
-    <None Remove="Images\road_bl.png" />
-    <None Remove="Images\road_br.png" />
-    <None Remove="Images\road_h.png" />
-    <None Remove="Images\road_tl.png" />
-    <None Remove="Images\road_tr.png" />
-    <None Remove="Images\road_v.png" />
-    <None Remove="Images\tree.png" />
-    <None Remove="Images\tree_with_bgr.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Resource Include="Fonts\Firlest-Regular.otf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\bridge_strong_long.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\bridge_strong_short.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\bridge_weak_short.png">
-=======
     <None Remove="Images\AllRoad.png" />
     <None Remove="Images\Bridges\bridge_strong_long.png" />
     <None Remove="Images\Bridges\bridge_strong_short.png" />
@@ -97,52 +61,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\Bridges\bridge_weak_short.png">
->>>>>>> Road
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\car.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\car_transparent.png">
-<<<<<<< HEAD
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\city.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\Generate_btn.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\grass.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\Logo.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\LogoBackground_Field_Grass.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\LogoBackground_Field_Wheat.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\road.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\road_bl.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\road_br.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\road_h.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\road_tl.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\road_tr.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-=======
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\character.gif">
@@ -159,7 +83,6 @@
     </Resource>
     <Resource Include="Images\floor.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
->>>>>>> Road
     </Resource>
     <Resource Include="Images\Fog.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -243,12 +166,6 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\Wall.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\tree.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Images\tree_with_bgr.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

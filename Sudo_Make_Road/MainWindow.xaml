@@ -6,14 +6,6 @@
         xmlns:local="clr-namespace:Sudo_Make_Road"
         xmlns:vm="clr-namespace:Sudo_Make_Road.ViewModel"
         mc:Ignorable="d"
-<<<<<<< HEAD
-        Title="MainWindow" Width="1280" Height="720" ResizeMode="CanResize"
-        Background="Black" WindowStartupLocation="CenterScreen">
-
-    <Window.Resources>
-        <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
-    </Window.Resources>
-=======
         Title="MainWindow" Height="600" Width="800" ResizeMode="CanResize"
         Background="Black">
 
@@ -21,7 +13,6 @@
         <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
         </Window.Resources>
->>>>>>> Road
     
     
     
@@ -37,25 +28,12 @@
                     <ScaleTransform x:Name="MapScaleTransform" ScaleX="0.8" ScaleY="0.8"/>
                 </Grid.LayoutTransform>
 
-<<<<<<< HEAD
-=======
 
->>>>>>> Road
                 <Image x:Name="MapDisplay"
                Source="{Binding MapBitmap}"
                RenderOptions.BitmapScalingMode="NearestNeighbor"
                Stretch="None"
                HorizontalAlignment="Left" VerticalAlignment="Top"
-<<<<<<< HEAD
-               MouseLeftButtonDown="MapDisplay_MouseDown"/>
-
-
-
-
-            </Grid>
-        </ScrollViewer>
-
-=======
                MouseLeftButtonDown="MapDisplay_MouseLeftButtonDown"
                MouseLeftButtonUp="MapDisplay_MouseLeftButtonUp"
                MouseMove="MapDisplay_MouseMove"/>
@@ -81,7 +59,6 @@
                 </StackPanel>
             </Border>
         </Grid>
->>>>>>> Road
 
         <!-- 1. FELSŐ MENÜ -->
 		<Border Margin="10,10,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">

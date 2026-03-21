@@ -98,8 +98,6 @@ namespace Sudo_Make_Road
                 vm.HandleMapOnteraction(column, row);
             }
         }
-<<<<<<< HEAD
-=======
 
         private void MapDisplay_MouseMove(object sender, MouseEventArgs e)
         {
@@ -124,6 +122,5 @@ namespace Sudo_Make_Road
                 vm.RoadDrawingTool.OnMouseLeftButtonDown(sender, e);
             }
         }
->>>>>>> Road
     }
 }
