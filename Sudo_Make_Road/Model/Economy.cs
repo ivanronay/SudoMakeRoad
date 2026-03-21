@@ -13,15 +13,10 @@ namespace Sudo_Make_Road.Model
             BalanceChanged?.Invoke(this, CurrentBalance);
         }
         
-        public bool TrySpend(int price)
+        public void Spend(int price)
         {
-            if (CurrentBalance >= price)
-            {
-                CurrentBalance -= price;
-                BalanceChanged?.Invoke(this, CurrentBalance);
-                return true;
-            }
-            return false;
+           CurrentBalance -= price;
+           BalanceChanged?.Invoke(this, CurrentBalance);
         }
 
         public void Earn(int amount)

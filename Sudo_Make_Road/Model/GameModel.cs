@@ -13,6 +13,10 @@ namespace Sudo_Make_Road.Model
         public Economy Economy { get; private set; } = new Economy();
 
         public event EventHandler MapGenerated;
+        public event EventHandler GameOver;
+
+        private int _ticksInDebt = 0;
+        public int MaxTickInDebts { get; private set; } = 20; // 10 sec
         public void GenerateMap(int size, int money)
         {
             Economy.Init(money);
@@ -23,7 +27,16 @@ namespace Sudo_Make_Road.Model
         }
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
-            Console.WriteLine(_gameTimer);
+            if ( Economy.CurrentBalance < 0)
+            {
+                _ticksInDebt++;
+                if (_ticksInDebt >= MaxTickInDebts)
+                {
+                    PauseSimulation();
+                    GameOver?.Invoke(this, EventArgs.Empty);
+                }
+            }
+            
             elapsedTime++;
         }
         public bool PlaceObject(IPlaceable obj, Vector<int> position)
@@ -41,8 +54,9 @@ namespace Sudo_Make_Road.Model
         }
         public bool BuyAndPlaceObject(IPlaceable obj, Vector<int> position)
         {
-            if (obj.CanPlaceOn(position, Map) && Economy.TrySpend(obj.CostOfPlacement))
+            if (obj.CanPlaceOn(position, Map))
             {
+                Economy.Spend(obj.CostOfPlacement);
                 Map.SetTile(position, obj);
                 return true;
                 

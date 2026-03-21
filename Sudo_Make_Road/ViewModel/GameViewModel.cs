@@ -90,7 +90,7 @@ namespace Sudo_Make_Road.ViewModel
                 { typeof(Grass),   ImageLoader.Load("Images/grass.png") },
                 { typeof(City),    ImageLoader.Load("Images/city.png") },
 
-
+                { typeof(Road), ImageLoader.Load("Images/road_bl.png")},
                 { typeof(Road_H),  ImageLoader.Load("Images/road_h.png") },
                 { typeof(Road_V),  ImageLoader.Load("Images/road_v.png") },
                 { typeof(Road_TL), ImageLoader.Load("Images/road_tl.png") },
