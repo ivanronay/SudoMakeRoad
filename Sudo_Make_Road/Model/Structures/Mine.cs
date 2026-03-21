@@ -9,6 +9,8 @@ namespace Sudo_Make_Road.Model.Structures
             _storage[GoodsType.IronOre] += _productionRate;
         }
 
+        public Mine() : base() { }
+
         public override void Produce()
         {
             throw new NotImplementedException();

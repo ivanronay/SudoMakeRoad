@@ -1,6 +1,7 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -24,37 +25,32 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
     public static class CityBlueprints
     {
         // Segéd-nevek a rövidebb kódért
-        private const TileType C = TileType.City;
-        private const TileType H = TileType.Road_H;
-        private const TileType V = TileType.Road_V;
-        private const TileType TL = TileType.Road_TL;
-        private const TileType TR = TileType.Road_TR;
-        private const TileType BL = TileType.Road_BL;
-        private const TileType BR = TileType.Road_BR;
+        private static readonly IStaticObject C = new City();
+        private static readonly IStaticObject R = new Road(default, isLocked: true);
 
-        public static readonly TileType[,] T_Shape = {
-                { H,  H, H,  H }, // To be replaced with T shape road like this: { H, T, T, H},
-                { C,  V,  V,  C  },
-                { C,  V,  V,  C },
-                { C,  V,  V,  C  }
+        public static readonly IStaticObject[,] T_Shape = {
+                { R,  R, R,  R }, // To be replaced with T shape road like this: { H, T, T, H},
+                { C,  R,  R,  C  },
+                { C,  R,  R,  C },
+                { C,  R,  R,  C  }
             };
 
         // Kör alakú (vagy lekerekített) város (4x4)
-        public static readonly TileType[,] Circle_Shape = {
-                { TL, H, H,  TR },
-                { V, C,  C,  V },
-                { V, C,  C,  V },
-                { BL, H, H, BR  }
+        public static readonly IStaticObject[,] Circle_Shape = {
+                { R, R, R,  R },
+                { R, C,  C,  R },
+                { R, C,  C,  R },
+                { R, R, R, R  }
             };
 
         // L alakú város (4x4)
-        public static readonly TileType[,] L_Shape = {
-                { C,  C,  C,  V  },
-                { C,  C,  C,  V  },
-                { C,  C,  C,  V  },
-                { H,  H,  H,  BR  }
+        public static readonly IStaticObject[,] L_Shape = {
+                { C,  C,  C,  R  },
+                { C,  C,  C,  R  },
+                { C,  C,  C,  R  },
+                { R,  R,  R,  R  }
             };
-        public static readonly List<TileType[,]> Blueprints = new List<TileType[,]>
+        public static readonly List<IStaticObject[,]> Blueprints = new List<IStaticObject[,]>
     {
         L_Shape,
         Circle_Shape,
@@ -150,9 +146,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     if (checkX < 0 || checkX >= map.Width || checkY < 0 || checkY >= map.Height)
                         return false;
 
-                    TileType tile = map.GetTile(x + dx, y + dy);
+                    Tile tile = map.GetTile(x + dx, y + dy);
 
-                    if (tile != TileType.Grass)
+                    if (tile.StaticObject is not Grass)
                     {
                         return false;
                     }
@@ -179,13 +175,13 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             // Blueprint választása
             var blueprints = CityBlueprints.Blueprints;
-            TileType[,] selected = blueprints[Config.rng.Next(blueprints.Count)];
+            IStaticObject[,] selected = blueprints[Config.rng.Next(blueprints.Count)];
 
             for (int i = 0; i < 4; i++)
             {
                 for (int j = 0; j <  4; j++)
                 {
-                    TileType toPlace = selected[i, j];
+                    IStaticObject toPlace = selected[i, j];
                     map.SetTile(new Vector<int>(pos.x + j, pos.y + i), toPlace);
                 }
             }

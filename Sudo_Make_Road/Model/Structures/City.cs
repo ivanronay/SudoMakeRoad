@@ -9,5 +9,6 @@ namespace Sudo_Make_Road.Model.Structures
         {
             Population = population;
         }
+        public City() : base() { Population = 0; }
     }
 }

@@ -65,7 +65,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         public void SetTile(int x, int y, IStaticObject type, Vector<int> relativeOffset = default)
         {
             if (OutOfBounds(x,y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
-            Tiles[x, y] = type;
+            Tiles[x, y] = new Tile(type, relativeOffset);
         }
         public void SetTile(Vector<int> pos, IStaticObject type, Vector<int> relativeOffset = default)
         {

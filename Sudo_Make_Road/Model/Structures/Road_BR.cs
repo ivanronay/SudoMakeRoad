@@ -13,5 +13,6 @@ namespace Sudo_Make_Road.Model.Structures
         public Road_BR(Vector<int> position, bool isLocked, double speedMultiplier = 1) : base(position, isLocked, speedMultiplier)
         {
         }
+        public Road_BR() : base() { }
     }
 }

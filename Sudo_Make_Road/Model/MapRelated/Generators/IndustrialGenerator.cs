@@ -1,4 +1,6 @@
-﻿using Sudo_Make_Road.Model.Types;
+﻿using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
 {
@@ -13,15 +15,14 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
     );
 
-    public static class IndustrialBlueprints
-    {
-        private const TileType M = TileType.Mine;
-        private const TileType I = TileType.IronSmelter;
-        private const TileType R = TileType.RailFactory;
-        private const TileType B = TileType.Bakery;
-        private const TileType F = TileType.Farm;
+    public static class IndustrialBlueprints    {
+        private static readonly IStaticObject M = new Mine();
+        private static readonly IStaticObject I = new IronSmelter();
+        private static readonly IStaticObject R = new RailFactory();
+        private static readonly IStaticObject B = new Bakery();
+        private static readonly IStaticObject F = new Farm();
 
-        public static readonly TileType[,] Mine =
+        public static readonly IStaticObject[,] Mine =
         {
            { M,  M,  M,  M },
            { M,  M,  M,  M },
@@ -29,7 +30,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
            { M,  M,  M,  M }
         };
 
-        public static readonly TileType[,] IronSmelter =
+        public static readonly IStaticObject[,] IronSmelter =
         {
            { I,  I,  I,  I },
            { I,  I,  I,  I },
@@ -37,7 +38,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
            { I,  I,  I,  I }
         };
 
-        public static readonly TileType[,] RailFactory =
+        public static readonly IStaticObject[,] RailFactory =
        {
            { R,  R,  R,  R },
            { R,  R,  R,  R },
@@ -45,7 +46,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
            { R,  R,  R,  R }
        };
 
-        public static readonly TileType[,] Bakery =
+        public static readonly IStaticObject[,] Bakery =
        {
            { B,  B,  B,  B },
            { B,  B,  B,  B },
@@ -53,7 +54,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
            { B,  B,  B,  B }
        };
 
-        public static readonly TileType[,] Farm =
+        public static readonly IStaticObject[,] Farm =
        {
            { F,  F,  F,  F },
            { F,  F,  F,  F },
@@ -61,7 +62,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
            { F,  F,  F,  F }
        };
 
-        public static readonly Dictionary<TileType[,], int> Distribution = new Dictionary<TileType[,], int>
+        public static readonly Dictionary<IStaticObject[,], int> Distribution = new Dictionary<IStaticObject[,], int>
         {
             { Farm, 3 },
             { Bakery, 1 },
@@ -116,7 +117,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
                 int diceroll = Config.rng.Next(totalWeight);
 
-                TileType[,] selected = null;
+                IStaticObject[,] selected = null;
 
                 // Random choosing logic: We substract the weight from the random number
                 // until the remainder is smaller than the actual weight
@@ -149,7 +150,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             {
                 for (int dy = -1; dy <= 4; dy++)
                 {
-                    if (map.GetTile(pos.x + dx, pos.y + dy) != TileType.Grass)
+                    if (map.GetTile(pos.x + dx, pos.y + dy).StaticObject is Grass)
                     {
                         return false;
                     }

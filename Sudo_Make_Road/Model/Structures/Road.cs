@@ -15,5 +15,6 @@ namespace Sudo_Make_Road.Model.Structures
             IsLocked = isLocked;
             SpeedMultiplier = speedmultiplier;
         }
+        public Road() : base() { IsLocked = false; SpeedMultiplier = 1; }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -60,7 +61,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             Queue<Vector<int>> targets = new Queue<Vector<int>>();
             targets.Enqueue(startpos);
 
-            map.SetTile(startpos, TileType.Water);
+            map.SetTile(startpos, new Water());
             int tiles = 1; // Counter
 
             while (targets.Count > 0 && tiles < Config.MaxTiles)
@@ -71,11 +72,11 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 {
                     Vector<int> next = current + dir;
 
-                    if (!map.OutOfBounds(next) && map.GetTile(next) == TileType.Grass) // This doesnt break with greedy eval
+                    if (!map.OutOfBounds(next) && map.GetTile(next).StaticObject is Grass) // This doesnt break with greedy eval
                     {
                         if (Config.rng.NextDouble() < Config.GrowthChance)
                         {
-                            map.SetTile(next, TileType.Water);
+                            map.SetTile(next, new Water() );
                             targets.Enqueue(next);
                             tiles++;
 
@@ -88,7 +89,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
         private bool IsValidLocation(Map map, Vector<int> position)
         {
-            if (map.GetTile(position) != TileType.Grass)
+            if (map.GetTile(position).StaticObject is not Grass)
             {
                 return false;
             }
@@ -105,7 +106,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             {
                 for (int iy =  startY; iy < endY; iy++)
                 {
-                    if (map.GetTile(ix,iy) == TileType.Water)
+                    if (map.GetTile(ix, iy).StaticObject is Water)
                     {
                         return false;
                     }

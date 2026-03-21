@@ -11,11 +11,14 @@ namespace Sudo_Make_Road.Model.Structures
         {
             Position = position;
         }
+
+        protected Structure() : this(default) { }
     }
 
     public abstract class StaticStructure : Structure
     {
         public StaticStructure(Vector<int> position) : base(position) { } // could be protected?
+        public StaticStructure() : base(default) { }
     }
 
     public abstract class InteractiveStructure : Structure, IInteractive
@@ -34,6 +37,8 @@ namespace Sudo_Make_Road.Model.Structures
         {
             _productionRate = productionRate;
         }
+
+        protected IndustrialBuilding() : base(default) { }
 
         public abstract void Produce();
 
