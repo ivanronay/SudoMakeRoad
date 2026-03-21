@@ -31,24 +31,23 @@ namespace Sudo_Make_Road.ViewModel
 
     public class GameViewModel : ViewModelBase
     {
-<<<<<<< HEAD
         public const int TILE_SIZE = 128;
 
-        private readonly GameModel _model;
+        public readonly GameModel _model;
         public int StartingMoney { get; private set; } // should be in model
 
         private WriteableBitmap _mapBitmap; // refactor into its own MapVM class?
-        public WriteableBitmap MapBitmap
-=======
+        public WriteableBitmap MapBitmap;
+
         #region UI elements
         private int _windowHeight;
         public int WindowHeight
->>>>>>> Viewport_Buffer
+
         {
             get { return _windowHeight; }
             set { _windowHeight = value; OnPropertyChanged(); }
         }
-<<<<<<< HEAD
+
         public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Images/Nontiles/check.png");
         public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Images/Nontiles/discard.png");
         //Textures
@@ -57,9 +56,7 @@ namespace Sudo_Make_Road.ViewModel
         private TextureProvider _textureProvider;
         //public BitmapImage CarTexture => _textureCache[typeof(Car)]; // not used
 
-        public ObservableCollection<MapTile> Board { get; set; } // not used
         // Lehet ezeket is külön ToolBar osztályba tenném, de ez nem olyan vész
-=======
 
         private int _windowWidth;
 
@@ -68,7 +65,6 @@ namespace Sudo_Make_Road.ViewModel
             get { return _windowWidth; }
             set { _windowWidth = value; OnPropertyChanged(); }
         }
-        public const int TILE_SIZE = 128;
         public double CameraX { get; set; }
         public double CameraY { get; set; }
         public double Zoom { get; set; }
@@ -80,12 +76,8 @@ namespace Sudo_Make_Road.ViewModel
         public event Action RequestRedraw;
         public event Action RequestCameraRecenter;
 
-        public BitmapImage CarTexture => TextureCache[typeof(Car)];
         #endregion
-        public readonly GameModel _model;
-        public int StartingMoney { get; private set; }
         public ObservableCollection<MapTile> Board { get; set; }
->>>>>>> Viewport_Buffer
         public ObservableCollection<RoadTool> RoadToolbar { get; set; }
         public ObservableCollection<BridgeTool> BridgeToolbar { get; set; }
 
@@ -128,16 +120,10 @@ namespace Sudo_Make_Road.ViewModel
 
         public GameViewModel(int mapSize, int startingMoney)
         {
-<<<<<<< HEAD
-            // use dependency injection, pass the model
-            BoardSize = mapSize; // model.Map.Width/Height
-            this.StartingMoney = startingMoney; // model.Economy.Money
-=======
             WindowHeight = 720;
             WindowWidth  = 1280;
             BoardSize = mapSize;
             this.StartingMoney = startingMoney;
->>>>>>> Viewport_Buffer
 
             _model = new GameModel();
             _model.MapGenerated += OnMapGenerated;
@@ -147,7 +133,6 @@ namespace Sudo_Make_Road.ViewModel
             BridgeToolbar = new ObservableCollection<BridgeTool>();
             RoadDrawingTool = new RoadDrawingTool(_model, TILE_SIZE);
 
-<<<<<<< HEAD
             _textureProvider = new TextureProvider(TILE_SIZE);
 
             #region Toolbar setups
@@ -197,78 +182,25 @@ namespace Sudo_Make_Road.ViewModel
             //BakeTextures();
             _model.GenerateMap(mapSize);
 
-            //NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(MapSize, StartingMoney));
-=======
-            LoadTextures();
-            #region Toolbar setups
-            // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
-            // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
-            RoadToolbar.Add(new RoadTool { Image = TextureCache[typeof(Road_H)] });
-            RoadToolbar.Add(new RoadTool { Image = TextureCache[typeof(Road_V)] });
-            RoadToolbar.Add(new RoadTool { Image = TextureCache[typeof(Road_TL)] });
-            RoadToolbar.Add(new RoadTool { Image = TextureCache[typeof(Road_TR)] });
-            RoadToolbar.Add(new RoadTool { Image = TextureCache[typeof(Road_BL)] });
-            RoadToolbar.Add(new RoadTool { Image = TextureCache[typeof(Road_BR)] });
-            SelectedRoadTool = RoadToolbar[0];
-
-            BridgeToolbar.Add(new BridgeTool { Image = TextureCache[typeof(Bridge_weak_short)] });
-            BridgeToolbar.Add(new BridgeTool { Image = TextureCache[typeof(Bridge_strong_short)] });
-            BridgeToolbar.Add(new BridgeTool { Image = TextureCache[typeof(Bridge_strong_long)] });
-            SelectedBridgeTool = BridgeToolbar[0];
-            #endregion
-
             NewGameCommand = new DelegateCommand((_) =>
             {
                 OpenNewGameMenu();
             });
-
-            _model.GenerateMap(BoardSize, startingMoney);
-
-            //NewGameCommand = new DelegateCommand<string>(sizeStr => _model.GenerateMap(MapSize, StartingMoney));
-        }
-
-        private void LoadTextures()
-        {
-            TextureCache = new Dictionary<Type, BitmapImage>
-            {
-                { typeof(Grass),   ImageLoader.Load("Images/grass.png") },
-                { typeof(City),    ImageLoader.Load("Images/city.png") },
-
-
-                { typeof(Road_H),  ImageLoader.Load("Images/road_h.png") },
-                { typeof(Road_V),  ImageLoader.Load("Images/road_v.png") },
-                { typeof(Road_TL), ImageLoader.Load("Images/road_tl.png") },
-                { typeof(Road_TR), ImageLoader.Load("Images/road_tr.png") },
-                { typeof(Road_BR), ImageLoader.Load("Images/road_br.png") },
-                { typeof(Road_BL), ImageLoader.Load("Images/road_bl.png") },
-
-
-                { typeof(Bridge_weak_short),   ImageLoader.Load("Images/bridge_weak_short.png") },
-                { typeof(Bridge_strong_short), ImageLoader.Load("Images/bridge_strong_short.png") },
-                { typeof(Bridge_strong_long),  ImageLoader.Load("Images/bridge_strong_long.png") },
-
-                { typeof(Car), ImageLoader.Load("Images/car_transparent.png") },
-
-            };
->>>>>>> Viewport_Buffer
         }
 
         private void OnMapGenerated(object? sender, EventArgs e)
         {
-<<<<<<< HEAD
             // I'd put this in MapVM
             int width = _model.Map.Width;
             int height = _model.Map.Height;
             int pixelWidth = width * TILE_SIZE;
             int pixelHeight = height * TILE_SIZE;
-=======
             CameraX = 0;
             CameraY = 0;
             Zoom = 1;
             RequestCameraRecenter?.Invoke();
             RequestRedraw?.Invoke();
         }
->>>>>>> Viewport_Buffer
 
         public (int gridX, int gridY) GetGridPositionFromScreen(double screenX, double screenY)
         {
@@ -280,17 +212,8 @@ namespace Sudo_Make_Road.ViewModel
             int gridX = (int)(worldX/TILE_SIZE);
             int gridY = (int)(worldY/TILE_SIZE);
 
-<<<<<<< HEAD
-                for (int y = 0; y < height; y++)
-                {
-                    for (int x = 0; x < width; x++)
-                    {
-                        IStaticObject obj = _model.Map[x, y].StaticObject;
-                        byte[] tilePixels = _textureProvider.GetBakedTexture(obj);
-=======
             return (gridX, gridY);
         }
->>>>>>> Viewport_Buffer
 
         //This fixes too zoomed out and going out of the map
         public void ClampCamera(double actualScreenWidth, double actualScreenHeight)
@@ -399,16 +322,12 @@ namespace Sudo_Make_Road.ViewModel
             if (x < 0 || x >= _model.Map.Width || y < 0 || y >= _model.Map.Height) return;
             if (SelectedRoadTool != null)
             {
-<<<<<<< HEAD
                 Road dummy = new Road(Connection.UP | Connection.DOWN);
                 byte[] roadBytes = _textureProvider.GetBakedTexture(dummy);
 
                 Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
                 MapBitmap.WritePixels(rect, roadBytes, TILE_SIZE * 4, 0);
-=======
-                //Auto place roads will be here
                 RequestRedraw?.Invoke();
->>>>>>> Viewport_Buffer
             }
         }
 
@@ -433,7 +352,6 @@ namespace Sudo_Make_Road.ViewModel
             _model.UnPauseSimulation();
         }
 
-<<<<<<< HEAD
         //private void BakeTextures()
         //{
         //    // I'd put this in TextureProvider
@@ -469,7 +387,5 @@ namespace Sudo_Make_Road.ViewModel
         //        _bakedTilePixels[item.Key] = pixels;
         //    }
         //}
-=======
->>>>>>> Viewport_Buffer
     }
 }

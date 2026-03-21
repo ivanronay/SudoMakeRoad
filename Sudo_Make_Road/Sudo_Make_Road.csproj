@@ -9,51 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Images\AllRoad.png" />
-    <None Remove="Images\Bridges\bridge_strong_long.png" />
-    <None Remove="Images\Bridges\bridge_strong_short.png" />
-    <None Remove="Images\Bridges\bridge_weak_short.png" />
-    <None Remove="Images\car.png" />
-    <None Remove="Images\car_transparent.png" />
-    <None Remove="Images\character.gif" />
-    <None Remove="Images\character.png" />
-    <None Remove="Images\final_floor.png" />
-    <None Remove="Images\final_player.gif" />
-    <None Remove="Images\floor.png" />
-    <None Remove="Images\Fog.png" />
-    <None Remove="Images\Generate_btn.png" />
-    <None Remove="Images\Generation_background.png" />
-    <None Remove="Images\karate_torch.gif" />
-    <None Remove="Images\Logo.png" />
-    <None Remove="Images\LogoBackground_Field_Grass.png" />
-    <None Remove="Images\LogoBackground_Field_Wheat.png" />
-    <None Remove="Images\mixel_hero.gif" />
-    <None Remove="Images\Nontiles\check.png" />
-    <None Remove="Images\Nontiles\discard.png" />
-    <None Remove="Images\Roads\road_1.png" />
-    <None Remove="Images\Roads\road_10.png" />
-    <None Remove="Images\Roads\road_11.png" />
-    <None Remove="Images\Roads\road_12.png" />
-    <None Remove="Images\Roads\road_13.png" />
-    <None Remove="Images\Roads\road_14.png" />
-    <None Remove="Images\Roads\road_15.png" />
-    <None Remove="Images\Roads\road_2.png" />
-    <None Remove="Images\Roads\road_3.png" />
-    <None Remove="Images\Roads\road_4.png" />
-    <None Remove="Images\Roads\road_5.png" />
-    <None Remove="Images\Roads\road_6.png" />
-    <None Remove="Images\Roads\road_7.png" />
-    <None Remove="Images\Roads\road_8.png" />
-    <None Remove="Images\Roads\road_9.png" />
-    <None Remove="Images\SimpleTiles\city.png" />
-    <None Remove="Images\SimpleTiles\grass.png" />
-    <None Remove="Images\Wall.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-<<<<<<< HEAD
-    <Resource Include="Images\AllRoad.png">
-=======
     <Page Remove="View\App.xaml" />
   </ItemGroup>
 
@@ -66,7 +21,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\bridge_strong_long.png">
->>>>>>> Viewport_Buffer
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\Bridges\bridge_strong_long.png">
