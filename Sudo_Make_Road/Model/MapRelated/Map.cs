@@ -50,6 +50,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             // # 6 Resource Structures: Scattered across the map
             IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
             industrialGen.Generate(this, placedCities);
+
             // Néhány város lerakása véletlenszerűen
 
         }
