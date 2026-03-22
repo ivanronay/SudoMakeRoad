@@ -79,12 +79,12 @@
                                        Focusable="False" 
                                        AllowsTransparency="True">
 
-                                    <Border Background="#444444"
+                                    <Border Background="Transparent"
                                             CornerRadius="8"
                                             Margin="0,5,0,0"
                                             Padding="0,5,0,5"
                                             BorderBrush="Gray"
-                                            BorderThickness="1"
+                                            BorderThickness="0"
                                             MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
 
                                         <ScrollViewer HorizontalScrollBarVisibility="Disabled"
@@ -109,9 +109,7 @@
                                         <Setter Property="Template">
                                             <Setter.Value>
                                                 <ControlTemplate TargetType="ComboBoxItem">
-                                                    <Border Background="Transparent"
-                                                            Padding="0"
-                                                            Margin="0,2,0,2">
+                                                    <Border Background="Transparent" Padding="0" Margin="0,2,0,2">
                                                         <ContentPresenter HorizontalAlignment="Center"
                                                                           VerticalAlignment="Center"/>
                                                     </Border>
@@ -123,13 +121,25 @@
 
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Width="64" Height="64" CornerRadius="28">
-                                            <Button Command="{Binding OnClick}">
-                                                <Button.Background>
-                                                    <ImageBrush ImageSource="{Binding Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-                                                </Button.Background>
-                                            </Button>
-                                        </Border>
+                                        <Button Command="{Binding OnClick}" BorderThickness="0" Margin="0" Width="64" Height="64" >
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                            
+                                            <Button.Resources>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="CornerRadius" Value="28"/>
+                                                </Style>
+                                            </Button.Resources>
+                                            <Button.Background>
+                                                <ImageBrush ImageSource="{Binding Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                            </Button.Background>
+                                        </Button>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
