@@ -20,7 +20,8 @@ namespace Sudo_Make_Road.ViewModel.Tools
     }
     public class ToolGroup : ToolBarItem
     {
-        BitmapSource Icon { get; set; } // Icon for the Group itself -> might differ from content pictures
+        //public is nessesary
+        public BitmapSource Icon { get; set; } // Icon for the Group itself -> might differ from content pictures
         public ObservableCollection<Tool> Tools { get; set; }
         public ToolGroup(BitmapSource icon, params Tool[] tools) 
         {

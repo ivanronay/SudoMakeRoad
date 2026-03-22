@@ -5,8 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Sudo_Make_Road"
         xmlns:vm="clr-namespace:Sudo_Make_Road.ViewModel"
+        xmlns:tools="clr-namespace:Sudo_Make_Road.ViewModel.Tools"
         mc:Ignorable="d"
-        Title="MainWindow" Width="{Binding WindowWidth}" Height="{Binding WindowHeight}" ResizeMode="CanResize"
+        Title="MainWindow" Width="1280" Height="720" ResizeMode="CanResize"
         Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_KeyDown">
 
     <Window.Resources>
@@ -35,39 +36,24 @@
 
 
         <!-- 1. FELSŐ MENÜ -->
-		<Border Margin="10,10,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">
+        <Border Margin="10,10,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Orientation="Horizontal" Background="Transparent" Margin="0">
-                <!-- TO DO: NewGame button.png -->
-                <!--<Button Width="128" Height="64" ToolTip="Új játék kezdés" Content="New Game" 
-                        FontFamily="{StaticResource Firlest_Regular}" FontSize="25" Foreground="#FFEFB3" 
-                        Background="#013E37" BorderBrush="#00302b" BorderThickness="1,0,1,5" Margin="0,0,15,0">-->
 
-                <!-- Legördülő menü, egyenlőre ezek a binding-ek még NEM működnek -->
-                <!--- BETON UTAK -->
-                <ComboBox ItemsSource="{Binding RoadToolbar}"
-                          SelectedItem="{Binding SelectedRoadTool}"
-                          Width="64" Height="64" Margin="0,0,10,0"
-                          VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <!-- 1. WE USE AN ITEMSCONTROL 
+                     This loops through ToolBar.Items and decides how to draw each one -->
+                <ItemsControl ItemsSource="{Binding ToolBar.Items}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
 
-                    <!--#region custom combo box style setup for roads-->
-                    <ComboBox.Resources>
-                        <Style TargetType="ComboBoxItem">
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="ComboBoxItem">
-                                        <!--Combobox background change-->
-                                        <Border Background="Transparent" Padding="0,2,0,2">
-                                            <ContentPresenter HorizontalAlignment="Center"/>
-                                        </Border>
-                                    </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                        </Style>
-
+                    <ItemsControl.Resources>
+                        <!-- Delete Arrow -->
                         <ControlTemplate x:Key="NoArrowComboBox" TargetType="ComboBox">
                             <Grid>
                                 <ToggleButton IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                              Background="Transparent" BorderThickness="0">
+                                  Background="Transparent" BorderThickness="0">
                                     <ToggleButton.Template>
                                         <ControlTemplate TargetType="ToggleButton">
                                             <Border Background="Transparent">
@@ -75,128 +61,76 @@
                                             </Border>
                                         </ControlTemplate>
                                     </ToggleButton.Template>
+                                    <!-- This draws the Icon of the ToolGroup -->
+                                    <Border Width="64" Height="64" CornerRadius="28">
+                                        <Border.Background>
+                                            <ImageBrush ImageSource="{Binding Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                        </Border.Background>
+                                    </Border>
                                 </ToggleButton>
-                                <ContentPresenter IsHitTestVisible="False" 
-                                                  Content="{TemplateBinding SelectionBoxItem}"
-                                                  ContentTemplate="{TemplateBinding ItemTemplate}"
-                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
                                 <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" Focusable="False" AllowsTransparency="True">
-                                    <Border Background="Transparent" CornerRadius="8" Margin="0,5,0,0" Padding="5">
+                                    <Border Background="#444444" CornerRadius="8" Margin="0,5,0,0" Padding="5" BorderBrush="Gray" BorderThickness="1">
                                         <ItemsPresenter />
                                     </Border>
                                 </Popup>
                             </Grid>
                         </ControlTemplate>
 
-                    </ComboBox.Resources>
-                    <ComboBox.Template>
-                        <StaticResource ResourceKey="NoArrowComboBox"/>
-                    </ComboBox.Template>
-                    <!--#endregion-->
+                        <!-- A. DATA TEMPLATE FOR TOOL GROUPS (ComboBox) -->
+                        <DataTemplate DataType="{x:Type tools:ToolGroup}">
+                            <ComboBox ItemsSource="{Binding Tools}"
+                                      SelectedItem="{Binding DataContext.ToolBar.SelectedTool, RelativeSource={RelativeSource AncestorType=Window}}"
+                                      Template="{StaticResource NoArrowComboBox}"
+                                      Width="64" Height="64" Margin="0,0,10,0">
 
-
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <Border Width="64" Height="64" CornerRadius="28">
-                                <Border.Background>
-                                    <ImageBrush ImageSource="{Binding Image}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
-                                </Border.Background>
-                            </Border>
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="64" Height="64" CornerRadius="28">
+                                            <Border.Background>
+                                                <ImageBrush ImageSource="{Binding Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                            </Border.Background>
+                                        </Border>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
                         </DataTemplate>
-					</ComboBox.ItemTemplate>
-				</ComboBox>
 
-                <!--- Hidak -->
-                <ComboBox ItemsSource="{Binding BridgeToolbar}"
-                          SelectedItem="{Binding SelectedBridgeTool}"
-                          Width="64" Height="64" Margin="0,0,10,0"
-                          VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
-
-                    <!--#region custom combo box style setup for bridges-->
-                    <ComboBox.Resources>
-                        <Style TargetType="ComboBoxItem">
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="ComboBoxItem">
-                                        <Border Background="Transparent" Padding="0,2,0,2">
-                                            <ContentPresenter HorizontalAlignment="Center"/>
+                        <!-- B. DATA TEMPLATE FOR SINGLE TOOLS (Button) 
+                             This handles things like the Car Tool if you make it a SingleTool -->
+                        <DataTemplate DataType="{x:Type tools:SingleTool}">
+                            <Button Width="64" Height="64" Margin="0,0,10,0" BorderBrush="Transparent"
+                                    Command="{Binding Tool.ClickCommand}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Width="64" Height="64" CornerRadius="28">
+                                            <Border.Background>
+                                                <ImageBrush ImageSource="{Binding Tool.Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                            </Border.Background>
                                         </Border>
                                     </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                        </Style>
-
-                        <ControlTemplate x:Key="NoArrowComboBox" TargetType="ComboBox">
-                            <Grid>
-                                <ToggleButton IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                                              Background="Transparent" BorderThickness="0">
-                                    <ToggleButton.Template>
-                                        <ControlTemplate TargetType="ToggleButton">
-                                            <Border Background="Transparent">
-                                                <ContentPresenter/>
-                                            </Border>
-                                        </ControlTemplate>
-                                    </ToggleButton.Template>
-                                </ToggleButton>
-                                <ContentPresenter IsHitTestVisible="False" 
-                                  Content="{TemplateBinding SelectionBoxItem}"
-                                  ContentTemplate="{TemplateBinding ItemTemplate}"
-                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
-                                <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" Focusable="False" AllowsTransparency="True">
-                                    <Border Background="Transparent" CornerRadius="8" Margin="0,5,0,0" Padding="5">
-                                        <ItemsPresenter />
-                                    </Border>
-                                </Popup>
-                            </Grid>
-                        </ControlTemplate>
-
-                    </ComboBox.Resources>
-
-                    <ComboBox.Template>
-                        <StaticResource ResourceKey="NoArrowComboBox"/>
-                    </ComboBox.Template>
-                    <!--#endregion -->
-
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <Border Width="64" Height="64" CornerRadius="28">
-                                <Border.Background>
-                                    <ImageBrush ImageSource="{Binding Image}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
-                                </Border.Background>
-                            </Border>
+                                </Button.Template>
+                            </Button>
                         </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
+                    </ItemsControl.Resources>
+                </ItemsControl>
 
-                <!--TO DO BUSZ -, FÉM IPAR -, ÉLELMISZER IPAR KOCSI-->
-                <Button Width="64" Height="64" Margin="0" ToolTip="Jármű lehelyezése" BorderBrush="Transparent">
-                    <!-- Rounded borders -->
+                <!-- NEW GAME BUTTON (Outside the tools loop) -->
+                <Button Width="128" Height="64" Content="New Game" 
+                        Command="{Binding NewGameCommand}"
+                        FontFamily="{StaticResource Firlest_Regular}" FontSize="25" Foreground="Black" 
+                        Background="#824a3c" BorderBrush="#5d352b" BorderThickness="1,0,1,5" Margin="10,0,0,0"
+                        HorizontalAlignment="Right">
                     <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="28"/>
                         </Style>
                     </Button.Resources>
-
-                    <Button.Background>
-                        <ImageBrush ImageSource="{Binding CarTexture}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-                    </Button.Background>
                 </Button>
+
             </StackPanel>
-		</Border>
 
-        <Button HorizontalAlignment="Center" VerticalAlignment="Top" Width="128" Height="64" ToolTip="Új játék kezdés" Content="New Game" 
-                        FontFamily="{StaticResource Firlest_Regular}" FontSize="25" Foreground="Black" 
-                        Background="#824a3c" BorderBrush="#5d352b" BorderThickness="1,0,1,5" Margin="10,20,0,0"
-                        Command="{Binding NewGameCommand}">
-            <Button.Resources>
-                <Style TargetType="Border">
-                    <Setter Property="CornerRadius" Value="28"/>
-                </Style>
-            </Button.Resources>
-        </Button>
-
+        </Border>
         <!--<TextBlock Text="Zoom: Mouse Wheel | Pan: Left Click + Drag" Foreground="Black" FontFamily="{StaticResource Firlest_Regular}"
                    FontSize="15" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="30,0,0,0" FontStyle="Italic"/>
         -->
