@@ -2,6 +2,7 @@
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.Model.Vehicles;
 
 namespace Sudo_Make_Road.Model
 {
@@ -12,6 +13,7 @@ namespace Sudo_Make_Road.Model
         public bool IsPaused { get; private set; }
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
+        public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
 
         public event EventHandler? MapGenerated;
 
@@ -63,6 +65,19 @@ namespace Sudo_Make_Road.Model
         {
             _gameTimer?.Start();
             IsPaused = false;
+        }
+
+        public bool SpawnVehicle(Vehicle vehicle)
+        {
+            // Optional: Check if the user has enough money, or if a car is already on this exact tile
+            if (Economy.Affords(vehicle.ActualPrice()))
+            {
+                Economy.Pay(vehicle.ActualPrice());
+
+                Vehicles.Add(vehicle);       // Add to Layer 2
+                return true;
+            }
+            return false;
         }
     }
 }

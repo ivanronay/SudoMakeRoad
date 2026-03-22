@@ -67,7 +67,7 @@ namespace Sudo_Make_Road
             int endCol = Math.Min(map.Width - 1, (int)((ViewModel.MapVM.CameraX + visibleWorldWidth) / tileSize));
             int endRow = Math.Min(map.Height - 1, (int)((ViewModel.MapVM.CameraY + visibleWorldHeight) / tileSize));
 
-            // 4. DRAW!
+            // 4. DRAW! (Map AKA first layer)
             for (int y = startRow; y <= endRow; y++)
             {
                 for (int x = startCol; x <= endCol; x++)
@@ -79,6 +79,12 @@ namespace Sudo_Make_Road
                 }
             }
 
+            foreach (var vehicle in ViewModel._model.Vehicles)
+            {
+                // Optional Culling: Only draw the car if it's currently on the screen
+                BitmapSource vehicleTexture = ViewModel.TextureProvider.GetTexture(vehicle.GetType());
+                dc.DrawImage(vehicleTexture, new Rect(vehicle.Position.x * tileSize, vehicle.Position.y * tileSize, tileSize, tileSize));
+            }
             // Cleanup the transforms
             //THIS IS CRUCIAL
             dc.Pop();

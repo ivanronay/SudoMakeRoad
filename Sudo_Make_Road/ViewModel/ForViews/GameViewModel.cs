@@ -1,5 +1,7 @@
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.Model.Vehicles;
 using Sudo_Make_Road.ViewModel.Core;
 using Sudo_Make_Road.ViewModel.Tools;
 using Sudo_Make_Road_UUI.Model.Structures;
@@ -33,7 +35,6 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         public DelegateCommand NewGameCommand { get; set; }
         public DelegateCommand AcceptChanges { get; set; }
         public DelegateCommand DiscardChanges { get; set; }
-
         public GameViewModel(GameModel model, int mapSize)
         {
             MapVM = new MapViewModel(model, this);
@@ -56,8 +57,14 @@ namespace Sudo_Make_Road.ViewModel.ForViews
 
                     // Inside the dropdown, we put the 3 actual Bridge Tools
                     new BridgeTool(this, new Bridge(BridgeType.WEAK_SHORT),   TextureProvider.GetTexture(typeof(Bridge),   0)),
-                    new BridgeTool(this, new Bridge(BridgeType.STRONG_SHORT), TextureProvider.GetTexture(typeof(Bridge), 10)),
+                    new BridgeTool(this, new Bridge(BridgeType.STRONG_SHORT), TextureProvider.GetTexture(typeof(Bridge),  10)),
                     new BridgeTool(this, new Bridge(BridgeType.STRONG_LONG),  TextureProvider.GetTexture(typeof(Bridge),  20))
+                ),
+                new ToolGroup
+                (
+                    TextureProvider.GetTexture(typeof(Bus)) ,
+                    new VehicleTool(this, new Bus(), TextureProvider.GetTexture(typeof(Bus))),
+                    new VehicleTool(this, new Truck(), TextureProvider.GetTexture(typeof(Truck)))
                 )
             );
             //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
