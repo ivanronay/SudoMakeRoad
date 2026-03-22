@@ -1,11 +1,8 @@
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
-using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.Core;
 using Sudo_Make_Road.ViewModel.Tools;
 using Sudo_Make_Road_UUI.Model.Structures;
-using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
@@ -55,20 +52,16 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                 ),
                 new ToolGroup
                 (
-                    TextureProvider.GetTexture(typeof(Bridge_weak_short), 0),
+                    TextureProvider.GetTexture(typeof(Bridge), 0),
 
                     // Inside the dropdown, we put the 3 actual Bridge Tools
-                    new BridgeTool(this, new Bridge_weak_short(new Vector<int>(0, 0)),   TextureProvider.GetTexture(typeof(Bridge_weak_short),   0)),
-                    new BridgeTool(this, new Bridge_strong_short(new Vector<int>(0, 0)), TextureProvider.GetTexture(typeof(Bridge_strong_short), 0)),
-                    new BridgeTool(this, new Bridge_strong_long(new Vector<int>(0, 0)),  TextureProvider.GetTexture(typeof(Bridge_strong_long),  0))
+                    new BridgeTool(this, new Bridge(BridgeType.WEAK_SHORT),   TextureProvider.GetTexture(typeof(Bridge),   0)),
+                    new BridgeTool(this, new Bridge(BridgeType.STRONG_SHORT), TextureProvider.GetTexture(typeof(Bridge), 10)),
+                    new BridgeTool(this, new Bridge(BridgeType.STRONG_LONG),  TextureProvider.GetTexture(typeof(Bridge),  20))
                 )
             );
             //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
 
-            //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_weak_short)] });
-            //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_short)] });
-            //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_long)] });
-            //SelectedBridgeTool = BridgeToolbar[0];
 
             NewGameCommand = new DelegateCommand((_) =>
             {
@@ -160,8 +153,6 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         //    }
         //}
         #endregion
-
-
 
         private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
         {
