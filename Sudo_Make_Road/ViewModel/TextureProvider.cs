@@ -1,6 +1,7 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road_UUI.Model.Structures;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -20,6 +21,10 @@ namespace Sudo_Make_Road.ViewModel
             _textureCache.Add(new TextureKey(typeof(City), 0),  LoadTexture("Images/SimpleTiles/city.png"));
             _textureCache.Add(new TextureKey(typeof(Water), 0), LoadTexture("Images/SimpleTiles/water3.png"));
             _textureCache.Add(new TextureKey(typeof(Forest), 0), LoadTexture("Images/SimpleTiles/tree_with_bgr.png"));
+
+            _textureCache.Add(new TextureKey(typeof(Bridge_weak_short), 0), LoadTexture("Images/Bridges/bridge_weak_short.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge_strong_short), 0), LoadTexture("Images/Bridges/bridge_strong_short.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge_strong_long), 0), LoadTexture("Images/Bridges/bridge_strong_long.png"));
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)
@@ -62,14 +67,6 @@ namespace Sudo_Make_Road.ViewModel
             {
                 img = new FormatConvertedBitmap(img, PixelFormats.Bgra32, null, 0);
             }
-
-            //Length of 1 row of pixels
-            //We use Bgr32, which means 4 * 8 bits, where 4 is
-            //Blue               (B)
-            //Green              (G)
-            //Red                (R)
-            //Alpha/Transparency (A)
-            int stride = TILE_SIZE * 4;
             return new FormatConvertedBitmap(img, PixelFormats.Bgra32, null, 0);
         }
     }

@@ -86,14 +86,16 @@
                             <ComboBox ItemsSource="{Binding Tools}"
                                       SelectedItem="{Binding DataContext.ToolBar.SelectedTool, RelativeSource={RelativeSource AncestorType=Window}}"
                                       Template="{StaticResource NoArrowComboBox}"
-                                      Width="64" Height="64" Margin="0,0,10,0">
+                                      Width="64" Height="64" Margin="10,0,10,0">
 
-                                <ComboBox.ItemTemplate>
+                                <ComboBox.ItemTemplate >
                                     <DataTemplate>
                                         <Border Width="64" Height="64" CornerRadius="28">
-                                            <Border.Background>
-                                                <ImageBrush ImageSource="{Binding Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
-                                            </Border.Background>
+                                            <Button Width="auto" Height="auto" Margin="0" BorderThickness="0">
+                                                <Button.Background>
+                                                    <ImageBrush ImageSource="{Binding Tool.Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                                </Button.Background>
+                                            </Button>
                                         </Border>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
@@ -108,7 +110,7 @@
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Width="64" Height="64" CornerRadius="28">
-                                            <Button Width="auto" Height="auto" >
+                                            <Button Width="auto" Height="auto" Margin="0" BorderThickness="0">
                                                 <Button.Background>
                                                     <ImageBrush ImageSource="{Binding Tool.Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                                                 </Button.Background>

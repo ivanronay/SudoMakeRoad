@@ -11,12 +11,12 @@ namespace Sudo_Make_Road_UUI.Model.Structures
 {
     public abstract class Bridge: StaticStructure, IStaticObject
     {
-        public double Size { get; }
-        public double SpeedMultiplier { get;}
-        public Bridge(Vector<int> position, int size, double speedmultiplier = 1) : base(position)
+        public int Size { get; }
+        public double speedMultiplier { get;}
+        public Bridge(Vector<int> position, int size, double speedMultiplier = 1) : base(position)
         {
             Size = size;
-            SpeedMultiplier = speedmultiplier;
+            this.speedMultiplier = speedMultiplier;
         }
 
     }

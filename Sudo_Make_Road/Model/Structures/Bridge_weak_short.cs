@@ -9,7 +9,7 @@ namespace Sudo_Make_Road_UUI.Model.Structures
 {
     internal class Bridge_weak_short : Bridge
     {
-        public Bridge_weak_short(Vector<int> position, int size, double speedmultiplier = 1) : base(position, size, speedmultiplier)
+        public Bridge_weak_short(Vector<int> position) : base(position, 4, 0.4)
         {
         }
     }

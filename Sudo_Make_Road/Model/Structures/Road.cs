@@ -17,16 +17,16 @@ namespace Sudo_Make_Road.Model.Structures
     }
     public class Road : StaticStructure, IPlaceable, IRemovable
     {
-        public double SpeedMultiplier { get; private set; }
+        public double speedMultiplier { get; private set; }
         public bool IsLocked { get; private set; }
         public static int CostOfPlacement => 10;
         public int CostOfRemoval => 5;
         public Connection Connections { get; set; } // Represents which directions this road connects to other roads
 
-        public Road(Connection connections, Vector<int> position = default, bool isLocked = false, double speedmultiplier = 1.0) : base(position)
+        public Road(Connection connections, Vector<int> position = default, bool isLocked = false, double speedMultiplier = 1.0) : base(position)
         {
             IsLocked = isLocked;
-            SpeedMultiplier = speedmultiplier;
+            speedMultiplier = speedMultiplier;
             Connections = connections;
         }
         public static bool CanPlaceOn(Vector<int> position, Map map)
