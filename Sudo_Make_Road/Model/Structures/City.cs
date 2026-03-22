@@ -1,14 +1,36 @@
 ﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.Structures
 {
-    public class City : StaticStructure
+    public class City : StaticStructure, IStoreable
     {
         public int Population { get; private set; }
+
+        private Dictionary<GoodsType, int> _storage = new Dictionary<GoodsType, int>();
         public City(Vector<int> position, int population) : base(position)
         {
             Population = population;
         }
         public City() : base() { Population = 0; }
+
+        public int GetStock(GoodsType type)
+        {
+            return _storage.GetValueOrDefault(type, 0);
+        }
+
+        public bool TakeGoods(GoodsType type, int amount)
+        {
+            if (_storage.GetValueOrDefault(type,0) < amount)
+            {
+                return false;
+            }
+            _storage[type] -= amount;
+            return true;
+        }
+        public void StoreGoods(GoodsType type, int amount)
+        {
+            _storage[type] = _storage.GetValueOrDefault(type, 0) + amount;
+        }
     }
 }
