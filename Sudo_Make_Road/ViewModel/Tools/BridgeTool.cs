@@ -1,5 +1,6 @@
 ﻿using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.ViewModel.Core;
 using Sudo_Make_Road.ViewModel.ForViews;
 using Sudo_Make_Road_UUI.Model.Structures;
 using System.Windows;
@@ -10,9 +11,13 @@ namespace Sudo_Make_Road.ViewModel.Tools
     public class BridgeTool : Tool<Bridge>
     {
         public BridgeTool(GameViewModel gameVM, Bridge bindedItem, BitmapSource icon) : base(gameVM, bindedItem, icon) { }
-        public override void OnClick()
+
+        public DelegateCommand OnClick => new DelegateCommand((_) =>
         {
-            base.OnClick();
+            _OnClick();
+        });
+        public void _OnClick()
+        {
             // If bridges can rotate, call BindedItem.Rotate() here
         }
 

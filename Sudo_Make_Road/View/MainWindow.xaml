@@ -91,7 +91,7 @@
                                 <ComboBox.ItemTemplate >
                                     <DataTemplate>
                                         <Border Width="64" Height="64" CornerRadius="28">
-                                            <Button Command="{Binding _OnClick}">
+                                            <Button Command="{Binding OnClick}">
                                                 <Button.Background>
                                                     <ImageBrush ImageSource="{Binding Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                                                 </Button.Background>
