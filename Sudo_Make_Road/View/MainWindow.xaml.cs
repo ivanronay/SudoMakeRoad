@@ -150,6 +150,7 @@ namespace Sudo_Make_Road
 
                     _lastMousePosition=currentPos;
                 }
+                else viewModel.ToolBar.SelectedTool?.OnMouseMove(sender, e);
             }
         }
         private void Viewport_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -161,6 +162,13 @@ namespace Sudo_Make_Road
                 //var (gridX, gridY) = viewModel.MapVM.GetGridPositionFromScreen(clickPos.X, clickPos.Y);
                 //viewModel.MapVM.HandleMapOnteraction(gridX, gridY);
                 viewModel.ToolBar.SelectedTool?.OnMouseDown(sender, e);
+            }
+        }
+        private void Viewport_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (DataContext is GameViewModel viewModel)
+            {
+                viewModel.ToolBar.SelectedTool?.OnMouseUp(sender, e);
             }
         }
         private void Viewport_MouseRightButtonUp(object sender, MouseButtonEventArgs e)

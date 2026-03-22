@@ -31,7 +31,8 @@ namespace Sudo_Make_Road.Model.Structures
         }
         public static bool CanPlaceOn(Vector<int> position, Map map)
         {
-            return map.GetTile(position).StaticObject is Grass; // Is ConstructibleArea necessary?
+            var tile = map.GetTile(position).StaticObject;
+            return tile is Grass || tile is Road; // Is ConstructibleArea necessary?
         }
         public void Rotate()
         {

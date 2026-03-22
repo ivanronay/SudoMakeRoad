@@ -36,10 +36,21 @@ namespace Sudo_Make_Road.Model.MapRelated
             IsActive = true;
             CurrentPosition = startPosition;
         }
-        public void Step(Vector<int> stepDirection)
+        public void Step(Vector<int> deltaPos)
         {
-            if(!IsActive) return;
-
+            while(deltaPos != Vector.ZERO)
+            {
+                if(!IsActive) return;
+                var stepDirection = deltaPos / (deltaPos.InfNorm() / 2 + 1); // Get ext step direction (normalized to 1 or 0 in each axis)
+                if(stepDirection.x != 0)
+                    StepSingleBlock(new Vector<int>(stepDirection.x, 0));
+                if(stepDirection.y != 0)
+                    StepSingleBlock(new Vector<int>(0, stepDirection.y));
+                deltaPos -= stepDirection; // Reduce the remaining delta by the step taken
+            }
+        }
+        private void StepSingleBlock(Vector<int> stepDirection)
+        {
             var FuturePosition = CurrentPosition + stepDirection;
             if (Road.CanPlaceOn(CurrentPosition, _map))
             {
@@ -47,7 +58,7 @@ namespace Sudo_Make_Road.Model.MapRelated
                     RoadPath.Add(CurrentPosition, new Road(Connection.NONE, CurrentPosition));
                 RoadPath[CurrentPosition].Connections |= GetConnectionFromDirection(stepDirection);
             }
-            if(Road.CanPlaceOn(FuturePosition, _map))
+            if (Road.CanPlaceOn(FuturePosition, _map))
             {
                 if (!RoadPath.ContainsKey(FuturePosition))
                     RoadPath.Add(FuturePosition, new Road(Connection.NONE, FuturePosition));
@@ -64,6 +75,8 @@ namespace Sudo_Make_Road.Model.MapRelated
             IsActive = false;
             foreach (var kvp in RoadPath)
             {
+                if (_map.GetTile(kvp.Key).StaticObject is Road r)
+                    kvp.Value.Connections |= r.Connections;
                 _map.SetTile(kvp.Key, kvp.Value);
             }
         }

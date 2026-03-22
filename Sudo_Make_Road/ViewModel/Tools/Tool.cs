@@ -1,19 +1,41 @@
-﻿using Sudo_Make_Road.Model.Structures;
-using Sudo_Make_Road.ViewModel.Core;
+﻿using Sudo_Make_Road.ViewModel.Core;
 using Sudo_Make_Road.ViewModel.ForViews;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
 namespace Sudo_Make_Road.ViewModel.Tools
 {
+    /*
+        Tools appear in the ToolBar. They are used to interact with the map, e.g. placing roads, bridges, etc.
+        To implement your own Tool
+            1. Inherit from Tool<T>
+            2. Define a constructor that handles the state of the objects (e.g. Road -> connections)
+            3. Set BindedItem to the object that the tool should place (e.g. Road will place the Binded Road)
+               (Although BindedItem can be more abstract e.g. RoadGenerator for RoadDrawing)
+            4. Implement the mouse eventhandlers to define how the tool interacts with the map when selected
+     */
     public abstract class Tool : ViewModelBase
     {
+        #region Fields and Properties
+        protected GameViewModel _gameVM;
         private BitmapSource _icon;
         public BitmapSource Icon
         {
             get => _icon;
             set { _icon = value; OnPropertyChanged(nameof(Icon)); }
         }
+        #endregion
+
+        #region Constructor
+        public Tool(GameViewModel gameVM, BitmapSource icon)
+        {
+            _gameVM = gameVM;
+            Icon = icon;
+            OnClick = new DelegateCommand((_) => _OnClick());
+        }
+        #endregion
+
+        #region Mouse Eventhandlers
         // Mouse eventhandlers that run when the tool is selected and the player interacts with the map
         public virtual void OnMouseDown(object sender, MouseButtonEventArgs e) { }
         public virtual void OnMouseMove(object sender, MouseEventArgs e) { }
@@ -25,18 +47,24 @@ namespace Sudo_Make_Road.ViewModel.Tools
         // e.g. to rotate road tools
         // But this behaviour can be used for anything
         public DelegateCommand OnClick { get; protected set; }
+        // Since the DelegateCommand is exposed this can be protected
+        protected virtual void _OnClick()
+        {
+            _gameVM.ToolBar.SelectedTool = this;
+        }
+        #endregion
     }
     public abstract class Tool<T> : Tool
     {
-        protected GameViewModel _gameVM;
+        #region Fields and Properties
         public T BindedItem { get; protected set; }
-        public Tool(GameViewModel gameVM, T bindedItem, BitmapSource icon)
+        #endregion
+
+        #region Constructor
+        public Tool(GameViewModel gameVM, T bindedItem, BitmapSource icon) : base(gameVM, icon)
         {
-            _gameVM = gameVM;
             BindedItem = bindedItem;
-            Icon = icon;
         }
-        
-        
+        #endregion
     }
 }

@@ -25,7 +25,8 @@
                 MouseRightButtonDown="Viewport_MouseRightButtonDown"
                 MouseRightButtonUp="Viewport_MouseRightButtonUp"
                 MouseMove="Viewport_MouseMove"
-                MouseLeftButtonDown="Viewport_MouseLeftButtonDown">
+                MouseLeftButtonDown="Viewport_MouseLeftButtonDown"
+                MouseLeftButtonUp="Viewport_MouseLeftButtonUp">
 
             <!--THIS IS THE MAP NOW-->
             <local:GameMapRenderer x:Name="MapRenderer" ViewModel="{Binding}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>

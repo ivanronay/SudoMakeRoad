@@ -20,13 +20,13 @@ namespace Sudo_Make_Road.ViewModel.Tools
         {
             _isDragging = true;
             _prevPos = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
+            BindedItem = new RoadGenerator(_gameVM._model.Map);
             BindedItem.Begin(_prevPos);
         }
         public override void OnMouseMove(object sender, MouseEventArgs e)
         {
-            if (_isDragging && !BindedItem.IsActive)
+            if (_isDragging && BindedItem.IsActive)
             {
-                // _isDragging means there is an active RoadGenerator
                 var currentPos = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
                 if (currentPos != _prevPos)
                 {
@@ -38,17 +38,8 @@ namespace Sudo_Make_Road.ViewModel.Tools
         public override void OnMouseUp(object sender, MouseButtonEventArgs e)
         {
             _isDragging = false;
-            Accept();
+            BindedItem.Accept(); // For now we just Accept() -> Later might await some async yes/no confirmation
+            _gameVM.MapVM.RequestRedrawMap();
         }
-        public void Accept(){ BindedItem.Accept(); }
-        public void Discard(){ BindedItem.Discard(); }
-
-        //private Vector<int> GetMousePositionOnMap(MouseEventArgs mouseEvent)
-        //{
-        //    var position = mouseEvent.GetPosition(Application.Current.MainWindow);
-        //    position.X = position.X / TILE_SIZE + 1;
-        //    position.Y = position.Y / TILE_SIZE + 1;
-        //    return new Vector<int>((int)position.X, (int)position.Y);
-        //}
     }
 }

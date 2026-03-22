@@ -31,8 +31,6 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         #endregion
 
         public DelegateCommand NewGameCommand { get; set; }
-        public DelegateCommand AcceptChanges { get; set; }
-        public DelegateCommand DiscardChanges { get; set; }
 
         public GameViewModel(GameModel model, int mapSize)
         {
@@ -48,7 +46,8 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                     new RoadTool(this, Connection.UP | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 5)),
                     new RoadTool(this, Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 6)),
                     new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)),
-                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15))
+                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15)),
+                    new RoadDrawingTool(this, _model, TextureProvider.GetTexture(typeof(void),0))
                 ),
                 new ToolGroup
                 (
@@ -67,93 +66,10 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             {
                 OpenNewGameMenu();
             });
-            AcceptChanges = new DelegateCommand((_) =>
-            {
-                //OpenNewGameMenu();
-            });
-            DiscardChanges = new DelegateCommand((_) =>
-            {
-                //OpenNewGameMenu();
-            });
 
             //BakeTextures();
             _model.GenerateMap(mapSize);
-
-            NewGameCommand = new DelegateCommand((_) =>
-            {
-                OpenNewGameMenu();
-            });
         }
-
-        #region Map drawing no async
-        //private void OnMapGenerated(object sender, EventArgs e)
-        //{
-        //    int pixelWidth = _model.Width * _mapVM.TILE_SIZE;
-        //    int pixelHeight = _model.Height * _mapVM.TILE_SIZE;
-
-        //    WriteableBitmap bitmap = new WriteableBitmap(pixelWidth, pixelHeight, 96, 96, PixelFormats.Bgra32, null);
-
-        //    for (int y = 0; y < _model.Height; y++)
-        //    {
-        //        for (int x = 0; x < _model.Width; x++)
-        //        {
-        //            TileType type = _model.Map[x, y];
-        //            BitmapSource texture = _textureCache.TryGetValue(type, out var img) ? img : _textureCache["Grass];
-        //            DrawTileOntoBitmap(bitmap, texture, x * _mapVM.TILE_SIZE, y * _mapVM.TILE_SIZE);
-        //        }
-        //    }
-
-        //    MapBitmap = bitmap;
-        //}
-
-        //private void DrawTileOntoBitmap(WriteableBitmap targetBitmap, BitmapSource tileImage, int pixelX, int pixelY)
-        //{
-        //    if (tileImage == null) return;
-
-        //    //If the image is bigger than 32x32, than we down scale it.
-        //    if (tileImage.PixelWidth != _mapVM.TILE_SIZE || tileImage.PixelHeight != _mapVM.TILE_SIZE)
-        //    {
-        //        double scaleX = (double)_mapVM.TILE_SIZE / tileImage.PixelWidth;
-        //        double scaleY = (double)_mapVM.TILE_SIZE / tileImage.PixelHeight;
-
-        //        tileImage = new TransformedBitmap(tileImage, new ScaleTransform(scaleX, scaleY));
-        //    }
-
-        //    if (tileImage.Format != PixelFormats.Bgr32)
-        //    {
-        //        tileImage = new FormatConvertedBitmap(tileImage, PixelFormats.Bgr32, null, 0);
-        //    }
-
-        //    //Length of 1 row of pixels
-        //    //We use Bgr32, which means 4 * 8 bits, where 4 is
-        //    //Blue               (B)
-        //    //Green              (G)
-        //    //Red                (R)
-        //    //Alpha/Transparency (A)
-        //    int stride = tileImage.PixelWidth * 4;
-        //    byte[] pixelData = new byte[tileImage.PixelHeight * stride];
-        //    tileImage.CopyPixels(pixelData, stride, 0);
-
-        //    //This is a ractangular (or Target Box).
-        //    //pixelX, pixelY -> these are the top left corner
-        //    //Hight, Width   -> these wil tell how many pixel we need to draw onto the canvas
-        //    Int32Rect rect = new Int32Rect(pixelX, pixelY, tileImage.PixelWidth, tileImage.PixelHeight);
-        //    //First  param -> tell where to draw
-        //    //Second param -> tell what  to draw
-        //    targetBitmap.WritePixels(rect, pixelData, stride, 0);
-        //}
-
-        //public void HandleMapOnteraction_default(int x, int y)
-        //{
-        //    if (x < 0 || x >= _model.Width || y < 0 || y >= _model.Height) return;
-        //    TileType clcikedTileType = _model.Map[x, y];
-        //    if (SelectedRoadTool != null)
-        //    {
-        //        DrawTileOntoBitmap(MapBitmap, SelectedRoadTool.Image, x * _mapVM.TILE_SIZE, y * _mapVM.TILE_SIZE);
-        //    }
-        //}
-        #endregion
-
         private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
         {
             _model.PauseSimulation();

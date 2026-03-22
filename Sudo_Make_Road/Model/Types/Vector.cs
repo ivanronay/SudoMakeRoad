@@ -30,6 +30,7 @@ namespace Sudo_Make_Road.Model.Types
         public static Vector<T> operator -(Vector<T> a) => new Vector<T>(-a.x, -a.y);
         public static Vector<T> operator *(Vector<T> a, T b) => new Vector<T>(a.x * b, a.y * b);
         public static Vector<T> operator *(T b, Vector<T> a) => new Vector<T>(a.x * b, a.y * b);
+        public static T operator *(Vector<T> a, Vector<T> b) => a.x * b.x + a.y * b.y;
         public static Vector<T> operator /(Vector<T> a, T b) => new Vector<T>(a.x / b, a.y / b);
         public static bool operator ==(Vector<T> a, Vector<T> b) => a.x == b.x && a.y == b.y;
         public static bool operator !=(Vector<T> a, Vector<T> b) => !(a == b);
