@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.Model.Types.Interfaces;
+﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model
 {
@@ -7,6 +8,17 @@ namespace Sudo_Make_Road.Model
         public int CurrentBalance { get; private set; }
         public event EventHandler<int>? BalanceChanged;
 
+
+        private static readonly Dictionary<GoodsType, int> GoodsValue = new()
+        {
+            {GoodsType.Wood, 10 },
+            {GoodsType.Paper, 25 },
+            {GoodsType.IronOre, 15 },
+            {GoodsType.Iron, 30 },
+            {GoodsType.Rail, 50 },
+            {GoodsType.Grain, 10 },
+            {GoodsType.Bread, 20 },
+        }
         public void Init(int startingBalance)
         {
             CurrentBalance = startingBalance;
@@ -23,6 +35,11 @@ namespace Sudo_Make_Road.Model
         {
             CurrentBalance += amount;
             BalanceChanged?.Invoke(this, CurrentBalance);
+        }
+
+        public void EarnForGoods(GoodsType type, int amount)
+        {
+            Earn(GoodsValue.GetValueOrDefault(type, 0) * amount);
         }
 
     }
