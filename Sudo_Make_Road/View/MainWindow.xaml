@@ -36,18 +36,22 @@
 
 
         <!-- 1. FELSŐ MENÜ -->
-        <Border Margin="10,10,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" DockPanel.Dock="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">
-            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Orientation="Horizontal" Background="Transparent" Margin="0">
+        <Border Margin="10,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
 
-                <!-- 1. WE USE AN ITEMSCONTROL 
-                     This loops through ToolBar.Items and decides how to draw each one -->
-                <ItemsControl ItemsSource="{Binding ToolBar.Items}">
+                <!-- A. TOOLS (Aligned to the Left) -->
+                <ItemsControl Grid.Column="0" ItemsSource="{Binding ToolBar.Items}" HorizontalAlignment="Left">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <StackPanel Orientation="Horizontal"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
-
+                    
                     <ItemsControl.Resources>
                         <!-- Delete Arrow -->
                         <ControlTemplate x:Key="NoArrowComboBox" TargetType="ComboBox">
@@ -104,9 +108,11 @@
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Width="64" Height="64" CornerRadius="28">
-                                            <Border.Background>
-                                                <ImageBrush ImageSource="{Binding Tool.Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-                                            </Border.Background>
+                                            <Button Width="auto" Height="auto" >
+                                                <Button.Background>
+                                                    <ImageBrush ImageSource="{Binding Tool.Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                                </Button.Background>
+                                            </Button>
                                         </Border>
                                     </ControlTemplate>
                                 </Button.Template>
@@ -115,22 +121,21 @@
                     </ItemsControl.Resources>
                 </ItemsControl>
 
-                <!-- NEW GAME BUTTON (Outside the tools loop) -->
-                <Button Width="128" Height="64" Content="New Game" 
+                <Button Grid.Column="1" 
+                        Width="128" Height="64" Content="New Game" 
                         Command="{Binding NewGameCommand}"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
                         FontFamily="{StaticResource Firlest_Regular}" FontSize="25" Foreground="Black" 
-                        Background="#824a3c" BorderBrush="#5d352b" BorderThickness="1,0,1,5" Margin="10,0,0,0"
-                        HorizontalAlignment="Right">
+                        Background="#824a3c" BorderBrush="#5d352b" BorderThickness="1,0,1,5">
                     <Button.Resources>
                         <Style TargetType="Border">
                             <Setter Property="CornerRadius" Value="28"/>
                         </Style>
                     </Button.Resources>
                 </Button>
-
-            </StackPanel>
-
+            </Grid>
         </Border>
+
         <!--<TextBlock Text="Zoom: Mouse Wheel | Pan: Left Click + Drag" Foreground="Black" FontFamily="{StaticResource Firlest_Regular}"
                    FontSize="15" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="30,0,0,0" FontStyle="Italic"/>
         -->
