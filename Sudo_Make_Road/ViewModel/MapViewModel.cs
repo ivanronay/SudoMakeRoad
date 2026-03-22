@@ -54,6 +54,19 @@ namespace Sudo_Make_Road.ViewModel
 
             return (gridX, gridY);
         }
+        // Clarify interface
+        public Vector<int> GetGridPositionFromScreen(Point point)
+        {
+            // Camera offset to figure out where the mouse is in the "World"
+            double worldX = point.X / Zoom + CameraX;
+            double worldY = point.Y / Zoom + CameraY;
+
+            // Get the position in map's array
+            int gridX = (int)(worldX / TILE_SIZE);
+            int gridY = (int)(worldY / TILE_SIZE);
+
+            return new Vector<int>(gridX,gridY);
+        }
 
         //This fixes too zoomed out and going out of the map
         public void ClampCamera(double actualScreenWidth, double actualScreenHeight)
@@ -97,11 +110,6 @@ namespace Sudo_Make_Road.ViewModel
                 Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
                 RequestRedraw?.Invoke();
             }
-        }
-
-        internal Vector<int> GetMousePositionOnMap(MouseButtonEventArgs e)
-        {
-            throw new NotImplementedException();
         }
     }
 }

@@ -11,22 +11,19 @@ namespace Sudo_Make_Road.ViewModel.ForViews
 {
     // Lehet hogy ezeket egy ToolBase osztályba tenném
     
-    public class MapTile { public BitmapSource Texture { get; set; } }//Tile image load (egyenlőre statikus lesz, de használható majd a dinamikushoz is)
-
     public class GameViewModel : ViewModelBase
     {
         public readonly GameModel _model;
         public  MapViewModel MapVM { get; private set; }
+        public TextureProvider TextureProvider { get; private set; }
 
         #region UI elements
 
         public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Images/Nontiles/check.png");
         public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Images/Nontiles/discard.png");
 
-        public TextureProvider _textureProvider;
 
         #endregion
-        public ObservableCollection<MapTile> Board { get; set; } // not used?
         public ObservableCollection<RoadTool> RoadToolbar { get; set; }
         public ObservableCollection<BridgeTool> BridgeToolbar { get; set; }
 
@@ -65,24 +62,23 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         public DelegateCommand AcceptChanges { get; set; }
         public DelegateCommand DiscardChanges { get; set; }
 
-        public GameViewModel(GameModel model)
+        public GameViewModel(GameModel model, int mapSize)
         {
             MapVM = new MapViewModel(model, this);
             _model = model;
 
-            Board = new ObservableCollection<MapTile>();
             RoadToolbar = new ObservableCollection<RoadTool>();
             BridgeToolbar = new ObservableCollection<BridgeTool>();
             RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
-            _textureProvider = new TextureProvider(MapVM.TILE_SIZE);
+            TextureProvider = new TextureProvider(MapVM.TILE_SIZE);
 
             #region Toolbar setups
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
             // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
-            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.DOWN, _textureProvider.GetTexture(typeof(Road), 5)));
-            RoadToolbar.Add(new RoadTool(this, Connection.LEFT | Connection.DOWN, _textureProvider.GetTexture(typeof(Road), 6)));
-            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, _textureProvider.GetTexture(typeof(Road), 7)));
-            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN|Connection.RIGHT, _textureProvider.GetTexture(typeof(Road), 3)));
+            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 5)));
+            RoadToolbar.Add(new RoadTool(this, Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 6)));
+            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)));
+            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN| Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 3)));
 
 
             //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_weak_short)] });
@@ -117,7 +113,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             });
 
             //BakeTextures();
-            _model.GenerateMap(100);
+            _model.GenerateMap(mapSize);
 
             NewGameCommand = new DelegateCommand((_) =>
             {

@@ -42,6 +42,7 @@ namespace Sudo_Make_Road.Model
             if (Economy.Affords(T.CostOfPlacement) && T.CanPlaceOn(position, Map))
             {
                 Economy.Pay(T.CostOfPlacement);
+                // need: IPlacable place()
                 Map.SetTile(position, obj);
                 return true;
             }

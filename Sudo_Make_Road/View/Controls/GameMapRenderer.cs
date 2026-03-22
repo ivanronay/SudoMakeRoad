@@ -73,7 +73,7 @@ namespace Sudo_Make_Road
                 for (int x = startCol; x <= endCol; x++)
                 {
                     // We get only the bitmap. (math is deleted)
-                    BitmapSource texture = ViewModel._textureProvider.GetTexture(map[x, y].StaticObject);
+                    BitmapSource texture = ViewModel.TextureProvider.GetTexture(map[x, y].StaticObject);
                     dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
                     //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
                 }
