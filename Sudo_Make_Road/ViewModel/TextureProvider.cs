@@ -22,9 +22,12 @@ namespace Sudo_Make_Road.ViewModel
             _textureCache.Add(new TextureKey(typeof(Water), 0), LoadTexture("Images/SimpleTiles/water3.png"));
             _textureCache.Add(new TextureKey(typeof(Forest), 0), LoadTexture("Images/SimpleTiles/tree_with_bgr.png"));
 
-            _textureCache.Add(new TextureKey(typeof(Bridge_weak_short), 0), LoadTexture("Images/Bridges/bridge_weak_short.png"));
-            _textureCache.Add(new TextureKey(typeof(Bridge_strong_short), 0), LoadTexture("Images/Bridges/bridge_strong_short.png"));
-            _textureCache.Add(new TextureKey(typeof(Bridge_strong_long), 0), LoadTexture("Images/Bridges/bridge_strong_long.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 0), LoadTexture("Images/Bridges/bridge_weak_short.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 10), LoadTexture("Images/Bridges/bridge_strong_short.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 20), LoadTexture("Images/Bridges/bridge_strong_long.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 1),  LoadTexture("Images/Bridges/bridge_weak_short_vertical.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 11), LoadTexture("Images/Bridges/bridge_strong_short_vertical.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 21), LoadTexture("Images/Bridges/bridge_strong_long_vertical.png"));
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)
@@ -38,6 +41,14 @@ namespace Sudo_Make_Road.ViewModel
             TextureKey key = obj switch
             {
                 Road road => new TextureKey(typeof(Road),(int)road.Connections),
+                Bridge bridge => new TextureKey(typeof(Bridge),
+                    bridge.BridgeType switch
+                    {
+                        BridgeType.WEAK_SHORT => 0 + (bridge.Orientation == Orientation.VERTICAL ? 1 : 0),
+                        BridgeType.STRONG_SHORT => 10 + (bridge.Orientation == Orientation.VERTICAL ? 1 : 0),
+                        BridgeType.STRONG_LONG => 20 + (bridge.Orientation == Orientation.VERTICAL ? 1 : 0),
+                        _ => 0
+                    }),
                 _ => new TextureKey(obj.GetType(),0)
             };
             return _textureCache.TryGetValue(key, out var img) ? img : _textureCache[new TextureKey(typeof(void),0)];
@@ -49,11 +60,12 @@ namespace Sudo_Make_Road.ViewModel
             return _textureCache.TryGetValue(key, out var img) ? img : _textureCache[new TextureKey(typeof(void), 0)];
         }
 
-        private BitmapSource LoadTexture(string sourcePath)
+        private BitmapSource LoadTexture(string sourcePath, Rotation rotation = Rotation.Rotate0)
         {
             // throws file not found exception
             // might load void tile on error in the future
             var uri = new Uri($"pack://application:,,,/{sourcePath}");
+            var image = new BitmapImage(uri);
             BitmapSource img = new BitmapImage(uri);
             img.Freeze();
 

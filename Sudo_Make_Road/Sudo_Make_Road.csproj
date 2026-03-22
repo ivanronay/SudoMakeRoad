@@ -9,6 +9,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Images\Bridges\bridge_strong_long_vertical.png" />
+    <None Remove="Images\Bridges\bridge_strong_short_vertical.png" />
+    <None Remove="Images\Bridges\bridge_weak_short_vertical.png" />
     <None Remove="Images\SimpleTiles\tree_with_bgr.png" />
     <None Remove="Images\SimpleTiles\water.png" />
     <None Remove="Images\SimpleTiles\water2.jpg" />
@@ -28,6 +31,15 @@
   <ItemGroup>
     <Resource Include="Fonts\Firlest-Regular.otf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Bridges\bridge_strong_long_vertical.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Bridges\bridge_strong_short_vertical.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Bridges\bridge_weak_short_vertical.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\bridge_strong_long.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
