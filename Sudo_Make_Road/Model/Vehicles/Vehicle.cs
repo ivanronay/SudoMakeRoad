@@ -1,0 +1,27 @@
+﻿using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.Types;
+
+namespace Sudo_Make_Road.Model.Vehicles
+{
+    public abstract class Vehicle
+    {
+        protected Vector<int> _position;
+        protected Vector<double> _velocity; // should be a vector type
+        protected int _condition;
+        protected int _creationTime;
+        protected int _initialCost;
+        protected List<Station> _route;
+        public VehicleType Type { get; protected set; }
+
+        public void Move()
+        {
+            throw new NotImplementedException();
+        }
+
+        public int ActualPrice()
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+}
