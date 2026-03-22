@@ -128,11 +128,7 @@ namespace Sudo_Make_Road
             _lastMousePosition = e.GetPosition(ViewportContainer);
             ViewportContainer.CaptureMouse();
         }
-        private void Viewport_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            _isPanning = false;
-            ViewportContainer.ReleaseMouseCapture();
-        }
+        
         private void Viewport_MouseMove(object sender, MouseEventArgs e)
         {
             if(DataContext is GameViewModel viewModel) 
@@ -161,10 +157,16 @@ namespace Sudo_Make_Road
             //THIS IS JUST DUMMY CODE
             if (DataContext is GameViewModel viewModel)
             {
-                Point clickPos = e.GetPosition(ViewportContainer);
-                var (gridX, gridY) = viewModel.MapVM.GetGridPositionFromScreen(clickPos.X, clickPos.Y);
-                viewModel.MapVM.HandleMapOnteraction(gridX, gridY);
+                //Point clickPos = e.GetPosition(ViewportContainer);
+                //var (gridX, gridY) = viewModel.MapVM.GetGridPositionFromScreen(clickPos.X, clickPos.Y);
+                //viewModel.MapVM.HandleMapOnteraction(gridX, gridY);
+                viewModel.ToolBar.SelectedTool?.OnMouseDown(sender, e);
             }
+        }
+        private void Viewport_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            _isPanning = false;
+            ViewportContainer.ReleaseMouseCapture();
         }
 
         #endregion

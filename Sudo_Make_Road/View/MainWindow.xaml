@@ -91,9 +91,9 @@
                                 <ComboBox.ItemTemplate >
                                     <DataTemplate>
                                         <Border Width="64" Height="64" CornerRadius="28">
-                                            <Button Width="auto" Height="auto" Margin="0" BorderThickness="0">
+                                            <Button Command="{Binding _OnClick}">
                                                 <Button.Background>
-                                                    <ImageBrush ImageSource="{Binding Tool.Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                                    <ImageBrush ImageSource="{Binding Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                                                 </Button.Background>
                                             </Button>
                                         </Border>
@@ -106,7 +106,7 @@
                              This handles things like the Car Tool if you make it a SingleTool -->
                         <DataTemplate DataType="{x:Type tools:SingleTool}">
                             <Button Width="64" Height="64" Margin="0,0,10,0" BorderBrush="Transparent"
-                                    Command="{Binding Tool.ClickCommand}">
+                                    Command="{Binding _OnCLick}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Width="64" Height="64" CornerRadius="28">
