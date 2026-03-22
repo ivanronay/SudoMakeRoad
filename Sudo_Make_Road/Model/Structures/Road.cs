@@ -18,9 +18,10 @@ namespace Sudo_Make_Road.Model.Structures
     {
         public double SpeedMultiplier { get; private set; }
         public bool IsLocked { get; private set; }
-        public int CostOfPlacement => 10; // Example cost, can be adjusted based on game design
+        public static int CostOfPlacement => 10;
         public int CostOfRemoval => 5;
         public Connection Connections { get; set; } // Represents which directions this road connects to other roads
+
 
         public Road(Connection connections, Vector<int> position = default, bool isLocked = false, double speedmultiplier = 1.0) : base(position)
         {
@@ -28,13 +29,8 @@ namespace Sudo_Make_Road.Model.Structures
             SpeedMultiplier = speedmultiplier;
             Connections = connections;
         }
-        public bool CanPlaceOn(Vector<int> position, Map map)
+        public static bool CanPlaceOn(Vector<int> position, Map map)
         {
-            return CanPlace(position, map);
-        }
-        public static bool CanPlace(Vector<int> position, Map map)
-        {
-            // This is problematic => rethink IPlacable
             return map.GetTile(position).StaticObject is Grass; // Is ConstructibleArea necessary?
         }
     }

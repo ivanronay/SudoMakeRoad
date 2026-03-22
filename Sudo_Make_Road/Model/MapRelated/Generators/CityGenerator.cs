@@ -26,7 +26,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
     {
         // Segéd-nevek a rövidebb kódért
         private static readonly IStaticObject C = new City();
-        private static readonly IStaticObject R = new Road(default, isLocked: true);
+        private static readonly IStaticObject R = new Road(Connection.UP | Connection.LEFT, isLocked: true);
 
         public static readonly IStaticObject[,] T_Shape = {
                 { R,  R, R,  R }, // To be replaced with T shape road like this: { H, T, T, H},

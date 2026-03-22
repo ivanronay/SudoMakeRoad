@@ -35,12 +35,13 @@ namespace Sudo_Make_Road.Model
         {
             Map?.SetTile(position, new Grass());
         }
-        public bool PlaceObject(IPlaceable obj, Vector<int> position)
+        public bool PlaceObject<T>(T obj, Vector<int> position)
+        where T : IPlaceable
         {
             if(Map == null) return false; // Map not generated yet
-            if (Economy.Affords(obj.CostOfPlacement) && obj.CanPlaceOn(position, Map))
+            if (Economy.Affords(T.CostOfPlacement) && T.CanPlaceOn(position, Map))
             {
-                Economy.Pay(obj.CostOfPlacement);
+                Economy.Pay(T.CostOfPlacement);
                 Map.SetTile(position, obj);
                 return true;
             }
@@ -54,17 +55,13 @@ namespace Sudo_Make_Road.Model
         }
         public void PauseSimulation()
         {
-            if (_gameTimer != null)
-            {
-                _gameTimer.Stop();
-            }
+            _gameTimer?.Stop();
+            IsPaused = true;
         }
         public void UnPauseSimulation()
         {
-            if (_gameTimer != null)
-            {
-                _gameTimer.Start();
-            }
+            _gameTimer?.Start();
+            IsPaused = false;
         }
     }
 }

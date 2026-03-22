@@ -37,13 +37,13 @@ namespace Sudo_Make_Road.Model.MapRelated
             if(IsFinished) return;
 
             var FuturePosition = CurrentPosition + stepDirection;
-            if (Road.CanPlace(CurrentPosition, _map))
+            if (Road.CanPlaceOn(CurrentPosition, _map))
             {
                 if (!RoadPath.ContainsKey(CurrentPosition))
                     RoadPath.Add(CurrentPosition, new Road(Connection.NONE, CurrentPosition));
                 RoadPath[CurrentPosition].Connections |= GetConnectionFromDirection(stepDirection);
             }
-            if(Road.CanPlace(FuturePosition, _map))
+            if(Road.CanPlaceOn(FuturePosition, _map))
             {
                 if (!RoadPath.ContainsKey(FuturePosition))
                     RoadPath.Add(FuturePosition, new Road(Connection.NONE, FuturePosition));
