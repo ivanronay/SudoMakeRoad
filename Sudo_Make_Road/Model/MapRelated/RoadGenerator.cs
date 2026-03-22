@@ -23,18 +23,22 @@ namespace Sudo_Make_Road.Model.MapRelated
     {
         public Vector<int> CurrentPosition { get; private set; }
         public Dictionary<Vector<int>,Road> RoadPath { get; private set; }
-        public bool IsFinished { get; private set; } = false;
+        public bool IsActive { get; private set; } = false;
 
         private Map _map;
-        public RoadGenerator(Map map,Vector<int> startPosition)
+        public RoadGenerator(Map map)
         {
             _map = map;
-            CurrentPosition = startPosition;
             RoadPath = new Dictionary<Vector<int>, Road>();
+        }
+        public void Begin(Vector<int> startPosition)
+        {
+            IsActive = true;
+            CurrentPosition = startPosition;
         }
         public void Step(Vector<int> stepDirection)
         {
-            if(IsFinished) return;
+            if(!IsActive) return;
 
             var FuturePosition = CurrentPosition + stepDirection;
             if (Road.CanPlaceOn(CurrentPosition, _map))
@@ -51,13 +55,13 @@ namespace Sudo_Make_Road.Model.MapRelated
             }
             else
             {
-                IsFinished = true;
+                IsActive = false;
             }
             CurrentPosition = FuturePosition;
         }
         public void Accept()
         {
-            IsFinished = true;
+            IsActive = false;
             foreach (var kvp in RoadPath)
             {
                 _map.SetTile(kvp.Key, kvp.Value);
@@ -65,7 +69,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         }
         public void Discard()
         {
-            IsFinished = true;
+            IsActive = false;
         }
         private Connection GetConnectionFromDirection(Vector<int> dir)
         {

@@ -9,7 +9,6 @@ namespace Sudo_Make_Road.ViewModel.Tools
 {
     public abstract class Tool{}
     public abstract class Tool<T> : Tool
-    where T : IStaticObject
     {
         protected GameViewModel _gameVM;
         public BitmapSource Icon { get; protected set; }
@@ -23,7 +22,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
         // Mouse eventhandlers that run when the tool is selected and the player interacts with the map
         public virtual void OnMouseDown(object sender, MouseButtonEventArgs e) { }
         public virtual void OnMouseMove(object sender, MouseEventArgs e) { }
-        public virtual void OnMouseUp(object sender, MouseEventArgs e) { }
+        public virtual void OnMouseUp(object sender, MouseButtonEventArgs e) { }
         public virtual void OnMouseWheel(object sender, MouseWheelEventArgs e) { }
         // Runs when the player clicks on the tool in the UI
         // Select + additional behaviour
