@@ -91,7 +91,6 @@ namespace Sudo_Make_Road.ViewModel
             if (_gameVM.SelectedRoadTool != null)
             {
                 Road dummy = new Road(Connection.UP | Connection.DOWN);
-                byte[] roadBytes = _gameVM._textureProvider.GetBakedTexture(dummy);
 
                 Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
                 RequestRedraw?.Invoke();

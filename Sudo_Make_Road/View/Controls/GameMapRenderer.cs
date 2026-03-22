@@ -29,7 +29,7 @@ namespace Sudo_Make_Road
         public GameMapRenderer()
         {
             //IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
-            RenderOptions.SetEdgeMode(this, EdgeMode.Aliased);
+            //RenderOptions.SetEdgeMode(this, EdgeMode.Aliased);
 
             // Disable blur
             RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.NearestNeighbor);
@@ -74,10 +74,8 @@ namespace Sudo_Make_Road
                 {
                     // We get only the bitmap. (math is deleted)
                     BitmapSource texture = ViewModel._textureProvider.GetTexture(map[x, y].StaticObject);
-                    {
-                        //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
-                        dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
-                    }
+                    dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                    //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
                 }
             }
 

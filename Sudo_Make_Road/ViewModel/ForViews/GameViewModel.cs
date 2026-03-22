@@ -14,7 +14,6 @@ namespace Sudo_Make_Road.ViewModel.ForViews
 
     public class GameViewModel : ViewModelBase
     {
-
         public readonly GameModel _model;
         public  MapViewModel MapVM { get; private set; }
 
