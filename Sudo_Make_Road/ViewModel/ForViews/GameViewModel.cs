@@ -24,6 +24,8 @@ namespace Sudo_Make_Road.ViewModel.ForViews
 
 
         #endregion
+
+        public ToolBar ToolBar { get; set; }
         public ObservableCollection<RoadTool> RoadToolbar { get; set; }
         public ObservableCollection<BridgeTool> BridgeToolbar { get; set; }
 
@@ -66,19 +68,26 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         {
             MapVM = new MapViewModel(model, this);
             _model = model;
+            TextureProvider = new TextureProvider(MapVM.TILE_SIZE);
 
+            ToolBar = new ToolBar
+            (
+                new ToolGroup
+                (
+                    TextureProvider.GetTexture(typeof(Road), 15),
+                    new RoadTool(this, Connection.UP | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 5)),
+                    new RoadTool(this, Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 6)),
+                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)),
+                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 3))
+                )
+            );
             RoadToolbar = new ObservableCollection<RoadTool>();
             BridgeToolbar = new ObservableCollection<BridgeTool>();
             RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
-            TextureProvider = new TextureProvider(MapVM.TILE_SIZE);
 
             #region Toolbar setups
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
             // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
-            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 5)));
-            RoadToolbar.Add(new RoadTool(this, Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 6)));
-            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)));
-            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN| Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 3)));
 
 
             //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_weak_short)] });
