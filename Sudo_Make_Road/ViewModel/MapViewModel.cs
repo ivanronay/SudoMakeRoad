@@ -1,7 +1,9 @@
 ﻿using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.ForViews;
 using System.Windows;
+using System.Windows.Input;
 
 namespace Sudo_Make_Road.ViewModel
 {
@@ -95,6 +97,11 @@ namespace Sudo_Make_Road.ViewModel
                 Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
                 RequestRedraw?.Invoke();
             }
+        }
+
+        internal Vector<int> GetMousePositionOnMap(MouseButtonEventArgs e)
+        {
+            throw new NotImplementedException();
         }
     }
 }

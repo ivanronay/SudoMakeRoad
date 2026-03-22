@@ -1,6 +1,8 @@
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.Core;
+using Sudo_Make_Road.ViewModel.Tools;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Media.Imaging;
@@ -8,8 +10,7 @@ using System.Windows.Media.Imaging;
 namespace Sudo_Make_Road.ViewModel.ForViews
 {
     // Lehet hogy ezeket egy ToolBase osztályba tenném
-    public class RoadTool { public BitmapSource Image { get; set; } }//Dropdown-hoz
-    public class BridgeTool { public BitmapSource Image { get; set; } }//Ez nem muszáj, RoadTool-t is lehetne hasznáni, de így átláthatóbb
+    
     public class MapTile { public BitmapSource Texture { get; set; } }//Tile image load (egyenlőre statikus lesz, de használható majd a dinamikushoz is)
 
     public class GameViewModel : ViewModelBase
@@ -30,6 +31,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         public ObservableCollection<BridgeTool> BridgeToolbar { get; set; }
 
         public RoadDrawingTool RoadDrawingTool;
+        public Tool SelectedTool { get; set; }
         private RoadTool _selectedRoadTool;
         public RoadTool SelectedRoadTool
         {
@@ -72,21 +74,16 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             RoadToolbar = new ObservableCollection<RoadTool>();
             BridgeToolbar = new ObservableCollection<BridgeTool>();
             RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
-
             _textureProvider = new TextureProvider(MapVM.TILE_SIZE);
 
             #region Toolbar setups
             // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
             // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
-            Road dummy = new Road(Connection.NONE);
-            dummy.Connections = Connection.LEFT | Connection.RIGHT;
-            RoadToolbar.Add(new RoadTool { Image = _textureProvider.GetTexture(dummy)});
-            dummy.Connections = Connection.UP | Connection.LEFT;
-            RoadToolbar.Add(new RoadTool { Image = _textureProvider.GetTexture(dummy)});
-            dummy.Connections = Connection.UP | Connection.LEFT | Connection.RIGHT;
-            RoadToolbar.Add(new RoadTool { Image = _textureProvider.GetTexture(dummy)});
-            dummy.Connections = Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT;
-            RoadToolbar.Add(new RoadTool { Image = _textureProvider.GetTexture(dummy)});
+            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.DOWN, _textureProvider.GetTexture(typeof(Road), 5)));
+            RoadToolbar.Add(new RoadTool(this, Connection.LEFT | Connection.DOWN, _textureProvider.GetTexture(typeof(Road), 6)));
+            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, _textureProvider.GetTexture(typeof(Road), 7)));
+            RoadToolbar.Add(new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN|Connection.RIGHT, _textureProvider.GetTexture(typeof(Road), 3)));
+
 
             //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_weak_short)] });
             //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_short)] });

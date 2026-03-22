@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Sudo_Make_Road_UUI.Model.Structures
 {
-    internal abstract class Bridge: StaticStructure, IStaticObject
+    public abstract class Bridge: StaticStructure, IStaticObject
     {
         public double Size { get; }
         public double SpeedMultiplier { get;}

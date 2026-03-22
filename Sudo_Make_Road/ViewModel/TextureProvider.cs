@@ -38,6 +38,12 @@ namespace Sudo_Make_Road.ViewModel
             return _textureCache.TryGetValue(key, out var img) ? img : _textureCache[new TextureKey(typeof(void),0)];
         }
 
+        public BitmapSource GetTexture(Type type, int variant = 0)
+        {
+            TextureKey key = new TextureKey(type, variant);
+            return _textureCache.TryGetValue(key, out var img) ? img : _textureCache[new TextureKey(typeof(void), 0)];
+        }
+
         private BitmapSource LoadTexture(string sourcePath)
         {
             // throws file not found exception
