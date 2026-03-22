@@ -9,6 +9,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Images\SimpleTiles\tree_with_bgr.png" />
+    <None Remove="Images\SimpleTiles\water.png" />
+    <None Remove="Images\SimpleTiles\water2.jpg" />
+    <None Remove="Images\SimpleTiles\water3.png" />
+    <None Remove="Images\SimpleTiles\water4.png" />
+    <None Remove="Images\SimpleTiles\water5.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Page Remove="View\App.xaml" />
   </ItemGroup>
 
@@ -53,8 +62,8 @@
     <Resource Include="Images\floor.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\Fog.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    <Resource Include="Images\SimpleTiles\Fog.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\Generate_btn.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -133,6 +142,24 @@
     </Resource>
     <Resource Include="Images\SimpleTiles\grass.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\SimpleTiles\tree_with_bgr.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\SimpleTiles\water.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\SimpleTiles\water2.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\SimpleTiles\water3.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\SimpleTiles\water4.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\SimpleTiles\water5.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\Wall.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
