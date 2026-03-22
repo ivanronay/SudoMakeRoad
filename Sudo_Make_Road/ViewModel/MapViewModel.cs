@@ -101,15 +101,14 @@ namespace Sudo_Make_Road.ViewModel
         }
         public void HandleMapOnteraction(int x, int y)
         {
-            // I'd put this in MapVM
-            if (x < 0 || x >= _model.Map.Width || y < 0 || y >= _model.Map.Height) return;
-            if (_gameVM.SelectedRoadTool != null)
-            {
-                Road dummy = new Road(Connection.UP | Connection.DOWN);
+            //if (x < 0 || x >= _model.Map.Width || y < 0 || y >= _model.Map.Height) return;
+            //if (_gameVM.SelectedRoadTool != null)
+            //{
+            //    Road dummy = new Road(Connection.UP | Connection.DOWN);
 
-                Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-                RequestRedraw?.Invoke();
-            }
+            //    Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+            //    RequestRedraw?.Invoke();
+            //}
         }
     }
 }

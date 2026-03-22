@@ -8,50 +8,18 @@ using System.Windows;
 using System.Windows.Media.Imaging;
 
 namespace Sudo_Make_Road.ViewModel.ForViews
-{
-    // Lehet hogy ezeket egy ToolBase osztályba tenném
-    
+{    
     public class GameViewModel : ViewModelBase
     {
         public readonly GameModel _model;
         public  MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
+        public ToolBar ToolBar { get; set; }
 
         #region UI elements
 
         public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Images/Nontiles/check.png");
         public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Images/Nontiles/discard.png");
-
-
-        #endregion
-
-        public ToolBar ToolBar { get; set; }
-        public ObservableCollection<RoadTool> RoadToolbar { get; set; }
-        public ObservableCollection<BridgeTool> BridgeToolbar { get; set; }
-
-        public RoadDrawingTool RoadDrawingTool;
-        public Tool SelectedTool { get; set; }
-        private RoadTool _selectedRoadTool;
-        public RoadTool SelectedRoadTool
-        {
-            get => _selectedRoadTool;
-            set { _selectedRoadTool = value; OnPropertyChanged(); }
-        }
-
-        private BridgeTool _selectedBridgeTool;
-        public BridgeTool SelectedBridgeTool
-        {
-            get => _selectedBridgeTool;
-            set { _selectedBridgeTool = value; OnPropertyChanged(); }
-        }
-
-
-        private bool _isRoadDrawingEnded;
-        public bool IsRoadDrawingEnded 
-        {
-            get => _isRoadDrawingEnded;
-            set { _isRoadDrawingEnded = value; OnPropertyChanged(); }
-        }
 
         private string _roadPopUp_text;
 
@@ -60,6 +28,9 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             get => _roadPopUp_text;
             set { _roadPopUp_text = value; OnPropertyChanged(); }
         }
+
+        #endregion
+
         public DelegateCommand NewGameCommand { get; set; }
         public DelegateCommand AcceptChanges { get; set; }
         public DelegateCommand DiscardChanges { get; set; }
@@ -81,32 +52,17 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                     new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 3))
                 )
             );
-            RoadToolbar = new ObservableCollection<RoadTool>();
-            BridgeToolbar = new ObservableCollection<BridgeTool>();
-            RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
-
-            #region Toolbar setups
-            // Az ÖSSZES úttípus hozzáadása a legördülő menühöz
-            // NOTE: Legördülő menü logika: Mindig az első hozzáadot kép lesz az, amit megjelenít mielőtt kinyitnánk a listát.
-
+            //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
 
             //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_weak_short)] });
             //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_short)] });
             //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_long)] });
             //SelectedBridgeTool = BridgeToolbar[0];
-            #endregion
 
             NewGameCommand = new DelegateCommand((_) =>
             {
                 OpenNewGameMenu();
             });
-
-            //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_weak_short)] });
-            //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_short)] });
-            //BridgeToolbar.Add(new BridgeTool { Image = _textureCache[typeof(Bridge_strong_long)] });
-            //SelectedBridgeTool = BridgeToolbar[0];
-
-            IsRoadDrawingEnded = false;
 
             NewGameCommand = new DelegateCommand((_) =>
             {

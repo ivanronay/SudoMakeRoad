@@ -5,15 +5,22 @@ namespace Sudo_Make_Road.ViewModel.Tools
 {
     public class ToolBar
     {
-        public ObservableCollection<ToolGroup> Groups { get; set; }
-        public ToolBar(params ToolGroup[] groups)
+        public Tool SelectedTool { get; set; }
+        public ObservableCollection<ToolBarItem> Items { get; set; }
+        public ToolBar(params ToolBarItem[] items)
         {
-            Groups = new ObservableCollection<ToolGroup>(groups);
+            Items = new ObservableCollection<ToolBarItem>(items);
         }
     }
-    public class ToolGroup
+    public abstract class ToolBarItem { }
+    public class SingleTool : ToolBarItem
     {
-        BitmapSource Icon { get; set; }
+        public Tool Tool { get; set; }
+        public SingleTool(Tool tool) => Tool = tool;
+    }
+    public class ToolGroup : ToolBarItem
+    {
+        BitmapSource Icon { get; set; } // Icon for the Group itself -> might differ from content pictures
         public ObservableCollection<Tool> Tools { get; set; }
         public ToolGroup(BitmapSource icon, params Tool[] tools) 
         {

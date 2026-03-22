@@ -14,14 +14,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
         public override void OnClick()
         {
             base.OnClick();
-            if(_gameVM.SelectedTool == this)
-            {
-                BindedItem.Rotate();
-            }
-            else
-            {
-                _gameVM.SelectedTool = this;
-            }
+            BindedItem.Rotate();
         }
         public override void OnMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
