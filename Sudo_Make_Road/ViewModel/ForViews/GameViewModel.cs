@@ -49,7 +49,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                     new RoadTool(this, Connection.UP | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 5)),
                     new RoadTool(this, Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 6)),
                     new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)),
-                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 3))
+                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15))
                 )
             );
             //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
@@ -62,11 +62,6 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             NewGameCommand = new DelegateCommand((_) =>
             {
                 OpenNewGameMenu();
-            });
-
-            NewGameCommand = new DelegateCommand((_) =>
-            {
-                //OpenNewGameMenu();
             });
             AcceptChanges = new DelegateCommand((_) =>
             {

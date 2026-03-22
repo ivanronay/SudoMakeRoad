@@ -65,7 +65,7 @@ namespace Sudo_Make_Road.ViewModel
             int gridX = (int)(worldX / TILE_SIZE);
             int gridY = (int)(worldY / TILE_SIZE);
 
-            return new Vector<int>(gridX,gridY);
+            return new Vector<int>(gridX, gridY);
         }
 
         //This fixes too zoomed out and going out of the map
@@ -109,6 +109,10 @@ namespace Sudo_Make_Road.ViewModel
             //    Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
             //    RequestRedraw?.Invoke();
             //}
+        }
+        public void RequestRedrawMap()
+        {
+            RequestRedraw?.Invoke();
         }
     }
 }
