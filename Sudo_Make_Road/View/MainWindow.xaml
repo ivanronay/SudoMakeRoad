@@ -51,13 +51,13 @@
                             <StackPanel Orientation="Horizontal"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
-                    
+
                     <ItemsControl.Resources>
-                        <!-- Delete Arrow -->
                         <ControlTemplate x:Key="NoArrowComboBox" TargetType="ComboBox">
                             <Grid>
-                                <ToggleButton IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-                                  Background="Transparent" BorderThickness="0">
+                                <ToggleButton x:Name="MainButton" 
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Background="Transparent" BorderThickness="0">
                                     <ToggleButton.Template>
                                         <ControlTemplate TargetType="ToggleButton">
                                             <Border Background="Transparent">
@@ -65,17 +65,33 @@
                                             </Border>
                                         </ControlTemplate>
                                     </ToggleButton.Template>
-                                    <!-- This draws the Icon of the ToolGroup -->
-                                    <Border Width="64" Height="64" CornerRadius="28">
+
+                                    <Border Width="64" Height="64" CornerRadius="28" HorizontalAlignment="Center">
                                         <Border.Background>
                                             <ImageBrush ImageSource="{Binding Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
                                         </Border.Background>
                                     </Border>
                                 </ToggleButton>
 
-                                <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" Focusable="False" AllowsTransparency="True">
-                                    <Border Background="#444444" CornerRadius="8" Margin="0,5,0,0" Padding="5" BorderBrush="Gray" BorderThickness="1">
-                                        <ItemsPresenter />
+
+                                <Popup IsOpen="{TemplateBinding IsDropDownOpen}" 
+                                       Placement="Bottom"
+                                       Focusable="False" 
+                                       AllowsTransparency="True">
+
+                                    <Border Background="#444444"
+                                            CornerRadius="8"
+                                            Margin="0,5,0,0"
+                                            Padding="0,5,0,5"
+                                            BorderBrush="Gray"
+                                            BorderThickness="1"
+                                            MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+
+                                        <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                                      VerticalScrollBarVisibility="Auto">
+                                            <ItemsPresenter />
+                                        </ScrollViewer>
+
                                     </Border>
                                 </Popup>
                             </Grid>
@@ -88,10 +104,27 @@
                                       Template="{StaticResource NoArrowComboBox}"
                                       Width="64" Height="64" Margin="10,0,10,0">
 
-                                <ComboBox.ItemTemplate >
+                                <ComboBox.ItemContainerStyle>
+                                    <Style TargetType="ComboBoxItem">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ComboBoxItem">
+                                                    <Border Background="Transparent"
+                                                            Padding="0"
+                                                            Margin="0,2,0,2">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ComboBox.ItemContainerStyle>
+
+                                <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <Border Width="64" Height="64" CornerRadius="28">
-                                            <Button Command="{Binding _OnClick}">
+                                            <Button Command="{Binding _OnClick}" BorderThickness="0" Margin="0">
                                                 <Button.Background>
                                                     <ImageBrush ImageSource="{Binding Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                                                 </Button.Background>
@@ -110,11 +143,9 @@
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Width="64" Height="64" CornerRadius="28">
-                                            <Button Width="auto" Height="auto" Margin="0" BorderThickness="0">
-                                                <Button.Background>
-                                                    <ImageBrush ImageSource="{Binding Tool.Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-                                                </Button.Background>
-                                            </Button>
+                                            <Border.Background>
+                                                <ImageBrush ImageSource="{Binding Tool.Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                            </Border.Background>
                                         </Border>
                                     </ControlTemplate>
                                 </Button.Template>
