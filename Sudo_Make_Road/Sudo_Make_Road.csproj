@@ -18,6 +18,9 @@
     <None Remove="Images\SimpleTiles\water3.png" />
     <None Remove="Images\SimpleTiles\water4.png" />
     <None Remove="Images\SimpleTiles\water5.png" />
+    <None Remove="Images\Structures\Bakery.jpg" />
+    <None Remove="Images\Structures\Farm.jpg" />
+    <None Remove="Images\Structures\Station.jpg" />
   </ItemGroup>
 
   <ItemGroup>
@@ -172,6 +175,15 @@
     </Resource>
     <Resource Include="Images\SimpleTiles\water5.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Structures\Bakery.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Structures\Farm.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Structures\Station.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\Wall.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

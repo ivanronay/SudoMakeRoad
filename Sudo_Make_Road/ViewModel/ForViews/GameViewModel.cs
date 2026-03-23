@@ -57,6 +57,10 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                     new BridgeTool(this, new Bridge(BridgeType.WEAK_SHORT),   TextureProvider.GetTexture(typeof(Bridge),   0)),
                     new BridgeTool(this, new Bridge(BridgeType.STRONG_SHORT), TextureProvider.GetTexture(typeof(Bridge), 10)),
                     new BridgeTool(this, new Bridge(BridgeType.STRONG_LONG),  TextureProvider.GetTexture(typeof(Bridge),  20))
+                ),
+                new SingleTool
+                (
+                    new StationTool(this, new Station(), TextureProvider.GetTexture(typeof(Station),0))
                 )
             );
             //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);

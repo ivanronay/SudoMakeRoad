@@ -150,7 +150,7 @@
                              This handles things like the Car Tool if you make it a SingleTool -->
                         <DataTemplate DataType="{x:Type tools:SingleTool}">
                             <Button Width="64" Height="64" Margin="0,0,10,0" BorderBrush="Transparent"
-                                    Command="{Binding _OnCLick}">
+                                    Command="{Binding Tool.OnClick}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Width="64" Height="64" CornerRadius="28">

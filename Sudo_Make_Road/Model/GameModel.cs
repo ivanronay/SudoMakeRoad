@@ -61,6 +61,8 @@ namespace Sudo_Make_Road.Model
 
         public bool BuyAndPlaceStation(Vector<int> position)
         {
+            if(Map == null) return false;
+            if (!Station.CanPlaceOn(position,Map)) return false;
             var station = new Station(position);
 
             var borders = Station.GetBorderPositions(position);

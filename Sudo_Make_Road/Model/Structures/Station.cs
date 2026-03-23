@@ -15,7 +15,7 @@ namespace Sudo_Make_Road.Model.Structures
         private IStoreable _boundStructure;
         private Economy _economy;
 
-        public Station(Vector<int> position) : base(position) { }
+        public Station(Vector<int> position = default) : base(position) { }
         public void Initialize(IStoreable boundStructure, Economy economy)
         {
             _boundStructure = boundStructure;
