@@ -80,9 +80,15 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                 OpenNewGameMenu();
             });
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
+            _model.GameOver += _model_GameOver;
 
             //BakeTextures();
             _model.GenerateMap(mapSize);
+        }
+
+        private void _model_GameOver(object? sender, EventArgs e)
+        {
+            MessageBox.Show("Game Over");
         }
 
         private void Economy_BalanceChanged(object? sender, int e)

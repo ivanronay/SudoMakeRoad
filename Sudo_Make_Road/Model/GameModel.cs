@@ -10,7 +10,7 @@ namespace Sudo_Make_Road.Model
     {
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
-        private int startingMoney = 1000;
+        private int startingMoney = 300;
         public bool IsPaused { get; private set; }
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
@@ -20,13 +20,14 @@ namespace Sudo_Make_Road.Model
         public event EventHandler? GameOver;
 
         private int _ticksInDebt = 0;
-        public int MaxTickInDebts { get; private set; } = 20; // 10 sec
+        public int MaxTickInDebts { get; private set; } = 10; // 10 sec
         public void GenerateMap(int size)
         {
             Economy.Init(startingMoney);
             Map = new Map(size, size);
             _gameTimer = new System.Timers.Timer(500);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
+            StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
@@ -45,12 +46,14 @@ namespace Sudo_Make_Road.Model
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
+            if (IsPaused) return;
             Map?.SetTile(position, new Grass());
         }
         public bool PlaceObject<T>(T obj, Vector<int> position)
         where T : IPlaceable
         {
-            if(Map == null) return false; // Map not generated yet
+            if (IsPaused) return false;
+            if (Map == null) return false; // Map not generated yet
 
             if (T.CanPlaceOn(position, Map))
             {
@@ -64,7 +67,8 @@ namespace Sudo_Make_Road.Model
 
         public bool BuyAndPlaceStation(Vector<int> position)
         {
-            if(Map == null) return false;
+            if (IsPaused) return false;
+            if (Map == null) return false;
             if (!Station.CanPlaceOn(position,Map)) return false;
             var station = new Station(position);
 
@@ -115,6 +119,7 @@ namespace Sudo_Make_Road.Model
 
         public bool SpawnVehicle(Vehicle vehicle)
         {
+            if (IsPaused) return false;
             Economy.Spend(vehicle.ActualPrice());
             Vehicles.Add(vehicle);       // Add to Layer 2
             return true;
