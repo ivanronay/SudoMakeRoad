@@ -112,8 +112,8 @@ namespace Sudo_Make_Road
                     //Zoom in/out 10 percent
                     viewModel.MapVM.Zoom += e.Delta > 0 ? 0.1 : -0.1;
 
-                    if (viewModel.MapVM.Zoom < 0.2) viewModel.MapVM.Zoom = 0.2;//zoom out max
-                    if (viewModel.MapVM.Zoom > 3.0) viewModel.MapVM.Zoom = 3.0;//zoom in max
+                    if (viewModel.MapVM.Zoom < 0.5) viewModel.MapVM.Zoom = 0.5;//zoom out max
+                    if (viewModel.MapVM.Zoom > 2.0) viewModel.MapVM.Zoom = 2.0;//zoom in max
 
                     viewModel.MapVM.CameraX = mousePos.X - (worldXBeforeZoom * viewModel.MapVM.Zoom);
                     viewModel.MapVM.CameraY = mousePos.Y - (worldYBeforeZoom * viewModel.MapVM.Zoom);
