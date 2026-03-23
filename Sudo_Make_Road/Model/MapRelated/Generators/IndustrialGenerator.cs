@@ -66,9 +66,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
         {
             { Farm, 3 },
             { Bakery, 1 },
-            { RailFactory, 1 },
-            { IronSmelter, 3 },
-            { Mine, 3 }
+            //{ RailFactory, 1 },
+            //{ IronSmelter, 3 },
+            //{ Mine, 3 }
         };
     }
         public class IndustrialGenerator

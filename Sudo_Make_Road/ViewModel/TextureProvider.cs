@@ -30,6 +30,8 @@ namespace Sudo_Make_Road.ViewModel
             _textureCache.Add(new TextureKey(typeof(Bridge), 21), LoadTexture("Images/Bridges/bridge_strong_long_vertical.png"));
 
             _textureCache.Add(new TextureKey(typeof(Station),0), LoadTexture("Images/Structures/Station.jpg"));
+            _textureCache.Add(new TextureKey(typeof(Bakery),0), LoadTexture("Images/Structures/Bakery.jpg"));
+            _textureCache.Add(new TextureKey(typeof(Farm),0), LoadTexture("Images/Structures/Farm.jpg"));
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)
