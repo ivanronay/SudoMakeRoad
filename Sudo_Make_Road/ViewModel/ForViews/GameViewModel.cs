@@ -1,6 +1,5 @@
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
-using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.Model.Vehicles;
 using Sudo_Make_Road.ViewModel.Core;
 using Sudo_Make_Road.ViewModel.Tools;
@@ -12,7 +11,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
 {    
     public class GameViewModel : ViewModelBase
     {
-        public readonly GameModel _model;
+        public GameModel _model { get; private set; }
         public  MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
@@ -30,6 +29,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             set { _roadPopUp_text = value; OnPropertyChanged(); }
         }
 
+        public int CurrentBalance => _model.Economy.CurrentBalance;
         #endregion
 
         public DelegateCommand NewGameCommand { get; set; }
@@ -79,10 +79,17 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             {
                 OpenNewGameMenu();
             });
+            _model.Economy.BalanceChanged += Economy_BalanceChanged;
 
             //BakeTextures();
             _model.GenerateMap(mapSize);
         }
+
+        private void Economy_BalanceChanged(object? sender, int e)
+        {
+            OnPropertyChanged(nameof(CurrentBalance));
+        }
+
         private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
         {
             _model.PauseSimulation();
@@ -103,5 +110,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             }
             _model.UnPauseSimulation();
         }
+
+        
     }
 }
