@@ -50,12 +50,12 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 { C,  C,  C,  R  },
                 { R,  R,  R,  R  }
             };
-        public static readonly List<IStaticObject[,]> Blueprints = new List<IStaticObject[,]>
-    {
+        public static readonly List<IStaticObject[,]> Blueprints =
+    [
         L_Shape,
         Circle_Shape,
         T_Shape
-    };
+    ];
 
     }
 
