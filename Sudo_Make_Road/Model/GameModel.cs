@@ -1,6 +1,8 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.Model.Vehicles;
 
 namespace Sudo_Make_Road.Model
 {
@@ -8,47 +10,95 @@ namespace Sudo_Make_Road.Model
     {
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
+        private int startingMoney = 300;
         public bool IsPaused { get; private set; }
-        public int Money { get; private set; }
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
+        public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
 
-        public event EventHandler MapGenerated;
-        public void GenerateMap(int size, int money)
+        public event EventHandler? MapGenerated;
+        public event EventHandler? GameOver;
+
+        private int _ticksInDebt = 0;
+        public int MaxTickInDebts { get; private set; } = 10; // 10 sec
+        public void GenerateMap(int size)
         {
-            Money = money;
+            Economy.Init(startingMoney);
             Map = new Map(size, size);
             _gameTimer = new System.Timers.Timer(500);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
+            StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
-            Console.WriteLine(_gameTimer);
-            elapsedTime++;
-        }
-        public bool PlaceObject(IPlaceable obj, Vector<int> position)
-        {
-            if (obj.CanPlaceOn(position, Map))
+            if ( Economy.CurrentBalance < 0)
             {
-                Map.SetTile(position, obj);
-                return true;
+                _ticksInDebt++;
+                if (_ticksInDebt >= MaxTickInDebts)
+                {
+                    PauseSimulation();
+                    GameOver?.Invoke(this, EventArgs.Empty);
+                }
             }
-            return false;
+            
+            elapsedTime++;
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
-            Map.SetTile(position, new Grass());
+            if (IsPaused) return;
+            Map?.SetTile(position, new Grass());
         }
-        public bool BuyAndPlaceObject(IPlaceable obj, Vector<int> position)
+        public bool PlaceObject<T>(T obj, Vector<int> position)
+        where T : IPlaceable
         {
-            if (Economy.Affords(obj.CostOfPlacement) && obj.CanPlaceOn(position, Map))
+            if (IsPaused) return false;
+            if (Map == null) return false; // Map not generated yet
+
+            if (T.CanPlaceOn(position, Map))
             {
-                Economy.Pay(obj.CostOfPlacement);
+                Economy.Spend(T.CostOfPlacement);
                 Map.SetTile(position, obj);
                 return true;
+                
             }
             return false;
+        }
+
+        public bool BuyAndPlaceStation(Vector<int> position)
+        {
+            if (IsPaused) return false;
+            if (Map == null) return false;
+            if (!Station.CanPlaceOn(position,Map)) return false;
+            var station = new Station(position);
+
+            var borders = Station.GetBorderPositions(position);
+            IStoreable boundStructure = null;
+
+            foreach (var pos in borders)
+            {
+                if (!Map.OutOfBounds(pos))
+                {
+                    var tile = Map.GetTile(pos);
+                    if (tile.StaticObject is IStoreable storeable)
+                    {
+                        boundStructure = storeable; // Egyelőre csak az első ilyet engedjuk meg
+                        break;
+                    }
+                }
+            }
+            station.Initialize(boundStructure, Economy);
+            Economy.Spend(Station.CostOfPlacement);
+
+            for (int dx = 0; dx < 2; dx++)
+            {
+                for (int dy = 0; dy <  2; dy++)
+                {
+                    Map.SetTile(new Vector<int>(position.x + dx, position.y + dy), station);
+                }
+            }
+            return true;
+ 
         }
         public void StartSimulation()
         {
@@ -58,17 +108,21 @@ namespace Sudo_Make_Road.Model
         }
         public void PauseSimulation()
         {
-            if (_gameTimer != null)
-            {
-                _gameTimer.Stop();
-            }
+            _gameTimer?.Stop();
+            IsPaused = true;
         }
         public void UnPauseSimulation()
         {
-            if (_gameTimer != null)
-            {
-                _gameTimer.Start();
-            }
+            _gameTimer?.Start();
+            IsPaused = false;
+        }
+
+        public bool SpawnVehicle(Vehicle vehicle)
+        {
+            if (IsPaused) return false;
+            Economy.Spend(vehicle.ActualPrice());
+            Vehicles.Add(vehicle);       // Add to Layer 2
+            return true;
         }
     }
 }

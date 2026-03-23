@@ -1,15 +1,46 @@
-﻿using Sudo_Make_Road.Model.Types.Interfaces;
+﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model
 {
     public class Economy
     {
-        public bool Affords(int price)
+        public int CurrentBalance { get; private set; }
+        public event EventHandler<int>? BalanceChanged;
+
+
+        private static readonly Dictionary<GoodsType, int> GoodsValue = new()
         {
-            return true;
-        }
-        public void Pay(int price)
+            {GoodsType.Wood, 10 },
+            {GoodsType.Paper, 25 },
+            {GoodsType.IronOre, 15 },
+            {GoodsType.Iron, 30 },
+            {GoodsType.Rail, 50 },
+            {GoodsType.Grain, 10 },
+            {GoodsType.Bread, 20 },
+        };
+        public void Init(int startingBalance)
         {
+            CurrentBalance = startingBalance;
+            BalanceChanged?.Invoke(this, CurrentBalance);
         }
+        
+        public void Spend(int price)
+        {
+           CurrentBalance -= price;
+           BalanceChanged?.Invoke(this, CurrentBalance);
+        }
+
+        public void Earn(int amount)
+        {
+            CurrentBalance += amount;
+            BalanceChanged?.Invoke(this, CurrentBalance);
+        }
+
+        public void EarnForGoods(GoodsType type, int amount)
+        {
+            Earn(GoodsValue.GetValueOrDefault(type, 0) * amount);
+        }
+
     }
 }

@@ -8,6 +8,7 @@ namespace Sudo_Make_Road.Model.Types.Interfaces
      */
     public interface IRemovable : IStaticObject
     {
+        bool IsLocked { get; }
         int CostOfRemoval { get; }
     }
 }

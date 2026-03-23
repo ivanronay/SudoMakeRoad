@@ -5,6 +5,7 @@ namespace Sudo_Make_Road.Model.MapRelated
 {
     public sealed class Forest: IStaticObject, IRemovable
     {
+        public bool IsLocked => false;
         public int CostOfRemoval { get; private set; } = 3;
     }
 }

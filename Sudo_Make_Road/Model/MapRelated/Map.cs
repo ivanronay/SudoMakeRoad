@@ -23,7 +23,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             Height = height;
             Tiles = new Tile[Width, Height];
             Structures = new List<Structure>();
-            Seed = 101;
+            Seed = 105;
             _rng = new Random(Seed);
 
             // Pálya feltöltése fűvel
@@ -50,6 +50,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             // # 6 Resource Structures: Scattered across the map
             IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
             industrialGen.Generate(this, placedCities);
+
             // Néhány város lerakása véletlenszerűen
 
         }
@@ -89,7 +90,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             get => GetTile(x, y);
             set => SetTile(x, y, value);
         }
- 
 
+        
     }
 }
