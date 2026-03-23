@@ -18,7 +18,7 @@ namespace Sudo_Make_Road.Model
             {GoodsType.Rail, 50 },
             {GoodsType.Grain, 10 },
             {GoodsType.Bread, 20 },
-        }
+        };
         public void Init(int startingBalance)
         {
             CurrentBalance = startingBalance;

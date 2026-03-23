@@ -14,6 +14,8 @@ namespace Sudo_Make_Road.Model.Structures
         }
         public City() : base() { Population = 0; }
 
+
+        // Maybe ezek a metódusok kiszervezhetők egy Storage osztályba?
         public int GetStock(GoodsType type)
         {
             return _storage.GetValueOrDefault(type, 0);
