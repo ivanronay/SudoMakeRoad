@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
@@ -62,6 +63,39 @@ namespace Sudo_Make_Road.Model
                 
             }
             return false;
+        }
+
+        public bool BuyAndPlaceStation(Vector<int> position)
+        {
+            var station = new Station(position);
+
+            var borders = Station.GetBorderPositions(position);
+            IStoreable boundStructure = null;
+
+            foreach (var pos in borders)
+            {
+                if (!Map.OutOfBounds(pos))
+                {
+                    var tile = Map.GetTile(pos);
+                    if (tile.StaticObject is IStoreable storeable)
+                    {
+                        boundStructure = storeable; // Egyelőre csak az első ilyet engedjuk meg
+                        break;
+                    }
+                }
+            }
+            station.Initialize(boundStructure, Economy);
+            Economy.Spend(station.CostOfPlacement);
+
+            for (int dx = 0; dx < 2; dx++)
+            {
+                for (int dy = 0; dy <  2; dy++)
+                {
+                    Map.SetTile(new Vector<int>(position.x + dx, position.y + dy), station);
+                }
+            }
+            return true;
+ 
         }
         public void StartSimulation()
         {
