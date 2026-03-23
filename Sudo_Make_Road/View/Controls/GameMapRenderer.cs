@@ -50,8 +50,13 @@ namespace Sudo_Make_Road
 
             //This will do any (Affin) transformation (Translate, Scale, Rotate)
             //DirectX has fix for zoom 😁
-            dc.PushTransform(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
-            dc.PushTransform(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
+            //dc.PushTransform(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
+            //dc.PushTransform(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
+
+            TransformGroup cameraTransform = new TransformGroup();
+            cameraTransform.Children.Add(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
+            cameraTransform.Children.Add(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
+            dc.PushTransform(cameraTransform);
 
             //Im not sure this copy is worth it.
             int tileSize = ViewModel.MapVM.TILE_SIZE;
@@ -87,7 +92,7 @@ namespace Sudo_Make_Road
             }
             // Cleanup the transforms
             //THIS IS CRUCIAL
-            dc.Pop();
+            //dc.Pop();
             dc.Pop();
         }
     }
