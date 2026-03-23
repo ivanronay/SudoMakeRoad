@@ -9,9 +9,10 @@ namespace Sudo_Make_Road
     /// </summary>
     public partial class App : Application
     {
-        private GameViewModel viewModel = null!;
-        private GenerationSettingsViewModel settingVM = null!;
-        private MainWindow view = null!;
+        private GameModel gameModel;
+        private GenerationSettingsViewModel settingVM;
+        private GameViewModel viewModel;
+        private MainWindow view;
         public App()
         {
             Startup += new StartupEventHandler(App_Startup);
@@ -32,18 +33,20 @@ namespace Sudo_Make_Road
                 int chosenSize = settingVM.MapSize;
                 int chosenMoney = settingVM.StartingMoney;
 
-                GameModel model = new GameModel();
-                GameViewModel mainVM = new GameViewModel(model, chosenSize);
-                MainWindow mainView = new MainWindow
+                gameModel = new GameModel();
+                viewModel = new GameViewModel(gameModel, chosenSize);
+                view = new MainWindow
                 {
-                    DataContext = mainVM
+                    DataContext = viewModel
                 };
-                mainView.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                view.WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
                 //MAGIC TO CLOSE SETUP WINDOW, BUT DO NOT END THE PROGRAM (Other part is in app.xaml)
-                mainView.Closed += (s, args) => Application.Current.Shutdown();
+                gameModel.GameOver += _model_GameOver;
 
-                mainView.Show();
+                view.Closed += (s, args) => Application.Current.Shutdown();
+
+                view.Show();
             }
             else
             {
@@ -57,6 +60,11 @@ namespace Sudo_Make_Road
             //};
             //mainView.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             //mainView.Show();
+        }
+        private void _model_GameOver(object? sender, EventArgs e)
+        {
+            MessageBox.Show("Game Over");
+            view.Dispatcher.Invoke(() => view.Close());
         }
     }
 
