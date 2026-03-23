@@ -106,19 +106,21 @@ namespace Sudo_Make_Road
                     Point mousePos = e.GetPosition(ViewportContainer);
 
                     //Before zoom world cordinates
-                    double worldXBeforeZoom = (mousePos.X - viewModel.MapVM.CameraX) / viewModel.MapVM.Zoom;
-                    double worldYBeforeZoom = (mousePos.Y - viewModel.MapVM.CameraY ) / viewModel.MapVM.Zoom;
+                    double worldXBeforeZoom = (mousePos.X / viewModel.MapVM.Zoom) + viewModel.MapVM.CameraX;
+                    double worldYBeforeZoom = (mousePos.Y / viewModel.MapVM.Zoom) + viewModel.MapVM.CameraY;
 
-                    //Zoom in/out 10 percent
-                    viewModel.MapVM.Zoom += e.Delta > 0 ? 0.1 : -0.1;
+
+                //Zoom in/out 10 percent
+                viewModel.MapVM.Zoom += e.Delta > 0 ? 0.1 : -0.1;
 
                     if (viewModel.MapVM.Zoom < 0.5) viewModel.MapVM.Zoom = 0.5;//zoom out max
                     if (viewModel.MapVM.Zoom > 2.0) viewModel.MapVM.Zoom = 2.0;//zoom in max
 
-                    viewModel.MapVM.CameraX = mousePos.X - (worldXBeforeZoom * viewModel.MapVM.Zoom);
-                    viewModel.MapVM.CameraY = mousePos.Y - (worldYBeforeZoom * viewModel.MapVM.Zoom);
-                    
-                    viewModel.MapVM.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
+                    viewModel.MapVM.CameraX = worldXBeforeZoom - (mousePos.X / viewModel.MapVM.Zoom);
+                    viewModel.MapVM.CameraY = worldYBeforeZoom - (mousePos.Y / viewModel.MapVM.Zoom);
+
+
+                viewModel.MapVM.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
                     RedrawScreen();
                 }
         }
