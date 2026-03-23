@@ -26,29 +26,38 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
     {
         // Segéd-nevek a rövidebb kódért
         private static readonly IStaticObject C = new City();
-        private static readonly IStaticObject R = new Road(Connection.UP | Connection.LEFT, isLocked: true);
+        // Straight
+        private static readonly IStaticObject RUD = new Road(Connection.UP | Connection.DOWN, isLocked: true);
+        private static readonly IStaticObject RLR = new Road(Connection.LEFT | Connection.RIGHT, isLocked: true);
+        // Corner
+        private static readonly IStaticObject RUL = new Road(Connection.UP | Connection.LEFT, isLocked: true);
+        private static readonly IStaticObject RLD = new Road(Connection.LEFT | Connection.DOWN, isLocked: true);
+        private static readonly IStaticObject RDR = new Road(Connection.DOWN | Connection.RIGHT, isLocked: true);
+        private static readonly IStaticObject RRU = new Road(Connection.RIGHT | Connection.UP, isLocked: true);
+        // T
+        private static readonly IStaticObject RLDR = new Road(Connection.LEFT | Connection.DOWN | Connection.RIGHT, isLocked: true);
 
         public static readonly IStaticObject[,] T_Shape = {
-                { R,  R, R,  R }, // To be replaced with T shape road like this: { H, T, T, H},
-                { C,  R,  R,  C  },
-                { C,  R,  R,  C },
-                { C,  R,  R,  C  }
+                { RLR,  RLDR, RLDR,  RLR }, // To be replaced with T shape road like this: { H, T, T, H},
+                { C,    RUD,  RUD,   C  },
+                { C,    RUD,  RUD,   C },
+                { C,    RUD,  RUD,   C  }
             };
 
         // Kör alakú (vagy lekerekített) város (4x4)
         public static readonly IStaticObject[,] Circle_Shape = {
-                { R, R, R,  R },
-                { R, C,  C,  R },
-                { R, C,  C,  R },
-                { R, R, R, R  }
+                { RDR, RLR, RLR,  RLD },
+                { RUD, C,  C,  RUD },
+                { RUD, C,  C,  RUD },
+                { RRU, RLR, RLR, RUL  }
             };
 
         // L alakú város (4x4)
         public static readonly IStaticObject[,] L_Shape = {
-                { C,  C,  C,  R  },
-                { C,  C,  C,  R  },
-                { C,  C,  C,  R  },
-                { R,  R,  R,  R  }
+                { C,  C,  C,  RUD  },
+                { C,  C,  C,  RUD  },
+                { C,  C,  C,  RUD  },
+                { RLR,  RLR,  RLR,  RUL  }
             };
         public static readonly List<IStaticObject[,]> Blueprints =
     [

@@ -23,7 +23,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             Height = height;
             Tiles = new Tile[Width, Height];
             Structures = new List<Structure>();
-            Seed = 104;
+            Seed = 105;
             _rng = new Random(Seed);
 
             // Pálya feltöltése fűvel

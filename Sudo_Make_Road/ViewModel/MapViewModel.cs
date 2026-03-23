@@ -83,10 +83,10 @@ namespace Sudo_Make_Road.ViewModel
 
             //dynamicMinZoom = Math.Max(dynamicMinZoom, 0.1);
             //TEMPERARY 0.5 FOR THE MILESTONE
-            dynamicMinZoom = Math.Max(dynamicMinZoom, 0.5);
+            dynamicMinZoom = Math.Max(dynamicMinZoom, 0.2);
  
             if (Zoom < dynamicMinZoom) Zoom = dynamicMinZoom;
-            if (Zoom > 3.0) Zoom = 3.0; //ZOOM MAX OUT IS HERE
+            if (Zoom > 5.0) Zoom = 5.0; //ZOOM MAX OUT IS HERE
 
             double visibleWorldWidth = actualScreenWidth / Zoom;
             double visibleWorldHeight = actualScreenHeight / Zoom;

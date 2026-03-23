@@ -57,11 +57,13 @@ namespace Sudo_Make_Road.Model.MapRelated
         private void StepSingleBlock(Vector<int> stepDirection)
         {
             var CandidatePosition = CurrentPosition + stepDirection;
-            if (Road.CanPlaceOn(CurrentPosition, _map))
+            //                                              Remove this
+            if (Road.CanPlaceOn(CurrentPosition, _map) || _map.GetTile(CurrentPosition).StaticObject is Road)
             {
                 AppendRoadState(CurrentPosition, stepDirection);
             }
-            if (Road.CanPlaceOn(CandidatePosition, _map))
+            //                                              Remove this
+            if (Road.CanPlaceOn(CandidatePosition, _map) || _map.GetTile(CandidatePosition).StaticObject is Road)
             {
                 AppendRoadState(CandidatePosition, -stepDirection);
             }
