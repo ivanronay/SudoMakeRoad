@@ -1,6 +1,7 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.Model.Vehicles;
 using Sudo_Make_Road_UUI.Model.Structures;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -32,6 +33,8 @@ namespace Sudo_Make_Road.ViewModel
             _textureCache.Add(new TextureKey(typeof(Station),0), LoadTexture("Images/Structures/Station.jpg"));
             _textureCache.Add(new TextureKey(typeof(Bakery),0), LoadTexture("Images/Structures/Bakery.jpg"));
             _textureCache.Add(new TextureKey(typeof(Farm),0), LoadTexture("Images/Structures/Farm.jpg"));
+            _textureCache.Add(new TextureKey(typeof(Bus), 0), LoadTexture("Images/Vehicles/bus.png"));
+            _textureCache.Add(new TextureKey(typeof(Truck), 0), LoadTexture("Images/Vehicles/truck.png"));
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)

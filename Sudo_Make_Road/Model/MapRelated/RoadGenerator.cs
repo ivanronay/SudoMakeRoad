@@ -59,11 +59,11 @@ namespace Sudo_Make_Road.Model.MapRelated
             var CandidatePosition = CurrentPosition + stepDirection;
             if (Road.CanPlaceOn(CurrentPosition, _map))
             {
-                AppendRoadState(CurrentPosition, -stepDirection);
+                AppendRoadState(CurrentPosition, stepDirection);
             }
             if (Road.CanPlaceOn(CandidatePosition, _map))
             {
-                AppendRoadState(CandidatePosition, stepDirection);
+                AppendRoadState(CandidatePosition, -stepDirection);
             }
             else
             {

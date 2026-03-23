@@ -153,13 +153,20 @@
                                     Command="{Binding Tool.OnClick}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border Width="64" Height="64" CornerRadius="28">
-                                            <Border.Background>
-                                                <ImageBrush ImageSource="{Binding Tool.Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-                                            </Border.Background>
+                                        <Border Background="{TemplateBinding Background}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                     </ControlTemplate>
                                 </Button.Template>
+
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="28"/>
+                                    </Style>
+                                </Button.Resources>
+                                <Button.Background>
+                                    <ImageBrush ImageSource="{Binding Tool.Icon}" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                </Button.Background>
                             </Button>
                         </DataTemplate>
                     </ItemsControl.Resources>

@@ -21,6 +21,7 @@
     <None Remove="Images\Structures\Bakery.jpg" />
     <None Remove="Images\Structures\Farm.jpg" />
     <None Remove="Images\Structures\Station.jpg" />
+    <None Remove="Images\Vehicles\bus.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -184,6 +185,12 @@
     </Resource>
     <Resource Include="Images\Structures\Station.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Vehicles\bus.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Vehicles\truck.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\Wall.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
