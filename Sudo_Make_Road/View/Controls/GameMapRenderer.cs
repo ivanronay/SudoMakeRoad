@@ -10,6 +10,7 @@ using System;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Sudo_Make_Road.ViewModel;
 using Sudo_Make_Road.ViewModel.ForViews; // Ensure your namespaces match
 
 namespace Sudo_Make_Road
@@ -41,11 +42,10 @@ namespace Sudo_Make_Road
             base.OnRender(dc);
 
             if (ViewModel == null || ViewModel._model?.Map == null) return;
-
             //It clears the screen
             //Parameters: Background color, Border color, the size -> from 0, 0 to ActualWidth, ActualHeight f
             //(This fixes images on top of each other!)
-            dc.DrawRectangle(Brushes.Black, null, new Rect(0, 0, ActualWidth, ActualHeight));
+            dc.DrawRectangle(Brushes.Magenta, null, new Rect(0, 0, ActualWidth, ActualHeight));
 
 
             //This will do any (Affin) transformation (Translate, Scale, Rotate)
@@ -58,28 +58,34 @@ namespace Sudo_Make_Road
             cameraTransform.Children.Add(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
             dc.PushTransform(cameraTransform);
 
-            //Im not sure this copy is worth it.
-            int tileSize = ViewModel.MapVM.TILE_SIZE;
+            // We burn in 128, it might be a bad idea
+            // What the default resolution will be.
+            int defaultTileResolution = 128;
+            int WORLD_CHUNK_SIZE = 10 * defaultTileResolution; // 1280.0
             var map = ViewModel._model.Map;
 
             // Calculate what is on the screen
-            double visibleWorldWidth = ActualWidth / ViewModel.MapVM.Zoom;
+            double visibleWorldWidth  = ActualWidth  / ViewModel.MapVM.Zoom;
             double visibleWorldHeight = ActualHeight / ViewModel.MapVM.Zoom;
 
-            int startCol = Math.Max(0, (int)(ViewModel.MapVM.CameraX / tileSize));
-            int startRow = Math.Max(0, (int)(ViewModel.MapVM.CameraY / tileSize));
+            int firstChunkRenderedX = Math.Max(0, (int)(ViewModel.MapVM.CameraX / WORLD_CHUNK_SIZE));
+            int firstChunkRenderedY = Math.Max(0, (int)(ViewModel.MapVM.CameraY / WORLD_CHUNK_SIZE));
 
-            int endCol = Math.Min(map.Width - 1, (int)((ViewModel.MapVM.CameraX + visibleWorldWidth) / tileSize));
-            int endRow = Math.Min(map.Height - 1, (int)((ViewModel.MapVM.CameraY + visibleWorldHeight) / tileSize));
+            int lastPhisicalChunkX = (map.Width  / MapViewModel.CHUNK_SIZE_TILES) - 1;
+            int lastPhisicalChunkY = (map.Height / MapViewModel.CHUNK_SIZE_TILES) - 1;
+
+            int lastChunkRenderedX = Math.Min(lastPhisicalChunkX, (int)((ViewModel.MapVM.CameraX + visibleWorldWidth)  / WORLD_CHUNK_SIZE));
+            int lastChunkRenderedY = Math.Min(lastPhisicalChunkY, (int)((ViewModel.MapVM.CameraY + visibleWorldHeight) / WORLD_CHUNK_SIZE));
 
             // 4. DRAW! (Map AKA first layer)
-            for (int y = startRow; y <= endRow; y++)
+            for (int chunkY = firstChunkRenderedY; chunkY <= lastChunkRenderedY; chunkY++)
             {
-                for (int x = startCol; x <= endCol; x++)
+                for (int chunkX = firstChunkRenderedX; chunkX <= lastChunkRenderedX; chunkX++)
                 {
-                    // We get only the bitmap. (math is deleted)
-                    BitmapSource texture = ViewModel.TextureProvider.GetTexture(map[x, y].StaticObject);
-                    dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                    if(ViewModel.MapVM.Chunks.TryGetValue(new (chunkX, chunkY), out ImageSource chunkTexture))
+                    {
+                        dc.DrawImage(chunkTexture, new Rect(chunkX * WORLD_CHUNK_SIZE, chunkY * WORLD_CHUNK_SIZE, WORLD_CHUNK_SIZE, WORLD_CHUNK_SIZE));
+                    }
                     //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
                 }
             }
@@ -88,7 +94,7 @@ namespace Sudo_Make_Road
             {
                 // Optional Culling: Only draw the car if it's currently on the screen
                 BitmapSource vehicleTexture = ViewModel.TextureProvider.GetTexture(vehicle.GetType());
-                dc.DrawImage(vehicleTexture, new Rect(vehicle.Position.x * tileSize, vehicle.Position.y * tileSize, tileSize, tileSize));
+                dc.DrawImage(vehicleTexture, new Rect(vehicle.Position.x * defaultTileResolution, vehicle.Position.y * defaultTileResolution, defaultTileResolution, defaultTileResolution));
             }
             // Cleanup the transforms
             //THIS IS CRUCIAL

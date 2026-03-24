@@ -17,7 +17,7 @@ namespace Sudo_Make_Road.Model.Structures
     }
     public class Road : StaticStructure, IPlaceable, IRemovable
     {
-        public double speedMultiplier { get; private set; }
+        public double SpeedMultiplier { get; private set; }
         public bool IsLocked { get; private set; }
         public static int CostOfPlacement => 10;
         public int CostOfRemoval => 5;
@@ -26,7 +26,7 @@ namespace Sudo_Make_Road.Model.Structures
         public Road(Connection connections, Vector<int> position = default, bool isLocked = false, double speedMultiplier = 1.0) : base(position)
         {
             IsLocked = isLocked;
-            speedMultiplier = speedMultiplier;
+            speedMultiplier = SpeedMultiplier;
             Connections = connections;
         }
         public static bool CanPlaceOn(Vector<int> position, Map map)
