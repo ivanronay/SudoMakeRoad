@@ -18,7 +18,7 @@ namespace Sudo_Make_Road.ViewModel
             this.TILE_SIZE = TILE_SIZE;
             // Simple textures
             _textureCache.Add(new TextureKey(typeof(void), 0), LoadTexture("Images/SimpleTiles/Fog.png"));
-            _textureCache.Add(new TextureKey(typeof(Grass), 0), LoadTexture("Images/SimpleTiles/grass.png"));
+            _textureCache.Add(new TextureKey(typeof(Grass), 0), LoadTexture("Images/SimpleTiles/Grass-1.png"));
             _textureCache.Add(new TextureKey(typeof(City), 0),  LoadTexture("Images/SimpleTiles/city.png"));
             _textureCache.Add(new TextureKey(typeof(Water), 0), LoadTexture("Images/SimpleTiles/water3.png"));
             _textureCache.Add(new TextureKey(typeof(Forest), 0), LoadTexture("Images/SimpleTiles/tree_with_bgr.png"));
@@ -40,7 +40,7 @@ namespace Sudo_Make_Road.ViewModel
             // bitmask of (UP,LEFT,DOWN,RIGHT)
             for (int i = 1; i < 16; i++)
             {
-                _textureCache.Add(new TextureKey(typeof(Road), i), LoadTexture($"Images/Roads/road_{i}.png"));
+                _textureCache.Add(new TextureKey(typeof(Road), i), LoadTexture($"Images/Roads/road-{i}.png"));
             }
         }
         public BitmapSource GetTexture(IStaticObject obj)
