@@ -88,7 +88,7 @@ namespace Sudo_Make_Road.ViewModel
             // fix too zoomed out in fullscrean + small map
             double dynamicMinZoom = Math.Max(minZoomX, minZoomY);
 
-            dynamicMinZoom = Math.Max(dynamicMinZoom, 0.1);
+            dynamicMinZoom = Math.Max(dynamicMinZoom, 0.001);
             //TEMPERARY 0.5 FOR THE MILESTONE
             //dynamicMinZoom = Math.Max(dynamicMinZoom, 0.25);
  
