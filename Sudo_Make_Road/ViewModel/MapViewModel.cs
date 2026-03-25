@@ -2,6 +2,7 @@
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.ForViews;
+using Sudo_Make_Road.ViewModel.Prerendering;
 using System.Runtime.InteropServices.Marshalling;
 using System.Windows;
 using System.Windows.Automation;
@@ -15,9 +16,9 @@ namespace Sudo_Make_Road.ViewModel
     {
         private GameModel _model;
         private GameViewModel _gameVM;
+        public ChunkManager chunkManager;
         public const int CHUNK_SIZE_TILES = 10;// 10x10 tile will be 1 chunk
         public const int WORLD_TILE_SIZE = 128;
-        public Dictionary<Vector<int>, ImageSource> Chunks { get; private set; }
         public Dictionary<Vector<int>, Road>? DrawnRoads { get; set; }
         public double CameraX { get; set; }
         public double CameraY { get; set; }
@@ -32,8 +33,8 @@ namespace Sudo_Make_Road.ViewModel
         {
             _model = model;
             _gameVM = gameVM;
+            chunkManager = new ChunkManager(model, gameVM);
             _model.MapGenerated += OnMapGenerated;
-            Chunks = new();
         }
 
         public void OnMapGenerated(object? sender, EventArgs e)
@@ -44,7 +45,7 @@ namespace Sudo_Make_Road.ViewModel
             int pixelWidth = width * WORLD_TILE_SIZE;
             int pixelHeight = height * WORLD_TILE_SIZE;
             DrawnRoads = null;
-            BakeAllMapChunks(_gameVM.TextureProvider);
+            chunkManager.BakeAllMapChunks(_gameVM.TextureProvider);
             CameraX = 0;
             CameraY = 0;
             Zoom = 1;
@@ -112,57 +113,7 @@ namespace Sudo_Make_Road.ViewModel
                 CameraY = Math.Clamp(CameraY, 0, worldHeight - visibleWorldHeight);
         }
 
-        public void BakeAllMapChunks(TextureProvider textureProvider)
-        {
-            //Calculate how many chunks we need
-            int chunksX_cnt = _model.Map.Width / CHUNK_SIZE_TILES;
-            int chunksY_cnt = _model.Map.Height / CHUNK_SIZE_TILES;
 
-            for (int chunkY = 0; chunkY < chunksY_cnt; chunkY++)
-            {
-                for (int chunkX = 0; chunkX < chunksX_cnt; chunkX++)
-                {
-                    Chunks[new Vector<int>(chunkX, chunkY)] = BakeSingleChunk(textureProvider, chunkX, chunkY, 32);
-                }
-            }
-        }
-        //Resolution variable is not needed, leave it, so we can easily change default image size
-        private ImageSource BakeSingleChunk(TextureProvider textureProvider, int chunkX, int chunkY, int resolution)
-        {
-            //the chunk's size in pixels
-            int chunkPixelSize = CHUNK_SIZE_TILES * resolution;
-
-            //Creates blank image (96 is standard Windows DPI, Pbgra32 is fastest rendering format)
-            RenderTargetBitmap chunkImage = new RenderTargetBitmap(chunkPixelSize, chunkPixelSize, 96, 96, PixelFormats.Pbgra32);
-
-            //Creates a blank canvas
-            DrawingVisual visual = new DrawingVisual();
-
-            using(DrawingContext dc = visual.RenderOpen())
-            {
-                // Loop trough the chunks
-                for (int localY = 0; localY < CHUNK_SIZE_TILES; localY++)
-                {
-                    for (int localX = 0; localX < CHUNK_SIZE_TILES; localX++)
-                    {
-                        // Chunk's word cordinate
-                        int wordX = (chunkX * CHUNK_SIZE_TILES) + localX;
-                        int wordY = (chunkY * CHUNK_SIZE_TILES) + localY;
-
-                        if (wordX >= _model.Map.Width || wordY >= _model.Map.Height) continue;
-
-                        BitmapSource texture = textureProvider.GetTexture(_model.Map[wordX, wordY].StaticObject);
-                        dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
-                    }
-
-                }
-            }
-
-            chunkImage.Render(visual);
-            chunkImage.Freeze();
-
-            return chunkImage;
-        }
 
         public void RebakeChunkAt(Vector<int> position)
         {
@@ -171,10 +122,10 @@ namespace Sudo_Make_Road.ViewModel
             int chunkY = position.y / CHUNK_SIZE_TILES;
 
             // Rebake the chunk (the whole chunk, that could be a problem.)
-            ImageSource newChunkImage = BakeSingleChunk(_gameVM.TextureProvider, chunkX, chunkY, 32);
+            ImageSource newChunkImage = chunkManager.BakeSingleChunk(_gameVM.TextureProvider, chunkX, chunkY, 32);
 
-            
-            Chunks[new Vector<int>(chunkX, chunkY)] = newChunkImage;
+
+            chunkManager.Chunks[new Vector<int>(chunkX, chunkY)] = newChunkImage;
 
             
             RequestRedraw?.Invoke();
@@ -195,7 +146,7 @@ namespace Sudo_Make_Road.ViewModel
 
             foreach (var chunkPosition in dirtyChunks)
             {
-                Chunks[chunkPosition] = BakeSingleChunk(_gameVM.TextureProvider, chunkPosition.x, chunkPosition.y, 32);
+                chunkManager.Chunks[chunkPosition] = chunkManager.BakeSingleChunk(_gameVM.TextureProvider, chunkPosition.x, chunkPosition.y, 32);
             }
         }
 
