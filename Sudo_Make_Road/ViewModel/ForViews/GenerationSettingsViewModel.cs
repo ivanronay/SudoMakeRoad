@@ -47,7 +47,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                 OnPropertyChanged();
                 if (value == true)
                 {
-                    MapSize = 500;
+                    MapSize = 150;
                 }
             }
         }
