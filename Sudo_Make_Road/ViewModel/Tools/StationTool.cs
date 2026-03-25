@@ -1,9 +1,11 @@
 ﻿
 
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.ForViews;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
@@ -17,6 +19,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
             base.OnMouseDown(sender, e);
             Vector<int> position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
             _gameVM._model.BuyAndPlaceStation(position); // need: copy construct
+            _gameVM.MapVM.RebakeChunkAt(position);
             _gameVM.MapVM.RequestRedrawMap(); // need: lokalized redraw
         }
     }

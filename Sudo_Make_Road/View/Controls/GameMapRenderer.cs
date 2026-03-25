@@ -10,6 +10,8 @@ using System;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel;
 using Sudo_Make_Road.ViewModel.ForViews; // Ensure your namespaces match
 
@@ -88,6 +90,26 @@ namespace Sudo_Make_Road
                     }
                     //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
                 }
+            }
+
+            //This part is for the ghost roads, when we dragged roads, but did not accept the changes yet.
+            if (ViewModel.MapVM.DrawnRoads != null)
+            {
+                // Opacity to 60 -> player will see a ghost layer of roads that he created.
+                dc.PushOpacity(0.6);
+
+                foreach( var drawnTile in ViewModel.MapVM.DrawnRoads)
+                {
+                    Vector<int> tilePostion = drawnTile.Key;
+                    Road ghostRoad = drawnTile.Value;
+
+                    BitmapSource roadTexture = ViewModel.TextureProvider.GetTexture(ghostRoad);
+
+                    dc.DrawImage(roadTexture, new Rect(tilePostion.x * MapViewModel.WORLD_TILE_SIZE, tilePostion.y * MapViewModel.WORLD_TILE_SIZE, 
+                                                            MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
+                }
+                // delete the opacity modifier from the stack
+                dc.Pop();
             }
 
             foreach (var vehicle in ViewModel._model.Vehicles)

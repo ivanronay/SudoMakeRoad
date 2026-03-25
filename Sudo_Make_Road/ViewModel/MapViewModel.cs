@@ -4,6 +4,7 @@ using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.ForViews;
 using System.Runtime.InteropServices.Marshalling;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -17,6 +18,7 @@ namespace Sudo_Make_Road.ViewModel
         public const int CHUNK_SIZE_TILES = 10;// 10x10 tile will be 1 chunk
         public const int WORLD_TILE_SIZE = 128;
         public Dictionary<Vector<int>, ImageSource> Chunks { get; private set; }
+        public Dictionary<Vector<int>, Road>? DrawnRoads { get; set; }
         public double CameraX { get; set; }
         public double CameraY { get; set; }
         public double Zoom { get; set; }
@@ -41,6 +43,7 @@ namespace Sudo_Make_Road.ViewModel
             int height = _model.Map.Height;
             int pixelWidth = width * WORLD_TILE_SIZE;
             int pixelHeight = height * WORLD_TILE_SIZE;
+            DrawnRoads = null;
             BakeAllMapChunks(_gameVM.TextureProvider);
             CameraX = 0;
             CameraY = 0;
@@ -160,6 +163,42 @@ namespace Sudo_Make_Road.ViewModel
 
             return chunkImage;
         }
+
+        public void RebakeChunkAt(Vector<int> position)
+        {
+            // Calculate which chunk the modified tile belongs to.
+            int chunkX = position.x / CHUNK_SIZE_TILES;
+            int chunkY = position.y / CHUNK_SIZE_TILES;
+
+            // Rebake the chunk (the whole chunk, that could be a problem.)
+            ImageSource newChunkImage = BakeSingleChunk(_gameVM.TextureProvider, chunkX, chunkY, 32);
+
+            
+            Chunks[new Vector<int>(chunkX, chunkY)] = newChunkImage;
+
+            
+            RequestRedraw?.Invoke();
+        }
+
+        //This can update a list of chunks.
+        public void RebakeChunksForTiles(IEnumerable<Vector<int>> tileposition)
+        {
+            // We use HashSet -> no duplicated chunks
+            HashSet<Vector<int>> dirtyChunks = new HashSet<Vector<int>>();
+            // Adding the chunks that will be updated to the HasSet
+            foreach (var position in tileposition)
+            {
+                int ChunkX = position.x / CHUNK_SIZE_TILES;
+                int ChunkY = position.y / CHUNK_SIZE_TILES;
+                dirtyChunks.Add(new Vector<int>(ChunkX, ChunkY));
+            }
+
+            foreach (var chunkPosition in dirtyChunks)
+            {
+                Chunks[chunkPosition] = BakeSingleChunk(_gameVM.TextureProvider, chunkPosition.x, chunkPosition.y, 32);
+            }
+        }
+
         public void RequestRedrawMap()
         {
             RequestRedraw?.Invoke();
