@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Sudo_Make_Road.Model.Types
+namespace Sudo_Make_Road.Model.Types.Enums
 {
     public enum VehicleType
     {

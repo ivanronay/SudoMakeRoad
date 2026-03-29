@@ -1,10 +1,10 @@
-﻿using Sudo_Make_Road.Model.MapRelated;
+﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using System.Security.Cryptography.Xml;
-using System.Windows.Controls;
 
-namespace Sudo_Make_Road.Model.Structures
+namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class Station : InteractiveStructure, IPlaceable
     {

@@ -1,4 +1,4 @@
-﻿namespace Sudo_Make_Road.Model.Types
+﻿namespace Sudo_Make_Road.Model.Types.Enums
 {
     public enum GoodsType {
         Wood,

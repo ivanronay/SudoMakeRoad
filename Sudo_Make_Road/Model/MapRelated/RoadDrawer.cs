@@ -1,6 +1,5 @@
-﻿using Sudo_Make_Road.Model.Structures;
+﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
-using System.Windows.Media;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
@@ -20,14 +19,14 @@ namespace Sudo_Make_Road.Model.MapRelated
     When the player releases the mouse button, VM can call Accept()
     to finalize the road placement on the map or Discard() to cancel it.
     */
-    public class RoadGenerator
+    public class RoadDrawer
     {
         public Vector<int> CurrentPosition { get; private set; }
         public Dictionary<Vector<int>,Road> RoadPath { get; private set; }
         public bool IsActive { get; private set; } = false; // Safe gurad for invalid placement
 
         private Map _map;
-        public RoadGenerator(Map map)
+        public RoadDrawer(Map map)
         {
             _map = map;
             RoadPath = new Dictionary<Vector<int>, Road>();

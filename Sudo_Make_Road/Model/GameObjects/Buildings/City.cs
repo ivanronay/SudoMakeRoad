@@ -1,7 +1,8 @@
 ﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
-namespace Sudo_Make_Road.Model.Structures
+namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class City : StaticStructure, IStoreable
     {

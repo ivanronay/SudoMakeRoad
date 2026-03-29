@@ -1,8 +1,9 @@
-﻿using Sudo_Make_Road.Model.MapRelated;
-using Sudo_Make_Road.Model.Structures;
+﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using Sudo_Make_Road.Model.Vehicles;
 
 namespace Sudo_Make_Road.Model
 {

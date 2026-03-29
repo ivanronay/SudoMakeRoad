@@ -1,5 +1,4 @@
-﻿using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.Model.Types.Interfaces;
+﻿using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model
 {
@@ -24,11 +23,11 @@ namespace Sudo_Make_Road.Model
             CurrentBalance = startingBalance;
             BalanceChanged?.Invoke(this, CurrentBalance);
         }
-        
+
         public void Spend(int price)
         {
-           CurrentBalance -= price;
-           BalanceChanged?.Invoke(this, CurrentBalance);
+            CurrentBalance -= price;
+            BalanceChanged?.Invoke(this, CurrentBalance);
         }
 
         public void Earn(int amount)

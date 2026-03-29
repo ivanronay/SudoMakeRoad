@@ -1,9 +1,10 @@
-﻿using Sudo_Make_Road.Model.MapRelated;
-using Sudo_Make_Road.Model.Structures;
+﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
-namespace Sudo_Make_Road_UUI.Model.Structures
+namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
     public enum Orientation { HORIZONTAL, VERTICAL}
     public enum BridgeType { WEAK_SHORT, STRONG_SHORT, STRONG_LONG }

@@ -1,11 +1,12 @@
-﻿using Sudo_Make_Road.Model.MapRelated;
+﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using System.Data;
 
 
 
-namespace Sudo_Make_Road.Model.Structures
+namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
     [Flags] public enum Connection
     {
@@ -38,7 +39,7 @@ namespace Sudo_Make_Road.Model.Structures
         public void Rotate()
         {
             int v = (int)Connections;
-            Connections = (Connection)((v >> 1)|(v << 3) & 0b1111);
+            Connections = (Connection)(v >> 1|v << 3 & 0b1111);
         }
     }
 }

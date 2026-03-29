@@ -1,6 +1,6 @@
 ﻿using Sudo_Make_Road.Model.Types;
 
-namespace Sudo_Make_Road.Model.Structures
+namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class Bakery : IndustrialBuilding
     {
