@@ -11,11 +11,9 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
     public record TextureKey(Type ObjectType, int variant);
     public class TextureProvider
     {
-        private int TILE_SIZE;
         private static Dictionary<TextureKey, BitmapSource> _textureCache = new Dictionary<TextureKey, BitmapSource>();
-        public TextureProvider(int TILE_SIZE)
+        public TextureProvider()
         {
-            this.TILE_SIZE = TILE_SIZE;
             // Simple textures
             _textureCache.Add(new TextureKey(typeof(void), 0), LoadTexture("Assets/Images/SimpleTiles/Fog.png"));
             _textureCache.Add(new TextureKey(typeof(Grass), 0), LoadTexture("Assets/Images/SimpleTiles/grass.png"));
@@ -76,10 +74,10 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             BitmapSource img = new BitmapImage(uri);
             img.Freeze();
 
-            if (img.PixelWidth != TILE_SIZE || img.PixelHeight != TILE_SIZE)
-            {
-                img = new TransformedBitmap(img, new ScaleTransform((double)TILE_SIZE / img.PixelWidth, (double)TILE_SIZE / img.PixelHeight));
-            }
+            //if (img.PixelWidth != TILE_SIZE || img.PixelHeight != TILE_SIZE)
+            //{
+            //    img = new TransformedBitmap(img, new ScaleTransform((double)TILE_SIZE / img.PixelWidth, (double)TILE_SIZE / img.PixelHeight));
+            //}
 
 
             if (img.Format != PixelFormats.Bgra32)

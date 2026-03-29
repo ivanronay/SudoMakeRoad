@@ -40,7 +40,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         {
             MapVM = new MapViewModel(model, this);
             _model = model;
-            TextureProvider = new TextureProvider(MapVM.TILE_SIZE);
+            TextureProvider = new TextureProvider();
 
             ToolBar = new ToolBar
             (
