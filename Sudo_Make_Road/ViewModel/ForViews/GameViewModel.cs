@@ -2,7 +2,7 @@ using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Vehicles;
 using Sudo_Make_Road.ViewModel.Core;
-using Sudo_Make_Road.ViewModel.Pop_ups;
+using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.Tools;
 using Sudo_Make_Road_UUI.Model.Structures;
 using System.Windows;

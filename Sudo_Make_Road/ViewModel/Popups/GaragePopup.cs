@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Sudo_Make_Road.ViewModel.Pop_ups
+namespace Sudo_Make_Road.ViewModel.Popups
 {
-    public interface IPopup
+    public class GaragePopup : IPopup
     {
+
     }
 }

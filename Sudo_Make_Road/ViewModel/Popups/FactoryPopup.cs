@@ -2,7 +2,7 @@
 using Sudo_Make_Road.ViewModel.Core;
 using System.Windows.Automation;
 
-namespace Sudo_Make_Road.ViewModel.Pop_ups
+namespace Sudo_Make_Road.ViewModel.Popups
 {
     public class FactoryPopup : ViewModelBase, IPopup
     {

@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
-namespace Sudo_Make_Road.ViewModel.Pop_ups
+namespace Sudo_Make_Road.ViewModel.Popups
 {
     public class VehiclePopup : IPopup
     {
