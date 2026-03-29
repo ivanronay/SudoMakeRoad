@@ -2,6 +2,7 @@ using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Vehicles;
 using Sudo_Make_Road.ViewModel.Core;
+using Sudo_Make_Road.ViewModel.Pop_ups;
 using Sudo_Make_Road.ViewModel.Tools;
 using Sudo_Make_Road_UUI.Model.Structures;
 using System.Windows;
@@ -33,6 +34,20 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         #endregion
 
         public DelegateCommand NewGameCommand { get; set; }
+        private IPopup _selectedPopup;
+
+        public IPopup SelectedPopup
+        {
+            get => _selectedPopup;
+            set 
+            { 
+                _selectedPopup = value;
+                OnPropertyChanged(nameof(SelectedPopup));
+                OnPropertyChanged(nameof(IsPopupVisible));
+            }
+        }
+        public bool IsPopupVisible => SelectedPopup != null;
+        public DelegateCommand ClosePopupCommand { get; }
 
         public GameViewModel(GameModel model, int mapSize)
         {
@@ -79,6 +94,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             {
                 OpenNewGameMenu();
             });
+            ClosePopupCommand = new DelegateCommand((_) => SelectedPopup = null);
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
             _model.GenerateMap(mapSize);

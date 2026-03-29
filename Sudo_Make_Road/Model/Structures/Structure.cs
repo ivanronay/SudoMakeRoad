@@ -33,6 +33,8 @@ namespace Sudo_Make_Road.Model.Structures
         protected Dictionary<GoodsType, int> _storage = new Dictionary<GoodsType, int>();
         protected int _productionRate;
 
+        public event Action StorageChanged;
+
         protected IndustrialBuilding(Vector<int> position, int productionRate) : base(position)
         {
             _productionRate = productionRate;
@@ -41,6 +43,10 @@ namespace Sudo_Make_Road.Model.Structures
         protected IndustrialBuilding() : base(default) { }
 
         public abstract void Produce();
+        public Dictionary<GoodsType, int> GetStorage()
+        {
+            return _storage;
+        }
 
         public int GetStock(GoodsType type)
         {
@@ -54,11 +60,13 @@ namespace Sudo_Make_Road.Model.Structures
                 return false;
             }
             _storage[type] -= amount;
+            StorageChanged?.Invoke();
             return true;
         }
         public void StoreGoods(GoodsType type, int amount)
         {
             _storage[type] = _storage.GetValueOrDefault(type, 0) + amount;
+            StorageChanged?.Invoke();
         }
         public override void Interact()
         {

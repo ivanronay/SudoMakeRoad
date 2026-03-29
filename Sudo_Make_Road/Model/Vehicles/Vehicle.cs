@@ -24,6 +24,14 @@ namespace Sudo_Make_Road.Model.Vehicles
         {
             return _initialCost;
         }
+        public List<Station> GetRoute()
+        {
+            return _route;
+        }
+        public void AddStop(Station station)
+        {
+            _route.Add(station);
+        } 
     }
 
 }
