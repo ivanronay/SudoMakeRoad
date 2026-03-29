@@ -12,6 +12,7 @@
     <None Remove="Images\Bridges\bridge_strong_long_vertical.png" />
     <None Remove="Images\Bridges\bridge_strong_short_vertical.png" />
     <None Remove="Images\Bridges\bridge_weak_short_vertical.png" />
+    <None Remove="Images\SimpleTiles\Grass-1.png" />
     <None Remove="Images\SimpleTiles\tree_with_bgr.png" />
     <None Remove="Images\SimpleTiles\water.png" />
     <None Remove="Images\SimpleTiles\water2.jpg" />
@@ -79,7 +80,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\SimpleTiles\Fog.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\Generate_btn.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -156,26 +157,26 @@
     <Resource Include="Images\SimpleTiles\city.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Images\SimpleTiles\grass.png">
+    <Resource Include="Images\SimpleTiles\Grass-1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\SimpleTiles\tree_with_bgr.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\SimpleTiles\water.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\SimpleTiles\water2.jpg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\SimpleTiles\water3.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\SimpleTiles\water4.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\SimpleTiles\water5.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\Structures\Bakery.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

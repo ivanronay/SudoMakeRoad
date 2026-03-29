@@ -18,7 +18,7 @@ namespace Sudo_Make_Road.ViewModel
             textureSize = 32;
             // Simple textures
             _textureCache.Add(new TextureKey(typeof(void), 0), LoadTexture("Images/SimpleTiles/Fog.png"));
-            _textureCache.Add(new TextureKey(typeof(Grass), 0), LoadTexture("Images/SimpleTiles/grass.png"));
+            _textureCache.Add(new TextureKey(typeof(Grass), 0), LoadTexture("Images/SimpleTiles/Grass-1.png"));
             _textureCache.Add(new TextureKey(typeof(City), 0),  LoadTexture("Images/SimpleTiles/city.png"));
             _textureCache.Add(new TextureKey(typeof(Water), 0), LoadTexture("Images/SimpleTiles/water3.png"));
             _textureCache.Add(new TextureKey(typeof(Forest), 0), LoadTexture("Images/SimpleTiles/tree_with_bgr.png"));
