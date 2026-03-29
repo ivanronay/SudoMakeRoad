@@ -47,8 +47,7 @@
                 BorderBrush="#B89047" 
                 BorderThickness="1" 
                 CornerRadius="8" 
-                MinWidth="300" MinHeight="150" 
-                Padding="15">
+                MinWidth="300" MinHeight="150">
 
                 <!-- Shadow effcet -->
                 <Border.Effect>
@@ -56,17 +55,22 @@
                 </Border.Effect>
 
                 <Grid>
-
-                    <!-- THE MAGIC CONTENT CONTROL -->
-                    <!-- It automatically injects the City or Garage XAML here! -->
-                    <ContentControl  Content="{Binding SelectedPopup}" />
-
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
                     <!-- Cose Button -->
-                    <Button HorizontalAlignment="Right" VerticalAlignment="Top"
+                    <Button Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Command="{Binding ClosePopupCommand}"
                         Content="X" FontSize="16" FontWeight="Bold"
                         Background="Transparent" Foreground="#8A7D72" BorderThickness="0"
-                        Cursor="Hand" ToolTip="Close"/>
+                        Cursor="Hand" ToolTip="Close" Margin="0,2,5,0"/>
+                    
+                    <!-- THE MAGIC CONTENT CONTROL -->
+                    <!-- It automatically injects the City or Garage XAML here! -->
+                    <ContentControl Grid.Row="1" Content="{Binding SelectedPopup}" Margin="15,0,15,15"/>
+
                 </Grid>
             </Border>
         </Grid>

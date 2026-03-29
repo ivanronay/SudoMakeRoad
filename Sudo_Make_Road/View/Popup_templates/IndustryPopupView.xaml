@@ -17,12 +17,12 @@
         <popups:IndustryPopup/>
     </d:UserControl.DataContext>
 
-    <Border CornerRadius="20" Background="#3D332A">
-        <Grid Margin="15" Background="#B89047">
-            <TextBlock VerticalAlignment="Top" HorizontalAlignment="Center" Margin="5,0,0,0" FontFamily="{StaticResource Arcade_Classic}"
+    <!--<Border CornerRadius="20" Background="#3D332A">-->
+        <Grid Margin="0" Background="#B89047">
+            <TextBlock VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0" FontFamily="{StaticResource Arcade_Classic}"
                     Text="{Binding BuildingName}" FontSize="34" FontWeight="Bold" Foreground="#3D332A"/>
 
             <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding Goods}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>
         </Grid>
-    </Border>
+    <!--</Border>-->
 </UserControl>
