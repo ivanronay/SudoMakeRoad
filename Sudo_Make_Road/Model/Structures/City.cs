@@ -3,16 +3,17 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.Structures
 {
-    public class City : StaticStructure, IStoreable
+    public class City : StaticStructure, IStoreable, IInteractive
     {
         public int Population { get; private set; }
 
         private Dictionary<GoodsType, int> _storage = new Dictionary<GoodsType, int>();
+        private Random random = new Random();
         public City(Vector<int> position, int population) : base(position)
         {
             Population = population;
         }
-        public City() : base() { Population = 0; }
+        public City() : base() { Population = random.Next(9); }
 
 
         // Maybe ezek a metódusok kiszervezhetők egy Storage osztályba?
@@ -33,6 +34,11 @@ namespace Sudo_Make_Road.Model.Structures
         public void StoreGoods(GoodsType type, int amount)
         {
             _storage[type] = _storage.GetValueOrDefault(type, 0) + amount;
+        }
+
+        public void Interact()
+        {
+            throw new NotImplementedException();
         }
     }
 }

@@ -157,7 +157,6 @@ namespace Sudo_Make_Road
         }
         private void Viewport_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            //THIS IS JUST DUMMY CODE
             if (DataContext is GameViewModel viewModel)
             {
                 //Point clickPos = e.GetPosition(ViewportContainer);

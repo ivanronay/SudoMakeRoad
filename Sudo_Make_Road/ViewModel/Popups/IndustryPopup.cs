@@ -25,6 +25,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
         }
         public IndustryPopup()
         {
+            _industrialBuilding = null;
             BuildingName = "INDUSTRIAL BUILDING";
             Goods = "apple: 10 \nblueberry: 30";
         }
