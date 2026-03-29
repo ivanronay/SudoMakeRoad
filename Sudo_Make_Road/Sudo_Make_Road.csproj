@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Fonts\ARCADECLASSIC.TTF" />
     <None Remove="Images\Bridges\bridge_strong_long_vertical.png" />
     <None Remove="Images\Bridges\bridge_strong_short_vertical.png" />
     <None Remove="Images\Bridges\bridge_weak_short_vertical.png" />
@@ -34,6 +35,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Fonts\ARCADECLASSIC.TTF">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Fonts\Firlest-Regular.otf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>

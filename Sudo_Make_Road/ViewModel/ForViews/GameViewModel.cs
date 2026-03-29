@@ -94,13 +94,22 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             {
                 OpenNewGameMenu();
             });
-            ClosePopupCommand = new DelegateCommand((_) => SelectedPopup = null);
+            ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
             _model.GenerateMap(mapSize);
         }
 
-        
+        private void ClosePopup()
+        {
+            if(SelectedPopup is IndustryPopup factoryPopup)
+            {
+                //IF WE IMPLEMENT VEHICLE ROUTES CORRECTLY, IT WILL NEED A CLEANUP
+                //Cleaning the Event
+                factoryPopup.Cleanup();
+            }
+            SelectedPopup = null;
+        }
 
         private void Economy_BalanceChanged(object? sender, int e)
         {

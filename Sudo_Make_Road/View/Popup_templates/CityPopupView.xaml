@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="Sudo_Make_Road.View.Popup_templates.CityPopupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Sudo_Make_Road"
+             mc:Ignorable="d" 
+             xmlns:popups="clr-namespace:Sudo_Make_Road.ViewModel.Popups"
+             d:DesignHeight="200" d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
+        <FontFamily x:Key="Arcade_Classic" >/Fonts/#ArcadeClassic</FontFamily>
+    </UserControl.Resources>
+    <!-- This is only to se what I designed (it creates a blank constructor)-->
+    <d:UserControl.DataContext>
+        <popups:CityPopup/>
+    </d:UserControl.DataContext>
+
+    <Border CornerRadius="20" Background="#3D332A">
+        <Grid Margin="15" Background="#B89047">
+            <TextBlock VerticalAlignment="Top" HorizontalAlignment="Center" Margin="5"
+                    Text="{Binding CityName}" FontSize="34" FontFamily="{StaticResource Arcade_Classic}" FontWeight="Bold" Foreground="#3D332A"/>
+
+            <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding Population}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>
+        </Grid>
+    </Border>
+
+</UserControl>

@@ -1,57 +1,43 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:popups="clr-namespace:Sudo_Make_Road.ViewModel.Popups">
+                    xmlns:popups="clr-namespace:Sudo_Make_Road.ViewModel.Popups"
+                    xmlns:views="clr-namespace:Sudo_Make_Road.View.Popup_templates">
 
-    <!-- MODERN MEDIEVAL BUTTON STYLE -->
-    <Style x:Key="MedievalButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="#3D332A"/>
-        <Setter Property="Foreground" Value="#E8D8C8"/>
-        <Setter Property="BorderBrush" Value="#B89047"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Padding" Value="15,8"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Button">
-                    <Border Background="{TemplateBinding Background}" 
-                            BorderBrush="{TemplateBinding BorderBrush}" 
-                            BorderThickness="{TemplateBinding BorderThickness}" 
-                            CornerRadius="4">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="#B89047"/>
-                <Setter Property="Foreground" Value="#1A1614"/>
-            </Trigger>
-        </Style.Triggers>
-    </Style>
+	<Style x:Key="MedievalButtonStyle" TargetType="Button">
+		<Setter Property="Background" Value="#3D332A"/>
+		<Setter Property="Foreground" Value="#E8D8C8"/>
+		<Setter Property="BorderBrush" Value="#B89047"/>
+		<Setter Property="BorderThickness" Value="1"/>
+		<Setter Property="Padding" Value="15,8"/>
+		<Setter Property="FontWeight" Value="SemiBold"/>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4">
+						<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+					</Border>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+		<Style.Triggers>
+			<Trigger Property="IsMouseOver" Value="True">
+				<Setter Property="Background" Value="#B89047"/>
+				<Setter Property="Foreground" Value="#1A1614"/>
+			</Trigger>
+		</Style.Triggers>
+	</Style>
 
-    <!-- 1. CITY POPUP (TEXT ONLY) -->
-    <DataTemplate DataType="{x:Type popups:CityPopup}">
-        <StackPanel Margin="10">
-            <TextBlock Text="{Binding CityName}" FontSize="24" FontWeight="Bold" Foreground="#B89047" Margin="0,0,0,15"/>
+	<!-- Map the City ViewModel to your City UserControl -->
+	<DataTemplate DataType="{x:Type popups:CityPopup}">
+		<views:CityPopupView />
+	</DataTemplate>
 
-            <TextBlock Text="Demographics" FontSize="12" Foreground="#8A7D72" Margin="0,0,0,5"/>
-            <TextBlock Text="{Binding Population, StringFormat='Citizens: {0}'}" FontSize="16" Foreground="#E8D8C8" Margin="0,0,0,10"/>
-            <TextBlock Text="{Binding Wealth, StringFormat='Treasury: {0} Gold'}" FontSize="16" Foreground="#E8D8C8"/>
-        </StackPanel>
-    </DataTemplate>
-
-    <!-- 2. GARAGE POPUP (WITH BUTTONS) -->
-    <DataTemplate DataType="{x:Type popups:GaragePopup}">
-        <StackPanel Margin="10">
-            <TextBlock Text="{Binding GarageName}" FontSize="24" FontWeight="Bold" Foreground="#B89047" Margin="0,0,0,15"/>
-
-            <TextBlock Text="{Binding CarsStored, StringFormat='Wagons Stored: {0}'}" FontSize="16" Foreground="#E8D8C8" Margin="0,0,0,20"/>
-
-            <Button Content="Purchase New Wagon" 
-                    Command="{Binding BuyCarCommand}" 
-                    Style="{StaticResource MedievalButtonStyle}"/>
-        </StackPanel>
-    </DataTemplate>
-
+	<!-- Map the Garage ViewModel to your Garage UserControl 
+	<DataTemplate DataType="{x:Type popupsVM:GaragePopupViewModel}">
+		<views:GaragePopupView />
+	</DataTemplate>
+    -->
 </ResourceDictionary>

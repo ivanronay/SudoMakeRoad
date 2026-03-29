@@ -4,7 +4,7 @@ using System.Windows.Automation;
 
 namespace Sudo_Make_Road.ViewModel.Popups
 {
-    public class FactoryPopup : ViewModelBase, IPopup
+    public class IndustryPopup : ViewModelBase, IPopup
     {
         private IndustrialBuilding _industrialBuilding;
         public string BuildingName { get; set; }
@@ -16,12 +16,17 @@ namespace Sudo_Make_Road.ViewModel.Popups
             set {_goods = value; OnPropertyChanged();}
         }
 
-        public FactoryPopup(IndustrialBuilding industrialBuilding)
+        public IndustryPopup(IndustrialBuilding industrialBuilding)
         {
             this._industrialBuilding = industrialBuilding; 
             BuildingName = industrialBuilding.GetType().Name; //Maybe ToString can work too
             _industrialBuilding.StorageChanged += UpdateGoodsString;
             Goods = string.Join("\n", industrialBuilding.GetStorage().Select(goods => $"{goods.Key} : {goods.Value}"));
+        }
+        public IndustryPopup()
+        {
+            BuildingName = "INDUSTRIAL BUILDING";
+            Goods = "apple: 10 \nblueberry: 30";
         }
 
         private void UpdateGoodsString()
