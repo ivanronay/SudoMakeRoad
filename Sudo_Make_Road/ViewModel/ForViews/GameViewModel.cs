@@ -16,6 +16,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         public  MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
+        public InspectTool DefaultInspectTool { get; private set; }
 
         #region UI elements
 
@@ -48,7 +49,6 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         }
         public bool IsPopupVisible => SelectedPopup != null;
         public DelegateCommand ClosePopupCommand { get; }
-
         public GameViewModel(GameModel model, int mapSize)
         {
             MapVM = new MapViewModel(model, this);
@@ -88,7 +88,8 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                 )
             );
             //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
-            ToolBar.SelectedTool = new InspectTool(this);
+            DefaultInspectTool = new InspectTool(this, new Action<Station>(_ => { }));
+            ToolBar.SelectedTool = DefaultInspectTool;
 
             NewGameCommand = new DelegateCommand((_) =>
             {

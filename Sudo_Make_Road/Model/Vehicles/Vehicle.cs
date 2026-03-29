@@ -5,7 +5,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.Vehicles
 {
-    public abstract class Vehicle
+    public abstract class Vehicle : IInteractive
     {
         public Vector<int> Position {  get; set; }
         protected Vector<double> _velocity; // should be a vector type
@@ -31,7 +31,12 @@ namespace Sudo_Make_Road.Model.Vehicles
         public void AddStop(Station station)
         {
             _route.Add(station);
-        } 
+        }
+
+        public void Interact()
+        {
+            throw new NotImplementedException();
+        }
     }
 
 }

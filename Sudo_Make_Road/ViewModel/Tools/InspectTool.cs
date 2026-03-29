@@ -2,14 +2,23 @@
 using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.ForViews;
 using Sudo_Make_Road.ViewModel.Popups;
+using System.Windows;
 using System.Windows.Input;
 
 namespace Sudo_Make_Road.ViewModel.Tools
 {
     public class InspectTool : Tool<IInteractive>
     {
+        private Action<Station> _onStationSelected;
         public InspectTool(GameViewModel gameVM) : base(gameVM, null, null)
+        {}
+        public InspectTool(GameViewModel gameVM, Action<Station> onStationSelected) : base(gameVM, null, null)
         {
+            _onStationSelected = onStationSelected;
+
+            //BLINKING YEEEEEEEEEEE
+            _gameVM.MapVM.IsSelectingStation = true;
+            _gameVM.MapVM.RequestRedrawMap();
         }
 
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)
@@ -21,14 +30,21 @@ namespace Sudo_Make_Road.ViewModel.Tools
 
             var tile = _gameVM._model.Map.GetTile(pos);
 
+            if(_onStationSelected != null)
+            {
+                if(tile.StaticObject is Station clickedStation)
+                {
+                    _onStationSelected(clickedStation);
+                    ExitSelectionMode();
+                }
+                // If another interactive thing is clicked, we ignore it
+                // So we dont open another popup while in station selection mode. 
+                return;
+            }
+
             if (tile.StaticObject is City clickedCity)
             {
                 _gameVM.SelectedPopup = new CityPopup(clickedCity);
-            }
-            else if (tile.StaticObject is Station clickedStation)
-            {
-                //_gameVM.SelectedPopup = new GaragePopup(clickedStation, _gameVM);
-                _gameVM.SelectedPopup = new GaragePopup();
             }
             else if (tile.StaticObject is IndustrialBuilding clickedIndustry)
             {
@@ -44,7 +60,18 @@ namespace Sudo_Make_Road.ViewModel.Tools
                 _gameVM.SelectedPopup = null;
             }
         }
-
+        public void CancelSelection() //When user hit esc
+        {
+            _onStationSelected?.Invoke(null);
+            ExitSelectionMode();
+        }
+        private void ExitSelectionMode()//When user clicks the X or clicks on grayed part
+        {
+            _gameVM.MapVM.IsSelectingStation = false;
+            _gameVM.SelectedPopup = null;
+            _gameVM.ToolBar.SelectedTool = new InspectTool(_gameVM);
+            _gameVM.MapVM.RequestRedrawMap();
+        }
         public override void OnMouseMove(object sender, MouseEventArgs e) { }
         public override void OnMouseUp(object sender, MouseButtonEventArgs e) { }
     }

@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.ViewModel.ForViews;
+using Sudo_Make_Road.ViewModel.Tools;
 using System.Windows;
 using System.Windows.Input;
 
@@ -64,12 +65,34 @@ namespace Sudo_Make_Road
                 RedrawScreen();
             }
         }
-        private void Window_KeyDown(object sender, KeyEventArgs e)
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             // F11 -> Fullscreen
             if (e.Key == Key.F11)
             {
                 ToggleFullscreen();
+            }
+            //esc -> Cancel station selectiong
+            if (e.Key == Key.Escape && DataContext is GameViewModel viewModel)
+            {
+                //The combobx stole our esc. So we dont give it to him :D
+                Keyboard.ClearFocus();
+                if (viewModel.IsPopupVisible)
+                {
+                    viewModel.ClosePopupCommand.Execute(null);
+                    e.Handled = true; // We have to say WPF we got the focus
+                    return;
+                }
+
+                if (viewModel.ToolBar.SelectedTool is InspectTool inspectTool)
+                {
+                    inspectTool.CancelSelection();
+                }
+                else
+                {
+                    viewModel.ToolBar.SelectedTool = viewModel.DefaultInspectTool;
+                }
+                //e.Handled = true; // We have to say WPF we got the focus
             }
         }
         private void ToggleFullscreen()

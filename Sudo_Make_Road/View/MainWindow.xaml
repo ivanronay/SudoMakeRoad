@@ -8,7 +8,7 @@
         xmlns:tools="clr-namespace:Sudo_Make_Road.ViewModel.Tools"
         mc:Ignorable="d"
         Title="MainWindow" Width="1280" Height="720" ResizeMode="CanResize"
-        Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_KeyDown">
+        Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_PreviewKeyDown">
 
     <Window.Resources>
         <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
@@ -68,7 +68,7 @@
                         Cursor="Hand" ToolTip="Close" Margin="0,2,5,0"/>
                     
                     <!-- THE MAGIC CONTENT CONTROL -->
-                    <!-- It automatically injects the City or Garage XAML here! -->
+                    <!-- It automatically injects the exact template XAML! -->
                     <ContentControl Grid.Row="1" Content="{Binding SelectedPopup}" Margin="15,0,15,15"/>
 
                 </Grid>

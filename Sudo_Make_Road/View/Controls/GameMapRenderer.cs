@@ -65,10 +65,36 @@ namespace Sudo_Make_Road
             DrawGhostLayer(dc);
 
             DrawDynamicCars(dc);
+
+            DrawStationBlinkLayer(dc);
             // Cleanup the transforms
             //THIS IS CRUCIAL
             //dc.Pop();
             dc.Pop();
+        }
+
+        private void DrawStationBlinkLayer(DrawingContext dc)
+        {
+            if (!ViewModel.MapVM.IsSelectingStation) return;
+            //The stations will blink, if we want to select one (pulse between 0.2 and 0.8 opacity)
+            double blinkOpacity = 0.5 + (Math.Sin(Environment.TickCount / 150.0) * 0.3);
+            dc.PushOpacity(blinkOpacity);
+
+            //var bounds = GetVisibleTileBounds();
+            //for (int y = bounds.startY; y <= bounds.endY; y++)
+            //{
+            //    for (int x = bounds.startX; x <= bounds.endX; x++)
+            //    {
+            //        if (ViewModel._model.Map[x, y].StaticObject is Station)
+            //        {
+            //            // Draw a bright gold square over the station
+            //            dc.DrawRectangle(Brushes.Gold, new Pen(Brushes.Yellow, 2), new Rect(
+            //                x * MapViewModel.WORLD_TILE_SIZE,
+            //                y * MapViewModel.WORLD_TILE_SIZE,
+            //                MapViewModel.WORLD_TILE_SIZE,
+            //                MapViewModel.WORLD_TILE_SIZE));
+            //        }
+            //    }
         }
 
         private void DrawDynamicCars(DrawingContext dc)

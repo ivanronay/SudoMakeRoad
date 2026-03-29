@@ -25,7 +25,8 @@ namespace Sudo_Make_Road.ViewModel
         public double Zoom { get; set; }
         public int ViewportWidth { get; set; }
         public int ViewportHeight { get; set; }
-
+        //STATION BLINKING
+        public bool IsSelectingStation { get; set; } = false;
         public event Action RequestRedraw; //Think like we rerender the map when we call this.
         public event Action RequestCameraRecenter; // This fixes going to the everblack.
 
