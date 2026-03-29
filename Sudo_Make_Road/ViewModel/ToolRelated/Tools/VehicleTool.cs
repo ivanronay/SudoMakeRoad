@@ -1,13 +1,11 @@
-﻿using Sudo_Make_Road.Model.Types; // Assuming Vector is here
+﻿using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.Model.Types; // Assuming Vector is here
 using Sudo_Make_Road.Model.Types.Interfaces;
-using Sudo_Make_Road.Model.Vehicles;
-using Sudo_Make_Road.ViewModel.Core;
 using Sudo_Make_Road.ViewModel.ForViews;
-using System;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road.ViewModel.Tools
+namespace Sudo_Make_Road.ViewModel.Tools.Tools
 {
     // Inherit from Tool<Vehicle> since Vehicle is your abstract base class
     public class VehicleTool : Tool<Vehicle>

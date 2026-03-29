@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace Sudo_Make_Road.ViewModel.Core
+namespace Sudo_Make_Road.ViewModel
 {
     public abstract class ViewModelBase : INotifyPropertyChanged
     {

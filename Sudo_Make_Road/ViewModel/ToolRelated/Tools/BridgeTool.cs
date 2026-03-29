@@ -1,10 +1,10 @@
-﻿using Sudo_Make_Road.Model.Types;
+﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.ForViews;
-using Sudo_Make_Road_UUI.Model.Structures;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road.ViewModel.Tools
+namespace Sudo_Make_Road.ViewModel.Tools.Tools
 {
     public class BridgeTool : Tool<Bridge>
     {
@@ -24,7 +24,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
         {
             base.OnMouseDown(sender, e);
             Vector<int> position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
-            _gameVM._model.PlaceObject<Bridge>(new Bridge(BindedItem.BridgeType, BindedItem.Orientation), position); // need: copy construct
+            _gameVM._model.PlaceObject(new Bridge(BindedItem.BridgeType, BindedItem.Orientation), position); // need: copy construct
             _gameVM.MapVM.RequestRedrawMap();
         }
     }

@@ -11,7 +11,7 @@
         Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_KeyDown">
 
     <Window.Resources>
-        <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
+        <FontFamily x:Key="Firlest_Regular" >/Assets/Fonts/#Firlest</FontFamily>
     </Window.Resources>
     
     

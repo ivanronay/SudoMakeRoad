@@ -1,11 +1,9 @@
 ﻿using Sudo_Make_Road.Model;
-using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.ForViews;
 using System.Windows;
-using System.Windows.Input;
 
-namespace Sudo_Make_Road.ViewModel
+namespace Sudo_Make_Road.ViewModel.Views
 {
     public class MapViewModel
     {

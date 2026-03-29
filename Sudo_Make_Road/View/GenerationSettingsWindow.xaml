@@ -14,7 +14,7 @@
 
     <Window.Resources>
         <!-- #region Fonts-->
-        <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
+        <FontFamily x:Key="Firlest_Regular" >/Assets/Fonts/#Firlest</FontFamily>
         
         
         <Style x:Key="BlinkingRadioStyle" TargetType="RadioButton">

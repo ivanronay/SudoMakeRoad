@@ -1,9 +1,11 @@
 using Sudo_Make_Road.Model;
-using Sudo_Make_Road.Model.Structures;
-using Sudo_Make_Road.Model.Vehicles;
-using Sudo_Make_Road.ViewModel.Core;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.Tools;
-using Sudo_Make_Road_UUI.Model.Structures;
+using Sudo_Make_Road.ViewModel.Tools.Tools;
+using Sudo_Make_Road.ViewModel.Views;
 using System.Windows;
 using System.Windows.Media.Imaging;
 

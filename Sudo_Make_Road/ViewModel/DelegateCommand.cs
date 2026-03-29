@@ -1,7 +1,6 @@
-﻿using System;
-using System.Windows.Input;
+﻿using System.Windows.Input;
 
-namespace Sudo_Make_Road.ViewModel.Core
+namespace Sudo_Make_Road.ViewModel
 {
     public class DelegateCommand : ICommand
     {

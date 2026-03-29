@@ -1,13 +1,11 @@
-﻿
-
-using Sudo_Make_Road.Model.Structures;
+﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.ForViews;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road.ViewModel.Tools
+namespace Sudo_Make_Road.ViewModel.Tools.Tools
 {
     public class StationTool : Tool<Station>
     {
