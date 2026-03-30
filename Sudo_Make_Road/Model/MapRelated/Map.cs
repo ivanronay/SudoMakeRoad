@@ -1,12 +1,8 @@
-using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated.Generators;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using System.Security.Cryptography;
-using static System.Net.Mime.MediaTypeNames;
-using Sudo_Make_Road.Model.GameObjects;
-using Sudo_Make_Road.Model.GameObjects.Buildings;
-using Sudo_Make_Road.Model.GameObjects.Terrain;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
@@ -33,7 +29,7 @@ namespace Sudo_Make_Road.Model.MapRelated
                     this[x, y] = new Tile(new Grass());
 
             // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
-            RiverGenerator.Generate(this,new RiverConfig(rng: _rng, MinNumberOfRivers: 3, MaxNumberOfRivers: 3, Width: 3));
+            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 3, MaxNumberOfRivers: 3, Width: 3));
 
             // Random seed points for water and grow them into clumps (cellular approach)
             LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, NumberOfLakes: 6, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.6));
@@ -41,7 +37,7 @@ namespace Sudo_Make_Road.Model.MapRelated
 
 
             // # 4 Forests: Scatter forests across the map (can be in clusters)
-            ForestGenerator fg = new ForestGenerator(new ForestConfig(Rng: _rng, Density: 0.005, BaseSize: 20, SizeVariance: 10,ClusterRadius:10));
+            ForestGenerator fg = new ForestGenerator(new ForestConfig(Rng: _rng, Density: 0.005, BaseSize: 20, SizeVariance: 10, ClusterRadius: 10));
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
@@ -55,7 +51,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             // Néhány város lerakása véletlenszerűen
 
         }
-        
+
         public bool OutOfBounds(Vector<int> pos)
         {
             return pos.x < 0 || pos.x >= Width || pos.y < 0 || pos.y >= Height;
@@ -66,7 +62,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         }
         public void SetTile(int x, int y, IStaticObject type, Vector<int> relativeOffset = default)
         {
-            if (OutOfBounds(x,y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
+            if (OutOfBounds(x, y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             Tiles[x, y] = new Tile(type, relativeOffset);
         }
         public void SetTile(Vector<int> pos, IStaticObject type, Vector<int> relativeOffset = default)
@@ -79,7 +75,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         }
         public Tile GetTile(int x, int y)
         {
-            if (OutOfBounds(x,y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
+            if (OutOfBounds(x, y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             return Tiles[x, y];
         }
         public Tile GetTile(Vector<int> pos)
@@ -92,6 +88,6 @@ namespace Sudo_Make_Road.Model.MapRelated
             set => SetTile(x, y, value);
         }
 
-        
+
     }
 }

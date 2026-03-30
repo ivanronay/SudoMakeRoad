@@ -23,15 +23,24 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
             Size = size;
             this.speedMultiplier = speedMultiplier;
         }
-        public static int CostOfPlacement => 20;
-        public static bool CanPlaceOn(Vector<int> position, Map map)
-        {
-            return map.GetTile(position).StaticObject is Water;
-        }
         public void Rotate()
         {
             Orientation = Orientation == Orientation.HORIZONTAL ? Orientation.VERTICAL : Orientation.HORIZONTAL;
         }
 
+        public static bool CanPlaceOn(Vector<int> pos, Map map)
+        {
+            return map.GetTile(pos).StaticObject is Water;
+        }
+
+        public static int CostOfPlacement(Vector<int> pos, Map map)
+        {
+            return 20;
+        }
+
+        public void PlaceOn(Vector<int> pos, Map map)
+        {
+            map.SetTile(pos, this);
+        }
     }
 }

@@ -10,11 +10,11 @@ using System.Windows;
 using System.Windows.Media.Imaging;
 
 namespace Sudo_Make_Road.ViewModel.ForViews
-{    
+{
     public class GameViewModel : ViewModelBase
     {
         public GameModel _model { get; private set; }
-        public  MapViewModel MapVM { get; private set; }
+        public MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
 
@@ -51,24 +51,24 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                     new RoadTool(this, Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 6)),
                     new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)),
                     new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15)),
-                    new RoadDrawingTool(this, _model, TextureProvider.GetTexture(typeof(void),0))
+                    new RoadDrawingTool(this, _model, TextureProvider.GetTexture(typeof(void), 0))
                 ),
                 new ToolGroup
                 (
                     TextureProvider.GetTexture(typeof(Bridge), 0),
 
                     // Inside the dropdown, we put the 3 actual Bridge Tools
-                    new BridgeTool(this, new Bridge(BridgeType.WEAK_SHORT),   TextureProvider.GetTexture(typeof(Bridge),   0)),
-                    new BridgeTool(this, new Bridge(BridgeType.STRONG_SHORT), TextureProvider.GetTexture(typeof(Bridge),  10)),
-                    new BridgeTool(this, new Bridge(BridgeType.STRONG_LONG),  TextureProvider.GetTexture(typeof(Bridge),  20))
+                    new BridgeTool(this, new Bridge(BridgeType.WEAK_SHORT), TextureProvider.GetTexture(typeof(Bridge), 0)),
+                    new BridgeTool(this, new Bridge(BridgeType.STRONG_SHORT), TextureProvider.GetTexture(typeof(Bridge), 10)),
+                    new BridgeTool(this, new Bridge(BridgeType.STRONG_LONG), TextureProvider.GetTexture(typeof(Bridge), 20))
                 ),
                 new SingleTool
                 (
-                    new StationTool(this, new Station(), TextureProvider.GetTexture(typeof(Station),0))
+                    new StationTool(this, new Station(model), TextureProvider.GetTexture(typeof(Station), 0))
                 ),
                 new ToolGroup
                 (
-                    TextureProvider.GetTexture(typeof(Bus)) ,
+                    TextureProvider.GetTexture(typeof(Bus)),
                     new VehicleTool(this, new Bus(), TextureProvider.GetTexture(typeof(Bus))),
                     new VehicleTool(this, new Truck(), TextureProvider.GetTexture(typeof(Truck)))
 
@@ -86,7 +86,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             _model.GenerateMap(mapSize);
         }
 
-        
+
 
         private void Economy_BalanceChanged(object? sender, int e)
         {
@@ -114,6 +114,6 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             _model.UnPauseSimulation();
         }
 
-        
+
     }
 }

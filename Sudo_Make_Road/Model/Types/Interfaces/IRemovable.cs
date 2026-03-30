@@ -9,6 +9,7 @@ namespace Sudo_Make_Road.Model.Types.Interfaces
     public interface IRemovable : IStaticObject
     {
         bool IsLocked { get; }
-        int CostOfRemoval { get; }
+        abstract int CostOfRemoval(Vector<int> pos, Map map);
+        abstract void RemoveFrom(Vector<int> pos, Map map);
     }
 }

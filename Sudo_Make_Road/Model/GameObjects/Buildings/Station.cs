@@ -8,14 +8,14 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class Station : Structure, IInteractive, IPlaceable
     {
-
-
-        public static int CostOfPlacement => 100;
-
         private IStoreable _boundStructure;
         private Economy _economy;
 
         public Station(Vector<int> position = default) : base(position) { }
+        public Station(GameModel model, Vector<int> position = default) : base(position)
+        {
+            _economy = model.Economy;
+        }
         public void Initialize(IStoreable boundStructure, Economy economy)
         {
             _boundStructure = boundStructure;
@@ -54,7 +54,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 
         }
 
-
         public static bool CanPlaceOn(Vector<int> pos, Map map)
         {
             // Valid 2x2 area
@@ -76,8 +75,37 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 }
             }
             return false;
+        }
 
+        public static int CostOfPlacement(Vector<int> pos, Map map)
+        {
+            return 100;
+        }
 
+        public void PlaceOn(Vector<int> pos, Map map)
+        {
+            Position = pos;
+            for (int dx = 0; dx < 2; dx++)
+            {
+                for (int dy = 0; dy < 2; dy++)
+                {
+                    map.SetTile(new Vector<int>(pos.x + dx, pos.y + dy), this);
+                }
+            }
+            var borders = Station.GetBorderPositions(pos);
+
+            foreach (var border in borders)
+            {
+                if (!map.OutOfBounds(border))
+                {
+                    var tile = map.GetTile(border);
+                    if (tile.StaticObject is IStoreable storeable)
+                    {
+                        _boundStructure = storeable; // Egyelőre csak az első ilyet engedjuk meg
+                        break;
+                    }
+                }
+            }
         }
     }
 }

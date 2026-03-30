@@ -1,5 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
-using Sudo_Make_Road.Model.GameObjects.Terrain;
+﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
@@ -33,7 +32,7 @@ namespace Sudo_Make_Road.Model
         }
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
-            if ( Economy.CurrentBalance < 0)
+            if (Economy.CurrentBalance < 0)
             {
                 _ticksInDebt++;
                 if (_ticksInDebt >= MaxTickInDebts)
@@ -42,7 +41,7 @@ namespace Sudo_Make_Road.Model
                     GameOver?.Invoke(this, EventArgs.Empty);
                 }
             }
-            
+
             elapsedTime++;
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
@@ -53,53 +52,16 @@ namespace Sudo_Make_Road.Model
         public bool PlaceObject<T>(T obj, Vector<int> position)
         where T : IPlaceable
         {
-            if (IsPaused) return false;
-            if (Map == null) return false; // Map not generated yet
+            if (IsPaused || Map == null || obj == null) return false; // Invalid state
 
             if (T.CanPlaceOn(position, Map))
             {
-                Economy.Spend(T.CostOfPlacement);
-                Map.SetTile(position, obj);
+                Economy.Spend(T.CostOfPlacement(position, Map));
+                obj.PlaceOn(position, Map);
                 return true;
-                
+
             }
             return false;
-        }
-
-        public bool BuyAndPlaceStation(Vector<int> position)
-        {
-            if (IsPaused) return false;
-            if (Map == null) return false;
-            if (!Station.CanPlaceOn(position,Map)) return false;
-            var station = new Station(position);
-
-            var borders = Station.GetBorderPositions(position);
-            IStoreable boundStructure = null;
-
-            foreach (var pos in borders)
-            {
-                if (!Map.OutOfBounds(pos))
-                {
-                    var tile = Map.GetTile(pos);
-                    if (tile.StaticObject is IStoreable storeable)
-                    {
-                        boundStructure = storeable; // Egyelőre csak az első ilyet engedjuk meg
-                        break;
-                    }
-                }
-            }
-            station.Initialize(boundStructure, Economy);
-            Economy.Spend(Station.CostOfPlacement);
-
-            for (int dx = 0; dx < 2; dx++)
-            {
-                for (int dy = 0; dy <  2; dy++)
-                {
-                    Map.SetTile(new Vector<int>(position.x + dx, position.y + dy), station);
-                }
-            }
-            return true;
- 
         }
         public void StartSimulation()
         {

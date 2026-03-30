@@ -12,20 +12,6 @@ namespace Sudo_Make_Road.ViewModel.Tools.Tools
     {
         public VehicleTool(GameViewModel gameVM, Vehicle bindedItem, BitmapSource icon) : base(gameVM, bindedItem, icon) { }
 
-        public DelegateCommand OnClick => new DelegateCommand((_) =>
-        {
-            _OnClick();
-        });
-
-        public void _OnClick()
-        {
-            // Just select the tool in the toolbar
-            if (_gameVM.ToolBar.SelectedTool != this)
-            {
-                _gameVM.ToolBar.SelectedTool = this;
-            }
-        }
-
         public override void OnMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             base.OnMouseDown(sender, e);
@@ -37,7 +23,7 @@ namespace Sudo_Make_Road.ViewModel.Tools.Tools
                 position.y < 0 || position.y >= _gameVM._model.Map.Height) return;
 
             IStaticObject clickedTile = _gameVM._model.Map.GetTile(position).StaticObject;
-            
+
             // Road validation
             bool isRoad = clickedTile.GetType().Name.Contains("Road") || clickedTile.GetType().Name.Contains("Bridge");
 
