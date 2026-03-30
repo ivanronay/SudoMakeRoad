@@ -36,6 +36,19 @@ namespace Sudo_Make_Road
 
             // Disable blur
             RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.NearestNeighbor);
+
+
+            CompositionTarget.Rendering += OnCompositionTargetRendering;
+        }
+        private void OnCompositionTargetRendering(object sender, EventArgs e)
+        {
+            if (ViewModel == null || ViewModel.MapVM == null) return;
+            // If the game is unpaused, or we need an animation (like blinking or car animation)
+            if (ViewModel.MapVM.IsSelectingStation)
+            {
+                // Tell WPF to redraw the screan (this uses Vsync)
+                this.InvalidateVisual();
+            }
         }
 
         protected override void OnRender(DrawingContext dc)
@@ -50,10 +63,6 @@ namespace Sudo_Make_Road
             dc.DrawRectangle(Brushes.Magenta, null, new Rect(0, 0, ActualWidth, ActualHeight));
 
             PushCameraTransform(dc);
-
-            // We burn in 128, it might be a bad idea
-            // What the default resolution will be.
-            int defaultTileResolution = 128;
 
             //this is (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) tupple
             var bounds =GetVisibleChunksBounds();
@@ -80,21 +89,15 @@ namespace Sudo_Make_Road
             double blinkOpacity = 0.5 + (Math.Sin(Environment.TickCount / 150.0) * 0.3);
             dc.PushOpacity(blinkOpacity);
 
-            //var bounds = GetVisibleTileBounds();
-            //for (int y = bounds.startY; y <= bounds.endY; y++)
-            //{
-            //    for (int x = bounds.startX; x <= bounds.endX; x++)
-            //    {
-            //        if (ViewModel._model.Map[x, y].StaticObject is Station)
-            //        {
-            //            // Draw a bright gold square over the station
-            //            dc.DrawRectangle(Brushes.Gold, new Pen(Brushes.Yellow, 2), new Rect(
-            //                x * MapViewModel.WORLD_TILE_SIZE,
-            //                y * MapViewModel.WORLD_TILE_SIZE,
-            //                MapViewModel.WORLD_TILE_SIZE,
-            //                MapViewModel.WORLD_TILE_SIZE));
-            //        }
-            //    }
+            foreach(var station in ViewModel._model.Stations)
+            {
+                dc.DrawRectangle(Brushes.Gold, new Pen(Brushes.Yellow, 2), new Rect(
+                    station.Position.x * MapViewModel.WORLD_TILE_SIZE,
+                    station.Position.y * MapViewModel.WORLD_TILE_SIZE,
+                    MapViewModel.WORLD_TILE_SIZE,
+                    MapViewModel.WORLD_TILE_SIZE));
+            }
+            dc.Pop();
         }
 
         private void DrawDynamicCars(DrawingContext dc)

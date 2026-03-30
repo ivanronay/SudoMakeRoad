@@ -88,7 +88,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                 )
             );
             //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
-            DefaultInspectTool = new InspectTool(this, new Action<Station>(_ => { }));
+            DefaultInspectTool = new InspectTool(this);
             ToolBar.SelectedTool = DefaultInspectTool;
 
             NewGameCommand = new DelegateCommand((_) =>

@@ -50,6 +50,16 @@ namespace Sudo_Make_Road.ViewModel.Tools
             {
                 _gameVM.SelectedPopup = new IndustryPopup(clickedIndustry);
             }
+            else if (tile.StaticObject is Road clickedRoad)
+            {
+                foreach(var vehicle in _gameVM._model.Vehicles)
+                {
+                    if (vehicle.Position == pos)
+                    {
+                        _gameVM.SelectedPopup = new VehiclePopup(vehicle, _gameVM);
+                    }
+                }
+            }
             //else if (tile.StaticObject is Garage clickedGarage)
             //{
             //    //_gameVM.SelectedPopup = new GaragePopup(clickedGarage);
@@ -67,6 +77,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
         }
         private void ExitSelectionMode()//When user clicks the X or clicks on grayed part
         {
+            //Comment this, to test station blinking
             _gameVM.MapVM.IsSelectingStation = false;
             _gameVM.SelectedPopup = null;
             _gameVM.ToolBar.SelectedTool = new InspectTool(_gameVM);

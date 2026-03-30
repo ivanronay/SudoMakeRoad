@@ -15,6 +15,7 @@ namespace Sudo_Make_Road.Model
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
+        public List<Station> Stations { get; private set; } = new List<Station>();
 
         public event EventHandler? MapGenerated;
         public event EventHandler? GameOver;
@@ -97,6 +98,7 @@ namespace Sudo_Make_Road.Model
                     Map.SetTile(new Vector<int>(position.x + dx, position.y + dy), station);
                 }
             }
+            Stations.Add(station);
             return true;
  
         }

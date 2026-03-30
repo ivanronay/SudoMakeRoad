@@ -71,12 +71,13 @@ namespace Sudo_Make_Road
             if (e.Key == Key.F11)
             {
                 ToggleFullscreen();
+                e.Handled = true ;// We have to say WPF we got the focus
             }
             //esc -> Cancel station selectiong
             if (e.Key == Key.Escape && DataContext is GameViewModel viewModel)
             {
                 //The combobx stole our esc. So we dont give it to him :D
-                Keyboard.ClearFocus();
+                this.Focus();
                 if (viewModel.IsPopupVisible)
                 {
                     viewModel.ClosePopupCommand.Execute(null);
@@ -92,7 +93,7 @@ namespace Sudo_Make_Road
                 {
                     viewModel.ToolBar.SelectedTool = viewModel.DefaultInspectTool;
                 }
-                //e.Handled = true; // We have to say WPF we got the focus
+                e.Handled = true; // We have to say WPF we got the focus
             }
         }
         private void ToggleFullscreen()
@@ -117,6 +118,8 @@ namespace Sudo_Make_Road
             }
 
             _isFullscreen = !_isFullscreen;
+            this.Focus();
+            Keyboard.Focus(this);
         }
         #endregion
 

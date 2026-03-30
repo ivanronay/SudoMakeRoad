@@ -12,7 +12,7 @@ namespace Sudo_Make_Road.Model.Vehicles
         protected int _condition;
         protected int _creationTime;
         protected int _initialCost;
-        protected List<Station> _route;
+        protected List<Station> _route = new();
         public VehicleType Type { get; protected set; }
 
         public void Move()

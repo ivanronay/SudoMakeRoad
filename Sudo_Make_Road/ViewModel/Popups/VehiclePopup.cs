@@ -17,6 +17,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
     {
         private GameViewModel _gameVM;
         private readonly Vehicle _vehicle;
+        public string VehicleName { get; set; }
         public ObservableCollection<RouteStation> Stops { get; } = new();
         public DelegateCommand AddStopCommand { get; }
         
@@ -24,11 +25,27 @@ namespace Sudo_Make_Road.ViewModel.Popups
         {
             _gameVM = gameViewModel;
             _vehicle = vehicle;
-            foreach (Station station in _vehicle.GetRoute())
+            VehicleName = "Vehicle"; // This could be changed, like with an ID
+            if (_vehicle.GetRoute() != null)
             {
-                Stops.Add(new RouteStation(station, this));
+                foreach (Station station in _vehicle.GetRoute())
+                {
+                    Stops.Add(new RouteStation(station, this));
+                }
             }
+            
             AddStopCommand = new DelegateCommand(_ => AddNewStop());
+        }
+        //This is only for the VehiclePopupWindow, so I can preview the popup window
+        public VehiclePopup()
+        {
+            VehicleName = "Vehicle";
+            Station station1 = new Station();
+            Station station2 = new Station();
+            Station station3 = new Station();
+            Stops.Add(new RouteStation(station1, this));
+            Stops.Add(new RouteStation(station2, this));
+            Stops.Add(new RouteStation(station3, this));
         }
 
         private void AddNewStop()
@@ -45,8 +62,8 @@ namespace Sudo_Make_Road.ViewModel.Popups
 
                     Stops.Add(new RouteStation(station, this));
                 }
+                _gameVM.SelectedPopup = this;
             });
-            _gameVM.SelectedPopup = this;
         }
         public void RemoveStop(RouteStation stop, Station station)
         {

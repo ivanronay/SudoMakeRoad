@@ -3,12 +3,8 @@ using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.ForViews;
 using Sudo_Make_Road.ViewModel.Prerendering;
-using System.Runtime.InteropServices.Marshalling;
 using System.Windows;
-using System.Windows.Automation;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace Sudo_Make_Road.ViewModel
 {
@@ -26,6 +22,7 @@ namespace Sudo_Make_Road.ViewModel
         public int ViewportWidth { get; set; }
         public int ViewportHeight { get; set; }
         //STATION BLINKING
+        // Set this to true if you want to debug the station blinking. Another part is in: InspectTool -> ExitSelectionMode
         public bool IsSelectingStation { get; set; } = false;
         public event Action RequestRedraw; //Think like we rerender the map when we call this.
         public event Action RequestCameraRecenter; // This fixes going to the everblack.

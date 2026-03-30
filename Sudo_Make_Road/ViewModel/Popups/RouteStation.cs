@@ -11,19 +11,19 @@ namespace Sudo_Make_Road.ViewModel.Popups
     public class RouteStation : ViewModelBase
     {
         private readonly Station _station;
-        private readonly VehiclePopup _carPopup;
+        private readonly VehiclePopup _vehiclePopup;
         public string StationName => "Station";//We can add random name if we want
         public DelegateCommand DeleteStopCommand { get; }
         public RouteStation(Station station, VehiclePopup carPopup)
         {
             _station = station;
-            _carPopup = carPopup;
+            _vehiclePopup = carPopup;
             DeleteStopCommand = new DelegateCommand (_ => DeleteStop() );
         }
 
         private void DeleteStop()
         {
-            _carPopup.RemoveStop(this, _station);
+            _vehiclePopup.RemoveStop(this, _station);
         }
     }
 }
