@@ -2,7 +2,7 @@
 
 namespace Sudo_Make_Road.Model.GameObjects.Terrain
 {
-    public sealed class Grass : IStaticObject, IConstructibleArea
+    public sealed class Grass : IStaticObject
     {
     }
 }

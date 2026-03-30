@@ -2,9 +2,9 @@
 
 namespace Sudo_Make_Road.Model.GameObjects.Terrain
 {
-    public sealed class Forest: IStaticObject, IRemovable
+    public sealed class Forest : IStaticObject, IRemovable
     {
         public bool IsLocked => false;
-        public int CostOfRemoval { get; private set; } = 3;
+        public int CostOfRemoval { get; private set; } = 5;
     }
 }
