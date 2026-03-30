@@ -6,9 +6,9 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
-    public enum Orientation { HORIZONTAL, VERTICAL}
+    public enum Orientation { HORIZONTAL, VERTICAL }
     public enum BridgeType { WEAK_SHORT, STRONG_SHORT, STRONG_LONG }
-    public class Bridge : StaticStructure, IPlaceable
+    public class Bridge : Structure, IPlaceable
     {
         public int Size { get; }
         public double speedMultiplier { get; }

@@ -7,7 +7,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
     public abstract class Vehicle
     {
-        public Vector<int> Position {  get; set; }
+        public Vector<int> Position { get; set; }
         protected Vector<double> _velocity; // should be a vector type
         protected int _condition;
         protected int _creationTime;

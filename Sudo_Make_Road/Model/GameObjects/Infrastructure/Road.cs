@@ -8,7 +8,8 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
-    [Flags] public enum Connection
+    [Flags]
+    public enum Connection
     {
         NONE = 0, // Is this deletable?
         UP = 1 << 0, // 1
@@ -16,7 +17,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         DOWN = 1 << 2, // 4
         RIGHT = 1 << 3   // 8
     }
-    public class Road : StaticStructure, IPlaceable, IRemovable
+    public class Road : Structure, IPlaceable, IRemovable
     {
         public double speedMultiplier { get; private set; }
         public bool IsLocked { get; private set; }
@@ -39,7 +40,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         public void Rotate()
         {
             int v = (int)Connections;
-            Connections = (Connection)(v >> 1|v << 3 & 0b1111);
+            Connections = (Connection)(v >> 1 | v << 3 & 0b1111);
         }
     }
 }

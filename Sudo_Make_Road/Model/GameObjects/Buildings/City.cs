@@ -4,7 +4,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class City : StaticStructure, IStoreable
+    public class City : Structure, IInteractive, IStoreable
     {
         public int Population { get; private set; }
 
@@ -24,7 +24,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 
         public bool TakeGoods(GoodsType type, int amount)
         {
-            if (_storage.GetValueOrDefault(type,0) < amount)
+            if (_storage.GetValueOrDefault(type, 0) < amount)
             {
                 return false;
             }

@@ -16,20 +16,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         protected Structure() : this(default) { }
     }
 
-    public abstract class StaticStructure : Structure
-    {
-        public StaticStructure(Vector<int> position) : base(position) { } // could be protected?
-        public StaticStructure() : base(default) { }
-    }
-
-    public abstract class InteractiveStructure : Structure, IInteractive
-    {
-        public InteractiveStructure(Vector<int> position) : base(position) { }
-
-        public abstract void Interact();
-    }
-
-    public abstract class IndustrialBuilding : InteractiveStructure, IStoreable
+    public abstract class IndustrialBuilding : Structure, IStoreable, IInteractive
     {
         protected Dictionary<GoodsType, int> _storage = new Dictionary<GoodsType, int>();
         protected int _productionRate;
@@ -50,7 +37,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 
         public bool TakeGoods(GoodsType type, int amount)
         {
-            if (_storage.GetValueOrDefault(type,0) < amount)
+            if (_storage.GetValueOrDefault(type, 0) < amount)
             {
                 return false;
             }
@@ -60,10 +47,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         public void StoreGoods(GoodsType type, int amount)
         {
             _storage[type] = _storage.GetValueOrDefault(type, 0) + amount;
-        }
-        public override void Interact()
-        {
-            throw new NotImplementedException();
         }
     }
 }

@@ -8,7 +8,7 @@ namespace Sudo_Make_Road.Model.Types.Interfaces
      */
     public interface IPlaceable : IStaticObject
     {
-        abstract static bool CanPlaceOn(Vector<int> position, Map map);
+        static abstract bool CanPlaceOn(Vector<int> position, Map map);
         static abstract int CostOfPlacement { get; }
     }
 }

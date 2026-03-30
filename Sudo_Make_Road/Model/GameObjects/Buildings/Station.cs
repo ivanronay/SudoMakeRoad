@@ -6,7 +6,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class Station : InteractiveStructure, IPlaceable
+    public class Station : Structure, IInteractive, IPlaceable
     {
 
 
@@ -20,28 +20,23 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             _boundStructure = boundStructure;
             _economy = economy;
-        }   
+        }
 
         public static List<Vector<int>> GetBorderPositions(Vector<int> topLeft)
         {
             var border = new List<Vector<int>>();
 
-            for (int dx = 0; dx < 2;  dx++)
+            for (int dx = 0; dx < 2; dx++)
             {
                 border.Add(new Vector<int>(topLeft.x + dx, topLeft.y - 1)); // top
                 border.Add(new Vector<int>(topLeft.x + dx, topLeft.y + 2)); // bottom
             }
-            for (int dy = 0; dy <2; dy++)
+            for (int dy = 0; dy < 2; dy++)
             {
                 border.Add(new Vector<int>(topLeft.x - 1, topLeft.y + dy)); // left
                 border.Add(new Vector<int>(topLeft.x + 2, topLeft.y + dy)); // right
             }
             return border;
-        }
-
-        public override void Interact()
-        {
-            throw new NotImplementedException();
         }
 
 
