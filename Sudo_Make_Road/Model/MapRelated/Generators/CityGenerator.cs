@@ -2,6 +2,7 @@
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
@@ -100,7 +101,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 // Check the bool mask
                 if (isForbidden[randomX, randomY]) continue;
 
-                var position = new Vector<int>(randomX,randomY);
+                var position = new Vector<int>(randomX, randomY);
                 // Improvement : Remove the index possible placements so we dont try again
                 isForbidden[randomX, randomY] = true;
 
@@ -125,7 +126,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                         }
                     }
                 }
-                
+
             }
             return placedCities;
 
@@ -182,7 +183,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             for (int i = 0; i < 4; i++)
             {
-                for (int j = 0; j <  4; j++)
+                for (int j = 0; j < 4; j++)
                 {
                     IStaticObject toPlace = selected[i, j];
                     map.SetTile(new Vector<int>(pos.x + j, pos.y + i), toPlace);

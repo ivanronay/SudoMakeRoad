@@ -1,5 +1,6 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
