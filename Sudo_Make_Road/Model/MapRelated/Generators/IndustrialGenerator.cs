@@ -12,7 +12,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
      int numberOfBuildings,
      int padding = 4,
      int minDistanceFromCity = 10,
-     int minDistanceToSelf = 6
+     int minDistanceToSelf = 10
 
     );
 
@@ -98,9 +98,14 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
                 var pos = new Vector<int>(x,y);
 
-                if (IsValidLocation(map, pos, cityPositions, industrialPositions))
+                IStaticObject[,] selected = SelectBlueprint();
+                int sizeW = selected.GetLength(1);
+                int sizeH = selected.GetLength(0);
+
+
+                if (IsValidLocation(map, pos, cityPositions, industrialPositions, sizeW, sizeH))
                 {
-                    PlaceIndustry(map, pos);
+                    PlaceIndustry(map, pos, selected, sizeW, sizeH);
                     industrialPositions.Add(pos);
                     placed++;
                 }
@@ -110,31 +115,34 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
         }
 
-            private void PlaceIndustry(Map map, Vector<int> pos)
+    private IStaticObject[,] SelectBlueprint()
+        {
+            var distributionDict = IndustrialBlueprints.Distribution;
+
+            int totalWeight = distributionDict.Values.Sum();
+
+            int diceroll = Config.rng.Next(totalWeight);
+
+            IStaticObject[,] selected = null;
+
+            // Random choosing logic: We substract the weight from the random number
+            // until the remainder is smaller than the actual weight
+
+            foreach (var (blueprint,weight) in distributionDict)
             {
-                var distributionDict = IndustrialBlueprints.Distribution;
-
-                int totalWeight = distributionDict.Values.Sum();
-
-                int diceroll = Config.rng.Next(totalWeight);
-
-                IStaticObject[,] selected = null;
-
-                // Random choosing logic: We substract the weight from the random number
-                // until the remainder is smaller than the actual weight
-
-                foreach (var building in distributionDict)
+                if (diceroll < weight) // Weight
                 {
-                    if (diceroll < building.Value) // Weight
-                    {
-                        selected = building.Key; // Layout
-                        break;
-                    }
-                    diceroll -= building.Value;
-
+                    return blueprint;
                 }
+                diceroll -= weight;
 
-                if (selected is null) return;
+            }
+            throw new InvalidOperationException("The foolproof algorithm has failed.... But how???"); // Fallback
+        }
+
+            private void PlaceIndustry(Map map, Vector<int> pos, IStaticObject[,] selected, int sizeW, int sizeH)
+            {
+
 
                 IndustrialBuilding buildingInstance = selected[0,0] switch
                 {
@@ -147,23 +155,23 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 };
 
 
-                for (int i = 0; i < selected?.GetLength(1); i++) // Horizontal (Y)
+                for (int i = 0; i < sizeH; i++) // Horizontal (Y)
                 {
-                    for (int j = 0; j < selected?.GetLength(0); j++) // Vertical (X)
+                    for (int j = 0; j < sizeW; j++) // Vertical (X)
                     {
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[j, i]);
                     }
                 }
         }
 
-            private bool IsValidLocation(Map map, Vector<int> pos, List<Vector<int>> cities, List<Vector<int>> industries)
+            private bool IsValidLocation(Map map, Vector<int> pos, List<Vector<int>> cities, List<Vector<int>> industries, int sizeW, int sizeH)
         {
 
             // Grass check
 
-            for (int dx = -1; dx <= 4; dx++)
+            for (int dx = -1; dx <= sizeW; dx++)
             {
-                for (int dy = -1; dy <= 4; dy++)
+                for (int dy = -1; dy <= sizeH; dy++)
                 {
                     if (map.GetTile(pos.x + dx, pos.y + dy).StaticObject is not Grass)
                     {
@@ -184,12 +192,13 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             // Industry distance check
 
+            var NewCenter = new Vector<int>(pos.x + sizeW / 2, pos.y + sizeH / 2);
             foreach (var ind in industries)
             {
-                int dist = (ind - pos).InfNorm();
+                var existingCenter = new Vector<int>(ind.x + sizeW / 2, ind.y + sizeH / 2);
+                int dist = (existingCenter - NewCenter).InfNorm();
                 if (dist < Config.minDistanceToSelf) return false;
             }
-
             return true;
 
         }
