@@ -17,7 +17,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
     {
         private GameViewModel _gameVM;
         private readonly Vehicle _vehicle;
-        public string VehicleName { get; set; }
+        public string Name { get; set; }
         public ObservableCollection<RouteStation> Stops { get; } = new();
         public DelegateCommand AddStopCommand { get; }
         
@@ -25,7 +25,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
         {
             _gameVM = gameViewModel;
             _vehicle = vehicle;
-            VehicleName = "Vehicle"; // This could be changed, like with an ID
+            Name = "Vehicle"; // This could be changed, like with an ID
             if (_vehicle.Route != null)
             {
                 foreach (Station station in _vehicle.Route)
@@ -39,7 +39,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
         //This is only for the VehiclePopupWindow, so I can preview the popup window
         public VehiclePopup()
         {
-            VehicleName = "Vehicle";
+            Name = "Vehicle";
             Station station1 = new Station();
             Station station2 = new Station();
             Station station3 = new Station();

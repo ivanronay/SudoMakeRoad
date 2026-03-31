@@ -65,7 +65,7 @@ namespace Sudo_Make_Road
             PushCameraTransform(dc);
 
             //this is (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) tupple
-            var bounds =GetVisibleChunksBounds();
+            var bounds = GetVisibleChunksBounds();
 
             // 4. DRAW! (Map AKA first layer)
             DrawDefaultMapChunks(dc, bounds);

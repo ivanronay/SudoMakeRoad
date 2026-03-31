@@ -25,7 +25,7 @@
             <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
         <TextBlock Grid.Row="0" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0"
-                    Text="{Binding VehicleName}" FontSize="34" FontFamily="{StaticResource Arcade_Classic}" FontWeight="Bold" Foreground="#3D332A"/>
+                    Text="{Binding Name}" FontSize="34" FontFamily="{StaticResource Arcade_Classic}" FontWeight="Bold" Foreground="#3D332A"/>
 
         <Button Grid.Row="1" Height="25" Width="80" 
                 Command="{Binding AddStopCommand}"

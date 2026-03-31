@@ -20,7 +20,7 @@
     <!--<Border CornerRadius="20" Background="#3D332A">-->
         <Grid Margin="0" Background="#B89047">
             <TextBlock VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0"
-                    Text="{Binding CityName}" FontSize="34" FontFamily="{StaticResource Arcade_Classic}" FontWeight="Bold" Foreground="#3D332A"/>
+                    Text="{Binding Name}" FontSize="34" FontFamily="{StaticResource Arcade_Classic}" FontWeight="Bold" Foreground="#3D332A"/>
 
             <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding Population}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>
         </Grid>

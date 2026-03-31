@@ -7,7 +7,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
     public class IndustryPopup : ViewModelBase, IPopup
     {
         private IndustrialBuilding _industrialBuilding;
-        public string BuildingName { get; set; }
+        public string Name { get; set; }
 
         private string _goods;
         public string Goods
@@ -19,14 +19,14 @@ namespace Sudo_Make_Road.ViewModel.Popups
         public IndustryPopup(IndustrialBuilding industrialBuilding)
         {
             this._industrialBuilding = industrialBuilding; 
-            BuildingName = industrialBuilding.GetType().Name; //Maybe ToString can work too
+            Name = industrialBuilding.GetType().Name; //Maybe ToString can work too
             _industrialBuilding.StorageChanged += UpdateGoodsString;
             Goods = string.Join("\n", industrialBuilding.GetStorage().Select(goods => $"{goods.Key} : {goods.Value}"));
         }
         public IndustryPopup()
         {
             _industrialBuilding = null;
-            BuildingName = "INDUSTRIAL BUILDING";
+            Name = "INDUSTRIAL BUILDING";
             Goods = "apple: 10 \nblueberry: 30";
         }
 
