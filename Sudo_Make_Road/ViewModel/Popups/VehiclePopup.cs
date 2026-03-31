@@ -26,9 +26,9 @@ namespace Sudo_Make_Road.ViewModel.Popups
             _gameVM = gameViewModel;
             _vehicle = vehicle;
             VehicleName = "Vehicle"; // This could be changed, like with an ID
-            if (_vehicle.GetRoute() != null)
+            if (_vehicle.Route != null)
             {
-                foreach (Station station in _vehicle.GetRoute())
+                foreach (Station station in _vehicle.Route)
                 {
                     Stops.Add(new RouteStation(station, this));
                 }
@@ -53,7 +53,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
             //Hide the vehicle's popup, so user can select station freely
             _gameVM.SelectedPopup = null;
             //This is just a cheat sheat for the render
-            _gameVM.MapVM.InvalidStationsForSelection = _vehicle.GetRoute().ToHashSet();
+            _gameVM.MapVM.InvalidStationsForSelection = _vehicle.Route.ToHashSet();
 
             _gameVM.ToolBar.SelectedTool = new InspectTool(_gameVM, station =>
             {
@@ -73,7 +73,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
         public void RemoveStop(RouteStation stop, Station station)
         {
             Stops.Remove(stop);
-            _vehicle.GetRoute().Remove(station);
+            _vehicle.RemoveStop(station);
         }
     }
 }

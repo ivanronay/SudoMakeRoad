@@ -12,7 +12,8 @@ namespace Sudo_Make_Road.Model.Vehicles
         protected int _condition;
         protected int _creationTime;
         protected int _initialCost;
-        protected List<Station> _route = new();
+        private List<Station> _route = new();
+        public IReadOnlyList<Station> Route => _route; //To fix OOP leak
         public VehicleType Type { get; protected set; }
 
         public void Move()
@@ -24,14 +25,16 @@ namespace Sudo_Make_Road.Model.Vehicles
         {
             return _initialCost;
         }
-        public List<Station> GetRoute()
-        {
-            return _route;
-        }
         public bool AddStop(Station station)
         {
             if (_route.Contains(station)) return false;
             _route.Add(station);
+            return true;
+        }
+        public bool RemoveStop(Station station)
+        {
+            if (!_route.Contains(station)) return false;
+            _route.Remove(station);
             return true;
         }
 
