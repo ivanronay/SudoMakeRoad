@@ -24,10 +24,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 
         public static List<Vector<int>> GetNeighbourPositions(Vector<int> pos)
         {
+            // For now its
             return new List<Vector<int>>
             {
                 new Vector<int>(pos.x,     pos.y - 1),
-                new Vector<int>(pos.x,     pos.y + 1),
+                new Vector<int>(pos.x,     pos.y + 1), 
                 new Vector<int>(pos.x - 1, pos.y),
                 new Vector<int>(pos.x + 1, pos.y),
             };

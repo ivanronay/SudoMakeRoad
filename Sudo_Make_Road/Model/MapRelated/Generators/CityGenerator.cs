@@ -180,12 +180,19 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             var blueprints = CityBlueprints.Blueprints;
             IStaticObject[,] selected = blueprints[Config.rng.Next(blueprints.Count)];
 
+            City cityInstance = new City();
+
             for (int i = 0; i < 4; i++)
             {
                 for (int j = 0; j <  4; j++)
                 {
-                    IStaticObject toPlace = selected[i, j];
-                    map.SetTile(new Vector<int>(pos.x + j, pos.y + i), toPlace);
+                    if (selected[i,j] is City)
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), cityInstance, new Vector<int>(x, y));
+                    else
+                    {
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[i, j]);
+                    }
+
                 }
             }
 

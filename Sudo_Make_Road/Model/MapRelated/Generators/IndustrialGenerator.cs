@@ -133,11 +133,25 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     diceroll -= building.Value;
 
                 }
+
+                if (selected is null) return;
+
+                IndustrialBuilding buildingInstance = selected[0,0] switch
+                {
+                    Farm        => new Farm(),
+                    Bakery      => new Bakery(),
+                    Mine        => new Mine(),
+                    IronSmelter => new IronSmelter(),
+                    RailFactory => new RailFactory(),
+                    _ => throw new InvalidOperationException("Non-existant buildingtype pls implement me!!")
+                };
+
+
                 for (int i = 0; i < selected?.GetLength(1); i++) // Horizontal (Y)
                 {
                     for (int j = 0; j < selected?.GetLength(0); j++) // Vertical (X)
                     {
-                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[i, j]);
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[j, i]);
                     }
                 }
         }
