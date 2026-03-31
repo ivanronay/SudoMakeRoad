@@ -104,9 +104,14 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 // Improvement : Remove the index possible placements so we dont try again
                 isForbidden[randomX, randomY] = true;
 
-                if (IsValidCityLocation(map, position, placedCities))
+                var blueprints = CityBlueprints.Blueprints;
+                IStaticObject[,] selected = blueprints[Config.rng.Next(blueprints.Count)];
+                int sizeW = selected.GetLength(1);
+                int sizeH = selected.GetLength(0);
+
+                if (IsValidCityLocation(map, position, placedCities, sizeW, sizeH))
                 {
-                    PlaceCityWithRoads(map, position);
+                    PlaceCityWithRoads(map, position, selected, sizeW, sizeH);
                     placedCities.Add(position);
                     placed++;
 
@@ -132,15 +137,15 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
         }
 
-        private bool IsValidCityLocation(Map map, Vector<int> pos, List<Vector<int>> placedCities)
+        private bool IsValidCityLocation(Map map, Vector<int> pos, List<Vector<int>> placedCities, int sizeW, int sizeH)
         {
             int x = pos.x;
             int y = pos.y;
 
             // padding for edges, might use 4 + 1?
-            for (int dx = -1; dx <= 4; dx++)
+            for (int dx = -1; dx <= sizeW; dx++)
             {
-                for (int dy = -1; dy <= 4; dy++)
+                for (int dy = -1; dy <= sizeH; dy++)
                 {
 
                     int checkX = pos.x + dx;
@@ -171,15 +176,8 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             return true;
         }
 
-        private void PlaceCityWithRoads(Map map, Vector<int> pos)
+        private void PlaceCityWithRoads(Map map, Vector<int> pos, IStaticObject[,] selected, int sizeW, int sizeH)
         {
-            int x = pos.x;
-            int y = pos.y;
-
-            // Blueprint választása
-            var blueprints = CityBlueprints.Blueprints;
-            IStaticObject[,] selected = blueprints[Config.rng.Next(blueprints.Count)];
-
             City cityInstance = new City();
 
             int minX = int.MaxValue;
@@ -187,9 +185,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             // Keressük meg a bal felső sarkot
 
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < sizeH; i++)
             {
-                for (int j = 0; j < 4; j++)
+                for (int j = 0; j < sizeW; j++)
                 {
                     if (selected[i, j] is City)
                     {
@@ -199,9 +197,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 }
             }
 
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < sizeH; i++)
             {
-                for (int j = 0; j <  4; j++)
+                for (int j = 0; j <  sizeW; j++)
                 {
                     if (selected[i,j] is City)
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), cityInstance, new Vector<int>(j - minX, i - minY));
