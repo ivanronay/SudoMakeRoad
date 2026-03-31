@@ -49,7 +49,7 @@
         <!--<TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding GreenLightDurationInSeconds, StringFormat='Green light duration: {0}'}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>-->
             <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Center">
                 <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="Green light duration " FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>
-                <Button Content="▲" 
+                <Button Content="▲" FontSize="15"
                         Command="{Binding IncreaseDurationCommand}" 
                         Style="{StaticResource ArrowButtonStyle}"/>
 
@@ -60,7 +60,7 @@
                            FontSize="18" 
                            FontWeight="Bold"/>          
 
-                <Button Grid.Column="1" Content="▼"
+                <Button Grid.Column="1" Content="▼" FontSize="15"
                         Command="{Binding DecreaseDurationCommand}" 
                         Style="{StaticResource ArrowButtonStyle}"
                         BorderBrush="#d8bda2"/>
