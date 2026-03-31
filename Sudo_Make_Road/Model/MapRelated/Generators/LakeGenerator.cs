@@ -97,9 +97,43 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 }
                 return false;
             }
+
+            SmoothLakeEdges(map, lakeTiles);
             return true;
         }
 
+        private void SmoothLakeEdges(Map map, List<Vector<int>> lakeTiles)
+        {
+            List<Vector<int>> toRemove = new List<Vector<int>>();
+
+            foreach (var tile in lakeTiles)
+            {
+                if (map.GetTile(tile).StaticObject is not Water)
+                {
+                    throw new Exception("This is beyond impossible..");
+                }
+                int waterNeighbours = 0;
+
+                foreach (var dir in Vector.Directions)
+                {
+                    var neighbour = tile + dir;
+                    if(!map.OutOfBounds(neighbour) && map.GetTile(neighbour).StaticObject is Water)
+                    {
+                        waterNeighbours++;
+                    }
+                }
+                if (waterNeighbours <= 1)
+                {
+                    toRemove.Add(tile);
+                }
+
+                }
+                foreach (var tile in toRemove)
+            {
+                map.SetTile(tile, new Grass());
+                lakeTiles.Remove(tile);
+            }
+            }
         private bool IsValidLocation(Map map, Vector<int> position)
         {
             if (map.GetTile(position).StaticObject is not Grass)
