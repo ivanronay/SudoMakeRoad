@@ -142,24 +142,50 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             private void PlaceIndustry(Map map, Vector<int> pos, IStaticObject[,] selected, int sizeW, int sizeH)
             {
+            IndustrialBuilding buildingInstance = null;
+            // Keressük meg a bal felső sarkot
 
-
-                IndustrialBuilding buildingInstance = selected[0,0] switch
+            int minX = int.MaxValue;
+            int minY = int.MaxValue;
+            for (int i = 0; i < sizeH; i++)
+            {
+                for (int j = 0; j < sizeW; j++)
                 {
-                    Farm        => new Farm(),
-                    Bakery      => new Bakery(),
-                    Mine        => new Mine(),
-                    IronSmelter => new IronSmelter(),
-                    RailFactory => new RailFactory(),
-                    _ => throw new InvalidOperationException("Non-existant buildingtype pls implement me!!")
-                };
+                    if (selected[i,j] is IndustrialBuilding ind)
+                    {
+                        buildingInstance = ind switch
+                        {
+                            Farm => new Farm(),
+                            Bakery => new Bakery(),
+                            Mine => new Mine(),
+                            IronSmelter => new IronSmelter(),
+                            RailFactory => new RailFactory(),
+                            _ => throw new InvalidOperationException("Non-existant buildingtype pls implement me!!")
+                        };
+
+                        if (j < minX) { minX = j; }
+                        if (i < minY) { minY = i; }
+                    }
+
+                }
+            }
+
+            if (buildingInstance == null) { return; }
 
 
-                for (int i = 0; i < sizeH; i++) // Horizontal (Y)
+            for (int i = 0; i < sizeH; i++) // Horizontal (Y)
                 {
                     for (int j = 0; j < sizeW; j++) // Vertical (X)
                     {
+                    if (selected[i,j] is IndustrialBuilding)
+                    {
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), buildingInstance, new Vector<int>(j - minX, i - minY));
+                    }
+                    else
+                    {
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[j, i]);
+                    }
+                        
                     }
                 }
         }

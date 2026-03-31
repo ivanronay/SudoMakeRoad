@@ -191,8 +191,11 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             {
                 for (int j = 0; j < 4; j++)
                 {
-                    if (j < minX) { minX = j; }
-                    if (i < minY) { minY = i; }
+                    if (selected[i, j] is City)
+                    {
+                        if (j < minX) { minX = j; }
+                        if (i < minY) { minY = i; }
+                    }
                 }
             }
 
