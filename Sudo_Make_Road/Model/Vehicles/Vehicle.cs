@@ -28,9 +28,11 @@ namespace Sudo_Make_Road.Model.Vehicles
         {
             return _route;
         }
-        public void AddStop(Station station)
+        public bool AddStop(Station station)
         {
+            if (_route.Contains(station)) return false;
             _route.Add(station);
+            return true;
         }
 
         public void Interact()

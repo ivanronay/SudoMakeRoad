@@ -27,6 +27,8 @@ namespace Sudo_Make_Road.ViewModel
         public event Action RequestRedraw; //Think like we rerender the map when we call this.
         public event Action RequestCameraRecenter; // This fixes going to the everblack.
 
+        //For station blinking when we want to select route.
+        public HashSet<Station> InvalidStationsForSelection { get; set; } = null; //This may not be here
         public MapViewModel(GameModel model, GameViewModel gameVM)
         {
             _model = model;

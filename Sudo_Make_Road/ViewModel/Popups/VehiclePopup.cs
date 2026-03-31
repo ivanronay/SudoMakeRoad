@@ -52,17 +52,22 @@ namespace Sudo_Make_Road.ViewModel.Popups
         {
             //Hide the vehicle's popup, so user can select station freely
             _gameVM.SelectedPopup = null;
+            //This is just a cheat sheat for the render
+            _gameVM.MapVM.InvalidStationsForSelection = _vehicle.GetRoute().ToHashSet();
 
             _gameVM.ToolBar.SelectedTool = new InspectTool(_gameVM, station =>
             {
                 if (station != null)
                 {
                     //Add to route if user cliks on station
-                    _vehicle.AddStop(station);
-
-                    Stops.Add(new RouteStation(station, this));
+                    if (_vehicle.AddStop(station))
+                    {
+                        Stops.Add(new RouteStation(station, this));
+                    }
                 }
                 _gameVM.SelectedPopup = this;
+                //Clear the cheat sheat, as the window closed.
+                _gameVM.MapVM.InvalidStationsForSelection = null;
             });
         }
         public void RemoveStop(RouteStation stop, Station station)

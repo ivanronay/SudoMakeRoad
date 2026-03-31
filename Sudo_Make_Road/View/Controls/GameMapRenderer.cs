@@ -91,6 +91,9 @@ namespace Sudo_Make_Road
 
             foreach(var station in ViewModel._model.Stations)
             {
+                if(ViewModel.MapVM.InvalidStationsForSelection != null &&
+                   ViewModel.MapVM.InvalidStationsForSelection.Contains(station)) continue;
+
                 dc.DrawRectangle(Brushes.Gold, new Pen(Brushes.Yellow, 2), new Rect(
                     station.Position.x * MapViewModel.WORLD_TILE_SIZE,
                     station.Position.y * MapViewModel.WORLD_TILE_SIZE,
