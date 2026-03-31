@@ -25,5 +25,4 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             return _initialCost;
         }
     }
-
 }

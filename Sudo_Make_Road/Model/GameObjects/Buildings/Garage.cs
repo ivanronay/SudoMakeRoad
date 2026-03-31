@@ -9,11 +9,42 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class Garage : Structure, IPlaceable, IRemovable, IInteractive
     {
+        #region Fields And Properties
+        private Economy _economy;
         public List<Vehicle> Vehicles { get; private set; }
-        public Garage(Vector<int> position = default) : base(position)
+        #endregion
+
+        #region Constructors
+        public Garage(GameModel model, Vector<int> position = default) : base(position)
         {
+            _economy = model.Economy;
             Vehicles = new List<Vehicle>();
         }
+        #endregion
+
+        #region Garage Logic
+        public void BuyVehicle(Vehicle vehicle)
+        {
+            if (vehicle == null) return;
+            _economy.Spend(vehicle.ActualPrice());
+            Vehicles.Add(vehicle);
+            vehicle.Position = Position;
+        }
+        public void SellVehicle(Vehicle vehicle)
+        {
+            _economy.Earn(vehicle.ActualPrice());
+            Vehicles.Remove(vehicle);
+        }
+        public void Repair(Vehicle vehicle)
+        {
+            // vehicle.Repair();
+            // or 
+            // vehicle.Condition = input parameter
+            // _economy.Spend(repairCost);
+        }
+        #endregion
+
+        #region IPlaceable
         public static bool CanPlaceOn(Vector<int> pos, Map map)
         {
             if (map.GetTile(pos).StaticObject is not Grass) return false;
@@ -26,12 +57,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             }
             return false;
         }
-
         public static int CostOfPlacement(Vector<int> pos, Map map) => 150;
-
-        public bool IsLocked => Vehicles.Count != 0;
-        public int CostOfRemoval(Vector<int> pos, Map map) => 20;
-
         public void PlaceOn(Vector<int> pos, Map map)
         {
             map.SetTile(pos, this);
@@ -43,10 +69,15 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 }
             }
         }
+        #endregion
 
+        #region IRemoveable
+        public bool IsLocked => Vehicles.Count != 0;
+        public int CostOfRemoval(Vector<int> pos, Map map) => 20;
         public void RemoveFrom(Vector<int> pos, Map map)
         {
             map.SetTile(pos, new Grass());
         }
+        #endregion
     }
 }
