@@ -182,12 +182,26 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             City cityInstance = new City();
 
+            int minX = int.MaxValue;
+            int minY = int.MaxValue;
+
+            // Keressük meg a bal felső sarkot
+
+            for (int i = 0; i < 4; i++)
+            {
+                for (int j = 0; j < 4; j++)
+                {
+                    if (j < minX) { minX = j; }
+                    if (i < minY) { minY = i; }
+                }
+            }
+
             for (int i = 0; i < 4; i++)
             {
                 for (int j = 0; j <  4; j++)
                 {
                     if (selected[i,j] is City)
-                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), cityInstance, new Vector<int>(x, y));
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), cityInstance, new Vector<int>(j - minX, i - minY));
                     else
                     {
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[i, j]);
