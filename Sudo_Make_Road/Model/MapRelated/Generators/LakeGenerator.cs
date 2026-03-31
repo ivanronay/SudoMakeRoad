@@ -56,11 +56,13 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             }
         }
 
-        private void GrowLake(Map map, Vector<int> startpos)
+        private bool GrowLake(Map map, Vector<int> startpos)
         {
             // Queue based lake gen, aiming for blob like structure
+            List<Vector<int>> lakeTiles = new List<Vector<int>>();
             Queue<Vector<int>> targets = new Queue<Vector<int>>();
             targets.Enqueue(startpos);
+            lakeTiles.Add(startpos);
 
             map.SetTile(startpos, new Water());
             int tiles = 1; // Counter
@@ -79,6 +81,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                         {
                             map.SetTile(next, new Water() );
                             targets.Enqueue(next);
+                            lakeTiles.Add(next);
                             tiles++;
 
                         }
@@ -86,6 +89,15 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 }
 
             }
+            if (tiles < 4)
+            {
+                foreach (var p in lakeTiles)
+                {
+                    map.SetTile(p, new Grass());
+                }
+                return false;
+            }
+            return true;
         }
 
         private bool IsValidLocation(Map map, Vector<int> position)
