@@ -13,26 +13,48 @@ namespace Sudo_Make_Road.Model.MapRelated
 
     STEP FUNCTION:
     Then, as the player drags the mouse, VM can call Step()
-    with the direction of movement (e.g., UP, DOWN, LEFT, RIGHT).
+    with the direction of movement (e.g., UP,DOWN, LEFT, RIGHT).
     The RoadDrawer will keep track of the current position and the path of roads being drawn.
 
     ACCEPT / DISCARD:
     When the player releases the mouse button, VM can call Accept()
     to finalize the road placement on the map or Discard() to cancel it.
     */
-    public class RoadDrawer
+    public class PathDrawer
     {
         public Vector<int> CurrentPosition { get; private set; }
         public Dictionary<Vector<int>, Road> RoadPath { get; private set; }
+
+        public Dictionary<Vector<int>, Bridge> PlannedBridges { get; private set; }
+
+        public HashSet<Vector<int>> PlannedBridgeTiles { get; private set; }
         public bool IsActive { get; private set; } = false; // Safe guard for invalid placement
 
         private Map _map;
         private GameModel _model;
-        public RoadDrawer(GameModel model)
+        public PathDrawer(GameModel model)
         {
             _model = model;
             _map = model.Map;
             RoadPath = new Dictionary<Vector<int>, Road>();
+            PlannedBridges = new Dictionary<Vector<int>, Bridge>();
+            PlannedBridgeTiles = new HashSet<Vector<int>>();
+        }
+        private Bridge GetBestBridgeFor(Vector<int> pos, Vector<int> stepDirection)
+        {
+            Orientation ori =  (stepDirection.x != 0) ? Orientation.HORIZONTAL : Orientation.VERTICAL;
+
+            BridgeType[] priorities = { BridgeType.WEAK_SHORT, BridgeType.STRONG_SHORT, BridgeType.STRONG_LONG };
+
+            foreach (var type in priorities)
+            {
+                var bridge = new Bridge(type, ori);
+                if (bridge.CanPlaceOn(pos, _map))
+                {
+                    return bridge;
+                }
+            }
+            return null;
         }
         public void Begin(Vector<int> startPosition)
         {

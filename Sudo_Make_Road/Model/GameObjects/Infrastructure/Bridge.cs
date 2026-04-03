@@ -91,23 +91,34 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
             return GetWaterWidth(pos, map) * BaseCost;
         }
 
-        public void PlaceOn(Vector<int> pos, Map map)
+        public List<Vector<int>> GetCoveredTiles(Vector<int> pos, Map map)
         {
+            List<Vector<int>> tiles = new List<Vector<int>>();
+            if (map.OutOfBounds(pos) || map.GetTile(pos).StaticObject is not Water) return tiles;
             Vector<int> dir = Orientation == Orientation.HORIZONTAL ? Vector.RIGHT : Vector.DOWN;
 
-            map.SetTile(pos, this);
+            tiles.Add(pos);
 
             Vector<int> current = pos - dir;
             while(!map.OutOfBounds(current) && map.GetTile(current).StaticObject is Water)
             {
-                map.SetTile(current, this);
+                tiles.Add(current);
                 current -= dir;
             }
             current = pos + dir;
             while (!map.OutOfBounds(current) && map.GetTile(current).StaticObject is Water)
             {
-                map.SetTile(current, this);
+                tiles.Add(current);
                 current += dir;
+            }
+            return tiles;
+        }
+
+        public void PlaceOn(Vector<int> pos, Map map)
+        {
+            foreach (var tile in GetCoveredTiles(pos,map))
+            {
+                map.SetTile(tile, this);
             }
         }
     }
