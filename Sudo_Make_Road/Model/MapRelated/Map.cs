@@ -3,6 +3,7 @@ using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated.Generators;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using System.Windows;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
@@ -14,6 +15,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         public int Seed { get; private set; }
         public List<Structure> Structures { get; private set; } = new List<Structure>();
         private Random _rng;
+
         public Map(int width, int height)
         {
             Width = width;
@@ -22,6 +24,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             Structures = new List<Structure>();
             Seed = 105;
             _rng = new Random(Seed);
+            int area = Width * Height;
 
             // Pálya feltöltése fűvel
             for (int y = 0; y < Height; y++)
@@ -29,10 +32,12 @@ namespace Sudo_Make_Road.Model.MapRelated
                     this[x, y] = new Tile(new Grass());
 
             // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
-            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 3, MaxNumberOfRivers: 3, Width: 3));
+            int riverCount = Math.Max(1, area / 2500);
+            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 3, MaxNumberOfRivers: riverCount, Width: 3));
 
             // Random seed points for water and grow them into clumps (cellular approach)
-            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, NumberOfLakes: 6, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.6));
+            int lakeCount = Math.Max(1, area / 1300);
+            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, NumberOfLakes: lakeCount, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.6));
             lg.Generate(this);
 
 
@@ -41,11 +46,13 @@ namespace Sudo_Make_Road.Model.MapRelated
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
-            CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, numberOfCities: 10));
+            int cityCount = Math.Max(2, area / 840);
+            CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, numberOfCities: cityCount));
             var placedCities = cityGen.GenerateCities(this); // We take
 
+            int industrialCount = Math.Max(2, area / 730);
             // # 6 Resource Structures: Scattered across the map
-            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
+            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: industrialCount ));
             industrialGen.Generate(this, placedCities);
 
             // Néhány város lerakása véletlenszerűen
