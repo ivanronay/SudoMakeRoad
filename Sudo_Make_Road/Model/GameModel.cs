@@ -10,7 +10,7 @@ namespace Sudo_Make_Road.Model
     {
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
-        private int startingMoney = 300;
+        private int startingMoney = 3000;
         public bool IsPaused { get; private set; }
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
@@ -48,6 +48,20 @@ namespace Sudo_Make_Road.Model
             }
 
             elapsedTime++;
+        }
+        public bool TryRepairVehicle(Vehicle vehicle)
+        {
+            double cost = vehicle.GetRepairCost();
+            //Check if we afford the repair
+            if (vehicle.Condition < 100 && Economy.CurrentBalance >= cost)
+            {
+                Economy.Spend((int)cost);
+                vehicle.ApplyRepair();
+
+                return true; // Repair successful
+            }
+
+            return false; // Not enough money, or already at 100% condition.
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {

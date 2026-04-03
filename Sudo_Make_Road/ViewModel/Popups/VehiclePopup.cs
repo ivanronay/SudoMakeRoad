@@ -32,7 +32,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
             }
 
             AddStopCommand = new DelegateCommand(_ => AddNewStop());
-            RepairCommand = new DelegateCommand(_ => _vehicle.RepairVehicle());
+            RepairCommand = new DelegateCommand(_ => _gameVM._model.TryRepairVehicle(_vehicle));
         }
         private void OnVehicleConditionChanged()
         {

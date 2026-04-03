@@ -55,9 +55,15 @@ namespace Sudo_Make_Road.Model.Vehicles
             if (Condition <= 0) Condition = 0;
             ConditionChanged?.Invoke();
         }
-        public void RepairVehicle()
+        public void ApplyRepair()
         {
             Condition = 100;//ECONOMY
+            ConditionChanged?.Invoke();
+        }
+        public double GetRepairCost()
+        {
+            double damage = 100 - Condition;
+            return damage * 5;
         }
     }
 
