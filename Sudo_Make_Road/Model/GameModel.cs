@@ -10,7 +10,6 @@ namespace Sudo_Make_Road.Model
     {
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
-        private int startingMoney = 3000;
         public bool IsPaused { get; private set; }
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
@@ -22,9 +21,9 @@ namespace Sudo_Make_Road.Model
 
         private int _ticksInDebt = 0;
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
-        public void GenerateMap(int size)
+        public void GenerateMap(int size, int chosenMoney)
         {
-            Economy.Init(startingMoney);
+            Economy.Init(chosenMoney);
             Map = new Map(size, size);
             _gameTimer = new System.Timers.Timer(500);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);

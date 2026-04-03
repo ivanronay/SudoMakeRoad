@@ -60,9 +60,17 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             {
                 _isStandardSelected = value;
                 OnPropertyChanged();
-                if (value == true)
+                if (value == true && _isSmallSelected)
                 {
                     StartingMoney = 400; //MEG KELL BESZÉLNI
+                }
+                else if (value == true && _isMediumSelected)
+                {
+                    StartingMoney = 800; //MEG KELL BESZÉLNI
+                }
+                if (value == true && _isLargeSelected)
+                {
+                    StartingMoney = 1500; //MEG KELL BESZÉLNI
                 }
             }
         }

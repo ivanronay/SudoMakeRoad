@@ -49,7 +49,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         }
         public bool IsPopupVisible => SelectedPopup != null;
         public DelegateCommand ClosePopupCommand { get; }
-        public GameViewModel(GameModel model, int mapSize)
+        public GameViewModel(GameModel model, int mapSize, int chosenMoney)
         {
             MapVM = new MapViewModel(model, this);
             _model = model;
@@ -98,7 +98,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
-            _model.GenerateMap(mapSize);
+            _model.GenerateMap(mapSize, chosenMoney);
         }
 
         private void ClosePopup()
@@ -136,7 +136,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             if (result == true)
             {
                 //Board.Clear();
-                _model.GenerateMap(setupViewModel.MapSize);
+                _model.GenerateMap(setupViewModel.MapSize, 0);
                 _model.StartSimulation();
             }
             _model.UnPauseSimulation();
