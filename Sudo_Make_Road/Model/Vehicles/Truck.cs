@@ -6,6 +6,9 @@ namespace Sudo_Make_Road.Model.Vehicles
     {
         private GoodsType _cargoType;
         private int _cargoCount;
+        public Truck() : base()
+        {
 
+        }
     }
 }

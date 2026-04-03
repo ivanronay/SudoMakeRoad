@@ -3,28 +3,25 @@ using Sudo_Make_Road.Model.Vehicles;
 using Sudo_Make_Road.ViewModel.Core;
 using Sudo_Make_Road.ViewModel.ForViews;
 using Sudo_Make_Road.ViewModel.Tools;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace Sudo_Make_Road.ViewModel.Popups
 {
-    public class VehiclePopup : IPopup
+    public class VehiclePopup : ViewModelBase, IPopup
     {
         private GameViewModel _gameVM;
         private readonly Vehicle _vehicle;
         public string Name { get; set; }
+        public double CurrentCondition => _vehicle.Condition;
         public ObservableCollection<RouteStation> Stops { get; } = new();
         public DelegateCommand AddStopCommand { get; }
-        
+        public DelegateCommand RepairCommand { get; }
+
         public VehiclePopup(Vehicle vehicle, GameViewModel gameViewModel)
         {
             _gameVM = gameViewModel;
             _vehicle = vehicle;
+            _vehicle.ConditionChanged += OnVehicleConditionChanged;
             Name = "Vehicle"; // This could be changed, like with an ID
             if (_vehicle.Route != null)
             {
@@ -33,9 +30,21 @@ namespace Sudo_Make_Road.ViewModel.Popups
                     Stops.Add(new RouteStation(station, this));
                 }
             }
-            
+
             AddStopCommand = new DelegateCommand(_ => AddNewStop());
+            RepairCommand = new DelegateCommand(_ => _vehicle.RepairVehicle());
         }
+        private void OnVehicleConditionChanged()
+        {
+            OnPropertyChanged(nameof(CurrentCondition));
+        }
+
+        public void Cleanup()
+        {
+            _vehicle.ConditionChanged -= OnVehicleConditionChanged;
+        }
+
+
         //This is only for the VehiclePopupWindow, so I can preview the popup window
         public VehiclePopup()
         {

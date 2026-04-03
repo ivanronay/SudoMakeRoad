@@ -33,7 +33,11 @@ namespace Sudo_Make_Road.Model
         }
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
-            if ( Economy.CurrentBalance < 0)
+            foreach (Vehicle vehicle in Vehicles)
+            {
+                vehicle.DegradateCondition(0.5);
+            }
+            if (Economy.CurrentBalance < 0)
             {
                 _ticksInDebt++;
                 if (_ticksInDebt >= MaxTickInDebts)
@@ -42,7 +46,7 @@ namespace Sudo_Make_Road.Model
                     GameOver?.Invoke(this, EventArgs.Empty);
                 }
             }
-            
+
             elapsedTime++;
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
@@ -61,7 +65,7 @@ namespace Sudo_Make_Road.Model
                 Economy.Spend(T.CostOfPlacement);
                 Map.SetTile(position, obj);
                 return true;
-                
+
             }
             return false;
         }
@@ -70,7 +74,7 @@ namespace Sudo_Make_Road.Model
         {
             if (IsPaused) return false;
             if (Map == null) return false;
-            if (!Station.CanPlaceOn(position,Map)) return false;
+            if (!Station.CanPlaceOn(position, Map)) return false;
             var station = new Station(position);
 
             var borders = Station.GetBorderPositions(position);
@@ -93,14 +97,14 @@ namespace Sudo_Make_Road.Model
 
             for (int dx = 0; dx < 2; dx++)
             {
-                for (int dy = 0; dy <  2; dy++)
+                for (int dy = 0; dy < 2; dy++)
                 {
                     Map.SetTile(new Vector<int>(position.x + dx, position.y + dy), station);
                 }
             }
             Stations.Add(station);
             return true;
- 
+
         }
         public void StartSimulation()
         {

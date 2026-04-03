@@ -7,14 +7,21 @@ namespace Sudo_Make_Road.Model.Vehicles
 {
     public abstract class Vehicle : IInteractive
     {
-        public Vector<int> Position {  get; set; }
+        Random rand = new Random();
+        public Vector<int> Position { get; set; }
         protected Vector<double> _velocity; // should be a vector type
-        protected int _condition;
+        public double Condition { get; protected set; } = 100;
         protected int _creationTime;
         protected int _initialCost;
         private List<Station> _route = new();
         public IReadOnlyList<Station> Route => _route; //To fix OOP leak
         public VehicleType Type { get; protected set; }
+        public event Action ConditionChanged;
+        public Vehicle()
+        {
+            //Condition = rand.Next(40, 100);
+            Condition = 100;
+        }
 
         public void Move()
         {
@@ -41,6 +48,16 @@ namespace Sudo_Make_Road.Model.Vehicles
         public void Interact()
         {
             throw new NotImplementedException();
+        }
+        public void DegradateCondition(double amount)
+        {
+            Condition -= amount;
+            if (Condition <= 0) Condition = 0;
+            ConditionChanged?.Invoke();
+        }
+        public void RepairVehicle()
+        {
+            Condition = 100;//ECONOMY
         }
     }
 

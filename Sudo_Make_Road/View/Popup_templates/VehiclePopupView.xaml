@@ -6,11 +6,39 @@
              xmlns:local="clr-namespace:Sudo_Make_Road.View.Popup_templates"
              mc:Ignorable="d" 
              xmlns:popups="clr-namespace:Sudo_Make_Road.ViewModel.Popups"
-             d:DesignHeight="200" d:DesignWidth="400">
+             d:DesignHeight="300" d:DesignWidth="600">
 
     <UserControl.Resources>
         <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
         <FontFamily x:Key="Arcade_Classic" >/Fonts/#ArcadeClassic</FontFamily>
+        <Style x:Key="ConditionBarStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="15"/>
+            <Setter Property="Minimum" Value="0"/>
+            <Setter Property="Maximum" Value="100"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Border Background="#1A1614" BorderBrush="#8A7D72" BorderThickness="1" CornerRadius="3">
+                            <Grid x:Name="PART_Track">
+                                <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="10" ClipToBounds="True">
+                                    <!-- THE MAGIC: This rectangle NEVER shrinks. It is always 100% wide -->
+                                    <Rectangle Width="{Binding ActualWidth, ElementName=PART_Track}">
+                                        <Rectangle.Fill>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                <GradientStop Color="#8B4513" Offset="0.0"/>
+                                                <!--<GradientStop Color="#B89047" Offset="0.5"/>-->
+                                                <GradientStop Color="#228B22" Offset="1.0"/>
+                                            </LinearGradientBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
     <!-- This is only to se what I designed (it creates a blank constructor)-->
     <d:UserControl.DataContext>
@@ -27,16 +55,32 @@
         <TextBlock Grid.Row="0" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0"
                     Text="{Binding Name}" FontSize="34" FontFamily="{StaticResource Arcade_Classic}" FontWeight="Bold" Foreground="#3D332A"/>
 
-        <Button Grid.Row="1" Height="25" Width="80" 
-                Command="{Binding AddStopCommand}"
-                Content="Add  station" FontFamily="{StaticResource Arcade_Classic}" FontSize="12" Background="#E8D8C8"
-                HorizontalAlignment="Left" Margin="20,0,0,0">
-            <Button.Resources>
-                <Style TargetType="Border">
-                    <Setter Property="CornerRadius" Value="10"/>
-                </Style>
-            </Button.Resources>
-        </Button>
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <Button Height="25" Width="80" 
+                    Command="{Binding AddStopCommand}"
+                    Content="Add  station" FontFamily="{StaticResource Arcade_Classic}" FontSize="12" Background="#E8D8C8"
+                    HorizontalAlignment="Left" Margin="20,0,0,0">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="10"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            <Button Height="25" Width="80" 
+                    Command="{Binding RepairCommand}"
+                    Content="Repair  car" FontFamily="{StaticResource Arcade_Classic}" FontSize="12" Background="#E8D8C8"
+                    HorizontalAlignment="Left" Margin="10,0,0,0">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="10"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            <TextBlock VerticalAlignment="Center" Text="Condition:" Foreground="#E8D8C8" FontFamily="{StaticResource Arcade_Classic}" FontSize="16" Margin="10,0,0,0"/>
+
+            <ProgressBar Width="150" Margin="10,0,0,0" Value="{Binding CurrentCondition, Mode=OneWay}" Style="{StaticResource ConditionBarStyle}" />
+        </StackPanel>
+        
 
         <!--This will prevent the window growing insainly high (basically set the stations scrollable)-->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="20,15,20,10">
@@ -53,13 +97,13 @@
                                 </Grid.ColumnDefinitions>
                                 
                                 <TextBlock Grid.Column="0" Text="{Binding StationName}" 
-                                   Foreground="#E8D8C8" FontSize="12" 
-                                   FontFamily="{StaticResource Arcade_Classic}" VerticalAlignment="Center" />
+                                           Foreground="#E8D8C8" FontSize="12" 
+                                           FontFamily="{StaticResource Arcade_Classic}" VerticalAlignment="Center" />
                                 
                                 <Button Grid.Column="1" Content="X" Command="{Binding DeleteStopCommand}"
-                                Foreground="#800000" Background="Transparent" BorderThickness="0" 
-                                FontWeight="Bold" FontSize="10" FontFamily="{StaticResource Arcade_Classic}" 
-                                Cursor="Hand" ToolTip="Remove Stop"/>
+                                        Foreground="#800000" Background="Transparent" BorderThickness="0" 
+                                        FontWeight="Bold" FontSize="10" FontFamily="{StaticResource Arcade_Classic}" 
+                                        Cursor="Hand" ToolTip="Remove Stop"/>
                             </Grid>
                         </Border>
                     </DataTemplate>

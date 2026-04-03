@@ -5,7 +5,7 @@ namespace Sudo_Make_Road.Model.Vehicles
     class Bus : Vehicle
     {
         private int _passengerCount;
-        public Bus()
+        public Bus() : base()
         {
             Type = VehicleType.BUS;
         }
