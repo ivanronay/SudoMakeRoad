@@ -45,7 +45,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         #endregion
 
         #region IPlaceable
-        public static bool CanPlaceOn(Vector<int> pos, Map map)
+        public bool CanPlaceOn(Vector<int> pos, Map map)
         {
             if (map.GetTile(pos).StaticObject is not Grass) return false;
             foreach (var dir in Vector.Directions)
@@ -57,7 +57,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             }
             return false;
         }
-        public static int CostOfPlacement(Vector<int> pos, Map map) => 150;
+        public int CostOfPlacement(Vector<int> pos, Map map) => 150;
         public void PlaceOn(Vector<int> pos, Map map)
         {
             map.SetTile(pos, this);

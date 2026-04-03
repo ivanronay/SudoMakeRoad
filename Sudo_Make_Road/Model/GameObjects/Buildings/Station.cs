@@ -54,7 +54,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 
         }
 
-        public static bool CanPlaceOn(Vector<int> pos, Map map)
+        public bool CanPlaceOn(Vector<int> pos, Map map)
         {
             // Valid 2x2 area
             for (int dx = 0; dx < 2; dx++)
@@ -77,7 +77,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             return false;
         }
 
-        public static int CostOfPlacement(Vector<int> pos, Map map)
+        public int CostOfPlacement(Vector<int> pos, Map map)
         {
             return 100;
         }

@@ -46,13 +46,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         #endregion
 
         #region IPlaceable
-        public static bool CanPlaceOn(Vector<int> position, Map map)
+        public bool CanPlaceOn(Vector<int> position, Map map)
         {
             var tile = map.GetTile(position).StaticObject;
             if (tile is Road r) return !r.IsLocked;
             return tile is Grass or Forest;
         }
-        public static int CostOfPlacement(Vector<int> pos, Map map)
+        public int CostOfPlacement(Vector<int> pos, Map map)
         {
             int baseCost = 10; // Base cost for placing a road tile
             var tile = map.GetTile(pos).StaticObject;

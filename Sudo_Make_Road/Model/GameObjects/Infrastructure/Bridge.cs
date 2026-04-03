@@ -28,12 +28,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
             Orientation = Orientation == Orientation.HORIZONTAL ? Orientation.VERTICAL : Orientation.HORIZONTAL;
         }
 
-        public static bool CanPlaceOn(Vector<int> pos, Map map)
+        public bool CanPlaceOn(Vector<int> pos, Map map)
         {
             return map.GetTile(pos).StaticObject is Water;
         }
 
-        public static int CostOfPlacement(Vector<int> pos, Map map)
+        public int CostOfPlacement(Vector<int> pos, Map map)
         {
             return 20;
         }

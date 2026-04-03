@@ -24,7 +24,7 @@ namespace Sudo_Make_Road.Model.MapRelated
     {
         public Vector<int> CurrentPosition { get; private set; }
         public Dictionary<Vector<int>, Road> RoadPath { get; private set; }
-        public bool IsActive { get; private set; } = false; // Safe gurad for invalid placement
+        public bool IsActive { get; private set; } = false; // Safe guard for invalid placement
 
         private Map _map;
         private GameModel _model;
@@ -59,28 +59,31 @@ namespace Sudo_Make_Road.Model.MapRelated
         private void StepSingleBlock(Vector<int> stepDirection)
         {
             var CandidatePosition = CurrentPosition + stepDirection;
-            //                                              Remove this
-            if (Road.CanPlaceOn(CurrentPosition, _map) || _map.GetTile(CurrentPosition).StaticObject is Road)
+
+            TryPlaceRoad(CurrentPosition, stepDirection);
+            if (!TryPlaceRoad(CandidatePosition, -stepDirection))
+                IsActive = false;
+
+            CurrentPosition = CandidatePosition;
+        }
+        private bool TryPlaceRoad(Vector<int> position, Vector<int> stepDirection)
+        {
+            if (RoadPath.TryGetValue(position, out var existingRoad))
             {
-                AppendRoadState(CurrentPosition, stepDirection);
-            }
-            //                                              Remove this
-            if (Road.CanPlaceOn(CandidatePosition, _map) || _map.GetTile(CandidatePosition).StaticObject is Road)
-            {
-                AppendRoadState(CandidatePosition, -stepDirection);
+                existingRoad.Connect(stepDirection);
+                return true;
             }
             else
             {
-                // Player drew into invalid tile
-                IsActive = false;
+                var road = new Road(Connection.NONE, position);
+                if (road.CanPlaceOn(position, _map))
+                {
+                    road.Connect(stepDirection);
+                    RoadPath[position] = road;
+                    return true;
+                }
             }
-            CurrentPosition = CandidatePosition;
-        }
-        private void AppendRoadState(Vector<int> pos, Vector<int> dir)
-        {
-            if (!RoadPath.ContainsKey(pos))
-                RoadPath.Add(pos, new Road(Connection.NONE, pos));
-            RoadPath[pos].Connections |= GetConnectionFromDirection(dir);
+            return false;
         }
         public void Accept()
         {

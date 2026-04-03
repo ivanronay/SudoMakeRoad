@@ -54,9 +54,9 @@ namespace Sudo_Make_Road.Model
         {
             if (IsPaused || Map == null || obj == null) return false; // Invalid state
 
-            if (T.CanPlaceOn(position, Map))
+            if (obj.CanPlaceOn(position, Map))
             {
-                Economy.Spend(T.CostOfPlacement(position, Map));
+                Economy.Spend(obj.CostOfPlacement(position, Map));
                 obj.PlaceOn(position, Map);
                 return true;
 
