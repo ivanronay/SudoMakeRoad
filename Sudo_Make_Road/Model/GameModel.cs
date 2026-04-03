@@ -21,9 +21,9 @@ namespace Sudo_Make_Road.Model
 
         private int _ticksInDebt = 0;
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
-        public void GenerateMap(int size)
+        public void GenerateMap(int size, bool isSandbox = false)
         {
-            Economy.Init(startingMoney);
+            Economy.Init(startingMoney, isSandbox);
             Map = new Map(size, size);
             _gameTimer = new System.Timers.Timer(500);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);

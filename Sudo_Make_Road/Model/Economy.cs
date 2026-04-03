@@ -5,6 +5,7 @@ namespace Sudo_Make_Road.Model
     public class Economy
     {
         public int CurrentBalance { get; private set; }
+        public bool IsSandbox { get; private set; }
         public event EventHandler<int>? BalanceChanged;
 
 
@@ -18,9 +19,10 @@ namespace Sudo_Make_Road.Model
             {GoodsType.Grain, 10 },
             {GoodsType.Bread, 20 },
         };
-        public void Init(int startingBalance)
+        public void Init(int startingBalance, bool isSandbox = false)
         {
-            CurrentBalance = startingBalance;
+            IsSandbox = isSandbox;
+            CurrentBalance = isSandbox ? 9999999 : startingBalance;
             BalanceChanged?.Invoke(this, CurrentBalance);
         }
 

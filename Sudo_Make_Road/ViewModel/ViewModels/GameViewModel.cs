@@ -37,7 +37,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
 
         public DelegateCommand NewGameCommand { get; set; }
 
-        public GameViewModel(GameModel model, int mapSize)
+        public GameViewModel(GameModel model, int mapSize, bool isSandbox = false)
         {
             MapVM = new MapViewModel(model, this);
             _model = model;
@@ -84,7 +84,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             });
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
-            _model.GenerateMap(mapSize);
+            _model.GenerateMap(mapSize, isSandbox);
         }
 
 
@@ -109,7 +109,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             if (result == true)
             {
                 //Board.Clear();
-                _model.GenerateMap(setupViewModel.MapSize);
+                _model.GenerateMap(setupViewModel.MapSize, setupViewModel.IsSandboxSelected);
                 _model.StartSimulation();
             }
             _model.UnPauseSimulation();

@@ -31,10 +31,11 @@ namespace Sudo_Make_Road
             if (result == true)
             {
                 int chosenSize = settingVM.MapSize;
-                int chosenMoney = settingVM.StartingMoney;
+                bool isSandbox = settingVM.IsSandboxSelected;
+
 
                 gameModel = new GameModel();
-                viewModel = new GameViewModel(gameModel, chosenSize);
+                viewModel = new GameViewModel(gameModel, chosenSize, isSandbox);
                 view = new MainWindow
                 {
                     DataContext = viewModel
