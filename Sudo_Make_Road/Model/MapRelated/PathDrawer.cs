@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 
@@ -82,6 +83,53 @@ namespace Sudo_Make_Road.Model.MapRelated
         {
             var CandidatePosition = CurrentPosition + stepDirection;
 
+            // First case: Dragging on Water
+
+            if (PlannedBridgeTiles.Contains(CandidatePosition))
+            {
+                CurrentPosition = CandidatePosition;
+                return;
+            }
+            
+            // Second Case: End of water -> next tile
+            if (PlannedBridgeTiles.Contains(CurrentPosition) && !PlannedBridgeTiles.Contains(CandidatePosition))
+            {
+                if (!TryPlaceRoad(CandidatePosition, -stepDirection))
+                {
+                    IsActive = false;
+                }
+                CurrentPosition = CandidatePosition;
+                return;
+            }
+
+            // Third Case: Start of Water
+
+            if (_map.GetTile(CandidatePosition).StaticObject is Water)
+            {
+                var bridge = GetBestBridgeFor(CandidatePosition, stepDirection);
+                if (bridge != null)
+                {
+                    PlannedBridges.Add(CandidatePosition, bridge);
+                    foreach (var tile in bridge.GetCoveredTiles(CandidatePosition, _map))
+                    {
+                        PlannedBridgeTiles.Add(tile);
+                    }
+
+                    TryPlaceRoad(CurrentPosition, stepDirection);
+
+                    CurrentPosition = CandidatePosition;
+                    return;
+                }
+                else
+                {
+                    IsActive = false;
+                    CurrentPosition = CandidatePosition;
+                    return;
+                }
+
+            }
+
+
             TryPlaceRoad(CurrentPosition, stepDirection);
             if (!TryPlaceRoad(CandidatePosition, -stepDirection))
                 IsActive = false;
@@ -115,6 +163,10 @@ namespace Sudo_Make_Road.Model.MapRelated
                 if (_map.GetTile(kvp.Key).StaticObject is Road r)
                     kvp.Value.Connections |= r.Connections;
                 _model.PlaceObject<Road>(kvp.Value, kvp.Key);
+            }
+            foreach (var kvp in PlannedBridges)
+            {
+                _model.PlaceObject<Bridge>(kvp.Value, kvp.Key);
             }
         }
         public void Discard()
