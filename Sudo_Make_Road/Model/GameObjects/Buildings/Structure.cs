@@ -14,21 +14,25 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         }
 
         protected Structure() : this(default) { }
+
+        public void SetPosition(Vector<int> pos)
+        {
+            Position = pos;
+        }
     }
 
     public abstract class IndustrialBuilding : Structure, IStoreable, IInteractive
     {
-        protected Dictionary<GoodsType, int> _storage = new Dictionary<GoodsType, int>();
-        protected int _productionRate;
+        protected Dictionary<GoodsType, int> _storage = new();
 
-        public int ProductionInterval { get; protected set; } = 20;
+        public virtual int ProductionInterval => 20;
+        public virtual int MaxStorage => 50;
 
-        public int MaxStorage { get; protected set; } = 50;
+        public virtual int ProductionRate => 1;
 
-        protected IndustrialBuilding(Vector<int> position, int productionRate) : base(position)
-        {
-            _productionRate = productionRate;
-        }
+        protected IndustrialBuilding(Vector<int> position) : base(position) { }
+
+        protected IndustrialBuilding() : base(default) { }
 
         public void TryProduce(int elapsedTick)
         {
@@ -38,15 +42,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             }
         }
 
+        public abstract void Produce();
+
         protected void AddToStorage(GoodsType type, int amount)
         {
             int current = _storage.GetValueOrDefault(type, 0);
             _storage[type] = Math.Min(current + amount, MaxStorage);
         }
-
-        protected IndustrialBuilding() : base(default) { }
-
-        public abstract void Produce();
 
         public int GetStock(GoodsType type)
         {

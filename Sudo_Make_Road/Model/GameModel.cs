@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
@@ -12,7 +13,7 @@ namespace Sudo_Make_Road.Model
         private int elapsedTime = 0;
         private int startingMoney = 300;
         public bool IsPaused { get; private set; }
-        public Map Map { get; private set; }
+        public Map? Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
 
@@ -43,6 +44,14 @@ namespace Sudo_Make_Road.Model
             }
 
             elapsedTime++;
+
+            if (Map != null)
+            {
+                foreach (var structure in Map.Structures.OfType<IndustrialBuilding>())
+                {
+                    structure.TryProduce(elapsedTime);
+                }
+            }
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {

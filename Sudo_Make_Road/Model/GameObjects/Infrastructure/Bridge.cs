@@ -64,15 +64,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
                 shore2 += dir;
             }
 
-            //// Shore validation
-            //if (map.OutOfBounds(shore1) || map.GetTile(shore1).StaticObject is not (Grass or Forest or Road))
-            //{
-            //    return 0;
-            //}
-            //if (map.OutOfBounds(shore2) || map.GetTile(shore2).StaticObject is not (Grass or Forest or Road))
-            //{
-            //    return 0;
-            //}
             // Length validation
             return (shore2 - shore1).OneNorm() - 1;
 
