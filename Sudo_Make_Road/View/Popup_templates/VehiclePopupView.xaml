@@ -78,7 +78,7 @@
             </Button>
             <TextBlock VerticalAlignment="Center" Text="Condition:" Foreground="#E8D8C8" FontFamily="{StaticResource Arcade_Classic}" FontSize="16" Margin="10,0,0,0"/>
 
-            <ProgressBar Width="150" Margin="10,0,0,0" Value="{Binding CurrentCondition, Mode=OneWay}" Style="{StaticResource ConditionBarStyle}" />
+            <ProgressBar Width="100" Margin="10,0,0,0" Value="{Binding CurrentCondition, Mode=OneWay}" Style="{StaticResource ConditionBarStyle}" />
         </StackPanel>
         
 

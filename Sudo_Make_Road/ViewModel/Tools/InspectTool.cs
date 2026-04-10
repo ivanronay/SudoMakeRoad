@@ -34,8 +34,8 @@ namespace Sudo_Make_Road.ViewModel.Tools
             {
                 if(tile.StaticObject is Station clickedStation)
                 {
-                    _onStationSelected(clickedStation);
                     ExitSelectionMode();
+                    _onStationSelected(clickedStation);
                 }
                 // If another interactive thing is clicked, we ignore it
                 // So we dont open another popup while in station selection mode. 

@@ -72,22 +72,41 @@ namespace Sudo_Make_Road.ViewModel.Popups
                     invelidStations.Add(station);
                 }
             }
-
             _gameVM.MapVM.InvalidStationsForSelection = invelidStations;
 
             _gameVM.ToolBar.SelectedTool = new InspectTool(_gameVM, station =>
             {
-                if (station != null && _vehicle.IsStationCompatible(station))
+                _gameVM.MapVM.InvalidStationsForSelection = null;
+                if (station == null)
                 {
-                    //Add to route if user cliks on station
-                    if (_vehicle.AddStop(station))
-                    {
-                        Stops.Add(new RouteStation(station, this));
-                    }
+                    _gameVM.SelectedPopup = this;
+                    return;
+                }
+                if (!_vehicle.IsStationCompatible(station))
+                {
+                    _gameVM.SelectedPopup = new MessagePopup(
+                        "Invalid  Station",
+                        "This  station cannot  be  assigned  to  this  type  of  vehicle.",
+                        _gameVM,
+                        this);
+                    return;
+                }
+                if (_vehicle.Route.Contains(station))
+                {
+                    _gameVM.SelectedPopup = new MessagePopup(
+                        "Duplicate  Station",
+                        "This  station  is  alrerady  in  the  route.",
+                        _gameVM,
+                        this);
+                    return;
+                }
+                if (_vehicle.AddStop(station))
+                {
+                    Stops.Add(new RouteStation(station, this));
                 }
                 _gameVM.SelectedPopup = this;
                 //Clear the cheat sheat, as the window closed.
-                _gameVM.MapVM.InvalidStationsForSelection = null;
+                //_gameVM.MapVM.InvalidStationsForSelection = null;
             });
         }
         public void RemoveStop(RouteStation stop, Station station)
