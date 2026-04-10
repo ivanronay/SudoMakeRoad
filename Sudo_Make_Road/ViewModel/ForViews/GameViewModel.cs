@@ -111,7 +111,14 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             }
             else if (SelectedPopup is VehiclePopup vehiclePopup)
             {
+                MapVM.IsSelectingStation = false;
+                // This is not nessesary, just for safety
+                MapVM.InvalidStationsForSelection = null;
                 vehiclePopup.Cleanup();
+            }
+            if (ToolBar.SelectedTool is InspectTool)
+            {
+                ToolBar.SelectedTool = new InspectTool(this);
             }
             SelectedPopup = null;
         }
