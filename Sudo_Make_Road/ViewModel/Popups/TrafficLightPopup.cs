@@ -24,19 +24,25 @@ namespace Sudo_Make_Road.ViewModel.Popups
         public DelegateCommand DecreaseDurationCommand { get; }
         public TrafficLightPopup(TrafficLight trafficLight)
         {
-            _trafficLight = trafficLight;
-            _greenLightDurationInSeconds = _trafficLight.GreenLightDurationInSeconds;
-            Name = "Traffic light";
-            this.GreenLightDurationInSeconds = trafficLight.GreenLightDurationInSeconds;
             IncreaseDurationCommand = new DelegateCommand(_ => GreenLightDurationInSeconds++);
             DecreaseDurationCommand = new DelegateCommand(
                 _ => GreenLightDurationInSeconds--,
                 _ => GreenLightDurationInSeconds > 1
-        );
-        }
-        public TrafficLightPopup()
-        {
+            );
+            _trafficLight = trafficLight;
+            _greenLightDurationInSeconds = _trafficLight.GreenLightDurationInSeconds;
             Name = "Traffic light";
+            this.GreenLightDurationInSeconds = trafficLight.GreenLightDurationInSeconds;
+        }
+        public TrafficLightPopup() //Just for the view.
+        {
+            _trafficLight = new TrafficLight();
+            Name = "Traffic light";
+            IncreaseDurationCommand = new DelegateCommand(_ => GreenLightDurationInSeconds++);
+            DecreaseDurationCommand = new DelegateCommand(
+                _ => GreenLightDurationInSeconds--,
+                _ => GreenLightDurationInSeconds > 1
+            );
             this.GreenLightDurationInSeconds = 5;
         }
     }
