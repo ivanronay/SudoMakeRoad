@@ -1,14 +1,31 @@
-﻿using Sudo_Make_Road.Model.Types;
-
+﻿using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.Types;
 namespace Sudo_Make_Road.Model.Vehicles
 {
     public class Truck : Vehicle
     {
         private GoodsType _cargoType;
+        private readonly VehicleIndustryType _industryType;
         private int _cargoCount;
-        public Truck() : base()
+        public Truck(VehicleIndustryType industryType) : base()
         {
-
+            _industryType = industryType;
+        }
+        public override bool IsStationCompatible(Station station)
+        {
+            return (_industryType, station.BoundedStructure) switch
+            {
+                (VehicleIndustryType.Agri_Food, Farm) => true,
+                (VehicleIndustryType.Agri_Food, Bakery) => true,
+                (VehicleIndustryType.Metallurgy, Mine) => true,
+                (VehicleIndustryType.Metallurgy, IronSmelter) => true,
+                (VehicleIndustryType.Metallurgy, RailFactory) => true,
+                _ => false
+            };
+        }
+        public override Vehicle Clone()
+        {
+            return new Truck(this._industryType);
         }
     }
 }

@@ -46,7 +46,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
             if (isRoad)
             {
 
-                Vehicle newVehicle = (Vehicle)Activator.CreateInstance(BindedItem.GetType());
+                Vehicle newVehicle = BindedItem.Clone();
 
                 newVehicle.Position = position;
 

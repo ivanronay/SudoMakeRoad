@@ -13,6 +13,7 @@ namespace Sudo_Make_Road.Model.Structures
         public static int CostOfPlacement => 100;
 
         private IStoreable _boundStructure;
+        public IStoreable BoundedStructure => _boundStructure;
         private Economy _economy;
 
         public Station(Vector<int> position = default) : base(position) { }

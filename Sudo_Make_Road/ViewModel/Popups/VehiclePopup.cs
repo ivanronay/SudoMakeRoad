@@ -61,12 +61,23 @@ namespace Sudo_Make_Road.ViewModel.Popups
         {
             //Hide the vehicle's popup, so user can select station freely
             _gameVM.SelectedPopup = null;
-            //This is just a cheat sheat for the render
-            _gameVM.MapVM.InvalidStationsForSelection = _vehicle.Route.ToHashSet();
+            //This is just a cheat sheat for the render (which station will NOT blink)
+            var invelidStations = _vehicle.Route.ToHashSet();
+
+            //Add all the stations that's not compatible with the vehicle
+            foreach(var station in _gameVM._model.Stations)
+            {
+                if (!_vehicle.IsStationCompatible(station))
+                {
+                    invelidStations.Add(station);
+                }
+            }
+
+            _gameVM.MapVM.InvalidStationsForSelection = invelidStations;
 
             _gameVM.ToolBar.SelectedTool = new InspectTool(_gameVM, station =>
             {
-                if (station != null)
+                if (station != null && _vehicle.IsStationCompatible(station))
                 {
                     //Add to route if user cliks on station
                     if (_vehicle.AddStop(station))

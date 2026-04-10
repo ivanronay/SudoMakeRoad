@@ -17,6 +17,8 @@ namespace Sudo_Make_Road.Model.Vehicles
         public IReadOnlyList<Station> Route => _route; //To fix OOP leak
         public VehicleType Type { get; protected set; }
         public event Action ConditionChanged;
+        // Prototype design pattern. This is needed when we place a truck
+        public abstract Vehicle Clone();
         public Vehicle()
         {
             //Condition = rand.Next(40, 100);
@@ -65,6 +67,8 @@ namespace Sudo_Make_Road.Model.Vehicles
             double damage = 100 - Condition;
             return damage * 5;
         }
+
+        public abstract bool IsStationCompatible(Station station);
     }
 
 }

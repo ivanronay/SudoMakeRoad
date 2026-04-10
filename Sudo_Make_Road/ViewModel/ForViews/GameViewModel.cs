@@ -1,5 +1,6 @@
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Vehicles;
 using Sudo_Make_Road.ViewModel.Core;
 using Sudo_Make_Road.ViewModel.Popups;
@@ -83,8 +84,8 @@ namespace Sudo_Make_Road.ViewModel.ForViews
                 (
                     TextureProvider.GetTexture(typeof(Bus)),
                     new VehicleTool(this, new Bus(), TextureProvider.GetTexture(typeof(Bus))),
-                    new VehicleTool(this, new Truck(), TextureProvider.GetTexture(typeof(Truck)))
-
+                    new VehicleTool(this, new Truck(VehicleIndustryType.Agri_Food), TextureProvider.GetTexture(typeof(Truck))),
+                    new VehicleTool(this, new Truck(VehicleIndustryType.Metallurgy), TextureProvider.GetTexture(typeof(Truck)))
                 )
             );
             //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
