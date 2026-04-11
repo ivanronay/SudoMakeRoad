@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.Structures;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
@@ -50,7 +51,52 @@ namespace Sudo_Make_Road.Model.Pathfinding
                 }
                 return new Queue<Vector<int>>(); // No path found
             });                                                                                                                                                                                    
+        }
+        private bool IsValidMove(Map map, Vector<int> current, Vector<int> neighbor, Vector<int> dir, Vector<int> destination)
+        {
+            var currentObj = map.GetTile(current).StaticObject;
+            var neighborObj = map.GetTile(neighbor).StaticObject;
 
+            Connection outwardConnection = GetConnectionFromDirection(dir);
+            Connection inwardConnection = GetConnectionFromDirection(-dir);
+
+            // Can we EXIT the current tile in this direction?
+            bool canExit = false;
+            if (currentObj is Road currentRoad)
+                canExit = currentRoad.Connections.HasFlag(outwardConnection);
+            else if (currentObj is Station)
+                canExit = true;
+
+            if (!canExit) return false;
+
+            // Can we ENTER the neighbor tile from this direction?
+            bool canEnter = false;
+            if (neighborObj is Road neighborRoad)
+                canEnter = neighborRoad.Connections.HasFlag(inwardConnection);
+            else if (neighborObj is Station && neighbor == destination) // Have we found the end?
+                canEnter = true;
+
+            return canEnter;
+        }
+        private Connection GetConnectionFromDirection(Vector<int> dir)
+        {
+            if (dir == Vector.UP) return Connection.UP;
+            if (dir == Vector.DOWN) return Connection.DOWN;
+            if (dir == Vector.LEFT) return Connection.LEFT;
+            if (dir == Vector.RIGHT) return Connection.RIGHT;
+            return Connection.NONE;
+        }
+        
+        private Queue<Vector<int>> ReconstructPath(Dictionary<Vector<int>, Vector<int>> cameFrom, Vector<int> current)
+        {
+            var path = new List<Vector<int>> { current };
+            while (cameFrom.ContainsKey(current))
+            {
+                current = cameFrom[current];
+                path.Add(current);
+            }
+            path.Reverse();
+            return new Queue<Vector<int>>(path);
         }
     }
 }
