@@ -1,6 +1,5 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
-using System.Security.Cryptography;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
 {
@@ -27,7 +26,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             while (centerLocations.Count < numOfClusters && attempts > 0)
             {
                 Vector<int> pos = new Vector<int>(Config.Rng.Next(0, map.Width), Config.Rng.Next(0, map.Height));
-                if (map.GetTile(pos).StaticObject is Grass  && !centerLocations.Contains(pos))
+                if (map.GetTile(pos).StaticObject is Grass && !centerLocations.Contains(pos))
                     centerLocations.Add(pos);
                 attempts--;
             }
@@ -44,7 +43,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     if (treePos.x >= 0 && treePos.x < map.Width && treePos.y >= 0 && treePos.y < map.Height)
                     {
                         if (map.GetTile(treePos).StaticObject is Grass)
-                            map.SetTile(treePos, new Forest() );
+                            map.SetTile(treePos, new Forest(treePos));
                     }
                 }
             }
