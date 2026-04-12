@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using Sudo_Make_Road.Model.Types.Enums;
+using System.Numerics;
 
 
 namespace Sudo_Make_Road.Model.Types
@@ -20,16 +21,17 @@ namespace Sudo_Make_Road.Model.Types
         }
         public Vector()
         {
-            _x = T.Zero;
-            _y = T.Zero;
+            _x = T.Zero; _y = T.Zero;
         }
         #endregion
 
         #region Operators
         public static Vector<T> operator +(Vector<T> a, Vector<T> b) => new Vector<T>(a.x + b.x, a.y + b.y);
         public static Vector<T> operator -(Vector<T> a, Vector<T> b) => new Vector<T>(a.x - b.x, a.y - b.y);
+        public static Vector<T> operator -(Vector<T> a) => new Vector<T>(-a.x, -a.y);
         public static Vector<T> operator *(Vector<T> a, T b) => new Vector<T>(a.x * b, a.y * b);
         public static Vector<T> operator *(T b, Vector<T> a) => new Vector<T>(a.x * b, a.y * b);
+        public static T operator *(Vector<T> a, Vector<T> b) => a.x * b.x + a.y * b.y;
         public static Vector<T> operator /(Vector<T> a, T b) => new Vector<T>(a.x / b, a.y / b);
         public static bool operator ==(Vector<T> a, Vector<T> b) => a.x == b.x && a.y == b.y;
         public static bool operator !=(Vector<T> a, Vector<T> b) => !(a == b);
@@ -37,8 +39,8 @@ namespace Sudo_Make_Road.Model.Types
         public Vector<T> Rotate90(bool toRight)
         {
             T a = x; T b = y; // Fooling C# ...
-            if (toRight) return new Vector<T>(b, -a);
-            else return new Vector<T>(-b, a);
+            if (toRight) return new Vector<T>(-b, a);
+            else return new Vector<T>(b, -a);
         }
         #endregion
 
@@ -64,7 +66,7 @@ namespace Sudo_Make_Road.Model.Types
 
         #region Norms
         public T OneNorm() => T.Abs(_x) + T.Abs(_y);
-        public T InfNorm() => T.Max(T.Abs(_x),T.Abs(_y));
+        public T InfNorm() => T.Max(T.Abs(_x), T.Abs(_y));
         #endregion
     }
 
@@ -95,6 +97,15 @@ namespace Sudo_Make_Road.Model.Types
         public static Vector<float> IntToFloat(Vector<int> v) => new Vector<float>((float)v.x, (float)v.y);
         public static Vector<double> FloatToDouble(Vector<float> v) => new Vector<double>((double)v.x, (double)v.y);
         public static Vector<float> DoubleToFloat(Vector<double> v) => new Vector<float>((float)v.x, (float)v.y);
+        public static Vector<int> FromConnection(Connection conn)
+        {
+            int x = 0, y = 0;
+            if (conn.HasFlag(Connection.UP)) y -= 1;
+            if (conn.HasFlag(Connection.DOWN)) y += 1;
+            if (conn.HasFlag(Connection.LEFT)) x -= 1;
+            if (conn.HasFlag(Connection.RIGHT)) x += 1;
+            return new Vector<int>(x, y);
+        }
         #endregion
 
         #region Norms

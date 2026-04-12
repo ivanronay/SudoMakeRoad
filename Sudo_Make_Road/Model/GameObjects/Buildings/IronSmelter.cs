@@ -1,0 +1,17 @@
+﻿using Sudo_Make_Road.Model.Types;
+
+namespace Sudo_Make_Road.Model.GameObjects.Buildings
+{
+    public class IronSmelter : IndustrialBuilding
+    {
+        public IronSmelter(Vector<int> position) : base(position,8)
+        {
+        }
+        public IronSmelter() : base() { }
+
+        public override void Produce()
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

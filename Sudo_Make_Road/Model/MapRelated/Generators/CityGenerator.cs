@@ -1,13 +1,9 @@
-﻿using Sudo_Make_Road.Model.MapRelated;
-using Sudo_Make_Road.Model.Structures;
+﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
+using Sudo_Make_Road.Model.Types.Enums;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
 {
@@ -24,42 +20,46 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
     public static class CityBlueprints
     {
         // Segéd-nevek a rövidebb kódért
-        private const TileType C = TileType.City;
-        private const TileType H = TileType.Road_H;
-        private const TileType V = TileType.Road_V;
-        private const TileType TL = TileType.Road_TL;
-        private const TileType TR = TileType.Road_TR;
-        private const TileType BL = TileType.Road_BL;
-        private const TileType BR = TileType.Road_BR;
+        private static readonly IStaticObject C = new City();
+        // Straight
+        private static readonly IStaticObject RUD = new Road(Connection.UP | Connection.DOWN, isLocked: true);
+        private static readonly IStaticObject RLR = new Road(Connection.LEFT | Connection.RIGHT, isLocked: true);
+        // Corner
+        private static readonly IStaticObject RUL = new Road(Connection.UP | Connection.LEFT, isLocked: true);
+        private static readonly IStaticObject RLD = new Road(Connection.LEFT | Connection.DOWN, isLocked: true);
+        private static readonly IStaticObject RDR = new Road(Connection.DOWN | Connection.RIGHT, isLocked: true);
+        private static readonly IStaticObject RRU = new Road(Connection.RIGHT | Connection.UP, isLocked: true);
+        // T
+        private static readonly IStaticObject RLDR = new Road(Connection.LEFT | Connection.DOWN | Connection.RIGHT, isLocked: true);
 
-        public static readonly TileType[,] T_Shape = {
-                { H,  H, H,  H }, // To be replaced with T shape road like this: { H, T, T, H},
-                { C,  V,  V,  C  },
-                { C,  V,  V,  C },
-                { C,  V,  V,  C  }
+        public static readonly IStaticObject[,] T_Shape = {
+                { RLR,  RLDR, RLDR,  RLR }, // To be replaced with T shape road like this: { H, T, T, H},
+                { C,    RUD,  RUD,   C  },
+                { C,    RUD,  RUD,   C },
+                { C,    RUD,  RUD,   C  }
             };
 
         // Kör alakú (vagy lekerekített) város (4x4)
-        public static readonly TileType[,] Circle_Shape = {
-                { TL, H, H,  TR },
-                { V, C,  C,  V },
-                { V, C,  C,  V },
-                { BL, H, H, BR  }
+        public static readonly IStaticObject[,] Circle_Shape = {
+                { RDR, RLR, RLR,  RLD },
+                { RUD, C,  C,  RUD },
+                { RUD, C,  C,  RUD },
+                { RRU, RLR, RLR, RUL  }
             };
 
         // L alakú város (4x4)
-        public static readonly TileType[,] L_Shape = {
-                { C,  C,  C,  V  },
-                { C,  C,  C,  V  },
-                { C,  C,  C,  V  },
-                { H,  H,  H,  BR  }
+        public static readonly IStaticObject[,] L_Shape = {
+                { C,  C,  C,  RUD  },
+                { C,  C,  C,  RUD  },
+                { C,  C,  C,  RUD  },
+                { RLR,  RLR,  RLR,  RUL  }
             };
-        public static readonly List<TileType[,]> Blueprints = new List<TileType[,]>
-    {
+        public static readonly List<IStaticObject[,]> Blueprints =
+    [
         L_Shape,
         Circle_Shape,
         T_Shape
-    };
+    ];
 
     }
 
@@ -101,13 +101,18 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 // Check the bool mask
                 if (isForbidden[randomX, randomY]) continue;
 
-                var position = new Vector<int>(randomX,randomY);
+                var position = new Vector<int>(randomX, randomY);
                 // Improvement : Remove the index possible placements so we dont try again
                 isForbidden[randomX, randomY] = true;
 
-                if (IsValidCityLocation(map, position, placedCities))
+                var blueprints = CityBlueprints.Blueprints;
+                IStaticObject[,] selected = blueprints[Config.rng.Next(blueprints.Count)];
+                int sizeW = selected.GetLength(1);
+                int sizeH = selected.GetLength(0);
+
+                if (IsValidCityLocation(map, position, placedCities, sizeW, sizeH))
                 {
-                    PlaceCityWithRoads(map, position);
+                    PlaceCityWithRoads(map, position, selected, sizeW, sizeH);
                     placedCities.Add(position);
                     placed++;
 
@@ -126,22 +131,22 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                         }
                     }
                 }
-                
+
             }
             return placedCities;
 
 
         }
 
-        private bool IsValidCityLocation(Map map, Vector<int> pos, List<Vector<int>> placedCities)
+        private bool IsValidCityLocation(Map map, Vector<int> pos, List<Vector<int>> placedCities, int sizeW, int sizeH)
         {
             int x = pos.x;
             int y = pos.y;
 
             // padding for edges, might use 4 + 1?
-            for (int dx = -1; dx <= 4; dx++)
+            for (int dx = -1; dx <= sizeW; dx++)
             {
-                for (int dy = -1; dy <= 4; dy++)
+                for (int dy = -1; dy <= sizeH; dy++)
                 {
 
                     int checkX = pos.x + dx;
@@ -150,9 +155,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     if (checkX < 0 || checkX >= map.Width || checkY < 0 || checkY >= map.Height)
                         return false;
 
-                    TileType tile = map.GetTile(x + dx, y + dy);
+                    Tile tile = map.GetTile(x + dx, y + dy);
 
-                    if (tile != TileType.Grass)
+                    if (tile.StaticObject is not Grass)
                     {
                         return false;
                     }
@@ -172,21 +177,42 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             return true;
         }
 
-        private void PlaceCityWithRoads(Map map, Vector<int> pos)
+        private void PlaceCityWithRoads(Map map, Vector<int> pos, IStaticObject[,] selected, int sizeW, int sizeH)
         {
-            int x = pos.x;
-            int y = pos.y;
+            City cityInstance = new City();
 
-            // Blueprint választása
-            var blueprints = CityBlueprints.Blueprints;
-            TileType[,] selected = blueprints[Config.rng.Next(blueprints.Count)];
+            int minX = int.MaxValue;
+            int minY = int.MaxValue;
 
-            for (int i = 0; i < 4; i++)
+            // Keressük meg a bal felső sarkot
+
+            for (int i = 0; i < sizeH; i++)
             {
-                for (int j = 0; j <  4; j++)
+                for (int j = 0; j < sizeW; j++)
                 {
-                    TileType toPlace = selected[i, j];
-                    map.SetTile(new Vector<int>(pos.x + j, pos.y + i), toPlace);
+                    if (selected[i, j] is City)
+                    {
+                        if (j < minX) { minX = j; }
+                        if (i < minY) { minY = i; }
+                    }
+                }
+            }
+
+            for (int i = 0; i < sizeH; i++)
+            {
+                for (int j = 0; j < sizeW; j++)
+                {
+                    if (selected[i, j] is City)
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), cityInstance, new Vector<int>(j - minX, i - minY));
+                    else if (selected[i, j] is Road r)
+                    {
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), new Road(r.Connections, isLocked: r.IsLocked, speedMultiplier: r.speedMultiplier));
+                    }
+                    else
+                    {
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[i, j]);
+                    }
+
                 }
             }
 

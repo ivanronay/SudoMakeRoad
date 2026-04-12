@@ -1,4 +1,6 @@
-﻿using Sudo_Make_Road.Model.Types;
+﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,13 +56,15 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             }
         }
 
-        private void GrowLake(Map map, Vector<int> startpos)
+        private bool GrowLake(Map map, Vector<int> startpos)
         {
             // Queue based lake gen, aiming for blob like structure
+            List<Vector<int>> lakeTiles = new List<Vector<int>>();
             Queue<Vector<int>> targets = new Queue<Vector<int>>();
             targets.Enqueue(startpos);
+            lakeTiles.Add(startpos);
 
-            map.SetTile(startpos, TileType.Water);
+            map.SetTile(startpos, new Water());
             int tiles = 1; // Counter
 
             while (targets.Count > 0 && tiles < Config.MaxTiles)
@@ -71,12 +75,13 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 {
                     Vector<int> next = current + dir;
 
-                    if (!map.OutOfBounds(next) && map.GetTile(next) == TileType.Grass) // This doesnt break with greedy eval
+                    if (!map.OutOfBounds(next) && map.GetTile(next).StaticObject is Grass) // This doesnt break with greedy eval
                     {
                         if (Config.rng.NextDouble() < Config.GrowthChance)
                         {
-                            map.SetTile(next, TileType.Water);
+                            map.SetTile(next, new Water() );
                             targets.Enqueue(next);
+                            lakeTiles.Add(next);
                             tiles++;
 
                         }
@@ -84,11 +89,54 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 }
 
             }
+            if (tiles < 4)
+            {
+                foreach (var p in lakeTiles)
+                {
+                    map.SetTile(p, new Grass());
+                }
+                return false;
+            }
+
+            SmoothLakeEdges(map, lakeTiles);
+            return true;
         }
 
+        private void SmoothLakeEdges(Map map, List<Vector<int>> lakeTiles)
+        {
+            List<Vector<int>> toRemove = new List<Vector<int>>();
+
+            foreach (var tile in lakeTiles)
+            {
+                if (map.GetTile(tile).StaticObject is not Water)
+                {
+                    throw new Exception("This is beyond impossible..");
+                }
+                int waterNeighbours = 0;
+
+                foreach (var dir in Vector.Directions)
+                {
+                    var neighbour = tile + dir;
+                    if(!map.OutOfBounds(neighbour) && map.GetTile(neighbour).StaticObject is Water)
+                    {
+                        waterNeighbours++;
+                    }
+                }
+                if (waterNeighbours <= 1)
+                {
+                    toRemove.Add(tile);
+                }
+
+                }
+                foreach (var tile in toRemove)
+            {
+                map.SetTile(tile, new Grass());
+                lakeTiles.Remove(tile);
+            }
+            }
         private bool IsValidLocation(Map map, Vector<int> position)
         {
-            if (map.GetTile(position) != TileType.Grass)
+            if (map.GetTile(position).StaticObject is not Grass)
             {
                 return false;
             }
@@ -105,7 +153,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             {
                 for (int iy =  startY; iy < endY; iy++)
                 {
-                    if (map.GetTile(ix,iy) == TileType.Water)
+                    if (map.GetTile(ix, iy).StaticObject is Water)
                     {
                         return false;
                     }

@@ -1,4 +1,6 @@
-﻿using Sudo_Make_Road.Model.Types;
+﻿using Sudo_Make_Road.Model.GameObjects;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.Types;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
 {
@@ -78,7 +80,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     // this is wrong yet
                     if(!map.OutOfBounds(tilePos) && Vector.TwoNormSquared(tilePos - pos2) <= radius * radius)
                     {
-                        map.SetTile(tilePos, TileType.Water);
+                        map.SetTile(tilePos, new Water());
                     }
                 }
             }
@@ -92,7 +94,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     Vector<int> tilePos = new Vector<int>(i, j);
                     if (!map.OutOfBounds(tilePos) && Vector.TwoNormSquared(tilePos - pos) <= radius * radius)
                     {
-                        map.SetTile(tilePos, TileType.Water);
+                        map.SetTile(tilePos, new Water());
                     }
                 }
             }
@@ -108,7 +110,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     Vector<int> tilePos = new Vector<int>(i, j);
                     if (!map.OutOfBounds(tilePos))
                     {
-                        map.SetTile(tilePos, TileType.Water);
+                        map.SetTile(tilePos, new Water());
                     }
                 }
             }

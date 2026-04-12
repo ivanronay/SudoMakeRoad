@@ -1,46 +1,91 @@
-﻿using Sudo_Make_Road.Model.MapRelated;
+﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model
 {
     public class GameModel
     {
-        public Map? Map { get; private set; }
+        private System.Timers.Timer _gameTimer;
+        private int elapsedTime = 0;
+        private int startingMoney = 300;
+        public bool IsPaused { get; private set; }
+        public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
+        public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
+
         public event EventHandler? MapGenerated;
+        public event EventHandler? GameOver;
+
+        private int _ticksInDebt = 0;
+        public int MaxTickInDebts { get; private set; } = 10; // 10 sec
         public void GenerateMap(int size)
         {
-            Map = new Map(size,size);
+            Economy.Init(startingMoney);
+            Map = new Map(size, size);
+            _gameTimer = new System.Timers.Timer(500);
+            _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
+            StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
-        public bool PlaceObject(IPlaceable obj, Vector<int> position)
+        void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
-            if(obj.CanPlaceOn(position, Map))
+            if (Economy.CurrentBalance < 0)
             {
-                Map.SetTile(position, obj.TileRepr);
+                _ticksInDebt++;
+                if (_ticksInDebt >= MaxTickInDebts)
+                {
+                    PauseSimulation();
+                    GameOver?.Invoke(this, EventArgs.Empty);
+                }
+            }
+
+            elapsedTime++;
+        }
+        public void RemoveObject(IRemovable obj, Vector<int> position)
+        {
+            if (IsPaused) return;
+            Map?.SetTile(position, new Grass());
+        }
+        public bool PlaceObject<T>(T obj, Vector<int> position)
+        where T : IPlaceable
+        {
+            if (IsPaused || Map == null || obj == null) return false; // Invalid state
+
+            if (obj.CanPlaceOn(position, Map))
+            {
+                Economy.Spend(obj.CostOfPlacement(position, Map));
+                obj.PlaceOn(position, Map);
                 return true;
+
             }
             return false;
         }
-        public bool RemoveObject(IRemovable obj, Vector<int> position)
+        public void StartSimulation()
         {
-            if(obj.CanRemoveFrom(position, Map))
-            {
-                Map.SetTile(position, obj.TileRepr);
-                return true;
-            }
-            return false;
+            _gameTimer.Start();
+            elapsedTime = 0;
+            IsPaused = false;
         }
-        public bool BuyAndPlaceObject<T>(T obj, Vector<int> position)
-        where T : IPurchasable, IPlaceable
+        public void PauseSimulation()
         {
-            if(Economy.Affords(obj) && obj.CanPlaceOn(position, Map))
-            {
-                Economy.Buy(obj);
-                Map.SetTile(position, obj.TileRepr);
-                return true;
-            }
-            return false;
+            _gameTimer?.Stop();
+            IsPaused = true;
+        }
+        public void UnPauseSimulation()
+        {
+            _gameTimer?.Start();
+            IsPaused = false;
+        }
+
+        public bool SpawnVehicle(Vehicle vehicle)
+        {
+            if (IsPaused) return false;
+            Economy.Spend(vehicle.ActualPrice());
+            Vehicles.Add(vehicle);       // Add to Layer 2
+            return true;
         }
     }
 }
