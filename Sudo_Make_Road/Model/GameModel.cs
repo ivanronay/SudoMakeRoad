@@ -25,16 +25,18 @@ namespace Sudo_Make_Road.Model
         {
             Economy.Init(chosenMoney);
             Map = new Map(size, size);
-            _gameTimer = new System.Timers.Timer(500);
+            _gameTimer = new System.Timers.Timer(16);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
             StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
+            double deltaTimeForCars = 0.016;
             foreach (Vehicle vehicle in Vehicles)
             {
-                vehicle.DegradateCondition(0.5);
+                vehicle.DegradateCondition(0.01);
+                vehicle.Update(deltaTimeForCars, Map);
             }
             if (Economy.CurrentBalance < 0)
             {

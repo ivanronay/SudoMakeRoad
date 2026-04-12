@@ -44,11 +44,8 @@ namespace Sudo_Make_Road
         {
             if (ViewModel == null || ViewModel.MapVM == null) return;
             // If the game is unpaused, or we need an animation (like blinking or car animation)
-            if (ViewModel.MapVM.IsSelectingStation)
-            {
-                // Tell WPF to redraw the screan (this uses Vsync)
-                this.InvalidateVisual();
-            }
+            // Tell WPF to redraw the screan (this uses Vsync)
+            this.InvalidateVisual();
         }
 
         protected override void OnRender(DrawingContext dc)
@@ -109,7 +106,7 @@ namespace Sudo_Make_Road
             {
                 // Optional Culling: Only draw the car if it's currently on the screen
                 BitmapSource vehicleTexture = ViewModel.TextureProvider.GetTexture(vehicle.GetType());
-                dc.DrawImage(vehicleTexture, new Rect(vehicle.Position.x * MapViewModel.WORLD_TILE_SIZE, vehicle.Position.y * MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
+                dc.DrawImage(vehicleTexture, new Rect(vehicle.Motor.WorldPosition.x * MapViewModel.WORLD_TILE_SIZE, vehicle.Motor.WorldPosition.y * MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
             }
         }
 

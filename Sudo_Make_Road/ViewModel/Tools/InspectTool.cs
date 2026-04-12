@@ -54,7 +54,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
             {
                 foreach(var vehicle in _gameVM._model.Vehicles)
                 {
-                    if (vehicle.Position == pos)
+                    if (vehicle.GridPosition == pos)
                     {
                         _gameVM.SelectedPopup = new VehiclePopup(vehicle, _gameVM);
                     }
