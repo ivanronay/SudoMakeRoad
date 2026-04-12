@@ -21,6 +21,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         protected Dictionary<GoodsType, int> _storage = new Dictionary<GoodsType, int>();
         protected int _productionRate;
 
+        public event Action StorageChanged;
+
         protected IndustrialBuilding(Vector<int> position, int productionRate) : base(position)
         {
             _productionRate = productionRate;
@@ -29,6 +31,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         protected IndustrialBuilding() : base(default) { }
 
         public abstract void Produce();
+        public Dictionary<GoodsType, int> GetStorage()
+        {
+            return _storage;
+        }
 
         public int GetStock(GoodsType type)
         {

@@ -11,6 +11,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         private IStoreable _boundStructure;
         private Economy _economy;
 
+        public IStoreable BoundedStructure => _boundStructure;
         public Station(Vector<int> position = default) : base(position) { }
         public Station(GameModel model, Vector<int> position = default) : base(position)
         {
@@ -28,12 +29,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             return new List<Vector<int>>
             {
                 new Vector<int>(pos.x,     pos.y - 1),
-                new Vector<int>(pos.x,     pos.y + 1), 
+                new Vector<int>(pos.x,     pos.y + 1),
                 new Vector<int>(pos.x - 1, pos.y),
                 new Vector<int>(pos.x + 1, pos.y),
             };
         }
-       
+
 
 
         // Vehicle implementációval

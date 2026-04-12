@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.ViewModel.TextureHandling;
+using Sudo_Make_Road.ViewModel.TextureHandling;
 using System.Windows.Media.Imaging;
 
 namespace Sudo_Make_Road.ViewModel.ForViews
@@ -6,7 +6,12 @@ namespace Sudo_Make_Road.ViewModel.ForViews
     internal class GenerationSettingsViewModel : ViewModelBase
     {
         public int MapSize { get; private set; }
-        public int StartingMoney { get; private set; }
+        private int _startingMoney;
+        public int StartingMoney
+        {
+            get => _startingMoney;
+            private set { _startingMoney = value; OnPropertyChanged(); }
+        }
         #region Radio buttons is selected properties
 
         private bool _isSmallSelected;
@@ -17,9 +22,12 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             {
                 _isSmallSelected = value;
                 OnPropertyChanged();
-                if (value == true)
+                if (value)
                 {
+                    _isLargeSelected = false;
+                    _isMediumSelected = false;
                     MapSize = 50;
+                    UpdateStartingMoney();
                 }
             }
         }
@@ -31,9 +39,12 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             {
                 _isMediumSelected = value;
                 OnPropertyChanged();
-                if (value == true)
+                if (value)
                 {
+                    _isLargeSelected = false;
+                    _isSmallSelected = false;
                     MapSize = 100;
+                    UpdateStartingMoney();
                 }
             }
         }
@@ -45,9 +56,12 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             {
                 _isLargeSelected = value;
                 OnPropertyChanged();
-                if (value == true)
+                if (value)
                 {
+                    _isSmallSelected = false;
+                    _isMediumSelected = false;
                     MapSize = 150;
+                    UpdateStartingMoney();
                 }
             }
         }
@@ -60,12 +74,10 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             {
                 _isStandardSelected = value;
                 OnPropertyChanged();
-                if (value == true)
-                {
-                    StartingMoney = 400; //MEG KELL BESZÉLNI
-                }
+                if (value) UpdateStartingMoney();
             }
         }
+
         private bool _isSandboxSelected;
         public bool IsSandboxSelected
         {
@@ -74,10 +86,21 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             {
                 _isSandboxSelected = value;
                 OnPropertyChanged();
-                if (value == true)
-                {
-                    StartingMoney = int.MaxValue;
-                }
+                if (value) UpdateStartingMoney();
+            }
+        }
+
+        private void UpdateStartingMoney()
+        {
+            if (IsSandboxSelected)
+            {
+                StartingMoney = int.MaxValue;
+            }
+            else if (IsStandardSelected)
+            {
+                if (IsSmallSelected) StartingMoney = 400;
+                else if (IsMediumSelected) StartingMoney = 800;
+                else if (IsLargeSelected) StartingMoney = 1500;
             }
         }
         #endregion
@@ -91,14 +114,14 @@ namespace Sudo_Make_Road.ViewModel.ForViews
 
         public GenerationSettingsViewModel()
         {
-            IsMediumSelected = true;
-            IsStandardSelected = true;
             _textureCache = new Dictionary<string, BitmapImage>
             {
                 {"Logo", ImageLoader.Load("Assets/Images/StartMenu/Logo.png") },
                 {"Background", ImageLoader.Load("Assets/Images/StartMenu/LogoBackground_Field_Wheat.png") },
                 {"Generate", ImageLoader.Load("Assets/Images/StartMenu/Generate_btn.png") },
             };
+            IsMediumSelected = true;
+            IsStandardSelected = true;
         }
     }
 }

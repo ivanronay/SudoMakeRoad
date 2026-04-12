@@ -8,10 +8,11 @@
         xmlns:tools="clr-namespace:Sudo_Make_Road.ViewModel.Tools"
         mc:Ignorable="d"
         Title="MainWindow" Width="1280" Height="720" ResizeMode="CanResize"
-        Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_KeyDown">
+        Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_PreviewKeyDown">
 
     <Window.Resources>
-        <FontFamily x:Key="Firlest_Regular" >/Assets/Fonts/#Firlest</FontFamily>
+        <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
     </Window.Resources>
     
     
@@ -30,10 +31,49 @@
 
             <!--THIS IS THE MAP NOW-->
             <local:GameMapRenderer x:Name="MapRenderer" ViewModel="{Binding}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-            
         </Border>
 
+        <Grid Visibility="{Binding IsPopupVisible, Converter={StaticResource BoolToVis}}">
+            <!-- Very easy closing logic -->
+            <Border Background="#99000000">
+                <Border.InputBindings>
+                    <MouseBinding MouseAction="LeftClick" Command="{Binding ClosePopupCommand}"/>
+                </Border.InputBindings>
+            </Border>
 
+            <!-- Popup's shell-->
+            <Border HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="#2A2421" 
+                BorderBrush="#B89047" 
+                BorderThickness="1" 
+                CornerRadius="8" 
+                MinWidth="300" MinHeight="150">
+
+                <!-- Shadow effcet -->
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="5" Opacity="0.7"/>
+                </Border.Effect>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Cose Button -->
+                    <Button Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Command="{Binding ClosePopupCommand}"
+                        Content="X" FontSize="16" FontWeight="Bold"
+                        Background="Transparent" Foreground="#8A7D72" BorderThickness="0"
+                        Cursor="Hand" ToolTip="Close" Margin="0,2,5,0"/>
+
+                    <!-- THE MAGIC CONTENT CONTROL -->
+                    <!-- It automatically injects the exact template XAML! -->
+                    <ContentControl Grid.Row="1" Content="{Binding SelectedPopup}" Margin="15,0,15,15"/>
+
+                </Grid>
+            </Border>
+        </Grid>
 
 
         <!-- 1. FELSŐ MENÜ -->

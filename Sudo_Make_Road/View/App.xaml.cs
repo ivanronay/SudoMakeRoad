@@ -34,7 +34,7 @@ namespace Sudo_Make_Road
                 int chosenMoney = settingVM.StartingMoney;
 
                 gameModel = new GameModel();
-                viewModel = new GameViewModel(gameModel, chosenSize);
+                viewModel = new GameViewModel(gameModel, chosenSize, chosenMoney);
                 view = new MainWindow
                 {
                     DataContext = viewModel

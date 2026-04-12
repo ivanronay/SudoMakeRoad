@@ -32,7 +32,7 @@ namespace Sudo_Make_Road.ViewModel.Tools.Tools
 
                 Vehicle newVehicle = (Vehicle)Activator.CreateInstance(BindedItem.GetType());
 
-                newVehicle.Position = position;
+                newVehicle.GridPosition = position;
 
                 bool success = _gameVM._model.SpawnVehicle(newVehicle);
 

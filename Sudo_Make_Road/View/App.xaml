@@ -4,6 +4,13 @@
              xmlns:local="clr-namespace:Sudo_Make_Road"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+
+                <!-- TELL WPF TO LOAD YOUR POPUP TEMPLATE HERE! -->
+                <ResourceDictionary Source="/View/Popup_templates/PopupTemplates.xaml" />
+
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -1,28 +1,40 @@
 ﻿using Sudo_Make_Road.Model;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.ForViews;
+using Sudo_Make_Road.ViewModel.Prerendering;
 using System.Windows;
+using System.Windows.Media;
 
-namespace Sudo_Make_Road.ViewModel.Views
+namespace Sudo_Make_Road.ViewModel
 {
     public class MapViewModel
     {
         private GameModel _model;
         private GameViewModel _gameVM;
-        public int TILE_SIZE = 128;
+        public ChunkManager chunkManager;
+        public const int CHUNK_SIZE_TILES = 10;// 10x10 tile will be 1 chunk
+        public const int WORLD_TILE_SIZE = 128;
+        public Dictionary<Vector<int>, Road>? DrawnRoads { get; set; }
         public double CameraX { get; set; }
         public double CameraY { get; set; }
         public double Zoom { get; set; }
         public int ViewportWidth { get; set; }
         public int ViewportHeight { get; set; }
+        //STATION BLINKING
+        // Set this to true if you want to debug the station blinking. Another part is in: InspectTool -> ExitSelectionMode
+        public bool IsSelectingStation { get; set; } = false;
+        public event Action RequestRedraw; //Think like we rerender the map when we call this.
+        public event Action RequestCameraRecenter; // This fixes going to the everblack.
 
-        public event Action RequestRedraw;
-        public event Action RequestCameraRecenter;
-
+        //For station blinking when we want to select route.
+        public HashSet<Station> InvalidStationsForSelection { get; set; } = null; //This may not be here
         public MapViewModel(GameModel model, GameViewModel gameVM)
         {
             _model = model;
             _gameVM = gameVM;
+            chunkManager = new ChunkManager(model, gameVM);
             _model.MapGenerated += OnMapGenerated;
         }
 
@@ -31,8 +43,10 @@ namespace Sudo_Make_Road.ViewModel.Views
             // I'd put this in MapVM
             int width = _model.Map.Width;
             int height = _model.Map.Height;
-            int pixelWidth = width * TILE_SIZE;
-            int pixelHeight = height * TILE_SIZE;
+            int pixelWidth = width * WORLD_TILE_SIZE;
+            int pixelHeight = height * WORLD_TILE_SIZE;
+            DrawnRoads = null;
+            chunkManager.BakeAllMapChunks(_gameVM.TextureProvider);
             CameraX = 0;
             CameraY = 0;
             Zoom = 1;
@@ -47,8 +61,8 @@ namespace Sudo_Make_Road.ViewModel.Views
             double worldY = screenY / Zoom + CameraY;
 
             // Get the position in map's array
-            int gridX = (int)(worldX / TILE_SIZE);
-            int gridY = (int)(worldY / TILE_SIZE);
+            int gridX = (int)(worldX / WORLD_TILE_SIZE);
+            int gridY = (int)(worldY / WORLD_TILE_SIZE);
 
             return (gridX, gridY);
         }
@@ -60,8 +74,8 @@ namespace Sudo_Make_Road.ViewModel.Views
             double worldY = point.Y / Zoom + CameraY;
 
             // Get the position in map's array
-            int gridX = (int)(worldX / TILE_SIZE);
-            int gridY = (int)(worldY / TILE_SIZE);
+            int gridX = (int)(worldX / WORLD_TILE_SIZE);
+            int gridY = (int)(worldY / WORLD_TILE_SIZE);
 
             return new Vector<int>(gridX, gridY);
         }
@@ -70,19 +84,19 @@ namespace Sudo_Make_Road.ViewModel.Views
         public void ClampCamera(double actualScreenWidth, double actualScreenHeight)
         {
             if (_model?.Map == null) return;
-            double worldWidth = _model.Map.Width * TILE_SIZE;
-            double worldHeight = _model.Map.Height * TILE_SIZE;
+            double worldWidth = _model.Map.Width * WORLD_TILE_SIZE;
+            double worldHeight = _model.Map.Height * WORLD_TILE_SIZE;
 
             double minZoomX = actualScreenWidth / worldWidth;
             double minZoomY = actualScreenHeight / worldHeight;
 
-            // fix too zoomed out in fullscrean + small map (Not working properly now)
+            // fix too zoomed out in fullscrean + small map
             double dynamicMinZoom = Math.Max(minZoomX, minZoomY);
 
-            //dynamicMinZoom = Math.Max(dynamicMinZoom, 0.1);
+            dynamicMinZoom = Math.Max(dynamicMinZoom, 0.001);
             //TEMPERARY 0.5 FOR THE MILESTONE
-            dynamicMinZoom = Math.Max(dynamicMinZoom, 0.25);
- 
+            //dynamicMinZoom = Math.Max(dynamicMinZoom, 0.25);
+
             if (Zoom < dynamicMinZoom) Zoom = dynamicMinZoom;
             if (Zoom > 4.0) Zoom = 4.0; //ZOOM MAX OUT IS HERE
 
@@ -99,17 +113,44 @@ namespace Sudo_Make_Road.ViewModel.Views
             else
                 CameraY = Math.Clamp(CameraY, 0, worldHeight - visibleWorldHeight);
         }
-        public void HandleMapOnteraction(int x, int y)
-        {
-            //if (x < 0 || x >= _model.Map.Width || y < 0 || y >= _model.Map.Height) return;
-            //if (_gameVM.SelectedRoadTool != null)
-            //{
-            //    Road dummy = new Road(Connection.UP | Connection.DOWN);
 
-            //    Int32Rect rect = new Int32Rect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-            //    RequestRedraw?.Invoke();
-            //}
+
+
+        public void RebakeChunkAt(Vector<int> position)
+        {
+            // Calculate which chunk the modified tile belongs to.
+            int chunkX = position.x / CHUNK_SIZE_TILES;
+            int chunkY = position.y / CHUNK_SIZE_TILES;
+
+            // Rebake the chunk (the whole chunk, that could be a problem.)
+            ImageSource newChunkImage = chunkManager.BakeSingleChunk(_gameVM.TextureProvider, chunkX, chunkY, 32);
+
+
+            chunkManager.Chunks[new Vector<int>(chunkX, chunkY)] = newChunkImage;
+
+
+            RequestRedraw?.Invoke();
         }
+
+        //This can update a list of chunks.
+        public void RebakeChunksForTiles(IEnumerable<Vector<int>> tileposition)
+        {
+            // We use HashSet -> no duplicated chunks
+            HashSet<Vector<int>> dirtyChunks = new HashSet<Vector<int>>();
+            // Adding the chunks that will be updated to the HasSet
+            foreach (var position in tileposition)
+            {
+                int ChunkX = position.x / CHUNK_SIZE_TILES;
+                int ChunkY = position.y / CHUNK_SIZE_TILES;
+                dirtyChunks.Add(new Vector<int>(ChunkX, ChunkY));
+            }
+
+            foreach (var chunkPosition in dirtyChunks)
+            {
+                chunkManager.Chunks[chunkPosition] = chunkManager.BakeSingleChunk(_gameVM.TextureProvider, chunkPosition.x, chunkPosition.y, 32);
+            }
+        }
+
         public void RequestRedrawMap()
         {
             RequestRedraw?.Invoke();

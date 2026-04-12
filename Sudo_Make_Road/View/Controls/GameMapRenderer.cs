@@ -6,11 +6,13 @@
 // No more pixelated things
 // https://learn.microsoft.com/en-us/dotnet/desktop/wpf/graphics-multimedia/wpf-graphics-rendering-overview
 #endregion
-using System;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.ViewModel;
+using Sudo_Make_Road.ViewModel.ForViews; // Ensure your namespaces match
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using Sudo_Make_Road.ViewModel.ForViews; // Ensure your namespaces match
 
 namespace Sudo_Make_Road
 {
@@ -21,10 +23,10 @@ namespace Sudo_Make_Road
         public static readonly DependencyProperty ViewModelProperty =
         DependencyProperty.Register("ViewModel", typeof(GameViewModel), typeof(GameMapRenderer),
         new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
-        public GameViewModel ViewModel 
+        public GameViewModel ViewModel
         {
             get { return (GameViewModel)GetValue(ViewModelProperty); }
-            set { SetValue(ViewModelProperty, value); } 
+            set { SetValue(ViewModelProperty, value); }
         }
         public GameMapRenderer()
         {
@@ -33,6 +35,16 @@ namespace Sudo_Make_Road
 
             // Disable blur
             RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.NearestNeighbor);
+
+
+            CompositionTarget.Rendering += OnCompositionTargetRendering;
+        }
+        private void OnCompositionTargetRendering(object sender, EventArgs e)
+        {
+            if (ViewModel == null || ViewModel.MapVM == null) return;
+            // If the game is unpaused, or we need an animation (like blinking or car animation)
+            // Tell WPF to redraw the screan (this uses Vsync)
+            this.InvalidateVisual();
         }
 
         protected override void OnRender(DrawingContext dc)
@@ -41,59 +53,133 @@ namespace Sudo_Make_Road
             base.OnRender(dc);
 
             if (ViewModel == null || ViewModel._model?.Map == null) return;
-
             //It clears the screen
             //Parameters: Background color, Border color, the size -> from 0, 0 to ActualWidth, ActualHeight f
             //(This fixes images on top of each other!)
-            dc.DrawRectangle(Brushes.Black, null, new Rect(0, 0, ActualWidth, ActualHeight));
+            dc.DrawRectangle(Brushes.Magenta, null, new Rect(0, 0, ActualWidth, ActualHeight));
 
+            PushCameraTransform(dc);
 
-            //This will do any (Affin) transformation (Translate, Scale, Rotate)
-            //DirectX has fix for zoom 😁
-            //dc.PushTransform(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
-            //dc.PushTransform(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
+            //this is (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) tupple
+            var bounds = GetVisibleChunksBounds();
 
-            TransformGroup cameraTransform = new TransformGroup();
-            cameraTransform.Children.Add(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
-            cameraTransform.Children.Add(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
-            dc.PushTransform(cameraTransform);
+            // 4. DRAW! (Map AKA first layer)
+            DrawDefaultMapChunks(dc, bounds);
 
-            //Im not sure this copy is worth it.
-            int tileSize = ViewModel.MapVM.TILE_SIZE;
+            //This part is for the ghost roads, when we dragged roads, but did not accept the changes yet.
+            DrawGhostLayer(dc);
+
+            DrawDynamicCars(dc);
+
+            DrawStationBlinkLayer(dc);
+            // Cleanup the transforms
+            //THIS IS CRUCIAL
+            //dc.Pop();
+            dc.Pop();
+        }
+
+        private void DrawStationBlinkLayer(DrawingContext dc)
+        {
+            if (!ViewModel.MapVM.IsSelectingStation) return;
+            //The stations will blink, if we want to select one (pulse between 0.2 and 0.8 opacity)
+            double blinkOpacity = 0.5 + (Math.Sin(Environment.TickCount / 150.0) * 0.3);
+            dc.PushOpacity(blinkOpacity);
+
+            foreach (var station in ViewModel._model.Stations)
+            {
+                if (ViewModel.MapVM.InvalidStationsForSelection != null &&
+                   ViewModel.MapVM.InvalidStationsForSelection.Contains(station)) continue;
+
+                dc.DrawRectangle(Brushes.Gold, new Pen(Brushes.Yellow, 2), new Rect(
+                    station.Position.x * MapViewModel.WORLD_TILE_SIZE,
+                    station.Position.y * MapViewModel.WORLD_TILE_SIZE,
+                    MapViewModel.WORLD_TILE_SIZE,
+                    MapViewModel.WORLD_TILE_SIZE));
+            }
+            dc.Pop();
+        }
+
+        private void DrawDynamicCars(DrawingContext dc)
+        {
+            foreach (var vehicle in ViewModel._model.Vehicles)
+            {
+                // Optional Culling: Only draw the car if it's currently on the screen
+                BitmapSource vehicleTexture = ViewModel.TextureProvider.GetTexture(vehicle.GetType());
+                dc.DrawImage(vehicleTexture, new Rect(vehicle.Motor.WorldPosition.x * MapViewModel.WORLD_TILE_SIZE, vehicle.Motor.WorldPosition.y * MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
+            }
+        }
+
+        private void DrawGhostLayer(DrawingContext dc)
+        {
+            if (ViewModel.MapVM.DrawnRoads == null) return;
+
+            // Opacity to 60 -> player will see a ghost layer of roads that he created.
+            dc.PushOpacity(0.6);
+
+            foreach (var drawnTile in ViewModel.MapVM.DrawnRoads)
+            {
+                Vector<int> tilePostion = drawnTile.Key;
+                Road ghostRoad = drawnTile.Value;
+
+                BitmapSource roadTexture = ViewModel.TextureProvider.GetTexture(ghostRoad);
+
+                dc.DrawImage(roadTexture, new Rect(tilePostion.x * MapViewModel.WORLD_TILE_SIZE, tilePostion.y * MapViewModel.WORLD_TILE_SIZE,
+                                                        MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
+            }
+            // delete the opacity modifier from the stack
+            dc.Pop();
+        }
+
+        private void DrawDefaultMapChunks(DrawingContext dc, (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) bounds)
+        {
+            int chunkWorldSize = MapViewModel.CHUNK_SIZE_TILES * MapViewModel.WORLD_TILE_SIZE;//1280 now
+
+            for (int chunkY = bounds.firstChunkRenderedY; chunkY <= bounds.lastChunkRenderedY; chunkY++)
+            {
+                for (int chunkX = bounds.firstChunkRenderedX; chunkX <= bounds.lastChunkRenderedX; chunkX++)
+                {
+                    if (ViewModel.MapVM.chunkManager.Chunks.TryGetValue(new(chunkX, chunkY), out ImageSource chunkTexture))
+                    {
+                        dc.DrawImage(chunkTexture, new Rect(chunkX * chunkWorldSize, chunkY * chunkWorldSize, chunkWorldSize, chunkWorldSize));
+                        //If you want to hide borders between tiles.
+                        //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
+                    }
+                }
+            }
+        }
+
+        private (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) GetVisibleChunksBounds()
+        {
+            int chunkWorldSize = MapViewModel.CHUNK_SIZE_TILES * MapViewModel.WORLD_TILE_SIZE;//1280 now
+
             var map = ViewModel._model.Map;
 
             // Calculate what is on the screen
             double visibleWorldWidth = ActualWidth / ViewModel.MapVM.Zoom;
             double visibleWorldHeight = ActualHeight / ViewModel.MapVM.Zoom;
 
-            int startCol = Math.Max(0, (int)(ViewModel.MapVM.CameraX / tileSize));
-            int startRow = Math.Max(0, (int)(ViewModel.MapVM.CameraY / tileSize));
+            int firstChunkRenderedX = Math.Max(0, (int)(ViewModel.MapVM.CameraX / chunkWorldSize));
+            int firstChunkRenderedY = Math.Max(0, (int)(ViewModel.MapVM.CameraY / chunkWorldSize));
 
-            int endCol = Math.Min(map.Width - 1, (int)((ViewModel.MapVM.CameraX + visibleWorldWidth) / tileSize));
-            int endRow = Math.Min(map.Height - 1, (int)((ViewModel.MapVM.CameraY + visibleWorldHeight) / tileSize));
+            int lastPhisicalChunkX = (map.Width / MapViewModel.CHUNK_SIZE_TILES) - 1;
+            int lastPhisicalChunkY = (map.Height / MapViewModel.CHUNK_SIZE_TILES) - 1;
 
-            // 4. DRAW! (Map AKA first layer)
-            for (int y = startRow; y <= endRow; y++)
-            {
-                for (int x = startCol; x <= endCol; x++)
-                {
-                    // We get only the bitmap. (math is deleted)
-                    BitmapSource texture = ViewModel.TextureProvider.GetTexture(map[x, y].StaticObject);
-                    dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
-                    //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
-                }
-            }
+            int lastChunkRenderedX = Math.Min(lastPhisicalChunkX, (int)((ViewModel.MapVM.CameraX + visibleWorldWidth) / chunkWorldSize));
+            int lastChunkRenderedY = Math.Min(lastPhisicalChunkY, (int)((ViewModel.MapVM.CameraY + visibleWorldHeight) / chunkWorldSize));
 
-            foreach (var vehicle in ViewModel._model.Vehicles)
-            {
-                // Optional Culling: Only draw the car if it's currently on the screen
-                BitmapSource vehicleTexture = ViewModel.TextureProvider.GetTexture(vehicle.GetType());
-                dc.DrawImage(vehicleTexture, new Rect(vehicle.Position.x * tileSize, vehicle.Position.y * tileSize, tileSize, tileSize));
-            }
-            // Cleanup the transforms
-            //THIS IS CRUCIAL
-            //dc.Pop();
-            dc.Pop();
+            return (firstChunkRenderedX, firstChunkRenderedY, lastChunkRenderedX, lastChunkRenderedY);
+        }
+
+        private void PushCameraTransform(DrawingContext dc)
+        {
+            //This will do any (Affin) transformation (Translate, Scale, Rotate)
+            //DirectX has fix for zoom 😁
+            //dc.PushTransform(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
+            //dc.PushTransform(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
+            TransformGroup cameraTransform = new TransformGroup();
+            cameraTransform.Children.Add(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
+            cameraTransform.Children.Add(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
+            dc.PushTransform(cameraTransform);
         }
     }
 }

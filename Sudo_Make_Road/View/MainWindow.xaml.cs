@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.ViewModel.ForViews;
+using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using System.Windows;
 using System.Windows.Input;
 
@@ -25,7 +26,7 @@ namespace Sudo_Make_Road
 
         private void MainWindow_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
-            if(e.OldValue is GameViewModel oldViewModel)
+            if (e.OldValue is GameViewModel oldViewModel)
             {
                 oldViewModel.MapVM.RequestRedraw -= RedrawScreen;
                 oldViewModel.MapVM.RequestCameraRecenter -= RecenterCamera;
@@ -39,7 +40,7 @@ namespace Sudo_Make_Road
 
         private void RecenterCamera()
         {
-            if(DataContext is  GameViewModel viewModel)
+            if (DataContext is GameViewModel viewModel)
             {
                 viewModel.MapVM.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
             }
@@ -64,12 +65,35 @@ namespace Sudo_Make_Road
                 RedrawScreen();
             }
         }
-        private void Window_KeyDown(object sender, KeyEventArgs e)
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             // F11 -> Fullscreen
             if (e.Key == Key.F11)
             {
                 ToggleFullscreen();
+                e.Handled = true;// We have to say WPF we got the focus
+            }
+            //esc -> Cancel station selectiong
+            if (e.Key == Key.Escape && DataContext is GameViewModel viewModel)
+            {
+                //The combobx stole our esc. So we dont give it to him :D
+                this.Focus();
+                if (viewModel.IsPopupVisible)
+                {
+                    viewModel.ClosePopupCommand.Execute(null);
+                    e.Handled = true; // We have to say WPF we got the focus
+                    return;
+                }
+
+                if (viewModel.ToolBar.SelectedTool is InspectTool inspectTool)
+                {
+                    inspectTool.CancelSelection();
+                }
+                else
+                {
+                    viewModel.ToolBar.SelectedTool = viewModel.DefaultInspectTool;
+                }
+                e.Handled = true; // We have to say WPF we got the focus
             }
         }
         private void ToggleFullscreen()
@@ -94,35 +118,37 @@ namespace Sudo_Make_Road
             }
 
             _isFullscreen = !_isFullscreen;
+            this.Focus();
+            Keyboard.Focus(this);
         }
         #endregion
 
         #region Navigation (zoom and drag)
         private void ViewportContainer_MouseWheel(object sender, MouseWheelEventArgs e)
         {
-                if (DataContext is GameViewModel viewModel)
-                {
-                    //Mouse position to know how zoom out on x y axis
-                    Point mousePos = e.GetPosition(ViewportContainer);
+            if (DataContext is GameViewModel viewModel)
+            {
+                //Mouse position to know how zoom out on x y axis
+                Point mousePos = e.GetPosition(ViewportContainer);
 
-                    //Before zoom world cordinates
-                    double worldXBeforeZoom = (mousePos.X / viewModel.MapVM.Zoom) + viewModel.MapVM.CameraX;
-                    double worldYBeforeZoom = (mousePos.Y / viewModel.MapVM.Zoom) + viewModel.MapVM.CameraY;
+                //Before zoom world cordinates
+                double worldXBeforeZoom = (mousePos.X / viewModel.MapVM.Zoom) + viewModel.MapVM.CameraX;
+                double worldYBeforeZoom = (mousePos.Y / viewModel.MapVM.Zoom) + viewModel.MapVM.CameraY;
 
 
                 //Zoom in/out 10 percent
                 viewModel.MapVM.Zoom += e.Delta > 0 ? 0.1 : -0.1;
 
-                    if (viewModel.MapVM.Zoom < 0.25) viewModel.MapVM.Zoom = 0.25;//zoom out max
-                    if (viewModel.MapVM.Zoom > 4.0) viewModel.MapVM.Zoom = 4.0;//zoom in max
+                if (viewModel.MapVM.Zoom < 0.1) viewModel.MapVM.Zoom = 0.1;//zoom out max
+                if (viewModel.MapVM.Zoom > 4.0) viewModel.MapVM.Zoom = 4.0;//zoom in max
 
-                    viewModel.MapVM.CameraX = worldXBeforeZoom - (mousePos.X / viewModel.MapVM.Zoom);
-                    viewModel.MapVM.CameraY = worldYBeforeZoom - (mousePos.Y / viewModel.MapVM.Zoom);
+                viewModel.MapVM.CameraX = worldXBeforeZoom - (mousePos.X / viewModel.MapVM.Zoom);
+                viewModel.MapVM.CameraY = worldYBeforeZoom - (mousePos.Y / viewModel.MapVM.Zoom);
 
 
                 viewModel.MapVM.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
-                    RedrawScreen();
-                }
+                RedrawScreen();
+            }
         }
         private void Viewport_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
@@ -130,12 +156,12 @@ namespace Sudo_Make_Road
             _lastMousePosition = e.GetPosition(ViewportContainer);
             ViewportContainer.CaptureMouse();
         }
-        
+
         private void Viewport_MouseMove(object sender, MouseEventArgs e)
         {
-            if(DataContext is GameViewModel viewModel) 
-            { 
-                if (_isPanning) 
+            if (DataContext is GameViewModel viewModel)
+            {
+                if (_isPanning)
                 {
                     Point currentPos = e.GetPosition(ViewportContainer);
 
@@ -150,14 +176,13 @@ namespace Sudo_Make_Road
                     viewModel.MapVM.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
                     RedrawScreen();
 
-                    _lastMousePosition=currentPos;
+                    _lastMousePosition = currentPos;
                 }
                 else viewModel.ToolBar.SelectedTool?.OnMouseMove(sender, e);
             }
         }
         private void Viewport_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            //THIS IS JUST DUMMY CODE
             if (DataContext is GameViewModel viewModel)
             {
                 //Point clickPos = e.GetPosition(ViewportContainer);

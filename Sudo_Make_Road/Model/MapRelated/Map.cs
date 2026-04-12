@@ -48,8 +48,8 @@ namespace Sudo_Make_Road.Model.MapRelated
 
             int industrialCount = Math.Max(2, area / 730);
             // # 6 Resource Structures: Scattered across the map
-            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: industrialCount)); industrialGen.Generate(this, placedCities);
-
+            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
+            industrialGen.Generate(this, placedCities);
             // Néhány város lerakása véletlenszerűen
 
         }
@@ -89,7 +89,5 @@ namespace Sudo_Make_Road.Model.MapRelated
             get => GetTile(x, y);
             set => SetTile(x, y, value);
         }
-
-
     }
 }

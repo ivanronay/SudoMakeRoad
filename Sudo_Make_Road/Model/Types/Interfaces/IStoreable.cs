@@ -1,9 +1,4 @@
-﻿using Sudo_Make_Road.Model.Types.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model.Types.Interfaces
 {

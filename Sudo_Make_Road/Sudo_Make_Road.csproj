@@ -24,6 +24,7 @@
     <None Remove="Assets\Images\Structures\Farm.jpg" />
     <None Remove="Assets\Images\Structures\Station.jpg" />
     <None Remove="Assets\Images\Vehicles\bus.png" />
+
   </ItemGroup>
 
   <ItemGroup>

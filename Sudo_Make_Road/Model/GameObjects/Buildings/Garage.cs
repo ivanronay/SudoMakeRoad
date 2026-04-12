@@ -28,7 +28,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             if (vehicle == null) return;
             _economy.Spend(vehicle.ActualPrice());
             Vehicles.Add(vehicle);
-            vehicle.Position = Position;
+            vehicle.GridPosition = Position;
         }
         public void SellVehicle(Vehicle vehicle)
         {

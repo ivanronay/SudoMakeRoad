@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
@@ -12,11 +13,11 @@ namespace Sudo_Make_Road.Model
         private Random _rng;
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
-        private int startingMoney = 300;
         public bool IsPaused { get; private set; }
-        public Map? Map { get; private set; }
+        public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
+        public List<Station> Stations { get; private set; } = new List<Station>();
 
         public event EventHandler? MapGenerated;
         public event EventHandler? GameOver;
@@ -29,7 +30,7 @@ namespace Sudo_Make_Road.Model
             _gameTimer = new System.Timers.Timer(500);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
         }
-        public void GenerateMap(int size)
+        public void GenerateMap(int size, int startingMoney)
         {
             Forest.Initialize(this, _rng, 10, 60d);
             Economy.Init(startingMoney);
@@ -39,6 +40,12 @@ namespace Sudo_Make_Road.Model
         }
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
+            double deltaTimeForCars = 0.016;
+            foreach (Vehicle vehicle in Vehicles)
+            {
+                vehicle.DegradateCondition(0.01);
+                vehicle.Update(deltaTimeForCars, Map);
+            }
             if (Economy.CurrentBalance < 0)
             {
                 _ticksInDebt++;
@@ -49,7 +56,22 @@ namespace Sudo_Make_Road.Model
                 }
             }
             Forest.Update();
+
             elapsedTime++;
+        }
+        public bool TryRepairVehicle(Vehicle vehicle)
+        {
+            double cost = vehicle.GetRepairCost();
+            //Check if we afford the repair
+            if (vehicle.Condition < 100 && Economy.CurrentBalance >= cost)
+            {
+                Economy.Spend((int)cost);
+                vehicle.ApplyRepair();
+
+                return true; // Repair successful
+            }
+
+            return false; // Not enough money, or already at 100% condition.
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
