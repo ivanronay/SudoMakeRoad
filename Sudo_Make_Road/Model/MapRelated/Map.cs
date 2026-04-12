@@ -12,6 +12,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         public int Width { get; private set; }
         public int Height { get; private set; }
         public List<Structure> Structures { get; private set; } = new List<Structure>();
+        public event Action<Vector<int>> TileChanged;
         private Random _rng;
         public Map(int width, int height, Random rng)
         {
@@ -66,6 +67,8 @@ namespace Sudo_Make_Road.Model.MapRelated
         {
             if (OutOfBounds(x, y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             Tiles[x, y] = new Tile(type, relativeOffset);
+            Vector<int> pos = new Vector<int>(x, y);
+            TileChanged?.Invoke(pos);
         }
         public void SetTile(Vector<int> pos, IStaticObject type, Vector<int> relativeOffset = default)
         {

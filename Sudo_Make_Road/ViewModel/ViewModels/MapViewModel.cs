@@ -52,6 +52,14 @@ namespace Sudo_Make_Road.ViewModel
             Zoom = 1;
             RequestCameraRecenter?.Invoke();
             RequestRedraw?.Invoke();
+            _model.Map.TileChanged += (pos) =>
+            {
+                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    RebakeChunkAt(pos);
+                    RequestRedrawMap();
+                }));
+            };
         }
 
         public (int gridX, int gridY) GetGridPositionFromScreen(double screenX, double screenY)
