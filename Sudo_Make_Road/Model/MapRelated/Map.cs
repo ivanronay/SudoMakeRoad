@@ -3,7 +3,6 @@ using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated.Generators;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using System.Windows;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
@@ -12,18 +11,15 @@ namespace Sudo_Make_Road.Model.MapRelated
         public Tile[,] Tiles { get; private set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
-        public int Seed { get; private set; }
         public List<Structure> Structures { get; private set; } = new List<Structure>();
         private Random _rng;
-
-        public Map(int width, int height)
+        public Map(int width, int height, Random rng)
         {
             Width = width;
             Height = height;
             Tiles = new Tile[Width, Height];
             Structures = new List<Structure>();
-            Seed = 105;
-            _rng = new Random(Seed);
+            _rng = rng;
             int area = Width * Height;
 
             // Pálya feltöltése fűvel
@@ -52,8 +48,7 @@ namespace Sudo_Make_Road.Model.MapRelated
 
             int industrialCount = Math.Max(2, area / 730);
             // # 6 Resource Structures: Scattered across the map
-            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: industrialCount ));
-            industrialGen.Generate(this, placedCities);
+            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: industrialCount)); industrialGen.Generate(this, placedCities);
 
             // Néhány város lerakása véletlenszerűen
 

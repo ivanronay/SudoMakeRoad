@@ -8,11 +8,13 @@ namespace Sudo_Make_Road.Model
 {
     public class GameModel
     {
+        private int _seed = 105;
+        private Random _rng;
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
         private int startingMoney = 300;
         public bool IsPaused { get; private set; }
-        public Map Map { get; private set; }
+        public Map? Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
 
@@ -21,12 +23,17 @@ namespace Sudo_Make_Road.Model
 
         private int _ticksInDebt = 0;
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
-        public void GenerateMap(int size)
+        public GameModel()
         {
-            Economy.Init(startingMoney);
-            Map = new Map(size, size);
+            _rng = new Random(_seed);
             _gameTimer = new System.Timers.Timer(500);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
+        }
+        public void GenerateMap(int size)
+        {
+            Forest.Initialize(this, _rng, 10, 60d);
+            Economy.Init(startingMoney);
+            Map = new Map(size, size, _rng);
             StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
@@ -41,7 +48,7 @@ namespace Sudo_Make_Road.Model
                     GameOver?.Invoke(this, EventArgs.Empty);
                 }
             }
-
+            Forest.Update();
             elapsedTime++;
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
