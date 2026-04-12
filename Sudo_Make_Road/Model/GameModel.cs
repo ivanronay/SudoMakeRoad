@@ -56,7 +56,7 @@ namespace Sudo_Make_Road.Model
                 }
             }
             Forest.Update();
-
+            Map.FlushChanges();
             elapsedTime++;
         }
         public bool TryRepairVehicle(Vehicle vehicle)

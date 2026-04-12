@@ -103,6 +103,8 @@ namespace Sudo_Make_Road.ViewModel.ForViews
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
             _model.GenerateMap(mapSize, chosenMoney);
+
+
         }
 
         private void ClosePopup()

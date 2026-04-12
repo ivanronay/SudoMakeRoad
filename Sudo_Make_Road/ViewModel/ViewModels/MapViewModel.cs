@@ -52,11 +52,13 @@ namespace Sudo_Make_Road.ViewModel
             Zoom = 1;
             RequestCameraRecenter?.Invoke();
             RequestRedraw?.Invoke();
-            _model.Map.TileChanged += (pos) =>
+
+            _model.Map.BulkTilesChanged += (dirtyTiles) =>
             {
                 Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    RebakeChunkAt(pos);
+                    // One fast stamping operation, then one screen redraw!
+                    chunkManager.StampTilesOntoChunks(dirtyTiles, _gameVM.TextureProvider);
                     RequestRedrawMap();
                 }));
             };
