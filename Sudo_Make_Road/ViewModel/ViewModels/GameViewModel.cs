@@ -7,6 +7,8 @@ using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.Tools;
+using Sudo_Make_Road.ViewModel.Tools.Tools;
+using Sudo_Make_Road.ViewModel.Views;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
@@ -79,7 +81,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 ),
                 new SingleTool
                 (
-                    new StationTool(this, new Station(), TextureProvider.GetTexture(typeof(Station), 0))
+                    new StationTool(this, new Station(model), TextureProvider.GetTexture(typeof(Station), 0))
                 ),
                 new ToolGroup
                 (
@@ -145,7 +147,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             if (result == true)
             {
                 //Board.Clear();
-                _model.GenerateMap(setupViewModel.MapSize, 0);
+                _model.GenerateMap(setupViewModel.MapSize, 0);//HAVE TO FIX
                 _model.StartSimulation();
             }
             _model.UnPauseSimulation();

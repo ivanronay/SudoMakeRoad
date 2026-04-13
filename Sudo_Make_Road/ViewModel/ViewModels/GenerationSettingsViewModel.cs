@@ -116,9 +116,9 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         {
             _textureCache = new Dictionary<string, BitmapImage>
             {
-                {"Logo", ImageLoader.Load("Images/Logo.png") },
-                {"Background", ImageLoader.Load("Images/LogoBackground_Field_Wheat.png") },
-                {"Generate", ImageLoader.Load("Images/Generate_btn.png") },
+                {"Logo", ImageLoader.Load("Assets/Images/StartMenu/Logo.png") },
+                {"Background", ImageLoader.Load("Assets/Images/StartMenu/LogoBackground_Field_Wheat.png") },
+                {"Generate", ImageLoader.Load("Assets/Images/StartMenu/Generate_btn.png") },
             };
             IsMediumSelected = true;
             IsStandardSelected = true;

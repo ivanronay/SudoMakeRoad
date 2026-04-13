@@ -17,30 +17,30 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
         {
             textureSize = 32;
             // Simple textures
-            _textureCache.Add(new TextureKey(typeof(void), 0), LoadTexture("Images/SimpleTiles/Fog.png"));
-            _textureCache.Add(new TextureKey(typeof(Grass), 0), LoadTexture("Images/SimpleTiles/Grass-1.png"));
-            _textureCache.Add(new TextureKey(typeof(City), 0),  LoadTexture("Images/SimpleTiles/city.png"));
-            _textureCache.Add(new TextureKey(typeof(Water), 0), LoadTexture("Images/SimpleTiles/water3.png"));
-            _textureCache.Add(new TextureKey(typeof(Forest), 0), LoadTexture("Images/SimpleTiles/tree_with_bgr.png"));
+            _textureCache.Add(new TextureKey(typeof(void), 0), LoadTexture("Assets/Images/SimpleTiles/Fog.png"));
+            _textureCache.Add(new TextureKey(typeof(Grass), 0), LoadTexture("Assets/Images/SimpleTiles/grass.png"));
+            _textureCache.Add(new TextureKey(typeof(City), 0),  LoadTexture("Assets/Images/SimpleTiles/city.png"));
+            _textureCache.Add(new TextureKey(typeof(Water), 0), LoadTexture("Assets/Images/SimpleTiles/water3.png"));
+            _textureCache.Add(new TextureKey(typeof(Forest), 0), LoadTexture("Assets/Images/SimpleTiles/tree_with_bgr.png"));
 
-            _textureCache.Add(new TextureKey(typeof(Bridge), 0), LoadTexture("Images/Bridges/bridge_weak_short.png"));
-            _textureCache.Add(new TextureKey(typeof(Bridge), 10), LoadTexture("Images/Bridges/bridge_strong_short.png"));
-            _textureCache.Add(new TextureKey(typeof(Bridge), 20), LoadTexture("Images/Bridges/bridge_strong_long.png"));
-            _textureCache.Add(new TextureKey(typeof(Bridge), 1),  LoadTexture("Images/Bridges/bridge_weak_short_vertical.png"));
-            _textureCache.Add(new TextureKey(typeof(Bridge), 11), LoadTexture("Images/Bridges/bridge_strong_short_vertical.png"));
-            _textureCache.Add(new TextureKey(typeof(Bridge), 21), LoadTexture("Images/Bridges/bridge_strong_long_vertical.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 0), LoadTexture("Assets/Images/Bridges/bridge_weak_short.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 10), LoadTexture("Assets/Images/Bridges/bridge_strong_short.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 20), LoadTexture("Assets/Images/Bridges/bridge_strong_long.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 1),  LoadTexture("Assets/Images/Bridges/bridge_weak_short_vertical.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 11), LoadTexture("Assets/Images/Bridges/bridge_strong_short_vertical.png"));
+            _textureCache.Add(new TextureKey(typeof(Bridge), 21), LoadTexture("Assets/Images/Bridges/bridge_strong_long_vertical.png"));
 
-            _textureCache.Add(new TextureKey(typeof(Station),0), LoadTexture("Images/Structures/Station.jpg"));
-            _textureCache.Add(new TextureKey(typeof(Bakery),0), LoadTexture("Images/Structures/Bakery.jpg"));
-            _textureCache.Add(new TextureKey(typeof(Farm),0), LoadTexture("Images/Structures/Farm.jpg"));
-            _textureCache.Add(new TextureKey(typeof(Bus), 0), LoadTexture("Images/Vehicles/bus.png"));
-            _textureCache.Add(new TextureKey(typeof(Truck), 0), LoadTexture("Images/Vehicles/truck.png"));
+            _textureCache.Add(new TextureKey(typeof(Station),0), LoadTexture("Assets/Images/Structures/Station.jpg"));
+            _textureCache.Add(new TextureKey(typeof(Bakery),0), LoadTexture("Assets/Images/Structures/Bakery.jpg"));
+            _textureCache.Add(new TextureKey(typeof(Farm),0), LoadTexture("Assets/Images/Structures/Farm.jpg"));
+            _textureCache.Add(new TextureKey(typeof(Bus), 0), LoadTexture("Assets/Images/Vehicles/bus.png"));
+            _textureCache.Add(new TextureKey(typeof(Truck), 0), LoadTexture("Assets/Images/Vehicles/truck.png"));
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)
             for (int i = 1; i < 16; i++)
             {
-                _textureCache.Add(new TextureKey(typeof(Road), i), LoadTexture($"Images/Roads/road_{i}.png"));
+                _textureCache.Add(new TextureKey(typeof(Road), i), LoadTexture($"Assets/Images/Roads/road_{i}.png"));
             }
         }
         public BitmapSource GetTexture(IStaticObject obj)
@@ -67,7 +67,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             return _textureCache.TryGetValue(key, out var img) ? img : _textureCache[new TextureKey(typeof(void), 0)];
         }
 
-        private BitmapSource LoadTexture(string sourcePath, Rotation rotation = Rotation.Rotate0)
+        public BitmapSource LoadTexture(string sourcePath)
         {
             // throws file not found exception
             // might load void tile on error in the future

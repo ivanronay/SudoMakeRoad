@@ -1,6 +1,7 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
+
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
     public class Truck : Vehicle

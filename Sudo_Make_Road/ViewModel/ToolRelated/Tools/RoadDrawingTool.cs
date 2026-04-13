@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.Model;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.MapRelated.Generators;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.ViewModels;
@@ -14,14 +15,16 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         private bool _isDragging = false;
         private Vector<int> _prevPos;
 
-        public RoadDrawingTool(GameViewModel gameVM, GameModel model, BitmapSource icon) : base(gameVM, new RoadDrawer(model.Map), icon) 
+        public RoadDrawingTool(GameViewModel gameVM, GameModel model, BitmapSource icon) : base(gameVM, new RoadDrawer(model), icon)
+        //public RoadDrawingTool(GameViewModel gameVM, GameModel model, BitmapSource icon) : base(gameVM, new RoadDrawer(model.Map), icon) 
         {
         }
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
             _isDragging = true;
             _prevPos = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
-            BindedItem = new RoadDrawer(_gameVM._model.Map);
+            BindedItem = new RoadDrawer(_gameVM._model);
+            //BindedItem = new RoadDrawer(_gameVM._model.Map);
             BindedItem.Begin(_prevPos);
         }
         public override void OnMouseMove(object sender, MouseEventArgs e)

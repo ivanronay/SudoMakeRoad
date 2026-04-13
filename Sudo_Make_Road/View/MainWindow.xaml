@@ -70,9 +70,9 @@
                     <!-- THE MAGIC CONTENT CONTROL -->
                     <!-- It automatically injects the exact template XAML! -->
                     <ContentControl Grid.Row="1" Content="{Binding SelectedPopup}" Margin="15,0,15,15"/>
-
+            
                 </Grid>
-            </Border>
+        </Border>
         </Grid>
             
         

@@ -6,9 +6,9 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
-    public enum Orientation { HORIZONTAL, VERTICAL}
+    public enum Orientation { HORIZONTAL, VERTICAL }
     public enum BridgeType { WEAK_SHORT, STRONG_SHORT, STRONG_LONG }
-    public class Bridge : StaticStructure, IPlaceable
+    public class Bridge : Structure, IPlaceable
     {
         public int Size { get; }
         public double speedMultiplier { get; }
@@ -33,5 +33,19 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
             Orientation = Orientation == Orientation.HORIZONTAL ? Orientation.VERTICAL : Orientation.HORIZONTAL;
         }
 
+        public static bool CanPlaceOn(Vector<int> pos, Map map)
+        {
+            return map.GetTile(pos).StaticObject is Water;
+        }
+
+        public static int CostOfPlacement(Vector<int> pos, Map map)
+        {
+            return 20;
+        }
+
+        public void PlaceOn(Vector<int> pos, Map map)
+        {
+            map.SetTile(pos, this);
+        }
     }
 }

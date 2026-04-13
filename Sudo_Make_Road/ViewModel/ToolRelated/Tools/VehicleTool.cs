@@ -39,7 +39,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
                 position.y < 0 || position.y >= _gameVM._model.Map.Height) return;
 
             IStaticObject clickedTile = _gameVM._model.Map.GetTile(position).StaticObject;
-            
+
             // Road validation
             bool isRoad = clickedTile.GetType().Name.Contains("Road") || clickedTile.GetType().Name.Contains("Bridge");
 

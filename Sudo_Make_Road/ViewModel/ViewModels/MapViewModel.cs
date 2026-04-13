@@ -138,7 +138,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             HashSet<Vector<int>> dirtyChunks = new HashSet<Vector<int>>();
             // Adding the chunks that will be updated to the HasSet
             foreach (var position in tileposition)
-            {
+        {
                 int ChunkX = position.x / CHUNK_SIZE_TILES;
                 int ChunkY = position.y / CHUNK_SIZE_TILES;
                 dirtyChunks.Add(new Vector<int>(ChunkX, ChunkY));

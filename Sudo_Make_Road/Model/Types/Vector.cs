@@ -38,8 +38,8 @@ namespace Sudo_Make_Road.Model.Types
         public Vector<T> Rotate90(bool toRight)
         {
             T a = x; T b = y; // Fooling C# ...
-            if (toRight) return new Vector<T>(b, -a);
-            else return new Vector<T>(-b, a);
+            if (toRight) return new Vector<T>(-b, a);
+            else return new Vector<T>(b, -a);
         }
         #endregion
 
@@ -65,7 +65,7 @@ namespace Sudo_Make_Road.Model.Types
 
         #region Norms
         public T OneNorm() => T.Abs(_x) + T.Abs(_y);
-        public T InfNorm() => T.Max(T.Abs(_x),T.Abs(_y));
+        public T InfNorm() => T.Max(T.Abs(_x), T.Abs(_y));
         #endregion
     }
 

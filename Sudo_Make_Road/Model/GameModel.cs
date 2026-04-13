@@ -11,6 +11,7 @@ namespace Sudo_Make_Road.Model
     {
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
+        private int startingMoney = 300;
         public bool IsPaused { get; private set; }
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
@@ -71,13 +72,12 @@ namespace Sudo_Make_Road.Model
         public bool PlaceObject<T>(T obj, Vector<int> position)
         where T : IPlaceable
         {
-            if (IsPaused) return false;
-            if (Map == null) return false; // Map not generated yet
+            if (IsPaused || Map == null || obj == null) return false; // Invalid state
 
             if (T.CanPlaceOn(position, Map))
             {
-                Economy.Spend(T.CostOfPlacement);
-                Map.SetTile(position, obj);
+                Economy.Spend(T.CostOfPlacement(position, Map));
+                obj.PlaceOn(position, Map);
                 return true;
 
             }

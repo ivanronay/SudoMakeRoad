@@ -83,7 +83,7 @@ namespace Sudo_Make_Road
                     viewModel.ClosePopupCommand.Execute(null);
                     e.Handled = true; // We have to say WPF we got the focus
                     return;
-                }
+        }
 
                 if (viewModel.ToolBar.SelectedTool is InspectTool inspectTool)
                 {
@@ -183,6 +183,7 @@ namespace Sudo_Make_Road
         }
         private void Viewport_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+            //THIS IS JUST DUMMY CODE
             if (DataContext is GameViewModel viewModel)
             {
                 //Point clickPos = e.GetPosition(ViewportContainer);

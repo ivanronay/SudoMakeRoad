@@ -56,6 +56,7 @@ namespace Sudo_Make_Road
             base.OnRender(dc);
 
             if (ViewModel == null || ViewModel._model?.Map == null) return;
+
             //It clears the screen
             //Parameters: Background color, Border color, the size -> from 0, 0 to ActualWidth, ActualHeight f
             //(This fixes images on top of each other!)
@@ -98,9 +99,9 @@ namespace Sudo_Make_Road
                     station.Position.y * MapViewModel.WORLD_TILE_SIZE,
                     MapViewModel.WORLD_TILE_SIZE,
                     MapViewModel.WORLD_TILE_SIZE));
-            }
+                }
             dc.Pop();
-        }
+            }
 
         private void DrawDynamicCars(DrawingContext dc)
         {
