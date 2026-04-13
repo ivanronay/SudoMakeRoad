@@ -120,7 +120,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                 Chunks[chunkPos] = newRtb;
             }
         }
-        public void MarkChunksAsDirtyt(Dictionary<Vector<int>, IStaticObject> newTiles)
+        public void MarkChunksAsDirty(Dictionary<Vector<int>, IStaticObject> newTiles)
         {
             foreach (var tile in newTiles)
             {
@@ -129,6 +129,14 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
 
                 DirtyChunks.Add(new Vector<int>(chunkX, chunkY));
             }
+        }
+        public void RebakeSpecificChunk(int chunkX, int chunkY)
+        {
+            Chunks[new Vector<int>(chunkX, chunkY)] = BakeSingleChunk(_gameVM.TextureProvider, chunkX, chunkY, 32);
+        }
+        public void RebakeSpecificChunk(Vector<int> chunkPos)
+        {
+            Chunks[chunkPos] = BakeSingleChunk(_gameVM.TextureProvider, chunkPos.x, chunkPos.y, 32);
         }
     }
 }
