@@ -41,11 +41,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             return _storage.GetValueOrDefault(type, 0);
         }
 
-        public int GetStock(GoodsType type)
-        {
-            return _storage.GetValueOrDefault(type, 0);
-        }
-
         public bool TakeGoods(GoodsType type, int amount)
         {
             if (_storage.GetValueOrDefault(type, 0) < amount)

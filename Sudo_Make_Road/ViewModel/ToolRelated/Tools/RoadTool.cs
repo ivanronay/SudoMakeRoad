@@ -5,6 +5,7 @@ using Sudo_Make_Road.ViewModel.Tools;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
+using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 {

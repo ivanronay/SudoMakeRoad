@@ -2,6 +2,7 @@
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
@@ -205,7 +206,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), cityInstance, new Vector<int>(j - minX, i - minY));
                     else if (selected[i,j] is Road r)
                     {
-                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), new Road(r.Connections, isLocked: r.IsLocked, speedMultiplier: r.speedMultiplier ));
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), new Road(r.Connections, isLocked: r.IsLocked, speedMultiplier: r.SpeedMultiplier ));
                     }
                     else
                     {

@@ -1,5 +1,6 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 using System.Windows.Media;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
@@ -57,28 +58,31 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
         private void StepSingleBlock(Vector<int> stepDirection)
         {
             var CandidatePosition = CurrentPosition + stepDirection;
-            //                                              Remove this
-            if (Road.CanPlaceOn(CurrentPosition, _map) || _map.GetTile(CurrentPosition).StaticObject is Road)
+
+            TryPlaceRoad(CurrentPosition, stepDirection);
+            if (!TryPlaceRoad(CandidatePosition, -stepDirection))
+                IsActive = false;
+
+            CurrentPosition = CandidatePosition;
+        }
+        private bool TryPlaceRoad(Vector<int> position, Vector<int> stepDirection)
+        {
+            if (RoadPath.TryGetValue(position, out var existingRoad))
             {
-                AppendRoadState(CurrentPosition, stepDirection);
-            }
-            //                                              Remove this
-            if (Road.CanPlaceOn(CandidatePosition, _map) || _map.GetTile(CandidatePosition).StaticObject is Road)
-            {
-                AppendRoadState(CandidatePosition, -stepDirection);
+                existingRoad.Connect(stepDirection);
+                return true;
             }
             else
             {
-                // Player drew into invalid tile
-                IsActive = false;
+                var road = new Road(Connection.NONE, position);
+                if (road.CanPlaceOn(position, _map))
+                {
+                    road.Connect(stepDirection);
+                    RoadPath[position] = road;
+                    return true;
+                }
             }
-            CurrentPosition = CandidatePosition;
-        }
-        private void AppendRoadState(Vector<int> pos, Vector<int> dir)
-        {
-            if (!RoadPath.ContainsKey(pos))
-                RoadPath.Add(pos, new Road(Connection.NONE, pos));
-            RoadPath[pos].Connections |= GetConnectionFromDirection(dir);
+            return false;
         }
         public void Accept()
         {
@@ -94,7 +98,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
         {
             IsActive = false;
         }
-        private Connection GetConnectionFromDirection(Vector<int> dir)
+        private Connection GetConnectionFromDirection(Vector<int> dir) //USe?
         {
             if (dir == Vector.UP) return Connection.UP;
             else if (dir == Vector.LEFT) return Connection.LEFT;

@@ -3,12 +3,11 @@ using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.Tools;
-using Sudo_Make_Road.ViewModel.Tools.Tools;
-using Sudo_Make_Road.ViewModel.Views;
 using System.Windows;
 using System.Windows.Media.Imaging;
 

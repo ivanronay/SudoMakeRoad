@@ -15,7 +15,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         public BridgeType BridgeType { get; set; }
         public Orientation Orientation { get; set; }
 
-
         public Bridge(BridgeType bridgeType, Orientation orientation = Orientation.HORIZONTAL, Vector<int> position = default, int size = 1, double speedMultiplier = 1) : base(position)
         {
             BridgeType = bridgeType;
@@ -23,25 +22,19 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
             Size = size;
             this.speedMultiplier = speedMultiplier;
         }
-        public static int CostOfPlacement => 20;
-        public static bool CanPlaceOn(Vector<int> position, Map map)
+        public bool CanPlaceOn(Vector<int> pos, Map map)
         {
-            return map.GetTile(position).StaticObject is Water;
+            return map.GetTile(pos).StaticObject is Water;
+        }
+        public int CostOfPlacement(Vector<int> pos, Map map)
+        {
+            return 20;
         }
         public void Rotate()
         {
             Orientation = Orientation == Orientation.HORIZONTAL ? Orientation.VERTICAL : Orientation.HORIZONTAL;
         }
 
-        public static bool CanPlaceOn(Vector<int> pos, Map map)
-        {
-            return map.GetTile(pos).StaticObject is Water;
-        }
-
-        public static int CostOfPlacement(Vector<int> pos, Map map)
-        {
-            return 20;
-        }
 
         public void PlaceOn(Vector<int> pos, Map map)
         {

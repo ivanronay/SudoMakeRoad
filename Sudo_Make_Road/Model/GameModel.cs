@@ -47,7 +47,6 @@ namespace Sudo_Make_Road.Model
                     GameOver?.Invoke(this, EventArgs.Empty);
                 }
             }
-
             elapsedTime++;
         }
         public bool TryRepairVehicle(Vehicle vehicle)
@@ -74,9 +73,9 @@ namespace Sudo_Make_Road.Model
         {
             if (IsPaused || Map == null || obj == null) return false; // Invalid state
 
-            if (T.CanPlaceOn(position, Map))
+            if (obj.CanPlaceOn(position, Map))
             {
-                Economy.Spend(T.CostOfPlacement(position, Map));
+                Economy.Spend(obj.CostOfPlacement(position, Map));
                 obj.PlaceOn(position, Map);
                 return true;
 
@@ -84,42 +83,42 @@ namespace Sudo_Make_Road.Model
             return false;
         }
 
-        public bool BuyAndPlaceStation(Vector<int> position)
-        {
-            if (IsPaused) return false;
-            if (Map == null) return false;
-            if (!Station.CanPlaceOn(position, Map)) return false;
-            var station = new Station(position);
+        //public bool BuyAndPlaceStation(Vector<int> position)
+        //{
+        //    if (IsPaused) return false;
+        //    if (Map == null) return false;
+        //    if (!Station.CanPlaceOn(position, Map)) return false;
+        //    var station = new Station(position);
 
-            var borders = Station.GetBorderPositions(position);
-            IStoreable boundStructure = null;
+        //    var borders = Station.GetBorderPositions(position);
+        //    IStoreable boundStructure = null;
 
-            foreach (var pos in borders)
-            {
-                if (!Map.OutOfBounds(pos))
-                {
-                    var tile = Map.GetTile(pos);
-                    if (tile.StaticObject is IStoreable storeable)
-                    {
-                        boundStructure = storeable; // Egyelőre csak az első ilyet engedjuk meg
-                        break;
-                    }
-                }
-            }
-            station.Initialize(boundStructure, Economy);
-            Economy.Spend(Station.CostOfPlacement);
+        //    foreach (var pos in borders)
+        //    {
+        //        if (!Map.OutOfBounds(pos))
+        //        {
+        //            var tile = Map.GetTile(pos);
+        //            if (tile.StaticObject is IStoreable storeable)
+        //            {
+        //                boundStructure = storeable; // Egyelőre csak az első ilyet engedjuk meg
+        //                break;
+        //            }
+        //        }
+        //    }
+        //    station.Initialize(boundStructure, Economy);
+        //    Economy.Spend(Station.CostOfPlacement);
 
-            for (int dx = 0; dx < 2; dx++)
-            {
-                for (int dy = 0; dy < 2; dy++)
-                {
-                    Map.SetTile(new Vector<int>(position.x + dx, position.y + dy), station);
-                }
-            }
-            Stations.Add(station);
-            return true;
+        //    for (int dx = 0; dx < 2; dx++)
+        //    {
+        //        for (int dy = 0; dy < 2; dy++)
+        //        {
+        //            Map.SetTile(new Vector<int>(position.x + dx, position.y + dy), station);
+        //        }
+        //    }
+        //    Stations.Add(station);
+        //    return true;
 
-        }
+        //}
         public void StartSimulation()
         {
             _gameTimer.Start();
