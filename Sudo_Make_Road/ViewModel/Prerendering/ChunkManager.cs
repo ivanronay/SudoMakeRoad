@@ -1,6 +1,7 @@
 ﻿using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.ViewModel.ForViews;
+using Sudo_Make_Road.ViewModel.ViewModels;
+using Sudo_Make_Road.ViewModel.TextureHandling;
 using System;
 using System.Collections.Generic;
 using System.Linq;

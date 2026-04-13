@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.Model.Types;
+﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.Types;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
 {

@@ -10,10 +10,9 @@ using System;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using Sudo_Make_Road.Model.Structures;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.ViewModel;
-using Sudo_Make_Road.ViewModel.ForViews; // Ensure your namespaces match
+using Sudo_Make_Road.ViewModel.ViewModels; // Ensure your namespaces match
 
 namespace Sudo_Make_Road
 {

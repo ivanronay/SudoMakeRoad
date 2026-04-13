@@ -1,0 +1,156 @@
+using Sudo_Make_Road.Model;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.ViewModel.Popups;
+using Sudo_Make_Road.ViewModel.TextureHandling;
+using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
+using Sudo_Make_Road.ViewModel.Tools;
+using System.Windows;
+using System.Windows.Media.Imaging;
+
+namespace Sudo_Make_Road.ViewModel.ViewModels
+{
+    public class GameViewModel : ViewModelBase
+    {
+        public GameModel _model { get; private set; }
+        public MapViewModel MapVM { get; private set; }
+        public TextureProvider TextureProvider { get; private set; }
+        public ToolBar ToolBar { get; set; }
+        public InspectTool DefaultInspectTool { get; private set; }
+
+        #region UI elements
+
+        public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Images/Nontiles/check.png");
+        public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Images/Nontiles/discard.png");
+
+        private string _roadPopUp_text;
+
+        public string RoadPopUp_text
+        {
+            get => _roadPopUp_text;
+            set { _roadPopUp_text = value; OnPropertyChanged(); }
+        }
+
+        public int CurrentBalance => _model.Economy.CurrentBalance;
+        #endregion
+
+        public DelegateCommand NewGameCommand { get; set; }
+        private IPopup _selectedPopup;
+
+        public IPopup SelectedPopup
+        {
+            get => _selectedPopup;
+            set
+            {
+                _selectedPopup = value;
+                OnPropertyChanged(nameof(SelectedPopup));
+                OnPropertyChanged(nameof(IsPopupVisible));
+            }
+        }
+        public bool IsPopupVisible => SelectedPopup != null;
+        public DelegateCommand ClosePopupCommand { get; }
+        public GameViewModel(GameModel model, int mapSize, int chosenMoney)
+        {
+            MapVM = new MapViewModel(model, this);
+            _model = model;
+            TextureProvider = new TextureProvider();
+
+            ToolBar = new ToolBar
+            (
+                new ToolGroup
+                (
+                    TextureProvider.GetTexture(typeof(Road), 15),
+                    new RoadTool(this, Connection.UP | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 5)),
+                    new RoadTool(this, Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 6)),
+                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)),
+                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15)),
+                    new RoadDrawingTool(this, _model, TextureProvider.GetTexture(typeof(void), 0))
+                ),
+                new ToolGroup
+                (
+                    TextureProvider.GetTexture(typeof(Bridge), 0),
+
+                    // Inside the dropdown, we put the 3 actual Bridge Tools
+                    new BridgeTool(this, new Bridge(BridgeType.WEAK_SHORT), TextureProvider.GetTexture(typeof(Bridge), 0)),
+                    new BridgeTool(this, new Bridge(BridgeType.STRONG_SHORT), TextureProvider.GetTexture(typeof(Bridge), 10)),
+                    new BridgeTool(this, new Bridge(BridgeType.STRONG_LONG), TextureProvider.GetTexture(typeof(Bridge), 20))
+                ),
+                new SingleTool
+                (
+                    new StationTool(this, new Station(), TextureProvider.GetTexture(typeof(Station), 0))
+                ),
+                new ToolGroup
+                (
+                    TextureProvider.GetTexture(typeof(Bus)),
+                    new VehicleTool(this, new Bus(), TextureProvider.GetTexture(typeof(Bus))),
+                    new VehicleTool(this, new Truck(VehicleIndustryType.Agri_Food), TextureProvider.GetTexture(typeof(Truck))),
+                    new VehicleTool(this, new Truck(VehicleIndustryType.Metallurgy), TextureProvider.GetTexture(typeof(Truck)))
+                )
+            );
+            //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
+            DefaultInspectTool = new InspectTool(this);
+            ToolBar.SelectedTool = DefaultInspectTool;
+
+            NewGameCommand = new DelegateCommand((_) =>
+            {
+                OpenNewGameMenu();
+            });
+            ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
+            _model.Economy.BalanceChanged += Economy_BalanceChanged;
+            //BakeTextures();
+            _model.GenerateMap(mapSize, chosenMoney);
+        }
+
+        private void ClosePopup()
+        {
+            if (SelectedPopup is IndustryPopup factoryPopup)
+            {
+                //IF WE IMPLEMENT VEHICLE ROUTES CORRECTLY, IT WILL NEED A CLEANUP
+                //Cleaning the Event
+                factoryPopup.Cleanup();
+            }
+            else if (SelectedPopup is VehiclePopup vehiclePopup)
+            {
+                MapVM.IsSelectingStation = false;
+                // This is not nessesary, just for safety
+                MapVM.InvalidStationsForSelection = null;
+                vehiclePopup.Cleanup();
+            }
+            if (ToolBar.SelectedTool is InspectTool)
+            {
+                ToolBar.SelectedTool = new InspectTool(this);
+            }
+            SelectedPopup = null;
+        }
+
+        private void Economy_BalanceChanged(object? sender, int e)
+        {
+            OnPropertyChanged(nameof(CurrentBalance));
+        }
+
+        private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
+        {
+            _model.PauseSimulation();
+            GenerationSettingsViewModel setupViewModel = new GenerationSettingsViewModel();
+            GenerationSettingsWindow setupWindow = new GenerationSettingsWindow
+            {
+                DataContext = setupViewModel,
+            };
+            bool? result = setupWindow.ShowDialog();
+
+            setupWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+
+            if (result == true)
+            {
+                //Board.Clear();
+                _model.GenerateMap(setupViewModel.MapSize, 0);
+                _model.StartSimulation();
+            }
+            _model.UnPauseSimulation();
+        }
+
+
+    }
+}

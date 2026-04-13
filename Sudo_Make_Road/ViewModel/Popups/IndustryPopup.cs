@@ -1,5 +1,4 @@
-﻿using Sudo_Make_Road.Model.Structures;
-using Sudo_Make_Road.ViewModel.Core;
+﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
 using System.Windows.Automation;
 
 namespace Sudo_Make_Road.ViewModel.Popups

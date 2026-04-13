@@ -1,5 +1,5 @@
 ﻿using Sudo_Make_Road.Model;
-using Sudo_Make_Road.ViewModel.ForViews;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 
 namespace Sudo_Make_Road

@@ -1,5 +1,5 @@
-﻿using Sudo_Make_Road.ViewModel.ForViews;
-using Sudo_Make_Road.ViewModel.Tools;
+﻿using Sudo_Make_Road.ViewModel.ViewModels;
+using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using System.Windows;
 using System.Windows.Input;
 

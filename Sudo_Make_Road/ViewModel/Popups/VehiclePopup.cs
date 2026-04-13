@@ -1,7 +1,6 @@
-﻿using Sudo_Make_Road.Model.Structures;
-using Sudo_Make_Road.Model.Vehicles;
-using Sudo_Make_Road.ViewModel.Core;
-using Sudo_Make_Road.ViewModel.ForViews;
+﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using Sudo_Make_Road.ViewModel.Tools;
 using System.Collections.ObjectModel;
 

@@ -1,5 +1,4 @@
-﻿using Sudo_Make_Road.ViewModel.Core;
-using Sudo_Make_Road.ViewModel.ForViews;
+﻿using Sudo_Make_Road.ViewModel.ViewModels;
 
 namespace Sudo_Make_Road.ViewModel.Popups
 {

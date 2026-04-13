@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.Structures;
+﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
 using System;
 using System.Collections.Generic;
 using System.Linq;
