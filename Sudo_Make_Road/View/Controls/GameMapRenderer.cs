@@ -44,6 +44,7 @@ namespace Sudo_Make_Road
             if (ViewModel == null || ViewModel.MapVM == null) return;
             // If the game is unpaused, or we need an animation (like blinking or car animation)
             // Tell WPF to redraw the screan (this uses Vsync)
+            ProcessDirtyChunks();
             this.InvalidateVisual();
         }
 
@@ -64,7 +65,7 @@ namespace Sudo_Make_Road
             var bounds = GetVisibleChunksBounds();
 
             // 4. DRAW! (Map AKA first layer)
-            DrawDefaultMapChunks(dc, bounds);
+            DrawBackgroundChunks(dc, bounds);
 
             //This part is for the ghost roads, when we dragged roads, but did not accept the changes yet.
             DrawGhostLayer(dc);
@@ -130,7 +131,7 @@ namespace Sudo_Make_Road
             dc.Pop();
         }
 
-        private void DrawDefaultMapChunks(DrawingContext dc, (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) bounds)
+        private void DrawBackgroundChunks(DrawingContext dc, (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) bounds)
         {
             int chunkWorldSize = MapViewModel.CHUNK_SIZE_TILES * MapViewModel.WORLD_TILE_SIZE;//1280 now
 
@@ -143,6 +144,26 @@ namespace Sudo_Make_Road
                         dc.DrawImage(chunkTexture, new Rect(chunkX * chunkWorldSize, chunkY * chunkWorldSize, chunkWorldSize, chunkWorldSize));
                         //If you want to hide borders between tiles.
                         //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
+                    }
+                }
+            }
+        }
+        private void ProcessDirtyChunks()
+        {
+            int rebakeBudget = 2;
+            var bounds = GetVisibleChunksBounds();
+
+            for (int chunkY = bounds.firstChunkRenderedY; chunkY <= bounds.lastChunkRenderedY; chunkY++)
+            {
+                for (int chunkX = bounds.firstChunkRenderedX; chunkX <= bounds.lastChunkRenderedX; chunkX++)
+                {
+                    Vector<int> chunkPos = new Vector<int>(chunkX, chunkY);
+                    if (ViewModel.MapVM.chunkManager.DirtyChunks.Contains(chunkPos))
+                    {
+                        ViewModel.MapVM.chunkManager.RebakeSpecificChunk(chunkPos);
+                        ViewModel.MapVM.chunkManager.DirtyChunks.Remove(chunkPos);
+                        rebakeBudget--;
+                        if (rebakeBudget <= 0) return;
                     }
                 }
             }
