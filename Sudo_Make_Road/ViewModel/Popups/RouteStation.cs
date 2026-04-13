@@ -17,7 +17,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
         {
             _station = station;
             _vehiclePopup = carPopup;
-            DeleteStopCommand = new DelegateCommand (_ => DeleteStop() );
+            DeleteStopCommand = new DelegateCommand(_ => DeleteStop());
         }
 
         private void DeleteStop()

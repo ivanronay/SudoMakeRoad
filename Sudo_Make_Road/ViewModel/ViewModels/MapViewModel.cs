@@ -51,6 +51,16 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             Zoom = 1;
             RequestCameraRecenter?.Invoke();
             RequestRedraw?.Invoke();
+
+            _model.Map.BulkTilesChanged += (dirtyTiles) =>
+            {
+                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    // One fast stamping operation, then one screen redraw!
+                    chunkManager.StampTilesOntoChunks(dirtyTiles, _gameVM.TextureProvider);
+                    RequestRedrawMap();
+                }));
+            };
         }
 
         public (int gridX, int gridY) GetGridPositionFromScreen(double screenX, double screenY)

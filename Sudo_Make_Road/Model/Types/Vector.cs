@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using Sudo_Make_Road.Model.Types.Enums;
+using System.Numerics;
 
 
 namespace Sudo_Make_Road.Model.Types
@@ -96,6 +97,15 @@ namespace Sudo_Make_Road.Model.Types
         public static Vector<float> IntToFloat(Vector<int> v) => new Vector<float>((float)v.x, (float)v.y);
         public static Vector<double> FloatToDouble(Vector<float> v) => new Vector<double>((double)v.x, (double)v.y);
         public static Vector<float> DoubleToFloat(Vector<double> v) => new Vector<float>((float)v.x, (float)v.y);
+        public static Vector<int> FromConnection(Connection conn)
+        {
+            int x = 0, y = 0;
+            if (conn.HasFlag(Connection.UP)) y -= 1;
+            if (conn.HasFlag(Connection.DOWN)) y += 1;
+            if (conn.HasFlag(Connection.LEFT)) x -= 1;
+            if (conn.HasFlag(Connection.RIGHT)) x += 1;
+            return new Vector<int>(x, y);
+        }
         #endregion
 
         #region Norms

@@ -13,7 +13,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
     {
         private Action<Station> _onStationSelected;
         public InspectTool(GameViewModel gameVM) : base(gameVM, null, null)
-        {}
+        { }
         public InspectTool(GameViewModel gameVM, Action<Station> onStationSelected) : base(gameVM, null, null)
         {
             _onStationSelected = onStationSelected;
@@ -25,16 +25,16 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
-            var pos = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((System.Windows.IInputElement)sender));
+            var pos = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
 
             if (pos.x < 0 || pos.x >= _gameVM._model.Map.Width ||
                 pos.y < 0 || pos.y >= _gameVM._model.Map.Height) return;
 
             var tile = _gameVM._model.Map.GetTile(pos);
 
-            if(_onStationSelected != null)
+            if (_onStationSelected != null)
             {
-                if(tile.StaticObject is Station clickedStation)
+                if (tile.StaticObject is Station clickedStation)
                 {
                     ExitSelectionMode();
                     _onStationSelected(clickedStation);
@@ -54,9 +54,9 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             }
             else if (tile.StaticObject is Road clickedRoad)
             {
-                foreach(var vehicle in _gameVM._model.Vehicles)
+                foreach (var vehicle in _gameVM._model.Vehicles)
                 {
-                    if (vehicle.Position == pos)
+                    if (vehicle.GridPosition == pos)
                     {
                         _gameVM.SelectedPopup = new VehiclePopup(vehicle, _gameVM);
                     }

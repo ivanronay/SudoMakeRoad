@@ -27,7 +27,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
         public void BakeAllMapChunks(TextureProvider textureProvider)
         {
             //Calculate how many chunks we need
-            int chunksX_cnt = _model.Map.Width  / MapViewModel.CHUNK_SIZE_TILES;
+            int chunksX_cnt = _model.Map.Width / MapViewModel.CHUNK_SIZE_TILES;
             int chunksY_cnt = _model.Map.Height / MapViewModel.CHUNK_SIZE_TILES;
 
             for (int chunkY = 0; chunkY < chunksY_cnt; chunkY++)
@@ -74,6 +74,53 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
             chunkImage.Freeze();
 
             return chunkImage;
+        }
+        public void StampTilesOntoChunks(Dictionary<Vector<int>, IStaticObject> newTiles, TextureProvider textureProvider)
+        {
+            // Group the changes by which Chunk they belong to
+            var changesByChunk = newTiles.GroupBy(kvp =>
+                new Vector<int>(kvp.Key.x / MapViewModel.CHUNK_SIZE_TILES, kvp.Key.y / MapViewModel.CHUNK_SIZE_TILES));
+
+            foreach (var chunkGroup in changesByChunk)
+            {
+                Vector<int> chunkPos = chunkGroup.Key;
+
+                // If for some reason the chunk isn't baked yet, do a full normal bake
+                if (!Chunks.TryGetValue(chunkPos, out ImageSource oldPhotograph))
+                {
+                    _gameVM.MapVM.RebakeChunkAt(chunkPos);
+                    continue;
+                }
+
+                // CREATE A NEW PHOTOGRAPH
+                int pxSize = MapViewModel.CHUNK_SIZE_TILES * 32;
+                RenderTargetBitmap newRtb = new RenderTargetBitmap(pxSize, pxSize, 96, 96, PixelFormats.Pbgra32);
+                DrawingVisual visual = new DrawingVisual();
+
+                using (DrawingContext dc = visual.RenderOpen())
+                {
+                    // Draw the OLD chunk background first. (This covers 99% of the work in 1 command!)
+                    dc.DrawImage(oldPhotograph, new Rect(0, 0, pxSize, pxSize));
+
+                    // STAMP the new tiles over the top of the old ones!
+                    foreach (var tileData in chunkGroup)
+                    {
+                        int localX = tileData.Key.x % MapViewModel.CHUNK_SIZE_TILES;
+                        int localY = tileData.Key.y % MapViewModel.CHUNK_SIZE_TILES;
+
+                        // (If a tree is removed, stamp an OPAQUE grass tile here to cover the old tree up!)
+                        BitmapSource newTexture = textureProvider.GetTexture(tileData.Value);
+
+                        dc.DrawImage(newTexture, new Rect(localX * 32, localY * 32, 32, 32));
+                    }
+                }
+
+                newRtb.Render(visual);
+                newRtb.Freeze();
+
+                // Replace the old chunk with the newly stamped chunk!
+                Chunks[chunkPos] = newRtb;
+            }
         }
     }
 }

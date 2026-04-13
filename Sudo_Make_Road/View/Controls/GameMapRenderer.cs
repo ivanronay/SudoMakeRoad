@@ -23,10 +23,10 @@ namespace Sudo_Make_Road
         public static readonly DependencyProperty ViewModelProperty =
         DependencyProperty.Register("ViewModel", typeof(GameViewModel), typeof(GameMapRenderer),
         new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
-        public GameViewModel ViewModel 
+        public GameViewModel ViewModel
         {
             get { return (GameViewModel)GetValue(ViewModelProperty); }
-            set { SetValue(ViewModelProperty, value); } 
+            set { SetValue(ViewModelProperty, value); }
         }
         public GameMapRenderer()
         {
@@ -43,11 +43,8 @@ namespace Sudo_Make_Road
         {
             if (ViewModel == null || ViewModel.MapVM == null) return;
             // If the game is unpaused, or we need an animation (like blinking or car animation)
-            if (ViewModel.MapVM.IsSelectingStation)
-            {
-                // Tell WPF to redraw the screan (this uses Vsync)
-                this.InvalidateVisual();
-            }
+            // Tell WPF to redraw the screan (this uses Vsync)
+            this.InvalidateVisual();
         }
 
         protected override void OnRender(DrawingContext dc)
@@ -56,7 +53,6 @@ namespace Sudo_Make_Road
             base.OnRender(dc);
 
             if (ViewModel == null || ViewModel._model?.Map == null) return;
-
             //It clears the screen
             //Parameters: Background color, Border color, the size -> from 0, 0 to ActualWidth, ActualHeight f
             //(This fixes images on top of each other!)
@@ -89,9 +85,9 @@ namespace Sudo_Make_Road
             double blinkOpacity = 0.5 + (Math.Sin(Environment.TickCount / 150.0) * 0.3);
             dc.PushOpacity(blinkOpacity);
 
-            foreach(var station in ViewModel._model.Stations)
+            foreach (var station in ViewModel._model.Stations)
             {
-                if(ViewModel.MapVM.InvalidStationsForSelection != null &&
+                if (ViewModel.MapVM.InvalidStationsForSelection != null &&
                    ViewModel.MapVM.InvalidStationsForSelection.Contains(station)) continue;
 
                 dc.DrawRectangle(Brushes.Gold, new Pen(Brushes.Yellow, 2), new Rect(
@@ -109,14 +105,14 @@ namespace Sudo_Make_Road
             {
                 // Optional Culling: Only draw the car if it's currently on the screen
                 BitmapSource vehicleTexture = ViewModel.TextureProvider.GetTexture(vehicle.GetType());
-                dc.DrawImage(vehicleTexture, new Rect(vehicle.Position.x * MapViewModel.WORLD_TILE_SIZE, vehicle.Position.y * MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
+                dc.DrawImage(vehicleTexture, new Rect(vehicle.Motor.WorldPosition.x * MapViewModel.WORLD_TILE_SIZE, vehicle.Motor.WorldPosition.y * MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
             }
         }
 
         private void DrawGhostLayer(DrawingContext dc)
         {
             if (ViewModel.MapVM.DrawnRoads == null) return;
-            
+
             // Opacity to 60 -> player will see a ghost layer of roads that he created.
             dc.PushOpacity(0.6);
 

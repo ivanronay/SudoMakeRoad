@@ -9,9 +9,10 @@ namespace Sudo_Make_Road.Model
 {
     public class GameModel
     {
+        private int _seed = 105;
+        private Random _rng;
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
-        private int startingMoney = 300;
         public bool IsPaused { get; private set; }
         public Map Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
@@ -23,20 +24,27 @@ namespace Sudo_Make_Road.Model
 
         private int _ticksInDebt = 0;
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
-        public void GenerateMap(int size, int chosenMoney)
+        public GameModel()
         {
-            Economy.Init(chosenMoney);
-            Map = new Map(size, size);
+            _rng = new Random(_seed);
             _gameTimer = new System.Timers.Timer(500);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
+        }
+        public void GenerateMap(int size, int chosenMoney)
+        {
+            Forest.Initialize(this, _rng, 10, 60d);
+            Economy.Init(chosenMoney);
+            Map = new Map(size, size, _rng);
             StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
+            double deltaTimeForCars = 0.016;
             foreach (Vehicle vehicle in Vehicles)
             {
-                vehicle.DegradateCondition(0.5);
+                vehicle.DegradateCondition(0.01);
+                vehicle.Update(deltaTimeForCars, Map);
             }
             if (Economy.CurrentBalance < 0)
             {
@@ -47,6 +55,8 @@ namespace Sudo_Make_Road.Model
                     GameOver?.Invoke(this, EventArgs.Empty);
                 }
             }
+            Forest.Update();
+            Map.FlushChanges();
             elapsedTime++;
         }
         public bool TryRepairVehicle(Vehicle vehicle)
@@ -82,43 +92,6 @@ namespace Sudo_Make_Road.Model
             }
             return false;
         }
-
-        //public bool BuyAndPlaceStation(Vector<int> position)
-        //{
-        //    if (IsPaused) return false;
-        //    if (Map == null) return false;
-        //    if (!Station.CanPlaceOn(position, Map)) return false;
-        //    var station = new Station(position);
-
-        //    var borders = Station.GetBorderPositions(position);
-        //    IStoreable boundStructure = null;
-
-        //    foreach (var pos in borders)
-        //    {
-        //        if (!Map.OutOfBounds(pos))
-        //        {
-        //            var tile = Map.GetTile(pos);
-        //            if (tile.StaticObject is IStoreable storeable)
-        //            {
-        //                boundStructure = storeable; // Egyelőre csak az első ilyet engedjuk meg
-        //                break;
-        //            }
-        //        }
-        //    }
-        //    station.Initialize(boundStructure, Economy);
-        //    Economy.Spend(Station.CostOfPlacement);
-
-        //    for (int dx = 0; dx < 2; dx++)
-        //    {
-        //        for (int dy = 0; dy < 2; dy++)
-        //        {
-        //            Map.SetTile(new Vector<int>(position.x + dx, position.y + dy), station);
-        //        }
-        //    }
-        //    Stations.Add(station);
-        //    return true;
-
-        //}
         public void StartSimulation()
         {
             _gameTimer.Start();

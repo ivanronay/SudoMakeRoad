@@ -23,7 +23,6 @@ namespace Sudo_Make_Road.Model
             CurrentBalance = startingBalance;
             BalanceChanged?.Invoke(this, CurrentBalance);
         }
-
         public void Spend(int price)
         {
             CurrentBalance -= price;

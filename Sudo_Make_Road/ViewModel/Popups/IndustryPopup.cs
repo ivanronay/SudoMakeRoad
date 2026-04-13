@@ -1,5 +1,4 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
-using System.Windows.Automation;
 
 namespace Sudo_Make_Road.ViewModel.Popups
 {
@@ -12,12 +11,12 @@ namespace Sudo_Make_Road.ViewModel.Popups
         public string Goods
         {
             get => _goods;
-            set {_goods = value; OnPropertyChanged();}
+            set { _goods = value; OnPropertyChanged(); }
         }
 
         public IndustryPopup(IndustrialBuilding industrialBuilding)
         {
-            this._industrialBuilding = industrialBuilding; 
+            this._industrialBuilding = industrialBuilding;
             Name = industrialBuilding.GetType().Name; //Maybe ToString can work too
             _industrialBuilding.StorageChanged += UpdateGoodsString;
             Goods = string.Join("\n", industrialBuilding.GetStorage().Select(goods => $"{goods.Key} : {goods.Value}"));

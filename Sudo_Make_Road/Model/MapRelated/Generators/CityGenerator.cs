@@ -101,7 +101,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 // Check the bool mask
                 if (isForbidden[randomX, randomY]) continue;
 
-                var position = new Vector<int>(randomX,randomY);
+                var position = new Vector<int>(randomX, randomY);
                 // Improvement : Remove the index possible placements so we dont try again
                 isForbidden[randomX, randomY] = true;
 
@@ -131,7 +131,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                         }
                     }
                 }
-                
+
             }
             return placedCities;
 
@@ -200,11 +200,11 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             for (int i = 0; i < sizeH; i++)
             {
-                for (int j = 0; j <  sizeW; j++)
+                for (int j = 0; j < sizeW; j++)
                 {
-                    if (selected[i,j] is City)
+                    if (selected[i, j] is City)
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), cityInstance, new Vector<int>(j - minX, i - minY));
-                    else if (selected[i,j] is Road r)
+                    else if (selected[i, j] is Road r)
                     {
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), new Road(r.Connections, isLocked: r.IsLocked, speedMultiplier: r.SpeedMultiplier ));
                     }

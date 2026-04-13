@@ -12,18 +12,18 @@ namespace Sudo_Make_Road.Model.MapRelated
         public Tile[,] Tiles { get; private set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
-        public int Seed { get; private set; }
         public List<Structure> Structures { get; private set; } = new List<Structure>();
-        private Random _rng;
 
-        public Map(int width, int height)
+        private Dictionary<Vector<int>, IStaticObject> _dirtyTiles = new();
+        public event Action<Dictionary<Vector<int>, IStaticObject>> BulkTilesChanged;
+        private Random _rng;
+        public Map(int width, int height, Random rng)
         {
             Width = width;
             Height = height;
             Tiles = new Tile[Width, Height];
             Structures = new List<Structure>();
-            Seed = 105;
-            _rng = new Random(Seed);
+            _rng = rng;
             int area = Width * Height;
 
             // Pálya feltöltése fűvel
@@ -52,9 +52,8 @@ namespace Sudo_Make_Road.Model.MapRelated
 
             int industrialCount = Math.Max(2, area / 730);
             // # 6 Resource Structures: Scattered across the map
-            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: industrialCount ));
+            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
             industrialGen.Generate(this, placedCities);
-
             // Néhány város lerakása véletlenszerűen
 
         }
@@ -71,6 +70,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         {
             if (OutOfBounds(x, y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             Tiles[x, y] = new Tile(type, relativeOffset);
+            _dirtyTiles[new Vector<int>(x, y)] = type;
         }
         public void SetTile(Vector<int> pos, IStaticObject type, Vector<int> relativeOffset = default)
         {
@@ -95,6 +95,13 @@ namespace Sudo_Make_Road.Model.MapRelated
             set => SetTile(x, y, value);
         }
 
-        
+        public void FlushChanges()
+        {
+            if (_dirtyTiles.Count > 0)
+            {
+                BulkTilesChanged?.Invoke(new Dictionary<Vector<int>, IStaticObject>(_dirtyTiles));
+                _dirtyTiles.Clear();
+            }
+        }
     }
 }

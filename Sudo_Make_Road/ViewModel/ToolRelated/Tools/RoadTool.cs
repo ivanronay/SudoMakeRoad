@@ -16,7 +16,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         protected override void _OnClick()
         {
             // Not sure if this is the best implementation
-            if(_gameVM.ToolBar.SelectedTool == this)
+            if (_gameVM.ToolBar.SelectedTool == this)
             {
                 BindedItem.Rotate();
                 Icon = _gameVM.TextureProvider.GetTexture(BindedItem);
@@ -27,7 +27,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
             base.OnMouseDown(sender, e);
-            Vector<int> position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement) sender));
+            Vector<int> position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
             _gameVM._model.PlaceObject(new Road(BindedItem.Connections), position); // need: copy construct
             _gameVM.MapVM.RequestRedrawMap(); // need: lokalized redraw
         }

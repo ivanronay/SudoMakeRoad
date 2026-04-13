@@ -23,8 +23,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
         #region UI elements
 
-        public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Images/Nontiles/check.png");
-        public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Images/Nontiles/discard.png");
+        public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/check.png");
+        public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/discard.png");
 
         private string _roadPopUp_text;
 
@@ -80,7 +80,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 ),
                 new SingleTool
                 (
-                    new StationTool(this, new Station(model), TextureProvider.GetTexture(typeof(Station), 0))
+                    new StationTool(this, new Station(), TextureProvider.GetTexture(typeof(Station), 0))
                 ),
                 new ToolGroup
                 (

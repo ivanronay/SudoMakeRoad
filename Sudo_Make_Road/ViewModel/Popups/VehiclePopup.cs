@@ -65,7 +65,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
             var invelidStations = _vehicle.Route.ToHashSet();
 
             //Add all the stations that's not compatible with the vehicle
-            foreach(var station in _gameVM._model.Stations)
+            foreach (var station in _gameVM._model.Stations)
             {
                 if (!_vehicle.IsStationCompatible(station))
                 {
