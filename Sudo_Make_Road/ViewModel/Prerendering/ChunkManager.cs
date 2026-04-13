@@ -14,11 +14,13 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
         private GameModel _model;
         private GameViewModel _gameVM;
         public Dictionary<Vector<int>, ImageSource> Chunks { get; private set; }
+        public HashSet<Vector<int>> DirtyChunks { get; private set; }
         public ChunkManager(GameModel _model, GameViewModel _gameVM)
         {
             this._model = _model;
             this._gameVM = _gameVM;
             Chunks = new();
+            DirtyChunks = new();
         }
         public void BakeAllMapChunks(TextureProvider textureProvider)
         {
@@ -116,6 +118,16 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
 
                 // Replace the old chunk with the newly stamped chunk!
                 Chunks[chunkPos] = newRtb;
+            }
+        }
+        public void MarkChunksAsDirtyt(Dictionary<Vector<int>, IStaticObject> newTiles)
+        {
+            foreach (var tile in newTiles)
+            {
+                int chunkX = tile.Key.x / MapViewModel.CHUNK_SIZE_TILES;
+                int chunkY = tile.Key.y / MapViewModel.CHUNK_SIZE_TILES;
+
+                DirtyChunks.Add(new Vector<int>(chunkX, chunkY));
             }
         }
     }
