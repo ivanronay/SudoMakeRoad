@@ -13,8 +13,9 @@ namespace Sudo_Make_Road.Model.MapRelated
         public int Height { get; private set; }
         public List<Structure> Structures { get; private set; } = new List<Structure>();
 
-        private Dictionary<Vector<int>, IStaticObject> _dirtyTiles = new();
-        public event Action<Dictionary<Vector<int>, IStaticObject>> BulkTilesChanged;
+        //private Dictionary<Vector<int>, IStaticObject> _dirtyTiles = new();
+        public event Action<List<Vector<int>>> BulkTilesChanged;
+        private HashSet<Vector<int>> _dirtyTilesAtTick = new();
         private Random _rng;
         public Map(int width, int height, Random rng)
         {
@@ -69,7 +70,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         {
             if (OutOfBounds(x, y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             Tiles[x, y] = new Tile(type, relativeOffset);
-            _dirtyTiles[new Vector<int>(x, y)] = type;
+            _dirtyTilesAtTick.Add(new Vector<int>(x, y));
         }
         public void SetTile(Vector<int> pos, IStaticObject type, Vector<int> relativeOffset = default)
         {
@@ -96,10 +97,10 @@ namespace Sudo_Make_Road.Model.MapRelated
 
         public void FlushChanges()
         {
-            if (_dirtyTiles.Count > 0)
+            if (_dirtyTilesAtTick.Count > 0)
             {
-                BulkTilesChanged?.Invoke(new Dictionary<Vector<int>, IStaticObject>(_dirtyTiles));
-                _dirtyTiles.Clear();
+                BulkTilesChanged?.Invoke(_dirtyTilesAtTick.ToList());
+                _dirtyTilesAtTick.Clear();
             }
         }
     }

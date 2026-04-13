@@ -57,10 +57,12 @@ namespace Sudo_Make_Road.ViewModel
             {
                 Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    // One fast stamping operation, then one screen redraw!
-                    //chunkManager.StampTilesOntoChunks(dirtyTiles, _gameVM.TextureProvider);
-                    //RequestRedrawMap();
-                    chunkManager.MarkChunksAsDirty(dirtyTiles);
+                    foreach (var pos in dirtyTiles)
+                    {
+                        int cX = pos.x / CHUNK_SIZE_TILES;
+                        int cY = pos.y / CHUNK_SIZE_TILES;
+                        chunkManager.DirtyChunks.Add(new Vector<int>(cX, cY));
+                    }
                 }));
             };
         }
