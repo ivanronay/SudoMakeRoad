@@ -75,19 +75,19 @@ namespace Sudo_Make_Road
             DrawDynamicCars(dc);
 
             DrawStationBlinkLayer(dc);
-            DrawRemoveBlinkLayer(dc);
+            DrawRemoveLayer(dc);
             // Cleanup the transforms
             //THIS IS CRUCIAL
             //dc.Pop();
             dc.Pop();
         }
 
-        private void DrawRemoveBlinkLayer(DrawingContext dc)
+        private void DrawRemoveLayer(DrawingContext dc)
         {
             if (!(ViewModel.ToolBar.SelectedTool is RemoveTool)) return;
+            dc.PushOpacity(0.5);
 
             var bounds = GetVisibleTileBounds(); // Gets TILES, not chunks!
-            var removablePositions = new List<Vector<int>>();
 
             for (int y = bounds.startY; y <= bounds.endY; y++)
             {
@@ -97,12 +97,14 @@ namespace Sudo_Make_Road
 
                     if (tileObj is IRemovable removable && !removable.IsLocked)
                     {
-                        removablePositions.Add(new Vector<int>(x, y));
+                        dc.DrawRectangle(Brushes.Red, new Pen(Brushes.DarkRed, 2), new Rect(
+                                        x * MapViewModel.WORLD_TILE_SIZE,
+                                        y * MapViewModel.WORLD_TILE_SIZE,
+                                        MapViewModel.WORLD_TILE_SIZE,
+                                        MapViewModel.WORLD_TILE_SIZE));
                     }
                 }
             }
-
-            DrawBlinkingHighlight(dc, removablePositions, Brushes.Red, Brushes.DarkRed);
         }
 
         private void DrawBlinkingHighlight(DrawingContext dc, IEnumerable<Vector<int>> tilePositions, Brush fillBrush, Brush borderBrush)
