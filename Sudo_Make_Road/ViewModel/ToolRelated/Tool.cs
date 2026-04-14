@@ -60,9 +60,9 @@ namespace Sudo_Make_Road.ViewModel.Tools
         #endregion
 
         #region Constructor
-        public Tool(GameViewModel gameVM, T bindedItem, BitmapSource icon) : base(gameVM, icon)
+        public Tool(GameViewModel gameVM, T boundItem, BitmapSource icon) : base(gameVM, icon)
         {
-            BoundItem = bindedItem;
+            BoundItem = boundItem;
         }
         #endregion
     }

@@ -1,7 +1,7 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.ViewModel.ViewModels;
 using Sudo_Make_Road.ViewModel.Tools;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
@@ -9,7 +9,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 {
     public class BridgeTool : Tool<Bridge>
     {
-        public BridgeTool(GameViewModel gameVM, Bridge bindedItem, BitmapSource icon) : base(gameVM, bindedItem, icon) { }
+        public BridgeTool(GameViewModel gameVM, Bridge boundItem, BitmapSource icon) : base(gameVM, boundItem, icon) { }
         public BridgeTool(GameViewModel gameVM, BridgeType bridgeType, BitmapSource icon, Orientation orientation = Orientation.HORIZONTAL) : base(gameVM, new Bridge(bridgeType, orientation), icon) { }
         protected override void _OnClick()
         {

@@ -80,7 +80,11 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 ),
                 new SingleTool
                 (
-                    new StationTool(this, new Station(), TextureProvider.GetTexture(typeof(Station), 0))
+                    new SimpleTool<Station>(this, new Station(), TextureProvider.GetTexture(typeof(Station), 0))
+                ),
+                new SingleTool
+                (
+                    new SimpleTool<Garage>(this, new Garage(_model), TextureProvider.GetTexture(typeof(Garage), 0))
                 ),
                 new ToolGroup
                 (

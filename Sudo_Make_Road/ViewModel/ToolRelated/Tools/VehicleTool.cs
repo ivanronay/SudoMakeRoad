@@ -1,9 +1,8 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types; // Assuming Vector is here
 using Sudo_Make_Road.Model.Types.Interfaces;
-using Sudo_Make_Road.ViewModel.ViewModels;
 using Sudo_Make_Road.ViewModel.Tools;
-using System;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
@@ -12,7 +11,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
     // Inherit from Tool<Vehicle> since Vehicle is your abstract base class
     public class VehicleTool : Tool<Vehicle>
     {
-        public VehicleTool(GameViewModel gameVM, Vehicle bindedItem, BitmapSource icon) : base(gameVM, bindedItem, icon) { }
+        public VehicleTool(GameViewModel gameVM, Vehicle boundItem, BitmapSource icon) : base(gameVM, boundItem, icon) { }
 
         public DelegateCommand OnClick => new DelegateCommand((_) =>
         {

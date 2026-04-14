@@ -11,7 +11,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 {
     public class RoadTool : Tool<Road>
     {
-        public RoadTool(GameViewModel gameVM, Road bindedItem, BitmapSource icon) : base(gameVM, bindedItem, icon) { }
+        public RoadTool(GameViewModel gameVM, Road boundItem, BitmapSource icon) : base(gameVM, boundItem, icon) { }
         public RoadTool(GameViewModel gameVM, Connection connections, BitmapSource icon) : base(gameVM, new Road(connections), icon) { }
         protected override void _OnClick()
         {
