@@ -8,7 +8,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
     public enum Orientation { HORIZONTAL, VERTICAL }
     public enum BridgeType { WEAK_SHORT, STRONG_SHORT, STRONG_LONG }
-    public class Bridge : Structure, IPlaceable
+    public class Bridge : Structure, IPlaceable, IRemovable
     {
         public int Size { get; }
         public double speedMultiplier { get; }
@@ -40,5 +40,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         {
             map.SetTile(pos, this);
         }
+        #region IRemoveable
+        //Copied from Road
+        public bool IsLocked { get; private set; }
+        int IRemovable.CostOfRemoval(Vector<int> pos, Map map) => 5;
+        public void RemoveFrom(Vector<int> pos, Map map) => map.SetTile(pos, new Water());
+        #endregion
     }
 }
