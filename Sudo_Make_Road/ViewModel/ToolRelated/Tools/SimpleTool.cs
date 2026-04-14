@@ -13,14 +13,14 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         Nothing more, nothing less.
      */
     public class SimpleTool<T> : Tool<T>
-    where T : IPlaceable, new()
+    where T : IPlaceable, IDeepCopy<T>
     {
-        public SimpleTool(GameViewModel gameVM, T bindedItem, BitmapSource icon) : base(gameVM, bindedItem, icon) { }
+        public SimpleTool(GameViewModel gameVM, T boundItem, BitmapSource icon) : base(gameVM, boundItem, icon) { }
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
             base.OnMouseDown(sender, e);
             Vector<int> position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
-            _gameVM._model.PlaceObject(new T(), position); // need: copy construct
+            _gameVM._model.PlaceObject(BoundItem.DeepCopy(), position);
             _gameVM.MapVM.RequestRedrawMap(); // need: localized redraw
         }
     }

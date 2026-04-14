@@ -46,7 +46,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             if (isRoad)
             {
 
-                Vehicle newVehicle = BindedItem.Clone();
+                Vehicle newVehicle = BoundItem.Clone();
 
                 newVehicle.GridPosition = position;
 

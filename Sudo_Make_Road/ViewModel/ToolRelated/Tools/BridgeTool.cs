@@ -15,8 +15,8 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         {
             if (_gameVM.ToolBar.SelectedTool == this)
             {
-                BindedItem.Rotate();
-                Icon = _gameVM.TextureProvider.GetTexture(BindedItem);
+                BoundItem.Rotate();
+                Icon = _gameVM.TextureProvider.GetTexture(BoundItem);
             }
             else
                 _gameVM.ToolBar.SelectedTool = this;
@@ -25,7 +25,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         {
             base.OnMouseDown(sender, e);
             Vector<int> position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
-            _gameVM._model.PlaceObject(new Bridge(BindedItem.BridgeType, BindedItem.Orientation), position); // need: copy construct
+            _gameVM._model.PlaceObject(new Bridge(BoundItem.BridgeType, BoundItem.Orientation), position); // need: copy construct
             _gameVM.MapVM.RequestRedrawMap();
         }
     }

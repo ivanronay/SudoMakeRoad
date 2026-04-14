@@ -9,8 +9,8 @@ namespace Sudo_Make_Road.ViewModel.Tools
         To implement your own Tool
             1. Inherit from Tool<T>
             2. Define a constructor that handles the state of the objects (e.g. Road -> connections)
-            3. Set BindedItem to the object that the tool should place (e.g. Road will place the Binded Road)
-               (Although BindedItem can be more abstract e.g. RoadGenerator for RoadDrawing)
+            3. Set BoundItem to the object that the tool should place (e.g. Road will place the Bound Road)
+               (Although BoundItem can be more abstract e.g. RoadGenerator for RoadDrawing)
             4. Implement the mouse eventhandlers to define how the tool interacts with the map when selected
      */
     public abstract class Tool : ViewModelBase
@@ -56,13 +56,13 @@ namespace Sudo_Make_Road.ViewModel.Tools
     public abstract class Tool<T> : Tool
     {
         #region Fields and Properties
-        public T BindedItem { get; protected set; }
+        public T BoundItem { get; protected set; }
         #endregion
 
         #region Constructor
         public Tool(GameViewModel gameVM, T bindedItem, BitmapSource icon) : base(gameVM, icon)
         {
-            BindedItem = bindedItem;
+            BoundItem = bindedItem;
         }
         #endregion
     }

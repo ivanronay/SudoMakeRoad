@@ -1,11 +1,11 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.ViewModel.ViewModels;
+using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.ViewModel.Tools;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
-using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 {
@@ -18,8 +18,8 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             // Not sure if this is the best implementation
             if (_gameVM.ToolBar.SelectedTool == this)
             {
-                BindedItem.Rotate();
-                Icon = _gameVM.TextureProvider.GetTexture(BindedItem);
+                BoundItem.Rotate();
+                Icon = _gameVM.TextureProvider.GetTexture(BoundItem);
             }
             else
                 _gameVM.ToolBar.SelectedTool = this;
@@ -28,7 +28,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         {
             base.OnMouseDown(sender, e);
             Vector<int> position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
-            _gameVM._model.PlaceObject(new Road(BindedItem.Connections), position); // need: copy construct
+            _gameVM._model.PlaceObject(new Road(BoundItem.Connections), position); // need: copy construct
             _gameVM.MapVM.RequestRedrawMap(); // need: lokalized redraw
         }
     }
