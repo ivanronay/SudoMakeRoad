@@ -11,6 +11,8 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 
 namespace Sudo_Make_Road.ViewModel.Prerendering
 {
@@ -65,6 +67,12 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         int wordY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + localY;
 
                         if (wordX >= _model.Map.Width || wordY >= _model.Map.Height) continue;
+
+                        if (_model.Map[wordX, wordY].StaticObject is Bridge)
+                        {
+                            BitmapSource waterTexture = textureProvider.GetTexture(typeof(Water));
+                            dc.DrawImage(waterTexture, new Rect(localX * 32, localY * 32, 32, 32));
+                        }
 
                         BitmapSource texture = textureProvider.GetTexture(_model.Map[wordX, wordY].StaticObject);
                         dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
