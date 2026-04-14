@@ -76,7 +76,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Terrain
                 {
                     Forest newForest = new Forest(newPos);
                     map.SetTile(newPos, newForest);
-                    Forests.Add(newForest);
+                    //Forests.Add(newForest);
                 }
             }
         }
