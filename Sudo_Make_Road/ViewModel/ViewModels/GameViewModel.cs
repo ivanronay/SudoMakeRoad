@@ -88,6 +88,10 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                     new VehicleTool(this, new Bus(), TextureProvider.GetTexture(typeof(Bus))),
                     new VehicleTool(this, new Truck(VehicleIndustryType.Agri_Food), TextureProvider.GetTexture(typeof(Truck))),
                     new VehicleTool(this, new Truck(VehicleIndustryType.Metallurgy), TextureProvider.GetTexture(typeof(Truck)))
+                ),
+                new SingleTool
+                (
+                    new RemoveTool(this, TextureProvider.GetTexture(typeof(RemoveTool)))
                 )
             );
             //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);

@@ -29,6 +29,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
                     removable.RemoveFrom(pos, _gameVM._model.Map);
                 }
             }
+            //_gameVM.MapVM.RequestRedrawMap();
         }
         public override void OnMouseMove(object sender, MouseEventArgs e) { }
         public override void OnMouseUp(object sender, MouseButtonEventArgs e) { }
