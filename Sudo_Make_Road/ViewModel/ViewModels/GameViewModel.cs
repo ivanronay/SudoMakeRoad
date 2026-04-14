@@ -6,6 +6,7 @@ using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.TextureHandling;
+using Sudo_Make_Road.ViewModel.ToolRelated;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.Tools;
 using System.Windows;
@@ -19,7 +20,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
-        public InspectTool DefaultInspectTool { get; private set; }
 
         #region UI elements
 
@@ -60,6 +60,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
             ToolBar = new ToolBar
             (
+                new InspectTool(this),
                 new ToolGroup
                 (
                     TextureProvider.GetTexture(typeof(Road), 15),
@@ -94,9 +95,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                     new VehicleTool(this, new Truck(VehicleIndustryType.Metallurgy), TextureProvider.GetTexture(typeof(Truck)))
                 )
             );
-            //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
-            DefaultInspectTool = new InspectTool(this);
-            ToolBar.SelectedTool = DefaultInspectTool;
 
             NewGameCommand = new DelegateCommand((_) =>
             {
