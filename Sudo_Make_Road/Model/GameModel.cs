@@ -14,7 +14,7 @@ namespace Sudo_Make_Road.Model
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
         public bool IsPaused { get; private set; }
-        public Map Map { get; private set; }
+        public Map? Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
         public List<Station> Stations { get; private set; } = new List<Station>();
@@ -58,6 +58,14 @@ namespace Sudo_Make_Road.Model
             Forest.Update();
             Map.FlushChanges();
             elapsedTime++;
+
+            if (Map != null)
+            {
+                foreach (var structure in Map.Structures.OfType<IndustrialBuilding>())
+                {
+                    structure.TryProduce(elapsedTime);
+                }
+            }
         }
         public bool TryRepairVehicle(Vehicle vehicle)
         {

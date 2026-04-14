@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 
 
 
@@ -6,14 +7,19 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class RailFactory : IndustrialBuilding
     {
-        public RailFactory(Vector<int> position) : base(position, 6)
+        public override int ProductionInterval => 40; // 20 s
+        public override int MaxStorage => 20;
+        public RailFactory(Vector<int> position) : base(position)
         {
         }
         public RailFactory() : base() { }
 
         public override void Produce()
         {
-            throw new NotImplementedException();
+            if (TakeGoods(GoodsType.Iron, ProductionRate))
+            {
+                AddToStorage(GoodsType.Rail, ProductionRate);
+            }
         }
     }
 }

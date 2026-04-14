@@ -14,31 +14,101 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         public double speedMultiplier { get; }
         public BridgeType BridgeType { get; set; }
         public Orientation Orientation { get; set; }
+        public int BaseCost { get; }
 
-        public Bridge(BridgeType bridgeType, Orientation orientation = Orientation.HORIZONTAL, Vector<int> position = default, int size = 1, double speedMultiplier = 1) : base(position)
+
+        public Bridge(BridgeType bridgeType, Orientation orientation = Orientation.HORIZONTAL, Vector<int> position = default) : base(position)
         {
             BridgeType = bridgeType;
             Orientation = orientation;
-            Size = size;
-            this.speedMultiplier = speedMultiplier;
-        }
-        public bool CanPlaceOn(Vector<int> pos, Map map)
-        {
-            return map.GetTile(pos).StaticObject is Water;
-        }
-        public int CostOfPlacement(Vector<int> pos, Map map)
-        {
-            return 20;
+
+            switch (bridgeType)
+            {
+                case BridgeType.WEAK_SHORT:
+                    Size = 4;
+                    speedMultiplier = 0.5;
+                    BaseCost = 20;
+                    break;
+                case BridgeType.STRONG_SHORT:
+                    Size = 4;
+                    speedMultiplier = 0.7;
+                    BaseCost = 30;
+                    break;
+                case BridgeType.STRONG_LONG:
+                    Size = 6;
+                    speedMultiplier = 1.0;
+                    BaseCost = 50;
+                    break;
+            }
         }
         public void Rotate()
         {
             Orientation = Orientation == Orientation.HORIZONTAL ? Orientation.VERTICAL : Orientation.HORIZONTAL;
         }
+        private int GetWaterWidth(Vector<int> pos, Map map)
+        {
+            if (map.OutOfBounds(pos) || map.GetTile(pos).StaticObject is not Water) { return 0; }
 
+            Vector<int> dir = Orientation == Orientation.HORIZONTAL ? Vector.RIGHT : Vector.DOWN;
+            // Find the two shores
+            Vector<int> shore1 = pos;
+            while (!map.OutOfBounds(shore1) && map.GetTile(shore1).StaticObject is Water)
+            {
+                shore1 -= dir;
+            }
+            Vector<int> shore2 = pos;
+            while (!map.OutOfBounds(shore2) && map.GetTile(shore2).StaticObject is Water)
+            {
+                shore2 += dir;
+            }
+
+            // Length validation
+            return (shore2 - shore1).OneNorm() - 1;
+
+        }
+        public bool CanPlaceOn(Vector<int> pos, Map map)
+        {
+
+            int width = GetWaterWidth(pos, map);
+            return width > 0 && Size >= width;
+
+
+        }
+
+        public int CostOfPlacement(Vector<int> pos, Map map)
+        {
+            return GetWaterWidth(pos, map) * BaseCost;
+        }
+
+        public List<Vector<int>> GetCoveredTiles(Vector<int> pos, Map map)
+        {
+            List<Vector<int>> tiles = new List<Vector<int>>();
+            if (map.OutOfBounds(pos) || map.GetTile(pos).StaticObject is not Water) return tiles;
+            Vector<int> dir = Orientation == Orientation.HORIZONTAL ? Vector.RIGHT : Vector.DOWN;
+
+            tiles.Add(pos);
+
+            Vector<int> current = pos - dir;
+            while (!map.OutOfBounds(current) && map.GetTile(current).StaticObject is Water)
+            {
+                tiles.Add(current);
+                current -= dir;
+            }
+            current = pos + dir;
+            while (!map.OutOfBounds(current) && map.GetTile(current).StaticObject is Water)
+            {
+                tiles.Add(current);
+                current += dir;
+            }
+            return tiles;
+        }
 
         public void PlaceOn(Vector<int> pos, Map map)
         {
-            map.SetTile(pos, this);
+            foreach (var tile in GetCoveredTiles(pos, map))
+            {
+                map.SetTile(tile, this);
+            }
         }
     }
 }
