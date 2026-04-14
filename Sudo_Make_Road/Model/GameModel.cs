@@ -75,8 +75,12 @@ namespace Sudo_Make_Road.Model
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
-            if (IsPaused) return;
-            Map?.SetTile(position, new Grass());
+            if (IsPaused || Map == null) return;
+            if (!obj.IsLocked)
+            {
+                Economy.Spend(obj.CostOfRemoval(position, Map));
+                obj.RemoveFrom(position, Map);
+            }
         }
         public bool PlaceObject<T>(T obj, Vector<int> position)
         where T : IPlaceable
