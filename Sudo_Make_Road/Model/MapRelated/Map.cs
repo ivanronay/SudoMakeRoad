@@ -3,7 +3,6 @@ using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated.Generators;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using System.Windows;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
@@ -72,6 +71,17 @@ namespace Sudo_Make_Road.Model.MapRelated
             if (OutOfBounds(x, y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
             Tiles[x, y] = new Tile(type, relativeOffset);
             _dirtyTilesAtTick.Add(new Vector<int>(x, y));
+            if (type is Structure s)
+            {
+                if (!Structures.Contains(s))
+                {
+                    Structures.Add(s);
+                }
+                if (relativeOffset.x == 0 && relativeOffset.y == 0)
+                {
+                    s.SetPosition(new Vector<int>(x, y));
+                }
+            }
         }
         public void SetTile(Vector<int> pos, IStaticObject type, Vector<int> relativeOffset = default)
         {

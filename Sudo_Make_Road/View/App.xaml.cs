@@ -32,6 +32,8 @@ namespace Sudo_Make_Road
             {
                 int chosenSize = settingVM.MapSize;
                 int chosenMoney = settingVM.StartingMoney;
+                bool isSandbox = settingVM.IsSandboxSelected;
+
 
                 gameModel = new GameModel();
                 viewModel = new GameViewModel(gameModel, chosenSize, chosenMoney);

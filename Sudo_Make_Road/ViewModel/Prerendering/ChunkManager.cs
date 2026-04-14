@@ -1,18 +1,13 @@
 ﻿using Sudo_Make_Road.Model;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.ViewModel.ViewModels;
+using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.TextureHandling;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using Sudo_Make_Road.Model.Types.Interfaces;
-using Sudo_Make_Road.Model.GameObjects.Infrastructure;
-using Sudo_Make_Road.Model.GameObjects.Terrain;
 
 namespace Sudo_Make_Road.ViewModel.Prerendering
 {

@@ -39,7 +39,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
         public DelegateCommand NewGameCommand { get; set; }
         private IPopup _selectedPopup;
-
         public IPopup SelectedPopup
         {
             get => _selectedPopup;
