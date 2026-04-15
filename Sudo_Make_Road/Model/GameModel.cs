@@ -27,7 +27,7 @@ namespace Sudo_Make_Road.Model
         public GameModel()
         {
             _rng = new Random(_seed);
-            _gameTimer = new System.Timers.Timer(500);
+            _gameTimer = new System.Timers.Timer(16);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
         }
         public void GenerateMap(int size, int chosenMoney)
@@ -64,6 +64,10 @@ namespace Sudo_Make_Road.Model
                 foreach (var structure in Map.Structures.OfType<IndustrialBuilding>())
                 {
                     structure.TryProduce(elapsedTime);
+                }
+                foreach (var city in Map.Structures.OfType<City>())
+                {
+                    city.GeneratePassengers();
                 }
             }
         }

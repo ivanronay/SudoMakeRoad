@@ -6,6 +6,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
     class Bus : Vehicle
     {
+
+
         public Bus() : base()
         {
             Type = VehicleType.BUS;
