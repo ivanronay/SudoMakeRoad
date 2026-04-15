@@ -4,7 +4,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class City : Structure, IInteractive, IStoreable
+    public class City : Structure, IInteractive, IStoreable, IGoodsDemander
     {
         public int Population { get; private set; }
 
@@ -15,6 +15,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             Population = population;
         }
         public City() : base() { Population = random.Next(9); }
+
+        public bool WantsGoods(GoodsType type) => type == GoodsType.People;
 
 
         // Maybe ezek a metódusok kiszervezhetők egy Storage osztályba?

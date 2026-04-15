@@ -22,8 +22,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         // Cargo container
         //
-        // Egyszerű konténer: típus + mennyiség + kapacitás.
-        // A konkrét "mit lehet felvenni/lerakni" szabályokat később a Truck/Bus fogja kikényszeríteni.
+        // Simple container: type + count + capacity.
         protected GoodsType _cargoType;
         protected int _cargoCount;
         protected int _cargoCapacity;
@@ -31,8 +30,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         // Waiting at station
         //
-        // Tick alapú várakozás (játékidő): gyorsítás/lassítás esetén is konzisztens marad.
-        // A GameModel adja át az aktuális tick-et az Update()-nek.
+        // 
+        // We are getting the current tick from the GameModel.
         private int _waitUntilTick = -1;
 
         // -- Stats --
@@ -199,8 +198,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             return currentTick >= 0;
         }
 
-        // Hook for derived classes: "are we ready to leave this station now?"
-        // Default: yes (no gating).
         protected virtual bool IsReadyToDepartFromStation(Station currentStation, Station nextStation)
         {
             return true;
