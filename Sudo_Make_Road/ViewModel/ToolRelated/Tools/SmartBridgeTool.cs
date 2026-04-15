@@ -10,7 +10,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 {
     public class SmartBridgeTool : Tool<BridgePlacer>
     {
-        public SmartBridgeTool(GameViewModel gameVM, BridgePlacer bridgePlacer, BitmapSource icon) : base(gameVM, bridgePlacer, icon)
+        public SmartBridgeTool(GameViewModel gameVM, BitmapSource icon) : base(gameVM, new BridgePlacer(gameVM._model), icon)
         {
         }
         protected override void _OnClick()
