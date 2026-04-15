@@ -33,9 +33,6 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
                 {
                     BoundItem.Step(currentPos - _prevPos);
                     _prevPos = currentPos;
-
-                    // dynamic rendering while drawing.
-                    _gameVM.MapVM.DrawnRoads = BoundItem.RoadPath;
                     _gameVM.MapVM.RequestRedrawMap();
                 }
             }
@@ -44,7 +41,6 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         {
             _isDragging = false;
             var dirtyTiles = BoundItem.RoadPath.Keys.ToList();
-            _gameVM.MapVM.DrawnRoads = null;
             BoundItem.Accept(); // For now we just Accept() -> Later might await some async yes/no confirmation
             //Only changing the map, if player accept the roads.
             _gameVM.MapVM.RebakeChunksForTiles(dirtyTiles);

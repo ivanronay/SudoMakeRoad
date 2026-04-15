@@ -1,6 +1,5 @@
 ﻿using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
-using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.Prerendering;
 using System.Windows;
@@ -15,7 +14,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public ChunkManager chunkManager;
         public const int CHUNK_SIZE_TILES = 10;// 10x10 tile will be 1 chunk
         public const int WORLD_TILE_SIZE = 128;
-        public Dictionary<Vector<int>, Road>? DrawnRoads { get; set; }
         public double CameraX { get; set; }
         public double CameraY { get; set; }
         public double Zoom { get; set; }
@@ -44,7 +42,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             int height = _model.Map.Height;
             int pixelWidth = width * WORLD_TILE_SIZE;
             int pixelHeight = height * WORLD_TILE_SIZE;
-            DrawnRoads = null;
             chunkManager.BakeAllMapChunks(_gameVM.TextureProvider);
             CameraX = 0;
             CameraY = 0;
@@ -108,7 +105,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             dynamicMinZoom = Math.Max(dynamicMinZoom, 0.001);
             //TEMPERARY 0.5 FOR THE MILESTONE
             //dynamicMinZoom = Math.Max(dynamicMinZoom, 0.25);
- 
+
             if (Zoom < dynamicMinZoom) Zoom = dynamicMinZoom;
             if (Zoom > 4.0) Zoom = 4.0; //ZOOM MAX OUT IS HERE
 
@@ -140,7 +137,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
             chunkManager.Chunks[new Vector<int>(chunkX, chunkY)] = newChunkImage;
 
-            
+
             RequestRedraw?.Invoke();
         }
 
@@ -151,7 +148,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             HashSet<Vector<int>> dirtyChunks = new HashSet<Vector<int>>();
             // Adding the chunks that will be updated to the HasSet
             foreach (var position in tileposition)
-        {
+            {
                 int ChunkX = position.x / CHUNK_SIZE_TILES;
                 int ChunkY = position.y / CHUNK_SIZE_TILES;
                 dirtyChunks.Add(new Vector<int>(ChunkX, ChunkY));
