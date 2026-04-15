@@ -5,10 +5,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
     class Bus : Vehicle
     {
-        private int _passengerCount;
         public Bus() : base()
         {
             Type = VehicleType.BUS;
+            _cargoCapacity = 30;
         }
         public override bool IsStationCompatible(Station station)
         {

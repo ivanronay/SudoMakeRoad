@@ -17,11 +17,23 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         //
         // Miért kell?
         // - A jármű mozgása tile-ok között történik, de a későbbi pickup/unload logika "Station megérkezésre" épül.
-        // - A VehicleNavigator-t nem módosítjuk, ezért ezt az állapotot a Vehicle-ben tartjuk.
-        //
-        // Miért "index" és nem Station referencia?
-        // - A route egy listában van; az index olcsó, egyszerű, és elég az inferenciához (last + next stop).
+        // - Az állapotot a Vehicleben tartjuk (Akár lehetne a navigátorban is)
         private int _lastArrivedStationIndex = -1;
+
+        // Cargo container
+        //
+        // Egyszerű konténer: típus + mennyiség + kapacitás.
+        // A konkrét "mit lehet felvenni/lerakni" szabályokat később a Truck/Bus fogja kikényszeríteni.
+        protected GoodsType _cargoType;
+        protected int _cargoCount;
+        protected int _cargoCapacity;
+        protected bool _hasCargoType;
+
+        // Waiting at station
+        //
+        // Tick alapú várakozás (játékidő): gyorsítás/lassítás esetén is konzisztens marad.
+        // A GameModel adja át az aktuális tick-et az Update()-nek.
+        private int _waitUntilTick = -1;
 
         // -- Stats --
         protected Vector<double> _velocity; // should be a vector type
@@ -39,10 +51,20 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Navigator = new VehicleNavigator();
             //Condition = rand.Next(40, 100);
             Condition = 100;
+            _cargoCapacity = 0;
+            _cargoCount = 0;
+            _hasCargoType = false;
         }
 
-        public void Update(double deltaTime, Map map)
+        public void Update(double deltaTime, Map map, int currentTick)
         {
+            // Gate route planning while waiting at a station.
+            // (A későbbi pickup/unload logika ezt fogja használni: amíg nem "kész", addig ne induljon tovább.)
+            if (IsWaiting(currentTick))
+            {
+                return;
+            }
+
             // If we dont created pathfinder yet, we make one
             if (Navigator.NeedsPath)
             {
@@ -63,9 +85,17 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
                     if (!Navigator.HasPath)
                     {
-                        // A* szegmens vége: amikor a path queue kiürül, a jármű a szegmens cél tile-ján áll.
-                        // Itt ellenőrizzük, hogy ez egy route-beli Station pozíciója-e, és ha igen, eltesszük az indexét.
+                        // A* finished
+                        // Check for station position
                         UpdateArrivedStationFromPosition();
+
+                        // Default behavior: if a derived vehicle decides it's not ready, it can start waiting.
+                        Station current = GetLastArrivedStation();
+                        Station next = GetNextStation();
+                        if (current != null && next != null && !IsReadyToDepartFromStation(current, next))
+                        {
+                            StartWaitTicks(currentTick, 10); // 5s @ 500ms/tick => 10 tick
+                        }
                     }
                 }
             }
@@ -91,7 +121,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         public int GetLastArrivedStationIndex()
         {
-            // -1 => még nem érkeztünk route-beli állomásra.
             return _lastArrivedStationIndex;
         }
 
@@ -123,6 +152,58 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 nextIndex = 0;
             }
             return route[nextIndex];
+        }
+
+        // --- CARGO HELPERS ---
+        public int GetCargoCount()
+        {
+            return _cargoCount;
+        }
+
+        public int GetCargoCapacity()
+        {
+            return _cargoCapacity;
+        }
+
+        public bool HasCargoType()
+        {
+            return _hasCargoType;
+        }
+
+        public GoodsType GetCargoType()
+        {
+            return _cargoType;
+        }
+
+        public int GetFreeCargoSpace()
+        {
+            return Math.Max(0, _cargoCapacity - _cargoCount);
+        }
+
+        // --- WAITING HELPERS ---
+        public void StartWaitTicks(int currentTick, int ticksToWait)
+        {
+            if (ticksToWait <= 0) return;
+            if (currentTick < 0) currentTick = 0;
+            _waitUntilTick = currentTick + ticksToWait;
+        }
+
+        public bool IsWaiting(int currentTick)
+        {
+            if (_waitUntilTick < 0) return false;
+            if (currentTick >= _waitUntilTick)
+            {
+                _waitUntilTick = -1;
+                return false;
+            }
+            return currentTick >= 0;
+        }
+
+        // Hook for derived classes: "are we ready to leave this station now?"
+        // Default: yes (no gating).
+        protected virtual bool IsReadyToDepartFromStation(Station currentStation, Station nextStation)
+        {
+            return true;
         }
 
         // --- HELPER METHODS FOR MODEL ---

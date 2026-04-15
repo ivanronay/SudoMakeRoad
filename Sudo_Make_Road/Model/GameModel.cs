@@ -44,7 +44,7 @@ namespace Sudo_Make_Road.Model
             foreach (Vehicle vehicle in Vehicles)
             {
                 vehicle.DegradateCondition(0.01);
-                vehicle.Update(deltaTimeForCars, Map);
+                vehicle.Update(deltaTimeForCars, Map, elapsedTime);
             }
             if (Economy.CurrentBalance < 0)
             {

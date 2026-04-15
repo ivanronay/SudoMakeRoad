@@ -5,12 +5,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
     public class Truck : Vehicle
     {
-        private GoodsType _cargoType;
         private readonly VehicleIndustryType _industryType;
-        private int _cargoCount;
         public Truck(VehicleIndustryType industryType) : base()
         {
             _industryType = industryType;
+            Type = VehicleType.TRUCK;
+            _cargoCapacity = 20;
         }
         public override bool IsStationCompatible(Station station)
         {
