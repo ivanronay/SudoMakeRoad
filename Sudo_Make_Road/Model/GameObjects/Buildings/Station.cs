@@ -44,11 +44,24 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             return _boundStructure.TakeGoods(type, amount);
         }
-        public void UnloadGoods(GoodsType type, int amount)
+        public bool UnloadGoods(GoodsType type, int amount)
         {
+            if (amount <= 0) return false;
+            if (_boundStructure == null) return false;
+
+            // Defensive validation at station layer based on declared inputs.
+            if (!StructureGoodsInference.TryGetRequiredInputGoodsType(_boundStructure, out GoodsType requiredType))
+            {
+                return false;
+            }
+            if (type != requiredType)
+            {
+                return false;
+            }
+
             _boundStructure.StoreGoods(type, amount);
             _economy.EarnForGoods(type, amount);
-
+            return true;
         }
 
         public bool CanPlaceOn(Vector<int> pos, Map map)
