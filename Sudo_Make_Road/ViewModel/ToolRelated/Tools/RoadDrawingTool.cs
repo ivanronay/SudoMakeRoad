@@ -1,9 +1,8 @@
 ﻿using Sudo_Make_Road.Model;
-using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.MapRelated.Generators;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.ViewModel.ViewModels;
 using Sudo_Make_Road.ViewModel.Tools;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
@@ -15,7 +14,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         private bool _isDragging = false;
         private Vector<int> _prevPos;
 
-        public RoadDrawingTool(GameViewModel gameVM, GameModel model, BitmapSource icon) : base(gameVM, new RoadDrawer(model), icon) 
+        public RoadDrawingTool(GameViewModel gameVM, GameModel model, BitmapSource icon) : base(gameVM, new RoadDrawer(model), icon)
         {
         }
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)

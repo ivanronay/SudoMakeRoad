@@ -2,6 +2,7 @@ using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.Model.MapRelated.Generators;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.ViewModel.Popups;
@@ -69,6 +70,10 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                     new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)),
                     new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15)),
                     new RoadDrawingTool(this, _model, TextureProvider.GetTexture(typeof(void), 0))
+                ),
+                new SingleTool
+                (
+                    new SmartBridgeTool(this, new BridgePlacer(_model), TextureProvider.GetTexture(typeof(Bridge), 0))
                 ),
                 new ToolGroup
                 (
