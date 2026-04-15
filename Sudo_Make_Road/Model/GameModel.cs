@@ -1,4 +1,5 @@
 using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
@@ -25,6 +26,7 @@ namespace Sudo_Make_Road.Model
 
         private int _ticksInDebt = 0;
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
+        private bool _roadNetworkChangedThisTick = false;
         public GameModel()
         {
             _rng = new Random(_seed);
@@ -36,11 +38,13 @@ namespace Sudo_Make_Road.Model
             Forest.Initialize(this, _rng, 60 * 30, 20d);
             Economy.Init(chosenMoney);
             Map = new Map(size, size, _rng);
+            Map.TileChanged += OnTileChanged;
             StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
+            elapsedTime++;
             double deltaTimeForCars = 0.016;
             foreach (Vehicle vehicle in Vehicles)
             {
@@ -57,9 +61,6 @@ namespace Sudo_Make_Road.Model
                 }
             }
             Forest.Update();
-            Map.FlushChanges();
-            elapsedTime++;
-
             if (Map != null)
             {
                 foreach (var structure in Map.Structures.OfType<IndustrialBuilding>().ToList())
@@ -71,6 +72,15 @@ namespace Sudo_Make_Road.Model
                     city.GeneratePassengers(elapsedTime);
                 }
             }   
+            if (_roadNetworkChangedThisTick)
+            {
+                foreach (Vehicle vehicle in Vehicles)
+                {
+                    // Recalculate path
+                    vehicle.Navigator.InvalidatePath();
+                }
+                _roadNetworkChangedThisTick = false;
+            }
         }
         public bool TryRepairVehicle(Vehicle vehicle)
         {
@@ -112,6 +122,10 @@ namespace Sudo_Make_Road.Model
                 return true;
 
             }
+            if (obj is Station newStation)
+            {
+                Stations.Add(newStation);
+            }
             return false;
         }
         public void StartSimulation()
@@ -137,6 +151,14 @@ namespace Sudo_Make_Road.Model
             Economy.Spend(vehicle.ActualPrice());
             Vehicles.Add(vehicle);       // Add to Layer 2
             return true;
+        }
+        private void OnTileChanged(Vector<int> pos)
+        {
+            var objAtPos = Map.GetTile(pos).StaticObject;
+            if(objAtPos is Road || objAtPos is Bridge || objAtPos == null)
+            {
+                _roadNetworkChangedThisTick = true;
+            }
         }
     }
 }
