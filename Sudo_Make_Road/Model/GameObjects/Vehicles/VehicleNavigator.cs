@@ -60,6 +60,16 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             IsCalculatingPath = false;
         }
+        public void InvalidatePath()
+        {
+            if(_currentPath.Count > 0)
+            {
+                _currentPath.Clear();
+
+                _currentStationIndex--;
+                if (_currentStationIndex < 0) _currentStationIndex = _route.Count - 1;
+            }
+        }
 
         // Looks at the next tile without removing it from the queue
         public Vector<int> PeekNextTile() => _currentPath.Peek();
