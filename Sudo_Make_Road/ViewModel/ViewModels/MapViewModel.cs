@@ -5,6 +5,7 @@ using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.Prerendering;
 using System.Windows;
 using System.Windows.Media;
+using System.Collections.Concurrent;
 
 namespace Sudo_Make_Road.ViewModel.ViewModels
 {
@@ -16,6 +17,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public const int CHUNK_SIZE_TILES = 10;// 10x10 tile will be 1 chunk
         public const int WORLD_TILE_SIZE = 128;
         public Dictionary<Vector<int>, Road>? DrawnRoads { get; set; }
+        private ConcurrentQueue<Vector<int>> _pendingTileChanges = new();
         public double CameraX { get; set; }
         public double CameraY { get; set; }
         public double Zoom { get; set; }
@@ -52,17 +54,9 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             RequestCameraRecenter?.Invoke();
             RequestRedraw?.Invoke();
 
-            _model.Map.BulkTilesChanged += (dirtyTiles) =>
+            _model.Map.TileChanged += (pos) =>
             {
-                Application.Current.Dispatcher.BeginInvoke(new Action(() =>
-                {
-                    foreach (var pos in dirtyTiles)
-                    {
-                        int cX = pos.x / CHUNK_SIZE_TILES;
-                        int cY = pos.y / CHUNK_SIZE_TILES;
-                        chunkManager.DirtyChunks.Add(new Vector<int>(cX, cY));
-                    }
-                }));
+                _pendingTileChanges.Enqueue(pos);
             };
         }
 
@@ -162,10 +156,18 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 chunkManager.Chunks[chunkPosition] = chunkManager.BakeSingleChunk(_gameVM.TextureProvider, chunkPosition.x, chunkPosition.y, 32);
             }
         }
-
         public void RequestRedrawMap()
         {
             RequestRedraw?.Invoke();
+        }
+        public void ProcessPendingTileChanged()
+        {
+            while(_pendingTileChanges.TryDequeue(out Vector<int> pos))
+            {
+                int chunkX = pos.x / CHUNK_SIZE_TILES;
+                int chunkY = pos.y / CHUNK_SIZE_TILES;
+                chunkManager.DirtyChunks.Add(new Vector<int>(chunkX, chunkY));
+            }
         }
     }
 }
