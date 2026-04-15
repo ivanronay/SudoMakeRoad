@@ -4,7 +4,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
-    public class TrafficLightJunction : Road, IStaticObject, IPlaceable, IRemovable, IInteractive
+    public class TrafficLightJunction : Road, IStaticObject, IPlaceable, IRemovable, IInteractive, IDeepCopy<TrafficLightJunction>
     {
         #region Fields and Properties
         private int _ticks;
@@ -64,6 +64,17 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         public new void RemoveFrom(Vector<int> pos, Map map)
         {
             _baseRoad?.PlaceOn(pos, map);
+        }
+        #endregion
+
+        #region DeepCopy
+        public TrafficLightJunction DeepCopy()
+        {
+            TrafficLightJunction copy = new TrafficLightJunction();
+            copy._ticks = this._ticks;
+            copy._dirIndex = this._dirIndex;
+            copy.TimeControl = (int[])TimeControl.Clone();
+            return copy;
         }
         #endregion
     }

@@ -17,6 +17,8 @@
     <None Remove="Assets\Images\Nontiles\EditSmart.png" />
     <None Remove="Assets\Images\Nontiles\EditWithGrass.png" />
     <None Remove="Assets\Images\Nontiles\EditWithWater.png" />
+    <None Remove="Assets\Images\Nontiles\GarageIcon.png" />
+    <None Remove="Assets\Images\Nontiles\TrafficLightIcon.png" />
     <None Remove="Assets\Images\SimpleTiles\tree_with_bgr.png" />
     <None Remove="Assets\Images\SimpleTiles\water.png" />
     <None Remove="Assets\Images\SimpleTiles\water2.jpg" />
@@ -70,6 +72,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Nontiles\EditWithWater.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\GarageIcon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\TrafficLightIcon.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\StartMenu\Logo.png">
