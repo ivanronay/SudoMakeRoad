@@ -4,7 +4,7 @@ using Sudo_Make_Road.Model.Types.Enums;
 
 // Rule table for the goods inference.
 // It is used to determine the goods type that a structure produces or requires.
-// Makes it easier to extend and use in the vehicle logic.
+// Makes it easier to extend and use in the vehicles.
 namespace Sudo_Make_Road.Model.Types
 {
     public static class StructureGoodsInference

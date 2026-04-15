@@ -11,7 +11,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         private IStoreable _boundStructure;
         private Economy _economy;
 
-        public IStoreable BoundedStructure => _boundStructure;
+        public IStoreable BoundStructure => _boundStructure;
         public Station(Vector<int> position = default) : base(position) { }
         public Station(GameModel model, Vector<int> position = default) : base(position)
         {
