@@ -43,9 +43,11 @@ namespace Sudo_Make_Road
         private void OnCompositionTargetRendering(object sender, EventArgs e)
         {
             if (ViewModel == null || ViewModel.MapVM == null) return;
+
+            ViewModel.MapVM.ProcessPendingTileChanged();
+            ProcessDirtyChunks();
             // If the game is unpaused, or we need an animation (like blinking or car animation)
             // Tell WPF to redraw the screan (this uses Vsync)
-            ProcessDirtyChunks();
             this.InvalidateVisual();
         }
 
