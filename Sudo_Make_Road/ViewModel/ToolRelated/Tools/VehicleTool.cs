@@ -13,20 +13,6 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
     {
         public VehicleTool(GameViewModel gameVM, Vehicle boundItem, BitmapSource icon) : base(gameVM, boundItem, icon) { }
 
-        public DelegateCommand OnClick => new DelegateCommand((_) =>
-        {
-            _OnClick();
-        });
-
-        public void _OnClick()
-        {
-            // Just select the tool in the toolbar
-            if (_gameVM.ToolBar.SelectedTool != this)
-            {
-                _gameVM.ToolBar.SelectedTool = this;
-            }
-        }
-
         public override void OnMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             base.OnMouseDown(sender, e);
