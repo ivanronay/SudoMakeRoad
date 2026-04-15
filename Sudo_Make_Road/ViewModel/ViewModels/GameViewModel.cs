@@ -111,6 +111,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             {
                 OpenNewGameMenu();
             });
+            ToolBar.DefaultTool = new InspectTool(this);
             ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
