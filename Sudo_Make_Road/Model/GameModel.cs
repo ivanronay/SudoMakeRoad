@@ -27,12 +27,12 @@ namespace Sudo_Make_Road.Model
         public GameModel()
         {
             _rng = new Random(_seed);
-            _gameTimer = new System.Timers.Timer(500);
+            _gameTimer = new System.Timers.Timer(16);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
         }
         public void GenerateMap(int size, int chosenMoney)
         {
-            Forest.Initialize(this, _rng, 10, 60d);
+            Forest.Initialize(this, _rng, 60 * 30, 20d);
             Economy.Init(chosenMoney);
             Map = new Map(size, size, _rng);
             StartSimulation();
@@ -83,8 +83,12 @@ namespace Sudo_Make_Road.Model
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
-            if (IsPaused) return;
-            Map?.SetTile(position, new Grass());
+            if (IsPaused || Map == null) return;
+            if (!obj.IsLocked)
+            {
+                Economy.Spend(obj.CostOfRemoval(position, Map));
+                obj.RemoveFrom(position, Map);
+            }
         }
         public bool PlaceObject<T>(T obj, Vector<int> position)
         where T : IPlaceable
