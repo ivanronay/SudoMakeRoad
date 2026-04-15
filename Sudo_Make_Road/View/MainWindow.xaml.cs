@@ -95,6 +95,10 @@ namespace Sudo_Make_Road
                 }
                 e.Handled = true; // We have to say WPF we got the focus
             }
+            if ((e.Key == Key.LeftShift || e.Key == Key.RightShift) && DataContext is GameViewModel vm)
+            {
+                vm.ToolBar.SelectedTool?.OnModifierKeyDown(sender, e);
+            }
         }
         private void ToggleFullscreen()
         {

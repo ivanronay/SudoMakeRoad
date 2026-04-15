@@ -39,7 +39,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
         public virtual void OnMouseDown(object sender, MouseButtonEventArgs e) { }
         public virtual void OnMouseMove(object sender, MouseEventArgs e) { }
         public virtual void OnMouseUp(object sender, MouseButtonEventArgs e) { }
-        public virtual void OnMouseWheel(object sender, MouseWheelEventArgs e) { }
+        public virtual void OnModifierKeyDown(object sender, KeyEventArgs e) { }
 
         // Runs when the player clicks on the tool in the UI
         // Select + additional behaviour
