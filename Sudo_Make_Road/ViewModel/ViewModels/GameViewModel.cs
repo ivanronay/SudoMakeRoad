@@ -63,26 +63,22 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 new InspectTool(this),
                 new SingleTool
                 (
-                    new SmartPathTool(this, TextureProvider.GetTexture(typeof(void), 3))
+                    new SmartPathTool(this, TextureProvider.GetTexture(typeof(SmartPathTool)))
                 ),
                 new ToolGroup
                 (
                     TextureProvider.GetTexture(typeof(Road), 15),
+                    new RoadDrawingTool(this, TextureProvider.GetTexture(typeof(RoadDrawingTool), 0)),
                     new RoadTool(this, Connection.UP | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 5)),
                     new RoadTool(this, Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 6)),
                     new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)),
-                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15)),
-                    new RoadDrawingTool(this, TextureProvider.GetTexture(typeof(void), 0))
-                ),
-                new SingleTool
-                (
-                    new SmartBridgeTool(this, TextureProvider.GetTexture(typeof(Bridge), 0))
+                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15))
                 ),
                 new ToolGroup
                 (
                     TextureProvider.GetTexture(typeof(Bridge), 0),
 
-                    // Inside the dropdown, we put the 3 actual Bridge Tools
+                    new SmartBridgeTool(this, TextureProvider.GetTexture(typeof(SmartBridgeTool), 0)),
                     new BridgeTool(this, new Bridge(BridgeType.WEAK_SHORT), TextureProvider.GetTexture(typeof(Bridge), 0)),
                     new BridgeTool(this, new Bridge(BridgeType.STRONG_SHORT), TextureProvider.GetTexture(typeof(Bridge), 10)),
                     new BridgeTool(this, new Bridge(BridgeType.STRONG_LONG), TextureProvider.GetTexture(typeof(Bridge), 20))

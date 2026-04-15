@@ -3,6 +3,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -35,6 +36,11 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             _textureCache.Add(new TextureKey(typeof(Farm), 0), LoadTexture("Assets/Images/Structures/Farm.jpg"));
             _textureCache.Add(new TextureKey(typeof(Bus), 0), LoadTexture("Assets/Images/Vehicles/bus.png"));
             _textureCache.Add(new TextureKey(typeof(Truck), 0), LoadTexture("Assets/Images/Vehicles/truck.png"));
+
+            _textureCache.Add(new TextureKey(typeof(RoadDrawingTool), 0), LoadTexture("Assets/Images/Nontiles/EditWithGrass.png"));
+            _textureCache.Add(new TextureKey(typeof(SmartBridgeTool), 0), LoadTexture("Assets/Images/Nontiles/EditWithWater.png"));
+            _textureCache.Add(new TextureKey(typeof(SmartPathTool), 0), LoadTexture("Assets/Images/Nontiles/EditSmart.png"));
+
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)
