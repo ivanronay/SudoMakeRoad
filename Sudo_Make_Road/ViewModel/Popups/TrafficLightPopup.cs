@@ -1,10 +1,10 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 
 namespace Sudo_Make_Road.ViewModel.Popups
 {
     public class TrafficLightPopup : ViewModelBase
     {
-        private TrafficLight _trafficLight;
+        private TrafficLightJunction _trafficLight;
         public string Name { get; set; }
         private int _greenLightDurationInSeconds;
         public int GreenLightDurationInSeconds
@@ -14,14 +14,14 @@ namespace Sudo_Make_Road.ViewModel.Popups
             {
                 _greenLightDurationInSeconds = value;
                 OnPropertyChanged();
-                _trafficLight.GreenLightDurationInSeconds = value;
+                //_trafficLight.GreenLightDurationInSeconds = value;
                 DecreaseDurationCommand.RaiseCanExecuteChanged();
             }
         }
 
         public DelegateCommand IncreaseDurationCommand { get; }
         public DelegateCommand DecreaseDurationCommand { get; }
-        public TrafficLightPopup(TrafficLight trafficLight)
+        public TrafficLightPopup(TrafficLightJunction trafficLight)
         {
             IncreaseDurationCommand = new DelegateCommand(_ => GreenLightDurationInSeconds++);
             DecreaseDurationCommand = new DelegateCommand(
@@ -29,13 +29,13 @@ namespace Sudo_Make_Road.ViewModel.Popups
                 _ => GreenLightDurationInSeconds > 1
             );
             _trafficLight = trafficLight;
-            _greenLightDurationInSeconds = _trafficLight.GreenLightDurationInSeconds;
+            //_greenLightDurationInSeconds = _trafficLight.GreenLightDurationInSeconds;
             Name = "Traffic light";
-            this.GreenLightDurationInSeconds = trafficLight.GreenLightDurationInSeconds;
+            //this.GreenLightDurationInSeconds = trafficLight.GreenLightDurationInSeconds;
         }
         public TrafficLightPopup() //Just for the view.
         {
-            _trafficLight = new TrafficLight();
+            _trafficLight = new TrafficLightJunction();
             Name = "Traffic light";
             IncreaseDurationCommand = new DelegateCommand(_ => GreenLightDurationInSeconds++);
             DecreaseDurationCommand = new DelegateCommand(
