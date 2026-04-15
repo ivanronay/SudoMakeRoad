@@ -57,11 +57,29 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         public void Update(double deltaTime, Map map, int currentTick)
         {
-            // Gate route planning while waiting at a station.
-            // (A későbbi pickup/unload logika ezt fogja használni: amíg nem "kész", addig ne induljon tovább.)
-            if (IsWaiting(currentTick))
+            // If we're waiting at a station, re-check readiness every tick.
+            // - If the station becomes ready before the timeout, depart immediately.
+            // - Otherwise keep waiting until the timeout expires, then depart anyway.
+            if (_waitUntilTick >= 0)
             {
-                return;
+                UpdateArrivedStationFromPosition();
+
+                Station current = GetLastArrivedStation();
+                Station next = GetNextStation();
+
+                if (current != null && next != null && IsReadyToDepartFromStation(current, next))
+                {
+                    _waitUntilTick = -1;
+                }
+                else
+                {
+                    if (currentTick >= 0 && currentTick < _waitUntilTick)
+                    {
+                        return;
+                    }
+
+                    _waitUntilTick = -1;
+                }
             }
 
             // If we dont created pathfinder yet, we make one
