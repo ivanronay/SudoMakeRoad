@@ -164,6 +164,10 @@ namespace Sudo_Make_Road.Model
                 return true;
 
             }
+            if (obj is Station newStation)
+            {
+                Stations.Add(newStation);
+            }
             return false;
         }
         public void StartSimulation()
