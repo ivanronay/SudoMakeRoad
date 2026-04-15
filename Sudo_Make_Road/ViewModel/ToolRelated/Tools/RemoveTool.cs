@@ -7,30 +7,38 @@ using System.Windows.Media.Imaging;
 
 namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 {
-    public class RemoveTool : Tool<IRemovable>
+    public class RemoveTool : Tool
     {
-        public RemoveTool(GameViewModel gameVM, BitmapSource icon) : base(gameVM, null, icon) { }
+        private bool _isDragging = false;
+        public RemoveTool(GameViewModel gameVM, BitmapSource icon) : base(gameVM, icon)
+        {
+        }
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
-            var pos = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
-
-            if (_gameVM._model.Map.OutOfBounds(pos)) return;
-
-            var tile = _gameVM._model.Map.GetTile(pos);
-
-            if (tile.StaticObject is IRemovable removable && !removable.IsLocked)
+            base.OnMouseDown(sender, e);
+            _isDragging = true;
+            Remove(sender, e);
+        }
+        public override void OnMouseMove(object sender, MouseEventArgs e)
+        {
+            base.OnMouseMove(sender, e);
+            if (_isDragging)
             {
-                int cost = removable.CostOfRemoval(pos, _gameVM._model.Map);
-
-                if (_gameVM._model.Economy.CurrentBalance >= cost)
-                {
-                    _gameVM._model.Economy.Spend(cost);
-
-                    removable.RemoveFrom(pos, _gameVM._model.Map);
-                }
+                Remove(sender, e);
             }
         }
-        public override void OnMouseMove(object sender, MouseEventArgs e) { }
-        public override void OnMouseUp(object sender, MouseButtonEventArgs e) { }
+        public override void OnMouseUp(object sender, MouseButtonEventArgs e)
+        {
+            base.OnMouseUp(sender, e);
+            _isDragging = false;
+        }
+        private void Remove(object sender, MouseEventArgs e)
+        {
+            var currentPos = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
+            if (_gameVM._model.Map.GetTile(currentPos).StaticObject is IRemovable rem)
+            {
+                _gameVM._model.RemoveObject(rem, currentPos);
+            }
+        }
     }
 }

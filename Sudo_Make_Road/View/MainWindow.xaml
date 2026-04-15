@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Sudo_Make_Road"
         xmlns:vm="clr-namespace:Sudo_Make_Road.ViewModel"
-        xmlns:tools="clr-namespace:Sudo_Make_Road.ViewModel.Tools"
+        xmlns:tools="clr-namespace:Sudo_Make_Road.ViewModel.ToolRelated"
         mc:Ignorable="d"
         Title="MainWindow" Width="1280" Height="720" ResizeMode="CanResize"
         Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_PreviewKeyDown">

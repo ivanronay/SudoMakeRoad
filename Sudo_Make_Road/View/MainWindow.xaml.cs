@@ -1,5 +1,5 @@
-﻿using Sudo_Make_Road.ViewModel.ViewModels;
-using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
+﻿using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 using System.Windows.Input;
 
@@ -71,7 +71,7 @@ namespace Sudo_Make_Road
             if (e.Key == Key.F11)
             {
                 ToggleFullscreen();
-                e.Handled = true ;// We have to say WPF we got the focus
+                e.Handled = true;// We have to say WPF we got the focus
             }
             //esc -> Cancel station selectiong
             if (e.Key == Key.Escape && DataContext is GameViewModel viewModel)
@@ -83,7 +83,7 @@ namespace Sudo_Make_Road
                     viewModel.ClosePopupCommand.Execute(null);
                     e.Handled = true; // We have to say WPF we got the focus
                     return;
-        }
+                }
 
                 if (viewModel.ToolBar.SelectedTool is InspectTool inspectTool)
                 {
@@ -91,9 +91,13 @@ namespace Sudo_Make_Road
                 }
                 else
                 {
-                    viewModel.ToolBar.SelectedTool = viewModel.DefaultInspectTool;
+                    viewModel.ToolBar.ResetToDefault();
                 }
                 e.Handled = true; // We have to say WPF we got the focus
+            }
+            if ((e.Key == Key.LeftShift || e.Key == Key.RightShift) && DataContext is GameViewModel vm)
+            {
+                vm.ToolBar.SelectedTool?.OnModifierKeyDown(sender, e);
             }
         }
         private void ToggleFullscreen()
@@ -139,8 +143,8 @@ namespace Sudo_Make_Road
                 //Zoom in/out 10 percent
                 viewModel.MapVM.Zoom += e.Delta > 0 ? 0.1 : -0.1;
 
-                    if (viewModel.MapVM.Zoom < 0.1) viewModel.MapVM.Zoom = 0.1;//zoom out max
-                    if (viewModel.MapVM.Zoom > 4.0) viewModel.MapVM.Zoom = 4.0;//zoom in max
+                if (viewModel.MapVM.Zoom < 0.1) viewModel.MapVM.Zoom = 0.1;//zoom out max
+                if (viewModel.MapVM.Zoom > 4.0) viewModel.MapVM.Zoom = 4.0;//zoom in max
 
                 viewModel.MapVM.CameraX = worldXBeforeZoom - (mousePos.X / viewModel.MapVM.Zoom);
                 viewModel.MapVM.CameraY = worldYBeforeZoom - (mousePos.Y / viewModel.MapVM.Zoom);

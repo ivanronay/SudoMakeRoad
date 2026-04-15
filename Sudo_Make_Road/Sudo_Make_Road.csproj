@@ -14,6 +14,9 @@
     <None Remove="Assets\Images\Bridges\bridge_weak_short_vertical.png" />
     <None Remove="Assets\Images\Logo.png" />
     <None Remove="Assets\Images\LogoBackground_Field_Wheat.png" />
+    <None Remove="Assets\Images\Nontiles\EditSmart.png" />
+    <None Remove="Assets\Images\Nontiles\EditWithGrass.png" />
+    <None Remove="Assets\Images\Nontiles\EditWithWater.png" />
     <None Remove="Assets\Images\SimpleTiles\tree_with_bgr.png" />
     <None Remove="Assets\Images\SimpleTiles\water.png" />
     <None Remove="Assets\Images\SimpleTiles\water2.jpg" />
@@ -58,6 +61,15 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Bridges\bridge_weak_short.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\EditSmart.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\EditWithGrass.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\EditWithWater.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\StartMenu\Logo.png">

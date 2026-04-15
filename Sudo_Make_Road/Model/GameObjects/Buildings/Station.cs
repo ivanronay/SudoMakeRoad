@@ -6,18 +6,25 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class Station : Structure, IInteractive, IPlaceable
+    public class Station : Structure, IInteractive, IPlaceable, IDeepCopy<Station>
     {
         private IStoreable _boundStructure;
         private Economy _economy;
 
         public IStoreable BoundedStructure => _boundStructure;
-        public Station(Vector<int> position = default) : base(position) { }
+        public Station(Vector<int> position = default) : base(position) { } // Why not pass economy in constructor?
         public Station(GameModel model, Vector<int> position = default) : base(position)
         {
             _economy = model.Economy;
         }
-        public void Initialize(IStoreable boundStructure, Economy economy)
+        private Station(IStoreable boundStructure, Economy economy, Vector<int> position)
+        {
+            Position = position;
+            _boundStructure = boundStructure;
+            _economy = economy;
+        }
+
+        public void Initialize(IStoreable boundStructure, Economy economy) // Do we need this?
         {
             _boundStructure = boundStructure;
             _economy = economy;
@@ -91,5 +98,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 }
             }
         }
+        public Station DeepCopy() => new Station(_boundStructure, _economy, Position);
     }
 }

@@ -6,6 +6,7 @@ using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.TextureHandling;
+using Sudo_Make_Road.ViewModel.ToolRelated;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.Tools;
 using System.Windows;
@@ -19,7 +20,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
-        public InspectTool DefaultInspectTool { get; private set; }
 
         #region UI elements
 
@@ -59,27 +59,40 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
             ToolBar = new ToolBar
             (
+                new InspectTool(this),
+                new SingleTool
+                (
+                    new SmartPathTool(this, TextureProvider.GetTexture(typeof(SmartPathTool)))
+                ),
                 new ToolGroup
                 (
-                    TextureProvider.GetTexture(typeof(Road), 15),
+                    TextureProvider.GetTexture(typeof(Road), 5),
+                    new RoadDrawingTool(this, TextureProvider.GetTexture(typeof(RoadDrawingTool), 0)),
                     new RoadTool(this, Connection.UP | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 5)),
                     new RoadTool(this, Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 6)),
                     new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)),
-                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15)),
-                    new RoadDrawingTool(this, _model, TextureProvider.GetTexture(typeof(void), 0))
+                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15))
                 ),
                 new ToolGroup
                 (
                     TextureProvider.GetTexture(typeof(Bridge), 0),
 
-                    // Inside the dropdown, we put the 3 actual Bridge Tools
+                    new SmartBridgeTool(this, TextureProvider.GetTexture(typeof(SmartBridgeTool))),
                     new BridgeTool(this, new Bridge(BridgeType.WEAK_SHORT), TextureProvider.GetTexture(typeof(Bridge), 0)),
                     new BridgeTool(this, new Bridge(BridgeType.STRONG_SHORT), TextureProvider.GetTexture(typeof(Bridge), 10)),
                     new BridgeTool(this, new Bridge(BridgeType.STRONG_LONG), TextureProvider.GetTexture(typeof(Bridge), 20))
                 ),
                 new SingleTool
                 (
-                    new StationTool(this, new Station(), TextureProvider.GetTexture(typeof(Station), 0))
+                    new SimpleTool<Station>(this, new Station(), TextureProvider.GetTexture(typeof(Station), 0))
+                ),
+                new SingleTool
+                (
+                    new SimpleTool<Garage>(this, new Garage(_model), TextureProvider.GetTexture(typeof(Garage), 0))
+                ),
+                new SingleTool
+                (
+                    new RemoveTool(this, TextureProvider.GetTexture(typeof(RemoveTool)))
                 ),
                 new ToolGroup
                 (
@@ -87,15 +100,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                     new VehicleTool(this, new Bus(), TextureProvider.GetTexture(typeof(Bus))),
                     new VehicleTool(this, new Truck(VehicleIndustryType.Agri_Food), TextureProvider.GetTexture(typeof(Truck))),
                     new VehicleTool(this, new Truck(VehicleIndustryType.Metallurgy), TextureProvider.GetTexture(typeof(Truck)))
-                ),
-                new SingleTool
-                (
-                    new RemoveTool(this, TextureProvider.GetTexture(typeof(RemoveTool)))
                 )
             );
-            //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
-            DefaultInspectTool = new InspectTool(this);
-            ToolBar.SelectedTool = DefaultInspectTool;
 
             NewGameCommand = new DelegateCommand((_) =>
             {
