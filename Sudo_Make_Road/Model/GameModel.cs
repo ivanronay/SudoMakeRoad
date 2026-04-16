@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
@@ -67,7 +67,7 @@ namespace Sudo_Make_Road.Model
                 }
                 foreach (var city in Map.Structures.OfType<City>())
                 {
-                    city.GeneratePassengers();
+                    city.GeneratePassengers(elapsedTime);
                 }
             }
         }

@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="Sudo_Make_Road.View.Popup_templates.CityPopupView"
+<UserControl x:Class="Sudo_Make_Road.View.Popup_templates.CityPopupView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -19,10 +19,18 @@
 
     <!--<Border CornerRadius="20" Background="#3D332A">-->
         <Grid Margin="0" Background="#B89047">
-            <TextBlock VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0"
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <TextBlock Grid.Row="0" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,15,0,5"
                     Text="{Binding Name}" FontSize="34" FontFamily="{StaticResource Arcade_Classic}" FontWeight="Bold" Foreground="#3D332A"/>
 
-            <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding Population}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>
+            <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock HorizontalAlignment="Center" Text="{Binding Population}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0,0,0,10"/>
+                <TextBlock HorizontalAlignment="Center" Text="{Binding WaitingPassengers}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>
+            </StackPanel>
         </Grid>
     <!--</Border>-->
 

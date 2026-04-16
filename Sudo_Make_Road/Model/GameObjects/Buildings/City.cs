@@ -10,15 +10,30 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         public int WaitingPassengers { get; private set; }
 
         private Dictionary<GoodsType, int> _storage = new Dictionary<GoodsType, int>();
-        private Random random = new Random();
+        private Random _rng;
+        
+        // A város fejlődéséhez szükséges pontok. Amikor eléri a limitet, nő egyet a population.
+        private double _growthPoints = 0;
+        private const double POINTS_PER_POPULATION_GROWTH = 100.0;
+
         public City(Vector<int> position, int population) : base(position)
         {
-            Population = population;
-            WaitingPassengers = population / 2;
+            _rng = new Random();
+            Population = population <= 0 ? 1 : population;
+            WaitingPassengers = Population / 2;
         }
+
+        public City(Random rng) : base()
+        {
+            _rng = rng;
+            Population = _rng.Next(1, 15); // minimum 1
+            WaitingPassengers = Population / 2;
+        }
+
         public City() : base()
         {
-            Population = random.Next(15);
+            _rng = new Random();
+            Population = _rng.Next(1, 15); // minimum 1
             WaitingPassengers = Population / 2;
         }
 
@@ -44,7 +59,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                     return false;
                 }
                 WaitingPassengers -= amount;
-                Population -= amount; // Az emberek elhagyták a várost
+                // A Population már nem csökken. Az utasok csak "ingázók", megvan az állandó otthonuk.
                 return true;
             }
             _storage[type] -= amount;
@@ -54,18 +69,31 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             if (type == GoodsType.People)
             {
-                Population += amount; // Az emberek megérkeztek a városba
+                // A megérkező utasok számával arányosan növeljük a város fejlettségét
+                _growthPoints += amount * 5; 
+                
+                // Amíg ki tud tölteni egy szintet, növelje a falu population-t
+                while (_growthPoints >= POINTS_PER_POPULATION_GROWTH)
+                {
+                    Population++;
+                    _growthPoints -= POINTS_PER_POPULATION_GROWTH;
+                }
             }
         }
 
-        public void GeneratePassengers()
+        public int GenerationInterval => 60; // kb. 1 másodperc (60 FPS mellett)
+
+        public void GeneratePassengers(int elapsedTick)
         {
-            int maxWaiting = Population / 2; // vagy pl. Population / 2
+            if (elapsedTick <= 0 || elapsedTick % GenerationInterval != 0)
+                return;
+
+            int maxWaiting = Population / 2;
 
             if (WaitingPassengers >= maxWaiting)
                 return;
 
-            int newPassengers = random.Next(0, 3); // 0–2 új utas
+            int newPassengers = _rng.Next(0, 3); // 0–2 új utas
 
             WaitingPassengers = Math.Min(
                 WaitingPassengers + newPassengers,
