@@ -49,12 +49,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             if (amount <= 0) return false;
             if (_boundStructure == null) return false;
 
-            // Defensive validation at station layer based on declared inputs.
-            if (!StructureGoodsInference.TryGetRequiredInputGoodsType(_boundStructure, out GoodsType requiredType))
+            // Defensive validation using the object-oriented structure
+            if (_boundStructure is IGoodsDemander demander)
             {
-                return false;
+                if (!demander.WantsGoods(type)) return false;
             }
-            if (type != requiredType)
+            else
             {
                 return false;
             }
