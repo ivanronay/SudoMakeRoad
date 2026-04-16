@@ -27,9 +27,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public event Action ConditionChanged;
 
         // Prototype design pattern. This is needed when we place a truck
-        public Vehicle()
+        public Vehicle(double speed = 5.0)
         {
-            Motor = new VehicleMotor(speed: 2.0);
+            Motor = new VehicleMotor(speed);
             Navigator = new VehicleNavigator();
             Condition = 100;
             Cargo = new CargoContainer(0);
@@ -133,7 +133,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         }
 
         // --- HELPER METHODS FOR UI ---
-        public IReadOnlyList<Station> Route => Navigator.Route;
+        public IReadOnlyList<IRoutable> Route => Navigator.Route;
         public Vector<int> GridPosition
         {
             get => Motor.GridPosition;
