@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.Types.Enums;
+using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model
 {
@@ -18,6 +18,7 @@ namespace Sudo_Make_Road.Model
             {GoodsType.Rail, 50 },
             {GoodsType.Grain, 10 },
             {GoodsType.Bread, 20 },
+            {GoodsType.People, 15 },
         };
         public void Init(int startingBalance, bool isSandbox = false)
         {
