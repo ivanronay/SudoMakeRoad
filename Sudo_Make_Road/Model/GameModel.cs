@@ -194,16 +194,7 @@ namespace Sudo_Make_Road.Model
             Vehicles.Add(vehicle);
             return true;
         }
-        public Garage FindClosestGarage(Vector<int> position)
-        {
-            Garage closest = null;
-            double minDistance =double.MaxValue;
-            foreach(Garage garage in Garages)
-            {
-                double dist = Vector.
-            }
-        }
-        private void OnTileChanged(Vector<int> pos, IStaticObject oldObj, IStaticObject newObj)
+        private void OnTileChanged(Vector<int> pos)
         {
             if(newObj is Road || newObj is Bridge  || oldObj is Road || oldObj is Bridge)
             {
