@@ -2,6 +2,7 @@
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using System.Timers;
 
 namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
@@ -12,13 +13,15 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         private int _dirIndex;
         private int[] _timeControl;
         private Road? _baseRoad; // The underlying road tile this traffic light is on (for connectivity)
+        private GameModel _model;
         public Vector<int> GreenLight => Vector.Directions[_dirIndex];
 
         #endregion
 
         #region Constructor
-        public TrafficLightJunction()
+        public TrafficLightJunction(GameModel model)
         {
+            _model = model;
             _ticks = 0;
             _dirIndex = 0;
             _timeControl = new int[4] { 0, 0, 0, 0 };
@@ -31,7 +34,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         {
             _timeControl[(uint)direction] = ticksPerDir;
         }
-        public void Update()
+        public void Update(object? sender, ElapsedEventArgs e)
         {
             _ticks++;
             if (_timeControl[_dirIndex] <= _ticks)
@@ -56,6 +59,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
             _baseRoad = (Road)map.GetTile(pos).StaticObject;
             Connections = _baseRoad.Connections;
             SpeedMultiplier = _baseRoad.SpeedMultiplier;
+            _model.Timer.Elapsed += Update;
             map.SetTile(pos, this);
         }
         #endregion
@@ -72,7 +76,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         #region DeepCopy
         public TrafficLightJunction DeepCopy()
         {
-            TrafficLightJunction copy = new TrafficLightJunction();
+            TrafficLightJunction copy = new TrafficLightJunction(_model);
             copy._ticks = this._ticks;
             copy._dirIndex = this._dirIndex;
             copy._timeControl = (int[])_timeControl.Clone();

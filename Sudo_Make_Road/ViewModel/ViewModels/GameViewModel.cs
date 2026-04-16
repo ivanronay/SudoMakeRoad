@@ -98,11 +98,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                     TextureProvider.GetTexture(typeof(Bus)),
                     new VehicleTool(this, new Bus(), TextureProvider.GetTexture(typeof(Bus))),
                     new VehicleTool(this, new Truck(VehicleIndustryType.Agri_Food), TextureProvider.GetTexture(typeof(Truck))),
-                    new VehicleTool(this, new Truck(VehicleIndustryType.Metallurgy), TextureProvider.GetTexture(typeof(Truck)))
-                ),
-                new SingleTool
-                (
-                    new SimpleTool<TrafficLightJunction>(this, new TrafficLightJunction(), TextureProvider.GetTexture(typeof(TrafficLightJunction)))
+                    new VehicleTool(this, new Truck(VehicleIndustryType.Metallurgy), TextureProvider.GetTexture(typeof(Truck))),
+                    new SimpleTool<TrafficLightJunction>(this, new TrafficLightJunction(_model), TextureProvider.GetTexture(typeof(TrafficLightJunction)))
                 )
             );
             ToolBar.DefaultTool = new InspectTool(this);
