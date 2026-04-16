@@ -69,7 +69,7 @@ namespace Sudo_Make_Road.Model
                 {
                     city.GeneratePassengers(elapsedTime);
                 }
-            }
+            }   
         }
         public bool TryRepairVehicle(Vehicle vehicle)
         {

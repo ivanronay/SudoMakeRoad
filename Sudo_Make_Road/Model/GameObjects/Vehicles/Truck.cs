@@ -18,9 +18,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             {
                 (VehicleIndustryType.Agri_Food, Farm) => true,
                 (VehicleIndustryType.Agri_Food, Bakery) => true,
+                (VehicleIndustryType.Agri_Food, City) => true,
                 (VehicleIndustryType.Metallurgy, Mine) => true,
                 (VehicleIndustryType.Metallurgy, IronSmelter) => true,
                 (VehicleIndustryType.Metallurgy, RailFactory) => true,
+                (VehicleIndustryType.Metallurgy, City) => true,
                 _ => false
             };
         }
@@ -90,6 +92,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 Bakery => GoodsType.Grain,
                 IronSmelter => GoodsType.IronOre,
                 RailFactory => GoodsType.Iron,
+                City => _industryType == VehicleIndustryType.Agri_Food ? GoodsType.Bread : GoodsType.Rail,
                 _ => null
             };
         }

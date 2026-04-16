@@ -23,7 +23,7 @@ namespace Sudo_Make_Road.Model
         public void Init(int startingBalance, bool isSandbox = false)
         {
             IsSandbox = isSandbox;
-            CurrentBalance = isSandbox ? 9999999 : startingBalance;
+            CurrentBalance = isSandbox ? 999999 : startingBalance;
             BalanceChanged?.Invoke(this, CurrentBalance);
         }
         public void Spend(int price)
