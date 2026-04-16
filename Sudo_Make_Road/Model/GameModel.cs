@@ -142,10 +142,9 @@ namespace Sudo_Make_Road.Model
             Vehicles.Add(vehicle);       // Add to Layer 2
             return true;
         }
-        private void OnTileChanged(Vector<int> pos)
+        private void OnTileChanged(Vector<int> pos, IStaticObject oldObj, IStaticObject newObj)
         {
-            var objAtPos = Map.GetTile(pos).StaticObject;
-            if(objAtPos is Road || objAtPos is Bridge || objAtPos == null)
+            if(newObj is Road || newObj is Bridge  || oldObj is Road || oldObj is Bridge)
             {
                 _roadNetworkChangedThisTick = true;
             }
