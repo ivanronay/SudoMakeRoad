@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
@@ -179,7 +179,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
         private void PlaceCityWithRoads(Map map, Vector<int> pos, IStaticObject[,] selected, int sizeW, int sizeH)
         {
-            City cityInstance = new City();
+            City cityInstance = new City(Config.rng);
 
             int minX = int.MaxValue;
             int minY = int.MaxValue;

@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
@@ -11,8 +11,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         private IStoreable _boundStructure;
         private Economy _economy;
 
-        public IStoreable BoundedStructure => _boundStructure;
-        public Station(Vector<int> position = default) : base(position) { } // Why not pass economy in constructor?
+        public IStoreable BoundStructure => _boundStructure;
+        public Station(Vector<int> position = default) : base(position) { }
         public Station(GameModel model, Vector<int> position = default) : base(position)
         {
             _economy = model.Economy;
@@ -51,11 +51,32 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             return _boundStructure.TakeGoods(type, amount);
         }
-        public void UnloadGoods(GoodsType type, int amount)
+        public bool UnloadGoods(GoodsType type, int amount, Station origin = null)
         {
-            _boundStructure.StoreGoods(type, amount);
-            _economy.EarnForGoods(type, amount);
+            if (amount <= 0) return false;
+            if (_boundStructure == null) return false;
 
+            // Defensive validation using the object-oriented structure
+            if (_boundStructure is IGoodsDemander demander)
+            {
+                if (!demander.WantsGoods(type)) return false;
+            }
+            else
+            {
+                return false;
+            }
+
+            _boundStructure.StoreGoods(type, amount);
+
+            double distMultiplier = 1.0;
+            if (origin != null && origin.Position != this.Position)
+            {
+                int dist = (this.Position - origin.Position).OneNorm();
+                distMultiplier = 1.0 + (dist * 0.1); // +10% per tile
+            }
+
+            _economy.EarnForGoods(type, amount, distMultiplier);
+            return true;
         }
 
         public bool CanPlaceOn(Vector<int> pos, Map map)

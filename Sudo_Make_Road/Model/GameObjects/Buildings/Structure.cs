@@ -71,7 +71,21 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         }
         public void StoreGoods(GoodsType type, int amount)
         {
-            _storage[type] = _storage.GetValueOrDefault(type, 0) + amount;
+            if (amount <= 0) return;
+
+            // Accept only the structure's declared input goods type.
+            // Using inference keeps this independent from optional interfaces.
+            if (!StructureGoodsInference.TryGetRequiredInputGoodsType(this, out GoodsType requiredType))
+            {
+                return;
+            }
+            if (type != requiredType)
+            {
+                return;
+            }
+
+            int current = _storage.GetValueOrDefault(type, 0);
+            _storage[type] = Math.Min(current + amount, MaxStorage);
         }
     }
 }

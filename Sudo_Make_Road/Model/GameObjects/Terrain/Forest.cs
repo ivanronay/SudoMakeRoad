@@ -63,22 +63,22 @@ namespace Sudo_Make_Road.Model.GameObjects.Terrain
             int numberOfNewTrees = Forests.Count / 3;
             int forestCount = Forests.Count; // Save original Count
 
-            for (int i = 0; i < numberOfNewTrees; i++)
-            {
-                // Clamp number of trees
-                if (Forests.Count / (map.Width * map.Height) >= _maxPercentOfMap) return;
+            //for (int i = 0; i < numberOfNewTrees; i++)
+            //{
+            //    // Clamp number of trees
+            //    if (Forests.Count / (map.Width * map.Height) >= _maxPercentOfMap) return;
 
-                // Spread
-                Forest randomForest = Forests[_rng!.Next(forestCount)]; // private method called by Update -> IsInitialized == true
-                int directionIndex = _rng.Next(4);
-                Vector<int> newPos = randomForest.Position + Vector.Directions[directionIndex];
-                if (!map.OutOfBounds(newPos) && map.GetTile(newPos).StaticObject is Grass)
-                {
-                    Forest newForest = new Forest(newPos);
-                    map.SetTile(newPos, newForest);
-                    //Forests.Add(newForest);
-                }
-            }
+            //    // Spread
+            //    Forest randomForest = Forests[_rng!.Next(forestCount)]; // private method called by Update -> IsInitialized == true
+            //    int directionIndex = _rng.Next(4);
+            //    Vector<int> newPos = randomForest.Position + Vector.Directions[directionIndex];
+            //    if (!map.OutOfBounds(newPos) && map.GetTile(newPos).StaticObject is Grass)
+            //    {
+            //        Forest newForest = new Forest(newPos);
+            //        map.SetTile(newPos, newForest);
+            //        //Forests.Add(newForest);
+            //    }
+            //}
         }
         #endregion
     }

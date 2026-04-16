@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
@@ -44,7 +44,7 @@ namespace Sudo_Make_Road.Model
             foreach (Vehicle vehicle in Vehicles)
             {
                 vehicle.DegradateCondition(0.01);
-                vehicle.Update(deltaTimeForCars, Map);
+                vehicle.Update(deltaTimeForCars, Map, elapsedTime);
             }
             if (Economy.CurrentBalance < 0)
             {
@@ -61,11 +61,15 @@ namespace Sudo_Make_Road.Model
 
             if (Map != null)
             {
-                foreach (var structure in Map.Structures.OfType<IndustrialBuilding>())
+                foreach (var structure in Map.Structures.OfType<IndustrialBuilding>().ToList())
                 {
                     structure.TryProduce(elapsedTime);
                 }
-            }
+                foreach (var city in Map.Structures.OfType<City>().ToList())
+                {
+                    city.GeneratePassengers(elapsedTime);
+                }
+            }   
         }
         public bool TryRepairVehicle(Vehicle vehicle)
         {
