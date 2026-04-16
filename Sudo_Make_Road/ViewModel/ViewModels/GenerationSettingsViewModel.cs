@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.ViewModel.TextureHandling;
+using Sudo_Make_Road.ViewModel.TextureHandling;
 using System.Windows.Media.Imaging;
 
 namespace Sudo_Make_Road.ViewModel.ViewModels
@@ -94,7 +94,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         {
             if (IsSandboxSelected)
             {
-                StartingMoney = int.MaxValue;
+                StartingMoney = 999999;
             }
             else if (IsStandardSelected)
             {
