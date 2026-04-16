@@ -24,7 +24,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public bool HasPath => _currentPath.Count > 0;
 
         // Tells the vehicle if it needs to ask A* for a new path
-        public bool NeedsPath => (_currentPath?.Count ?? 0) == 0 && (_route?.Count ?? 0) >= 2 && !IsCalculatingPath;
+        public bool NeedsPath => (_currentPath?.Count ?? 0) == 0 && (_route?.Count ?? 0) >= 1 && !IsCalculatingPath;
         public double WaitTimeRemaining { get; set; } = 0;
 
         public VehicleNavigator()

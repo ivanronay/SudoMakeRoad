@@ -7,7 +7,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class Garage : Structure, IPlaceable, IRemovable, IInteractive, IDeepCopy<Garage>
+    public class Garage : Structure, IRoutable, IPlaceable, IRemovable, IInteractive, IDeepCopy<Garage>
     {
         #region Fields And Properties
         private Economy _economy;
