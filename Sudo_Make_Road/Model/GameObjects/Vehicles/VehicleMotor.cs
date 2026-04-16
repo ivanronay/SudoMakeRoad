@@ -22,9 +22,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         // Moves the car slightly towards the target. Returns TRUE if it arrived.
         public bool DriveTowards(Vector<int> targetGrid, double deltaTime)
         {
-            if (_map.GetTile(targetGrid).StaticObject is TrafficLightJunction tj)
-                if (tj.GreenLight != GridPosition - targetGrid)
-                    return false;
+            //if (_map.GetTile(targetGrid).StaticObject is TrafficLightJunction tj)
+            //    if (tj.GreenLight != GridPosition - targetGrid)
+            //        return false;
 
             // Convert GRID destination into decimal WORLD coordinates
             Vector<double> targetWorld = Vector.IntToDouble(targetGrid);
