@@ -38,9 +38,10 @@ namespace Sudo_Make_Road.Model
             BalanceChanged?.Invoke(this, CurrentBalance);
         }
 
-        public void EarnForGoods(GoodsType type, int amount)
+        public void EarnForGoods(GoodsType type, int amount, double multiplier = 1.0)
         {
-            Earn(GoodsValue.GetValueOrDefault(type, 0) * amount);
+            double baseValue = GoodsValue.GetValueOrDefault(type, 0) * amount;
+            Earn((int)(baseValue * multiplier));
         }
 
     }

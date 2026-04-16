@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
@@ -27,6 +27,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         protected int _cargoCount;
         protected int _cargoCapacity;
         protected bool _hasCargoType;
+        protected Station _cargoOrigin;
 
         // Waiting at station
         //

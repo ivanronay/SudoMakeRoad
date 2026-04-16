@@ -61,11 +61,11 @@ namespace Sudo_Make_Road.Model
 
             if (Map != null)
             {
-                foreach (var structure in Map.Structures.OfType<IndustrialBuilding>())
+                foreach (var structure in Map.Structures.OfType<IndustrialBuilding>().ToList())
                 {
                     structure.TryProduce(elapsedTime);
                 }
-                foreach (var city in Map.Structures.OfType<City>())
+                foreach (var city in Map.Structures.OfType<City>().ToList())
                 {
                     city.GeneratePassengers(elapsedTime);
                 }

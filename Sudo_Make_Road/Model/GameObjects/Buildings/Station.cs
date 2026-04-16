@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
@@ -44,7 +44,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             return _boundStructure.TakeGoods(type, amount);
         }
-        public bool UnloadGoods(GoodsType type, int amount)
+        public bool UnloadGoods(GoodsType type, int amount, Station origin = null)
         {
             if (amount <= 0) return false;
             if (_boundStructure == null) return false;
@@ -60,7 +60,15 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             }
 
             _boundStructure.StoreGoods(type, amount);
-            _economy.EarnForGoods(type, amount);
+
+            double distMultiplier = 1.0;
+            if (origin != null && origin.Position != this.Position)
+            {
+                int dist = (this.Position - origin.Position).OneNorm();
+                distMultiplier = 1.0 + (dist * 0.1); // +10% per tile
+            }
+
+            _economy.EarnForGoods(type, amount, distMultiplier);
             return true;
         }
 

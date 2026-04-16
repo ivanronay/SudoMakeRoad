@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
@@ -39,9 +39,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 if (currentStation.BoundStructure is IGoodsDemander demander &&
                     demander.WantsGoods(_cargoType)) 
                 {
-                    currentStation.UnloadGoods(_cargoType, _cargoCount);
+                    currentStation.UnloadGoods(_cargoType, _cargoCount, _cargoOrigin);
                     _cargoCount = 0;
                     _hasCargoType = false;
+                    _cargoOrigin = null;
                 }
             }
 
@@ -73,6 +74,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 _cargoType = desired;
                 _hasCargoType = true;
                 _cargoCount += amountToPickup;
+                _cargoOrigin = currentStation;
                 return true;
             }
 
