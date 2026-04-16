@@ -103,6 +103,11 @@ namespace Sudo_Make_Road.Model
             {
                 Economy.Spend(obj.CostOfPlacement(position, Map));
                 obj.PlaceOn(position, Map);
+
+                // Ensure Station always has an Economy reference, regardless of how it was constructed.
+                if (obj is Station station)
+                    station.Initialize(station.BoundStructure, Economy);
+
                 return true;
 
             }
