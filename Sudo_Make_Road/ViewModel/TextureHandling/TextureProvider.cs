@@ -42,7 +42,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             _textureCache.Add(new TextureKey(typeof(RoadDrawingTool), 0), LoadTexture("Assets/Images/Nontiles/EditWithGrass.png"));
             _textureCache.Add(new TextureKey(typeof(SmartBridgeTool), 0), LoadTexture("Assets/Images/Nontiles/EditWithWater.png"));
             _textureCache.Add(new TextureKey(typeof(SmartPathTool), 0), LoadTexture("Assets/Images/Nontiles/EditSmart.png"));
-
+            _textureCache.Add(new TextureKey(typeof(TrafficLightJunction), 0), LoadTexture("Assets/Images/Nontiles/TrafficLightIcon.png"));
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)
