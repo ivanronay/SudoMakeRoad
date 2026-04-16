@@ -49,7 +49,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         public new bool CanPlaceOn(Vector<int> pos, Map map)
         {
             // check for road with at least 3 connections (intersection)
-            if (map.GetTile(pos).StaticObject is Road road)
+            if (map.GetTile(pos).StaticObject is Road road and not TrafficLightJunction)
                 return System.Numerics.BitOperations.PopCount((uint)road.Connections) >= 3;
             return false;
         }
