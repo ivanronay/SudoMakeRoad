@@ -81,6 +81,15 @@ namespace Sudo_Make_Road.Model
                 }
                 _roadNetworkChangedThisTick = false;
             }
+            if (_roadNetworkChangedThisTick)
+            {
+                foreach (Vehicle vehicle in Vehicles)
+                {
+                    // Recalculate path
+                    vehicle.Navigator.InvalidatePath();
+                }
+                _roadNetworkChangedThisTick = false;
+            }
         }
         public bool TryRepairVehicle(Vehicle vehicle)
         {
