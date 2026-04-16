@@ -1,5 +1,6 @@
 ﻿using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
@@ -9,9 +10,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         #region Fields and Properties
         private int _ticks;
         private int _dirIndex;
+        private int[] _timeControl;
         private Road? _baseRoad; // The underlying road tile this traffic light is on (for connectivity)
         public Vector<int> GreenLight => Vector.Directions[_dirIndex];
-        public int[] TimeControl { get; private set; }
 
         #endregion
 
@@ -20,19 +21,20 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         {
             _ticks = 0;
             _dirIndex = 0;
-            TimeControl = new int[4] { 60, 60, 60, 60 };
+            _timeControl = new int[4] { 0, 0, 0, 0 };
         }
         #endregion
 
         #region Traffic Light Logic
-        public void SetTimeControl(int dirIndex, int ticksPerDir)
+        public int GetTimeControl(Directions dir) => _timeControl[(uint)dir];
+        public void SetTimeControl(Directions direction, int ticksPerDir)
         {
-            TimeControl[dirIndex] = ticksPerDir;
+            _timeControl[(uint)direction] = ticksPerDir;
         }
         public void Update()
         {
             _ticks++;
-            if (TimeControl[_dirIndex] <= _ticks)
+            if (_timeControl[_dirIndex] <= _ticks)
             {
                 _dirIndex = (_dirIndex + 1) % 4;
                 _ticks = 0;
@@ -73,7 +75,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
             TrafficLightJunction copy = new TrafficLightJunction();
             copy._ticks = this._ticks;
             copy._dirIndex = this._dirIndex;
-            copy.TimeControl = (int[])TimeControl.Clone();
+            copy._timeControl = (int[])_timeControl.Clone();
             return copy;
         }
         #endregion

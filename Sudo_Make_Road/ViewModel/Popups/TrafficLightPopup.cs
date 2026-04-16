@@ -1,24 +1,22 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types.Enums;
 using System.Collections.ObjectModel;
-using System.Xml.Linq;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Sudo_Make_Road.ViewModel.Popups
 {
     public class DirectionTimerViewModel : ViewModelBase
     {
         private readonly TrafficLightJunction _junction;
-        private readonly int _index;
+        private readonly Directions _direction;
 
         public string DirectionName { get; }
 
         public int Duration
         {
-            get => _junction.TimeControl[_index];
+            get => _junction.GetTimeControl(_direction);
             set
             {
-                _junction.SetTimeControl(_index, value);
+                _junction.SetTimeControl(_direction, value);
                 OnPropertyChanged();
             }
         }
@@ -26,10 +24,10 @@ namespace Sudo_Make_Road.ViewModel.Popups
         public DelegateCommand IncreaseCommand { get; }
         public DelegateCommand DecreaseCommand { get; }
 
-        public DirectionTimerViewModel(string name, int index, TrafficLightJunction junction)
+        public DirectionTimerViewModel(string name, Directions direction, TrafficLightJunction junction)
         {
             DirectionName = name;
-            _index = index;
+            _direction = direction;
             _junction = junction;
 
             IncreaseCommand = new DelegateCommand(_ => Duration += 10);
@@ -50,28 +48,28 @@ namespace Sudo_Make_Road.ViewModel.Popups
         {
             if (junction.Connections.HasFlag(Connection.UP)) //Have to discuss indexing
             {
-                Timers.Add(new DirectionTimerViewModel("North (Up)", 0, junction));
+                Timers.Add(new DirectionTimerViewModel("North (Up)", Directions.UP, junction));
             }
             if (junction.Connections.HasFlag(Connection.RIGHT))
             {
-                Timers.Add(new DirectionTimerViewModel("East (Right)", 3, junction));
+                Timers.Add(new DirectionTimerViewModel("East (Right)", Directions.RIGHT, junction));
             }
             if (junction.Connections.HasFlag(Connection.DOWN))
             {
-                Timers.Add(new DirectionTimerViewModel("South (Down)", 2, junction));
+                Timers.Add(new DirectionTimerViewModel("South (Down)", Directions.DOWN, junction));
             }
             if (junction.Connections.HasFlag(Connection.LEFT))
             {
-                Timers.Add(new DirectionTimerViewModel("West (Left)", 1, junction));            
+                Timers.Add(new DirectionTimerViewModel("West (Left)", Directions.LEFT, junction));
             }
         }
         public TrafficLightPopup() //Just for the view.
         {
             TrafficLightJunction junction = new TrafficLightJunction();
-            Timers.Add(new DirectionTimerViewModel("North (Up)", 0, junction));
-            Timers.Add(new DirectionTimerViewModel("West (Left)", 1, junction));
-            Timers.Add(new DirectionTimerViewModel("South (Down)", 2, junction));
-            Timers.Add(new DirectionTimerViewModel("East (Right)", 3, junction));
+            Timers.Add(new DirectionTimerViewModel("North (Up)", Directions.UP, junction));
+            Timers.Add(new DirectionTimerViewModel("West (Left)", Directions.LEFT, junction));
+            Timers.Add(new DirectionTimerViewModel("South (Down)", Directions.DOWN, junction));
+            Timers.Add(new DirectionTimerViewModel("East (Right)", Directions.RIGHT, junction));
         }
     }
 }
