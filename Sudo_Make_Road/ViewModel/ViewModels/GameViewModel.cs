@@ -59,7 +59,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
             ToolBar = new ToolBar
             (
-                new InspectTool(this),
                 new SingleTool
                 (
                     new SmartPathTool(this, TextureProvider.GetTexture(typeof(SmartPathTool)))
@@ -106,12 +105,12 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                     new SimpleTool<TrafficLightJunction>(this, new TrafficLightJunction(), TextureProvider.GetTexture(typeof(TrafficLightJunction)))
                 )
             );
+            ToolBar.DefaultTool = new InspectTool(this);
 
             NewGameCommand = new DelegateCommand((_) =>
             {
                 OpenNewGameMenu();
             });
-            ToolBar.DefaultTool = new InspectTool(this);
             ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
