@@ -109,13 +109,13 @@ namespace Sudo_Make_Road.Model
             {
                 Economy.Spend(obj.CostOfPlacement(position, Map));
                 obj.PlaceOn(position, Map);
+                if (obj is Station newStation)
+                {
+                    Stations.Add(newStation);
+                }
                 return true;
-
             }
-            if (obj is Station newStation)
-            {
-                Stations.Add(newStation);
-            }
+            
             return false;
         }
         public void StartSimulation()
