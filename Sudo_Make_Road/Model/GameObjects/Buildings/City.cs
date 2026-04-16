@@ -37,8 +37,14 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             WaitingPassengers = Population / 2;
         }
 
-        public bool WantsGoods(GoodsType type) => type == GoodsType.People;
+        private static readonly Dictionary<GoodsType, int> AcceptedGoodsRewards = new()
+        {
+            { GoodsType.People, 5 },
+            { GoodsType.Bread, 10 },
+            { GoodsType.Rail, 15 }
+        };
 
+        public bool WantsGoods(GoodsType type) => AcceptedGoodsRewards.ContainsKey(type);
 
         // Maybe ezek a metódusok kiszervezhetők egy Storage osztályba?
         public int GetStock(GoodsType type)
@@ -67,12 +73,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         }
         public void StoreGoods(GoodsType type, int amount)
         {
-            if (type == GoodsType.People)
+            if (AcceptedGoodsRewards.TryGetValue(type, out int rewardPerUnit))
             {
-                // A megérkező utasok számával arányosan növeljük a város fejlettségét
-                _growthPoints += amount * 5; 
+                _growthPoints += amount * rewardPerUnit; 
                 
-                // Amíg ki tud tölteni egy szintet, növelje a falu population-t
+                // Amíg ki tud tölteni egy szintet, növelje a City population-t
                 while (_growthPoints >= POINTS_PER_POPULATION_GROWTH)
                 {
                     Population++;
