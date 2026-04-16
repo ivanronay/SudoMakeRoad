@@ -19,6 +19,7 @@ namespace Sudo_Make_Road.Model
         public Economy Economy { get; private set; } = new Economy();
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
         public List<Station> Stations { get; private set; } = new List<Station>();
+        public List<Garage> Garages { get; private set; } = new();
 
         public event EventHandler? MapGenerated;
         public event EventHandler? GameOver;
@@ -143,8 +144,17 @@ namespace Sudo_Make_Road.Model
         {
             if (IsPaused) return false;
             Economy.Spend(vehicle.ActualPrice());
-            Vehicles.Add(vehicle);       // Add to Layer 2
+            Vehicles.Add(vehicle);
             return true;
+        }
+        public Garage FindClosestGarage(Vector<int> position)
+        {
+            Garage closest = null;
+            double minDistance =double.MaxValue;
+            foreach(Garage garage in Garages)
+            {
+                double dist = Vector.
+            }
         }
         private void OnTileChanged(Vector<int> pos, IStaticObject oldObj, IStaticObject newObj)
         {
