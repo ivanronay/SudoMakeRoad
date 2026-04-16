@@ -8,8 +8,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
     public class VehicleNavigator
     {
-        private List<Station> _route;
-        public IReadOnlyList<Station> Route => _route;
+        private List<IRoutable> _route;
+        public IReadOnlyList<IRoutable> Route => _route;
 
         // The Physical Path (A* output)
         private Queue<Vector<int>> _currentPath;
@@ -22,7 +22,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public bool HasPath => _currentPath.Count > 0;
 
         // Tells the vehicle if it needs to ask A* for a new path
-        public bool NeedsPath => _currentPath.Count == 0 && _route.Count >= 2 && !IsCalculatingPath;
+        public bool NeedsPath => _currentPath.Count == 0 && _route.Count >= 1 && !IsCalculatingPath;
 
         public VehicleNavigator()
         {
@@ -32,17 +32,17 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             _currentStationIndex = 0;
             _pathfinder = new Pathfinder();
         }
-        public bool AddStop(Station station)
+        public bool AddStop(IRoutable stop)
         {
-            if (_route.Contains(station)) return false; // Prevent duplicates
-            _route.Add(station);
+            if (_route.Contains(stop)) return false; // Prevent duplicates
+            _route.Add(stop);
             return true;
         }
 
-        public bool RemoveStop(Station station)
+        public bool RemoveStop(IRoutable stop)
         {
-            if (!_route.Contains(station)) return false;
-            _route.Remove(station);
+            if (!_route.Contains(stop)) return false;
+            _route.Remove(stop);
             return true;
         }
 
