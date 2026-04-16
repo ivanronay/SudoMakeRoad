@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
@@ -39,11 +39,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             if (type == GoodsType.People)
             {
-                if (WaitingPassengers > amount)
+                if (WaitingPassengers < amount)
                 {
                     return false;
                 }
                 WaitingPassengers -= amount;
+                Population -= amount; // Az emberek elhagyták a várost
                 return true;
             }
             _storage[type] -= amount;
@@ -53,7 +54,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             if (type == GoodsType.People)
             {
-                Population += amount;
+                Population += amount; // Az emberek megérkeztek a városba
             }
         }
 
