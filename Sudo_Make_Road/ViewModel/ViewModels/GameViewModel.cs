@@ -106,7 +106,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
             NewGameCommand = new DelegateCommand((_) =>
             {
-                OpenNewGameMenu();
+                _model.PauseSimulation();
+                App.TriggerNewGameRequest();
             });
             ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
@@ -140,28 +141,9 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         {
             OnPropertyChanged(nameof(CurrentBalance));
         }
-
-        private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
+        public void Cleanup()
         {
-            _model.PauseSimulation();
-            GenerationSettingsViewModel setupViewModel = new GenerationSettingsViewModel();
-            GenerationSettingsWindow setupWindow = new GenerationSettingsWindow
-            {
-                DataContext = setupViewModel,
-            };
-            bool? result = setupWindow.ShowDialog();
-
-            setupWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-
-            if (result == true)
-            {
-                //Board.Clear();
-                _model.GenerateMap(setupViewModel.MapSize, 0);//HAVE TO FIX
-                _model.StartSimulation();
-            }
-            _model.UnPauseSimulation();
+            _model.Economy.BalanceChanged -= Economy_BalanceChanged;
         }
-
-
     }
 }
