@@ -1,0 +1,245 @@
+using Sudo_Make_Road.Model;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
+
+namespace Sudo_Make_Road_UnitTests.Model
+{
+    public class GameModelTests
+    {
+        // ---------------------------------------------------------------
+        // Pause / UnPause
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void NewGameModel_IsNotPaused()
+        {
+            var model = new GameModel();
+            Assert.False(model.IsPaused);
+        }
+
+        [Fact]
+        public void PauseSimulation_SetsPausedTrue()
+        {
+            var model = new GameModel();
+            model.PauseSimulation();
+            Assert.True(model.IsPaused);
+        }
+
+        [Fact]
+        public void UnPauseSimulation_SetsPausedFalse()
+        {
+            var model = new GameModel();
+            model.PauseSimulation();
+            model.UnPauseSimulation();
+            Assert.False(model.IsPaused);
+        }
+
+        [Fact]
+        public void StartSimulation_SetsPausedFalse()
+        {
+            var model = new GameModel();
+            model.PauseSimulation();
+            model.StartSimulation();
+            Assert.False(model.IsPaused);
+            model.PauseSimulation(); // clean up timer
+        }
+
+        // ---------------------------------------------------------------
+        // Economy initialisation
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void NewGameModel_Economy_IsNotNull()
+        {
+            var model = new GameModel();
+            Assert.NotNull(model.Economy);
+        }
+
+        [Fact]
+        public void Economy_Init_SetsBalance()
+        {
+            var model = new GameModel();
+            model.Economy.Init(2500);
+            Assert.Equal(2500, model.Economy.CurrentBalance);
+        }
+
+        // ---------------------------------------------------------------
+        // SpawnVehicle
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void SpawnVehicle_WhenNotPaused_AddsToVehicleList()
+        {
+            var model = new GameModel();
+            model.Economy.Init(10000);
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+
+            bool result = model.SpawnVehicle(truck);
+
+            Assert.True(result);
+            Assert.Contains(truck, model.Vehicles);
+        }
+
+        [Fact]
+        public void SpawnVehicle_WhenNotPaused_DeductsPrice()
+        {
+            var model = new GameModel();
+            model.Economy.Init(10000);
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            int price = truck.ActualPrice();
+
+            model.SpawnVehicle(truck);
+
+            Assert.Equal(10000 - price, model.Economy.CurrentBalance);
+        }
+
+        [Fact]
+        public void SpawnVehicle_WhenPaused_ReturnsFalse()
+        {
+            var model = new GameModel();
+            model.Economy.Init(10000);
+            model.PauseSimulation();
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+
+            bool result = model.SpawnVehicle(truck);
+
+            Assert.False(result);
+            Assert.DoesNotContain(truck, model.Vehicles);
+        }
+
+        [Fact]
+        public void SpawnVehicle_WhenPaused_DoesNotDeductPrice()
+        {
+            var model = new GameModel();
+            model.Economy.Init(10000);
+            model.PauseSimulation();
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+
+            model.SpawnVehicle(truck);
+
+            Assert.Equal(10000, model.Economy.CurrentBalance);
+        }
+
+        [Fact]
+        public void SpawnVehicle_MultipleVehicles_AllInList()
+        {
+            var model = new GameModel();
+            model.Economy.Init(100000);
+            var t1 = new Truck(VehicleIndustryType.Agri_Food);
+            var t2 = new Truck(VehicleIndustryType.Metallurgy);
+
+            model.SpawnVehicle(t1);
+            model.SpawnVehicle(t2);
+
+            Assert.Equal(2, model.Vehicles.Count);
+        }
+
+        // ---------------------------------------------------------------
+        // TryRepairVehicle
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void TryRepairVehicle_SufficientFunds_RepairsAndDeducts()
+        {
+            var model = new GameModel();
+            model.Economy.Init(5000);
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            truck.DegradateCondition(40.0); // damage=40, cost=200
+
+            bool ok = model.TryRepairVehicle(truck);
+
+            Assert.True(ok);
+            Assert.Equal(100.0, truck.Condition);
+            Assert.Equal(4800, model.Economy.CurrentBalance);
+        }
+
+        [Fact]
+        public void TryRepairVehicle_InsufficientFunds_DoesNotRepair()
+        {
+            var model = new GameModel();
+            model.Economy.Init(50);
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            truck.DegradateCondition(40.0); // cost=200, but only 50 in balance
+
+            bool ok = model.TryRepairVehicle(truck);
+
+            Assert.False(ok);
+            Assert.Equal(60.0, truck.Condition); // unchanged
+        }
+
+        [Fact]
+        public void TryRepairVehicle_FullCondition_ReturnsFalse()
+        {
+            var model = new GameModel();
+            model.Economy.Init(5000);
+            var truck = new Truck(VehicleIndustryType.Agri_Food); // 100%
+
+            bool ok = model.TryRepairVehicle(truck);
+
+            Assert.False(ok);
+            Assert.Equal(5000, model.Economy.CurrentBalance); // nothing spent
+        }
+
+        // ---------------------------------------------------------------
+        // PlaceObject – null / paused guard paths (no Map needed)
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void PlaceObject_WhenPaused_ReturnsFalse()
+        {
+            var model = new GameModel();
+            model.Economy.Init(1000);
+            model.PauseSimulation();
+
+            // Road is IPlaceable; we don't need a real map since the guard fires first
+            var road = new Road(Connection.NONE);
+            bool result = model.PlaceObject(road, new Vector<int>(0, 0));
+
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void PlaceObject_MapIsNull_ReturnsFalse()
+        {
+            // Fresh model — Map is null until GenerateMap is called
+            var model = new GameModel();
+            model.Economy.Init(1000);
+
+            var road = new Road(Connection.NONE);
+            bool result = model.PlaceObject(road, new Vector<int>(0, 0));
+
+            Assert.False(result);
+        }
+
+        // ---------------------------------------------------------------
+        // MaxTickInDebts default
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void MaxTickInDebts_DefaultIsTen()
+        {
+            var model = new GameModel();
+            Assert.Equal(10, model.MaxTickInDebts);
+        }
+
+        // ---------------------------------------------------------------
+        // Vehicles / Stations initial state
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void NewGameModel_VehicleList_IsEmpty()
+        {
+            var model = new GameModel();
+            Assert.Empty(model.Vehicles);
+        }
+
+        [Fact]
+        public void NewGameModel_StationList_IsEmpty()
+        {
+            var model = new GameModel();
+            Assert.Empty(model.Stations);
+        }
+    }
+}
