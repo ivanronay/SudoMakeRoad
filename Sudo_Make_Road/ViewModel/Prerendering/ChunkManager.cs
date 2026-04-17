@@ -1,6 +1,8 @@
 ﻿using Sudo_Make_Road.Model;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.TextureHandling;
@@ -52,7 +54,6 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
 
             using (DrawingContext dc = visual.RenderOpen())
             {
-                // Loop trough the chunks
                 for (int localY = 0; localY < MapViewModel.CHUNK_SIZE_TILES; localY++)
                 {
                     for (int localX = 0; localX < MapViewModel.CHUNK_SIZE_TILES; localX++)
@@ -63,14 +64,58 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
 
                         if (wordX >= _model.Map.Width || wordY >= _model.Map.Height) continue;
 
-                        if (_model.Map[wordX, wordY].StaticObject is Bridge)
+                        BitmapSource grassTexture = textureProvider.GetTexture(typeof(Grass));
+                        dc.DrawImage(grassTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
+                    }
+
+                }
+
+                // Track all objects once. So a 3x3 city will be in here once.
+                HashSet<IStaticObject> drawnObjectsInChunk = new HashSet<IStaticObject>();
+
+                // Loop trough the chunks
+                for (int localY = 0; localY < MapViewModel.CHUNK_SIZE_TILES; localY++)
+                {
+                    for (int localX = 0; localX < MapViewModel.CHUNK_SIZE_TILES; localX++)
+                    {
+                        // Chunk's word cordinate
+                        int wordX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + localX;
+                        int wordY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + localY;
+
+                        if (wordX >= _model.Map.Width || wordY >= _model.Map.Height) continue;
+                        
+                        Tile currentTile = _model.Map[wordX, wordY];
+                        IStaticObject currentObj = currentTile.StaticObject;
+                        
+                        if (currentObj == null) continue;
+
+                        if (currentObj is Bridge)
                         {
                             BitmapSource waterTexture = textureProvider.GetTexture(typeof(Water));
-                            dc.DrawImage(waterTexture, new Rect(localX * 32, localY * 32, 32, 32));
+                            dc.DrawImage(waterTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
+
+                            BitmapSource texture = textureProvider.GetTexture(currentObj);
+                            dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
                         }
 
-                        BitmapSource texture = textureProvider.GetTexture(_model.Map[wordX, wordY].StaticObject);
-                        dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
+
+                        else
+                        {
+                            if (drawnObjectsInChunk.Contains(currentObj)) continue;
+
+                            drawnObjectsInChunk.Add(currentObj);
+
+                            // Find the WORLD root coordinates of the entire object
+                            int rootWordX = wordX - currentTile.RelativeOffset.x;
+                            int rootWordY = wordY - currentTile.RelativeOffset.y;
+
+                            int localRootX = rootWordX - (chunkX * MapViewModel.CHUNK_SIZE_TILES);
+                            int localRootY = rootWordY - (chunkY * MapViewModel.CHUNK_SIZE_TILES);
+
+
+                            BitmapSource texture = textureProvider.GetTexture(currentObj);
+                            dc.DrawImage(texture, new Rect(localRootX * resolution, localRootY * resolution, texture.PixelWidth, texture.PixelHeight));
+                        }
                     }
 
                 }
@@ -107,6 +152,8 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                 {
                     // Draw the OLD chunk background first. (This covers 99% of the work in 1 command!)
                     dc.DrawImage(oldPhotograph, new Rect(0, 0, pxSize, pxSize));
+
+                    HashSet<IStaticObject> stampedObject = new HashSet<IStaticObject>();
 
                     // STAMP the new tiles over the top of the old ones!
                     foreach (var tileData in chunkGroup)

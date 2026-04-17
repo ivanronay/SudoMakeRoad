@@ -17,6 +17,8 @@
     <None Remove="Assets\Images\Nontiles\EditSmart.png" />
     <None Remove="Assets\Images\Nontiles\EditWithGrass.png" />
     <None Remove="Assets\Images\Nontiles\EditWithWater.png" />
+    <None Remove="Assets\Images\SimpleTiles\cities.png" />
+    <None Remove="Assets\Images\SimpleTiles\city.png" />
     <None Remove="Assets\Images\SimpleTiles\tree_with_bgr.png" />
     <None Remove="Assets\Images\SimpleTiles\water.png" />
     <None Remove="Assets\Images\SimpleTiles\water2.jpg" />
@@ -71,6 +73,12 @@
     </Resource>
     <Resource Include="Assets\Images\Nontiles\EditWithWater.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\cities.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\city.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\StartMenu\Logo.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -130,9 +138,6 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Roads\road_9.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\SimpleTiles\city.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\grass.png">
