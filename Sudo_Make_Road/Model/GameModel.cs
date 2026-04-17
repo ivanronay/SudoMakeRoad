@@ -130,6 +130,7 @@ namespace Sudo_Make_Road.Model
             }
 
             return false; // Not enough money, or already at 100% condition.
+
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
@@ -155,6 +156,10 @@ namespace Sudo_Make_Road.Model
                 {
                     station.Initialize(station.BoundStructure, Economy);
                     Stations.Add(station);
+                }
+                if (obj is Garage newGarage)
+                {
+                    Garages.Add(newGarage);
                 }
                 return true;
 
@@ -184,15 +189,6 @@ namespace Sudo_Make_Road.Model
             Economy.Spend(vehicle.ActualPrice());
             Vehicles.Add(vehicle);
             return true;
-        }
-        public Garage FindClosestGarage(Vector<int> position)
-        {
-            Garage closest = null;
-            double minDistance =double.MaxValue;
-            foreach(Garage garage in Garages)
-            {
-                double dist = Vector.
-            }
         }
         private void OnTileChanged(Vector<int> pos, IStaticObject oldObj, IStaticObject newObj)
         {
