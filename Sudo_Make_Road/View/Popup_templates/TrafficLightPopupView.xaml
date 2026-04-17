@@ -9,8 +9,8 @@
              d:DesignHeight="250" d:DesignWidth="500">
 
     <UserControl.Resources>
-        <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
-        <FontFamily x:Key="Arcade_Classic" >/Fonts/#ArcadeClassic</FontFamily>
+        <FontFamily x:Key="Firlest_Regular" >/Assets/Fonts/#Firlest</FontFamily>
+        <FontFamily x:Key="Arcade_Classic" >/Assets/Fonts/#ArcadeClassic</FontFamily>
         
         <Style x:Key="ArrowButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>

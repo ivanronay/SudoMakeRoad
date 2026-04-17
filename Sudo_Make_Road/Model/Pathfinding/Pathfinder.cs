@@ -67,7 +67,7 @@ namespace Sudo_Make_Road.Model.Pathfinding
             bool canExit = false;
             if (currentObj is Road currentRoad)          canExit = currentRoad.Connections.HasFlag(outwardConnection);
             else if (currentObj is Bridge currentBridge) canExit = IsBridgeConnected(currentBridge, outwardConnection);
-            else if (currentObj is Station)              canExit = true;
+            else if (currentObj is Station || currentObj is Garage) canExit = true;
 
             if (!canExit) return false;
 
@@ -75,7 +75,7 @@ namespace Sudo_Make_Road.Model.Pathfinding
             bool canEnter = false;
             if (neighborObj is Road neighborRoad) canEnter = neighborRoad.Connections.HasFlag(inwardConnection);
             else if (neighborObj is Bridge neighborBridge) canEnter = IsBridgeConnected(neighborBridge, inwardConnection);
-            else if (neighborObj is Station && neighbor == destination && currentObj is Road || currentObj is Bridge) canEnter = true;
+            else if (neighborObj is Station || neighborObj is Garage && neighbor == destination && currentObj is Road || currentObj is Bridge) canEnter = true;
 
             return canEnter;
         }

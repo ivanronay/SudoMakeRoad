@@ -3,6 +3,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.Pathfinding;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
@@ -14,9 +15,13 @@ namespace Sudo_Make_Road.Model
         private Random _rng;
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
+        private int _ticksInDebt = 0;
+        private bool _roadNetworkChangedThisTick = false;
         public bool IsPaused { get; private set; }
+        public int MaxTickInDebts { get; private set; } = 10; // 10 sec
         public Map? Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
+        public IPathfinder Pathfinder { get; } = new Pathfinder();
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
         public List<Station> Stations { get; private set; } = new List<Station>();
         public List<Garage> Garages { get; private set; } = new();
@@ -24,9 +29,6 @@ namespace Sudo_Make_Road.Model
         public event EventHandler? MapGenerated;
         public event EventHandler? GameOver;
 
-        private int _ticksInDebt = 0;
-        public int MaxTickInDebts { get; private set; } = 10; // 10 sec
-        private bool _roadNetworkChangedThisTick = false;
         public GameModel()
         {
             _rng = new Random(_seed);
@@ -82,19 +84,36 @@ namespace Sudo_Make_Road.Model
                 _roadNetworkChangedThisTick = false;
             }
         }
-        public bool TryRepairVehicle(Vehicle vehicle)
+        public async Task<bool> TrySendVehicleToRepairAsync(Vehicle vehicle)
         {
-            double cost = vehicle.GetRepairCost();
-            //Check if we afford the repair
-            if (vehicle.Condition < 100 && Economy.CurrentBalance >= cost)
-            {
-                Economy.Spend((int)cost);
-                vehicle.ApplyRepair();
+            if (vehicle.Navigator.IsHeadingToRepair || vehicle.Condition == 100) return false;
 
-                return true; // Repair successful
+            int cost = (int)(100 - vehicle.Condition) * 5;
+            if (Economy.CurrentBalance < cost) return false;
+
+            Garage? bestGarage = null;
+            Queue<Vector<int>> bestPath = new();
+            int shortestDistance = int.MaxValue;
+
+            foreach (Garage garage in Garages)
+            {
+                var path = await Pathfinder.FindPathAsync(Map, vehicle.Motor.GridPosition, garage.Position);
+                if(path.Count > 0 && path.Count < shortestDistance)
+                {
+                    shortestDistance = path.Count;
+                    bestGarage = garage;
+                    bestPath = path;
+                }
             }
 
-            return false; // Not enough money, or already at 100% condition.
+            if (bestGarage == null) return false;
+            if (Economy.CurrentBalance < cost || vehicle.Condition == 100) return false;
+
+            Economy.Spend(cost);
+
+            vehicle.SendToRepair(bestGarage, bestPath);
+
+            return true;
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
@@ -124,10 +143,6 @@ namespace Sudo_Make_Road.Model
                 return true;
 
             }
-            if (obj is Station newStation)
-            {
-                Stations.Add(newStation);
-            }
             return false;
         }
         public void StartSimulation()
@@ -154,7 +169,7 @@ namespace Sudo_Make_Road.Model
             Vehicles.Add(vehicle);
             return true;
         }
-        private void OnTileChanged(Vector<int> pos)
+        private void OnTileChanged(Vector<int> pos, IStaticObject oldObj, IStaticObject newObj)
         {
             if(newObj is Road || newObj is Bridge  || oldObj is Road || oldObj is Bridge)
             {
