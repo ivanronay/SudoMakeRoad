@@ -11,7 +11,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
     {
         // -- Pathfinding related --
         public VehicleMotor Motor { get; }
-        public VehicleNavigator Navigator { get; }
+        public VehicleNavigator Navigator { get; } = new();
 
         // Cargo container
         public CargoContainer Cargo { get; protected set; }
@@ -131,9 +131,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             double damage = 100 - Condition;
             return damage * 5;
         }
+        public void SendToRepair(Garage garage, Queue<Vector<int>> path) => Navigator.SetRepairDetour(garage, path);
 
-        // --- HELPER METHODS FOR UI ---
-        public IReadOnlyList<IRoutable> Route => Navigator.Route;
+        #region HELPER METHODS FOR UI
+        public IReadOnlyList<Station> Route => Navigator.Route;
         public Vector<int> GridPosition
         {
             get => Motor.GridPosition;
@@ -146,6 +147,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public bool AddStop(Station station) => Navigator.AddStop(station);
         public bool RemoveStop(Station station) => Navigator.RemoveStop(station);
         public abstract bool IsStationCompatible(Station station);
+        #endregion
         public abstract Vehicle Clone();
     }
 
