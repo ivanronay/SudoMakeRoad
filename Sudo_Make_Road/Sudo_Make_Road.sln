@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 18
-VisualStudioVersion = 18.4.11612.150 stable
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37027.9 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sudo_Make_Road", "Sudo_Make_Road.csproj", "{FCE24D76-BC50-441D-A0DB-E15BD40445A5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sudo_Make_Road_UnitTests", "..\Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.csproj", "{04EE3B38-0F78-47C4-A72C-79CAB87DF97A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{FCE24D76-BC50-441D-A0DB-E15BD40445A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FCE24D76-BC50-441D-A0DB-E15BD40445A5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FCE24D76-BC50-441D-A0DB-E15BD40445A5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{04EE3B38-0F78-47C4-A72C-79CAB87DF97A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04EE3B38-0F78-47C4-A72C-79CAB87DF97A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04EE3B38-0F78-47C4-A72C-79CAB87DF97A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04EE3B38-0F78-47C4-A72C-79CAB87DF97A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
