@@ -16,6 +16,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
         private int textureSize;
         public TextureProvider()
         {
+            _textureCache.Clear();
             textureSize = 32;
             // Simple textures
             _textureCache.Add(new TextureKey(typeof(void), 0), LoadTexture("Assets/Images/SimpleTiles/Fog.png"));
