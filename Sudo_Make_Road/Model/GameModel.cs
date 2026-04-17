@@ -126,8 +126,7 @@ namespace Sudo_Make_Road.Model
                 Economy.Spend((int)cost);
                 vehicle.ApplyRepair();
 
-                return true; // Repair successful
-            }
+            vehicle.SendToRepair(bestGarage, bestPath);
 
             return false; // Not enough money, or already at 100% condition.
 
@@ -164,10 +163,6 @@ namespace Sudo_Make_Road.Model
                 return true;
 
             }
-            if (obj is Station newStation)
-            {
-                Stations.Add(newStation);
-            }
             return false;
         }
         public void StartSimulation()
@@ -194,7 +189,7 @@ namespace Sudo_Make_Road.Model
             Vehicles.Add(vehicle);
             return true;
         }
-        private void OnTileChanged(Vector<int> pos)
+        private void OnTileChanged(Vector<int> pos, IStaticObject oldObj, IStaticObject newObj)
         {
             if(newObj is Road || newObj is Bridge  || oldObj is Road || oldObj is Bridge)
             {
