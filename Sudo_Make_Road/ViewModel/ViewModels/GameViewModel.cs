@@ -38,6 +38,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         #endregion
 
         public DelegateCommand NewGameCommand { get; set; }
+        public DelegateCommand SelectToolCommand { get; set; }
+        public DelegateCommand ClosePopupCommand { get; }
         private IPopup _selectedPopup;
         public IPopup SelectedPopup
         {
@@ -50,7 +52,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             }
         }
         public bool IsPopupVisible => SelectedPopup != null;
-        public DelegateCommand ClosePopupCommand { get; }
         public GameViewModel(GameModel model, int mapSize, int chosenMoney)
         {
             MapVM = new MapViewModel(model, this);

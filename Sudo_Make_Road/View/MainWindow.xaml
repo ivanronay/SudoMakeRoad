@@ -6,13 +6,24 @@
         xmlns:local="clr-namespace:Sudo_Make_Road"
         xmlns:vm="clr-namespace:Sudo_Make_Road.ViewModel"
         xmlns:tools="clr-namespace:Sudo_Make_Road.ViewModel.ToolRelated"
+        xmlns:conv="clr-namespace:Sudo_Make_Road.View.Converters"
         mc:Ignorable="d"
-        Title="MainWindow" Width="1280" Height="720" ResizeMode="CanResize"
+        Title="MainWindow" Width="1280" Height="720" ResizeMode="NoResize" WindowStyle="None" WindowState="Maximized"
         Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_PreviewKeyDown">
 
     <Window.Resources>
         <FontFamily x:Key="Firlest_Regular" >/Assets/Fonts/#Firlest</FontFamily>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+        <!-- 1. The Converter (it needed because we cant compare Singletool to Grooptool) -->
+        <conv:ToolMatchMultiConverter x:Key="ToolMatchMultiConverter" />
+
+        <!-- 2. The Blinking Animation -->
+        <Storyboard x:Key="BlinkStoryboard" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                             From="1.0" To="0.2" Duration="0:0:0.6"
+                             AutoReverse="True" />
+        </Storyboard>
     </Window.Resources>
     
     
@@ -169,6 +180,26 @@
                                                         <ContentPresenter HorizontalAlignment="Center"
                                                                           VerticalAlignment="Center"/>
                                                     </Border>
+
+                                                    <ControlTemplate.Triggers>
+                                                        <DataTrigger>
+                                                            <DataTrigger.Binding>
+                                                                <MultiBinding Converter="{StaticResource ToolMatchMultiConverter}">
+                                                                    <Binding Path="DataContext.ToolBar.SelectedTool" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                                    <Binding Path="."/> <!-- The tool itself is the DataContext here -->
+                                                                </MultiBinding>
+                                                            </DataTrigger.Binding>
+                                                            <DataTrigger.Value>True</DataTrigger.Value>
+                                                            <DataTrigger.EnterActions>
+                                                                <BeginStoryboard Storyboard="{StaticResource BlinkStoryboard}" x:Name="GroupBlink"/>
+                                                            </DataTrigger.EnterActions>
+                                                            <DataTrigger.ExitActions>
+                                                                <StopStoryboard BeginStoryboardName="GroupBlink"/>
+                                                            </DataTrigger.ExitActions>
+                                                        </DataTrigger>
+                                                    </ControlTemplate.Triggers>
+
+
                                                 </ControlTemplate>
                                             </Button.Template>
                                             
@@ -190,12 +221,31 @@
                              This handles things like the Car Tool if you make it a SingleTool -->
                         <DataTemplate DataType="{x:Type tools:SingleTool}">
                             <Button Width="64" Height="64" Margin="0,0,10,0" BorderBrush="Transparent"
-                                    Command="{Binding Tool.OnClick}">
+                                     Command="{Binding Tool.OnClick}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Background="{TemplateBinding Background}">
                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
+                                        <ControlTemplate.Triggers>
+                                            <DataTrigger>
+                                                <DataTrigger.Binding>
+                                                    <MultiBinding Converter="{StaticResource ToolMatchMultiConverter}">
+                                                        <!-- Path to the selected tool in the ViewModel -->
+                                                        <Binding Path="DataContext.ToolBar.SelectedTool" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                                        <!-- Path to the tool inside the SingleTool wrapper -->
+                                                        <Binding Path="Tool"/>
+                                                    </MultiBinding>
+                                                </DataTrigger.Binding>
+                                                <DataTrigger.Value>True</DataTrigger.Value>
+                                                <DataTrigger.EnterActions>
+                                                    <BeginStoryboard Storyboard="{StaticResource BlinkStoryboard}" x:Name="GroupBlink"/>
+                                                </DataTrigger.EnterActions>
+                                                <DataTrigger.ExitActions>
+                                                    <StopStoryboard BeginStoryboardName="GroupBlink"/>
+                                                </DataTrigger.ExitActions>
+                                            </DataTrigger>
+                                        </ControlTemplate.Triggers>
                                     </ControlTemplate>
                                 </Button.Template>
 

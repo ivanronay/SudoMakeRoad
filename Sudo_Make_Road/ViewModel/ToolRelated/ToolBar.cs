@@ -3,15 +3,25 @@ using System.Collections.ObjectModel;
 
 namespace Sudo_Make_Road.ViewModel.Tools
 {
-    public class ToolBar
+    public class ToolBar : ViewModelBase
     {
-        public Tool? SelectedTool { get; set; }
+        private Tool? _selectedTool;
+        public Tool? SelectedTool
+        {
+            get => _selectedTool;
+            set
+            {
+                _selectedTool = value;
+                OnPropertyChanged(); // This tells the UI to update the blinking!
+            }
+        }
         public Tool DefaultTool { get; set; }
         public ObservableCollection<ToolBarItem> Items { get; set; }
         public ToolBar(Tool defaultTool, params ToolBarItem[] items)
         {
             DefaultTool = defaultTool;
             Items = new ObservableCollection<ToolBarItem>(items);
+            SelectedTool = defaultTool;
         }
 
         public void ResetToDefault() => SelectedTool = DefaultTool;

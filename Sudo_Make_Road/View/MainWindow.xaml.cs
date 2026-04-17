@@ -12,7 +12,7 @@ namespace Sudo_Make_Road
     {
         private WindowStyle _previousWindowStyle = WindowStyle.SingleBorderWindow;
         private WindowState _previousWindowState = WindowState.Normal;
-        private bool _isFullscreen = false;
+        private bool _isFullscreen = true;
         private bool _isPanning = false;
         private Point _lastMousePosition;
 
