@@ -2,6 +2,7 @@
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using System.Windows.Media;
@@ -13,15 +14,14 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
     public class TextureProvider
     {
         private static Dictionary<TextureKey, BitmapSource> _textureCache = new Dictionary<TextureKey, BitmapSource>();
-        private int textureSize;
         public TextureProvider()
         {
             _textureCache.Clear();
-            textureSize = 32;
+            Vector<int> textureSize = new(32,32);
             // Simple textures
             _textureCache.Add(new TextureKey(typeof(void), 0), LoadTexture("Assets/Images/SimpleTiles/Fog.png"));
             _textureCache.Add(new TextureKey(typeof(Grass), 0), LoadTexture("Assets/Images/SimpleTiles/grass.png"));
-            _textureCache.Add(new TextureKey(typeof(City), 0), LoadTexture("Assets/Images/SimpleTiles/city.png"));
+            _textureCache.Add(new TextureKey(typeof(City), 0), LoadTexture("Assets/Images/SimpleTiles/cities.png", textureSize * 4));
             _textureCache.Add(new TextureKey(typeof(Water), 0), LoadTexture("Assets/Images/SimpleTiles/water3.png"));
             _textureCache.Add(new TextureKey(typeof(Forest), 0), LoadTexture("Assets/Images/SimpleTiles/tree_with_bgr.png"));
 
@@ -34,8 +34,8 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
 
             _textureCache.Add(new TextureKey(typeof(Station), 0), LoadTexture("Assets/Images/Structures/Station.jpg"));
             _textureCache.Add(new TextureKey(typeof(Garage), 0), LoadTexture("Assets/Images/Nontiles/GarageIcon.png"));
-            _textureCache.Add(new TextureKey(typeof(Bakery), 0), LoadTexture("Assets/Images/Structures/Bakery.jpg"));
-            _textureCache.Add(new TextureKey(typeof(Farm), 0), LoadTexture("Assets/Images/Structures/Farm.jpg"));
+            _textureCache.Add(new TextureKey(typeof(Bakery), 0), LoadTexture("Assets/Images/Structures/Bakery.jpg", textureSize * 4));
+            _textureCache.Add(new TextureKey(typeof(Farm), 0), LoadTexture("Assets/Images/Structures/Farm.jpg", textureSize * 4));
             _textureCache.Add(new TextureKey(typeof(Bus), 0), LoadTexture("Assets/Images/Vehicles/bus.png"));
             _textureCache.Add(new TextureKey(typeof(Truck), 0), LoadTexture("Assets/Images/Vehicles/truck.png"));
             _textureCache.Add(new TextureKey(typeof(RemoveTool), 0), LoadTexture("Assets/Images/Nontiles/discard.png"));
@@ -84,10 +84,11 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             var image = new BitmapImage(uri);
             BitmapSource img = new BitmapImage(uri);
             img.Freeze();
+            Vector<int> textureSize = new Vector<int>(32, 32);
 
-            if (img.PixelWidth != textureSize || img.PixelHeight != textureSize)
+            if (img.PixelWidth != textureSize.x || img.PixelHeight != textureSize.y)
             {
-                img = new TransformedBitmap(img, new ScaleTransform((double)textureSize / img.PixelWidth, (double)textureSize / img.PixelHeight));
+                img = new TransformedBitmap(img, new ScaleTransform((double)textureSize.x / img.PixelWidth, (double)textureSize.y / img.PixelHeight));
             }
 
 
@@ -96,6 +97,33 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
                 img = new FormatConvertedBitmap(img, PixelFormats.Bgra32, null, 0);
             }
             return img;
+        }
+        public BitmapSource LoadTexture(string sourcePath, Vector<int> textureSize)
+        {
+            var uri = new Uri($"pack://application:,,,/{sourcePath}");
+
+            var img = new BitmapImage();
+            img.BeginInit();
+            img.UriSource = uri;
+            img.CacheOption = BitmapCacheOption.OnLoad; // Crucial for freezing
+
+            // This tells WPF to do a HIGH-QUALITY resize directly while reading the file!
+            img.DecodePixelWidth = textureSize.x;
+            img.DecodePixelHeight = textureSize.y;
+
+            img.EndInit();
+            img.Freeze();
+
+            BitmapSource finalImg = img;
+
+            // Convert format if necessary
+            if (finalImg.Format != PixelFormats.Bgra32)
+            {
+                finalImg = new FormatConvertedBitmap(finalImg, PixelFormats.Bgra32, null, 0);
+                finalImg.Freeze();
+            }
+
+            return finalImg;
         }
     }
 }
