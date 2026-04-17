@@ -212,5 +212,187 @@ namespace Sudo_Make_Road_UnitTests.Model.Types
             Assert.Equal(4, x);
             Assert.Equal(9, y);
         }
+
+        // ---------------------------------------------------------------
+        // dot instance method
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void Dot_TwoVectors_IsCorrect()
+        {
+            var a = new Vector<int>(2, 3);
+            var b = new Vector<int>(4, 5);
+            Assert.Equal(23, a.dot(b)); // 2*4 + 3*5
+        }
+
+        // ---------------------------------------------------------------
+        // TwoNormSquared
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void TwoNormSquared_Double_IsCorrect()
+        {
+            var v = new Vector<double>(3.0, 4.0);
+            Assert.Equal(25.0, Vector.TwoNormSquared(v));
+        }
+
+        [Fact]
+        public void TwoNormSquared_Int_IsCorrect()
+        {
+            var v = new Vector<int>(3, 4);
+            Assert.Equal(25.0, Vector.TwoNormSquared(v));
+        }
+
+        // ---------------------------------------------------------------
+        // PNorm
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void PNorm_P1_EqualsManhattanNorm()
+        {
+            var v = new Vector<double>(3.0, 4.0);
+            Assert.Equal(7.0, Vector.PNorm(1, v), precision: 10);
+        }
+
+        [Fact]
+        public void PNorm_P2_EqualsEuclideanNorm()
+        {
+            var v = new Vector<double>(3.0, 4.0);
+            Assert.Equal(5.0, Vector.PNorm(2, v), precision: 10);
+        }
+
+        // ---------------------------------------------------------------
+        // FromPolar
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void FromPolar_Angle0_PointsRight()
+        {
+            var v = Vector.FromPolar(0.0, 1.0);
+            Assert.Equal(1.0, v.x, precision: 10);
+            Assert.Equal(0.0, v.y, precision: 10);
+        }
+
+        // ---------------------------------------------------------------
+        // Rotate (static double vector)
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void Rotate_By90Degrees_RotatesVector()
+        {
+            var v = new Vector<double>(1.0, 0.0);
+            var rotated = Vector.Rotate(v, Math.PI / 2);
+            Assert.Equal(0.0, rotated.x, precision: 10);
+            Assert.Equal(1.0, rotated.y, precision: 10);
+        }
+
+        // ---------------------------------------------------------------
+        // IntToFloat / FloatToInt
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void IntToFloat_ConvertsCorrectly()
+        {
+            var iv = new Vector<int>(3, 7);
+            var fv = Vector.IntToFloat(iv);
+            Assert.Equal(3.0f, fv.x);
+            Assert.Equal(7.0f, fv.y);
+        }
+
+        [Fact]
+        public void FloatToInt_TruncatesCorrectly()
+        {
+            var fv = new Vector<float>(3.9f, 5.1f);
+            var iv = Vector.FloatToInt(fv);
+            Assert.Equal(3, iv.x);
+            Assert.Equal(5, iv.y);
+        }
+
+        // ---------------------------------------------------------------
+        // FloatToDouble / DoubleToFloat
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void FloatToDouble_ConvertsCorrectly()
+        {
+            var fv = new Vector<float>(2.5f, 4.5f);
+            var dv = Vector.FloatToDouble(fv);
+            Assert.Equal(2.5, dv.x, precision: 5);
+            Assert.Equal(4.5, dv.y, precision: 5);
+        }
+
+        [Fact]
+        public void DoubleToFloat_ConvertsCorrectly()
+        {
+            var dv = new Vector<double>(1.5, 2.5);
+            var fv = Vector.DoubleToFloat(dv);
+            Assert.Equal(1.5f, fv.x);
+            Assert.Equal(2.5f, fv.y);
+        }
+
+        // ---------------------------------------------------------------
+        // FromConnection
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void FromConnection_Up_ReturnsUpVector()
+        {
+            var v = Vector.FromConnection(Sudo_Make_Road.Model.Types.Enums.Connection.UP);
+            Assert.Equal(Vector.UP, v);
+        }
+
+        [Fact]
+        public void FromConnection_Right_ReturnsRightVector()
+        {
+            var v = Vector.FromConnection(Sudo_Make_Road.Model.Types.Enums.Connection.RIGHT);
+            Assert.Equal(Vector.RIGHT, v);
+        }
+
+        [Fact]
+        public void FromConnection_UpAndDown_ReturnZeroYComponent()
+        {
+            // UP cancels DOWN: y-1 + y+1 = 0
+            var v = Vector.FromConnection(
+                Sudo_Make_Road.Model.Types.Enums.Connection.UP |
+                Sudo_Make_Road.Model.Types.Enums.Connection.DOWN);
+            Assert.Equal(0, v.y);
+        }
+
+        // ---------------------------------------------------------------
+        // Equals / GetHashCode
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void Equals_Null_ReturnsFalse()
+        {
+            var v = new Vector<int>(1, 2);
+            Assert.False(v.Equals(null));
+        }
+
+        [Fact]
+        public void Equals_DifferentType_ReturnsFalse()
+        {
+            var v = new Vector<int>(1, 2);
+            Assert.False(v.Equals("not a vector"));
+        }
+
+        [Fact]
+        public void GetHashCode_EqualVectors_SameHash()
+        {
+            var a = new Vector<int>(3, 4);
+            var b = new Vector<int>(3, 4);
+            Assert.Equal(a.GetHashCode(), b.GetHashCode());
+        }
+
+        // ---------------------------------------------------------------
+        // TwoNorm overloads (float)
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void TwoNorm_FloatVector_IsCorrect()
+        {
+            var v = new Vector<float>(3.0f, 4.0f);
+            Assert.Equal(5.0, Vector.TwoNorm(v), precision: 10);
+        }
     }
 }

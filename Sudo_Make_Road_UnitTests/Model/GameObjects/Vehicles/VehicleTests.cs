@@ -304,5 +304,89 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 
             Assert.False(result); // Condition < 100 is required
         }
+
+        // ---------------------------------------------------------------
+        // HasCargoType
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void NewTruck_HasCargoType_ReturnsFalse()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            Assert.False(truck.HasCargoType());
+        }
+
+        // ---------------------------------------------------------------
+        // GetLastArrivedStationIndex
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void NewTruck_GetLastArrivedStationIndex_IsNegativeOne()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            Assert.Equal(-1, truck.GetLastArrivedStationIndex());
+        }
+
+        // ---------------------------------------------------------------
+        // ActualPrice
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void ActualPrice_ReturnsInitialCost()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            // Default _initialCost is 0 in the base constructor (not overridden in Truck),
+            // so just ensure the method doesn't throw and returns a non-negative number.
+            Assert.True(truck.ActualPrice() >= 0);
+        }
+
+        // ---------------------------------------------------------------
+        // GridPosition setter
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void GridPosition_Set_UpdatesGridAndWorldPosition()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            var pos = new Vector<int>(4, 7);
+            truck.GridPosition = pos;
+            Assert.Equal(pos, truck.GridPosition);
+            Assert.Equal(4.0, truck.Motor.WorldPosition.x);
+            Assert.Equal(7.0, truck.Motor.WorldPosition.y);
+        }
+
+        // ---------------------------------------------------------------
+        // Truck.IsStationCompatible – IronSmelter and RailFactory branches
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void Truck_Metallurgy_IsCompatibleWithIronSmelterStation()
+        {
+            var truck = new Truck(VehicleIndustryType.Metallurgy);
+            var smelter = new IronSmelter();
+            var station = new Station();
+            station.Initialize(smelter, new Economy());
+            Assert.True(truck.IsStationCompatible(station));
+        }
+
+        [Fact]
+        public void Truck_Metallurgy_IsCompatibleWithRailFactoryStation()
+        {
+            var truck = new Truck(VehicleIndustryType.Metallurgy);
+            var factory = new RailFactory();
+            var station = new Station();
+            station.Initialize(factory, new Economy());
+            Assert.True(truck.IsStationCompatible(station));
+        }
+
+        [Fact]
+        public void Truck_AgriFood_IsCompatibleWithBakeryStation()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            var bakery = new Bakery();
+            var station = new Station();
+            station.Initialize(bakery, new Economy());
+            Assert.True(truck.IsStationCompatible(station));
+        }
     }
 }

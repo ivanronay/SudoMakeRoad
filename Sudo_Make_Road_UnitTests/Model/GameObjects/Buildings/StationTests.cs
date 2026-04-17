@@ -207,5 +207,49 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             Assert.Contains(new Vector<int>(2, 3), neighbours); // left
             Assert.Contains(new Vector<int>(4, 3), neighbours); // right
         }
+
+        // ---------------------------------------------------------------
+        // DeepCopy
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void DeepCopy_ReturnsNewInstance()
+        {
+            var city = new City(new Vector<int>(0, 0), 5);
+            var economy = new Economy();
+            economy.Init(0);
+            var station = MakeStation(city, economy, new Vector<int>(2, 2));
+
+            var copy = station.DeepCopy();
+
+            Assert.NotSame(station, copy);
+            Assert.IsType<Station>(copy);
+        }
+
+        [Fact]
+        public void DeepCopy_PreservesPosition()
+        {
+            var city = new City(new Vector<int>(0, 0), 5);
+            var economy = new Economy();
+            economy.Init(0);
+            var station = MakeStation(city, economy, new Vector<int>(7, 3));
+
+            var copy = station.DeepCopy();
+
+            Assert.Equal(station.Position, copy.Position);
+        }
+
+        [Fact]
+        public void DeepCopy_PreservesBoundStructure()
+        {
+            var city = new City(new Vector<int>(0, 0), 5);
+            var economy = new Economy();
+            economy.Init(0);
+            var station = MakeStation(city, economy, new Vector<int>(2, 2));
+
+            var copy = station.DeepCopy();
+
+            Assert.Same(city, copy.BoundStructure);
+        }
     }
 }

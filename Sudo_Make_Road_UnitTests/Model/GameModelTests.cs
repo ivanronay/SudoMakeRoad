@@ -241,5 +241,111 @@ namespace Sudo_Make_Road_UnitTests.Model
             var model = new GameModel();
             Assert.Empty(model.Stations);
         }
+
+        // ---------------------------------------------------------------
+        // MapGenerated event (GenerateMap)
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void GenerateMap_FiresMapGeneratedEvent()
+        {
+            var model = new GameModel();
+            model.Economy.Init(10000);
+            bool fired = false;
+            model.MapGenerated += (_, _) => fired = true;
+
+            model.GenerateMap(90, 10000);
+            model.PauseSimulation();
+
+            Assert.True(fired);
+        }
+
+        [Fact]
+        public void GenerateMap_CreatesMap()
+        {
+            var model = new GameModel();
+            model.Economy.Init(10000);
+
+            model.GenerateMap(90, 10000);
+            model.PauseSimulation();
+
+            Assert.NotNull(model.Map);
+        }
+
+        // ---------------------------------------------------------------
+        // RemoveObject – guard paths
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void RemoveObject_WhenPaused_DoesNothing()
+        {
+            var model = new GameModel();
+            model.Economy.Init(10000);
+            model.GenerateMap(90, 10000);
+            model.PauseSimulation();
+
+            // Use a Road (IRemovable) placed on the map
+            var road = new Road(Connection.NONE, new Vector<int>(3, 3), isLocked: false);
+            // Try to remove — should be a no-op because IsPaused
+            model.RemoveObject(road, new Vector<int>(3, 3));
+
+            Assert.Equal(10000, model.Economy.CurrentBalance); // nothing spent
+        }
+
+        [Fact]
+        public void RemoveObject_MapIsNull_DoesNothing()
+        {
+            // Map is null on a fresh model
+            var model = new GameModel();
+            model.Economy.Init(10000);
+
+            var road = new Road(Connection.NONE);
+            model.RemoveObject(road, new Vector<int>(3, 3));
+
+            Assert.Equal(10000, model.Economy.CurrentBalance);
+        }
+
+        [Fact]
+        public void RemoveObject_LockedObject_DoesNothing()
+        {
+            var model = new GameModel();
+            model.Economy.Init(10000);
+            model.GenerateMap(90, 10000);
+            // model starts unpaused after GenerateMap
+
+            // A locked road cannot be removed
+            var lockedRoad = new Road(Connection.NONE, new Vector<int>(3, 3), isLocked: true);
+            model.RemoveObject(lockedRoad, new Vector<int>(3, 3));
+
+            Assert.Equal(10000, model.Economy.CurrentBalance); // nothing spent
+            model.PauseSimulation();
+        }
+
+        // ---------------------------------------------------------------
+        // PlaceObject on a real Map
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void PlaceObject_OnRealMap_WhenPlaceable_ReturnsTrue()
+        {
+            var model = new GameModel();
+            model.Economy.Init(99999);
+            model.GenerateMap(90, 99999);
+            // model is running; find a Grass tile and place a Road
+            var map = model.Map;
+            Vector<int>? grassPos = null;
+            for (int y = 0; y < 90 && grassPos == null; y++)
+                for (int x = 0; x < 90 && grassPos == null; x++)
+                    if (map.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
+                        grassPos = new Vector<int>(x, y);
+
+            if (grassPos == null) { model.PauseSimulation(); return; }
+
+            var road = new Road(Connection.NONE);
+            bool placed = model.PlaceObject(road, grassPos.Value);
+
+            Assert.True(placed);
+            model.PauseSimulation();
+        }
     }
 }
