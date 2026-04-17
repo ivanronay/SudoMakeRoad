@@ -22,6 +22,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
             DefaultTool = defaultTool;
             SelectedTool = defaultTool;
             Items = new ObservableCollection<ToolBarItem>(items);
+            SelectedTool = defaultTool;
         }
 
         public void ResetToDefault() => SelectedTool = DefaultTool;
