@@ -7,7 +7,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class Garage : Structure, IRoutable, IPlaceable, IRemovable, IInteractive, IDeepCopy<Garage>
+    public class Garage : Structure, IPlaceable, IRemovable, IInteractive, IDeepCopy<Garage>
     {
         #region Fields And Properties
         private Economy _economy;
@@ -83,9 +83,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             map.SetTile(pos, new Grass());
         }
-        #endregion
-        #region IRoutable
-        public string RouteName => "Garage";
         #endregion
         #region IDeepCopy
         public Garage DeepCopy() => new Garage(_economy, Vehicles, Position);

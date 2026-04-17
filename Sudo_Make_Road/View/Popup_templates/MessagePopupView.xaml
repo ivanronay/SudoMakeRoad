@@ -9,8 +9,8 @@
              d:DesignHeight="200" d:DesignWidth="400">
 
     <UserControl.Resources>
-        <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
-        <FontFamily x:Key="Arcade_Classic" >/Fonts/#ArcadeClassic</FontFamily>
+        <FontFamily x:Key="Firlest_Regular" >/Assets//Fonts/#Firlest</FontFamily>
+        <FontFamily x:Key="Arcade_Classic" >/Assets/Fonts/#ArcadeClassic</FontFamily>
     </UserControl.Resources>
     <!-- This is only to se what I designed (it creates a blank constructor)-->
     <d:UserControl.DataContext>

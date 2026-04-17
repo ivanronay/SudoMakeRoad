@@ -6,7 +6,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class Station : Structure, IRoutable, IInteractive, IPlaceable, IDeepCopy<Station>
+    public class Station : Structure, IInteractive, IPlaceable, IDeepCopy<Station>
     {
         private IStoreable _boundStructure;
         private Economy _economy;
@@ -78,9 +78,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             _economy.EarnForGoods(type, amount, distMultiplier);
             return true;
         }
-        #region IRoutable
-        public string RouteName => "Station";
-        #endregion
         #region IPlaceable
         public bool CanPlaceOn(Vector<int> pos, Map map)
         {
