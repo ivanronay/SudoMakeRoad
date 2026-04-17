@@ -11,7 +11,7 @@
         Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_PreviewKeyDown">
 
     <Window.Resources>
-        <FontFamily x:Key="Firlest_Regular" >/Assets/Fonts/#Firlest</FontFamily>
+        <FontFamily x:Key="Firlest_Regular"> /Assets/Fonts/#Firlest </FontFamily>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
     </Window.Resources>
     

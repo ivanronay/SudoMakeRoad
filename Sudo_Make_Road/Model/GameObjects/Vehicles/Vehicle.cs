@@ -11,7 +11,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
     {
         // -- Pathfinding related --
         public VehicleMotor Motor { get; }
-        public VehicleNavigator Navigator { get; }
+        public VehicleNavigator Navigator { get; } = new();
 
         // Station-arrival tracking
         //
@@ -44,7 +44,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public VehicleType Type { get; protected set; }
         public event Action ConditionChanged;
         Random rand = new Random();
-        // Prototype design pattern. This is needed when we place a truck
         public Vehicle(double speed = 5.0)
         {
             Motor = new VehicleMotor(speed);
@@ -58,9 +57,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         public void Update(double deltaTime, Map map, int currentTick)
         {
-            // If we're waiting at a station, re-check readiness every tick.
-            // - If the station becomes ready before the timeout, depart immediately.
-            // - Otherwise keep waiting until the timeout expires, then depart anyway.
+            
+            
             if (_waitUntilTick >= 0)
             {
                 UpdateArrivedStationFromPosition();
@@ -112,7 +110,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                         Station next = GetNextStation();
                         if (current != null && next != null && !IsReadyToDepartFromStation(current, next))
                         {
-                            StartWaitTicks(currentTick, 10); // 5s @ 500ms/tick => 10 tick
+                            StartWaitTicks(currentTick, 1000); // 5s @ 500ms/tick => 10 tick
                         }
                     }
                 }
@@ -239,9 +237,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             double damage = 100 - Condition;
             return damage * 5;
         }
+        public void SendToRepair(Garage garage, Queue<Vector<int>> path) => Navigator.SetRepairDetour(garage, path);
 
-        // --- HELPER METHODS FOR UI ---
-        public IReadOnlyList<IRoutable> Route => Navigator.Route;
+        #region HELPER METHODS FOR UI
+        public IReadOnlyList<Station> Route => Navigator.Route;
         public Vector<int> GridPosition
         {
             get => Motor.GridPosition;
@@ -254,6 +253,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public bool AddStop(Station station) => Navigator.AddStop(station);
         public bool RemoveStop(Station station) => Navigator.RemoveStop(station);
         public abstract bool IsStationCompatible(Station station);
+        #endregion
         public abstract Vehicle Clone();
     }
 
