@@ -1,4 +1,5 @@
 using Sudo_Make_Road.Model;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types;
@@ -345,6 +346,153 @@ namespace Sudo_Make_Road_UnitTests.Model
             bool placed = model.PlaceObject(road, grassPos.Value);
 
             Assert.True(placed);
+            model.PauseSimulation();
+        }
+
+        // ---------------------------------------------------------------
+        // RemoveObject – happy path: unlocked object is removed and costs money
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void RemoveObject_UnlockedRoad_SpendsCostOfRemoval()
+        {
+            var model = new GameModel();
+            model.Economy.Init(99999);
+            model.GenerateMap(90, 99999);
+            var map = model.Map;
+
+            // Find a Grass tile and place a Road there so we have something removable
+            Vector<int>? grassPos = null;
+            for (int y = 0; y < 90 && grassPos == null; y++)
+                for (int x = 0; x < 90 && grassPos == null; x++)
+                    if (map.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
+                        grassPos = new Vector<int>(x, y);
+
+            if (grassPos == null) { model.PauseSimulation(); return; }
+
+            var road = new Road(Connection.NONE, grassPos.Value, isLocked: false);
+            model.PlaceObject(road, grassPos.Value);
+            int balanceAfterPlace = model.Economy.CurrentBalance;
+
+            model.RemoveObject(road, grassPos.Value);
+
+            // Road.CostOfRemoval is an explicit IRemovable implementation, always returns 5
+            const int roadRemovalCost = 5;
+            Assert.Equal(balanceAfterPlace - roadRemovalCost, model.Economy.CurrentBalance);
+            model.PauseSimulation();
+        }
+
+        [Fact]
+        public void RemoveObject_UnlockedRoad_ReplacesTileWithGrass()
+        {
+            var model = new GameModel();
+            model.Economy.Init(99999);
+            model.GenerateMap(90, 99999);
+            var map = model.Map;
+
+            Vector<int>? grassPos = null;
+            for (int y = 0; y < 90 && grassPos == null; y++)
+                for (int x = 0; x < 90 && grassPos == null; x++)
+                    if (map.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
+                        grassPos = new Vector<int>(x, y);
+
+            if (grassPos == null) { model.PauseSimulation(); return; }
+
+            var road = new Road(Connection.NONE, grassPos.Value, isLocked: false);
+            model.PlaceObject(road, grassPos.Value);
+            model.RemoveObject(road, grassPos.Value);
+
+            Assert.IsType<Sudo_Make_Road.Model.GameObjects.Terrain.Grass>(
+                map.GetTile(grassPos.Value).StaticObject);
+            model.PauseSimulation();
+        }
+
+        // ---------------------------------------------------------------
+        // PlaceObject with a Station — Initialize is called automatically
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void PlaceObject_Station_InitializesEconomyReference()
+        {
+            var model = new GameModel();
+            model.Economy.Init(99999);
+            model.GenerateMap(90, 99999);
+            var map = model.Map;
+
+            // Find a City on the map and a Grass tile adjacent to it
+            Vector<int>? stationPos = null;
+            foreach (var structure in map.Structures)
+            {
+                if (structure is not Sudo_Make_Road.Model.GameObjects.Buildings.City) continue;
+                foreach (var n in Station.GetNeighbourPositions(structure.Position))
+                {
+                    if (!map.OutOfBounds(n) &&
+                        map.GetTile(n).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
+                    {
+                        stationPos = n;
+                        break;
+                    }
+                }
+                if (stationPos != null) break;
+            }
+
+            if (stationPos == null) { model.PauseSimulation(); return; }
+
+            var station = new Station();
+            bool placed = model.PlaceObject(station, stationPos.Value);
+
+            Assert.True(placed);
+            // After placement GameModel calls station.Initialize(boundStructure, Economy).
+            // Verify BoundStructure was wired up (non-null) — proves Initialize ran.
+            Assert.NotNull(station.BoundStructure);
+            model.PauseSimulation();
+        }
+
+        // ---------------------------------------------------------------
+        // GameOver event
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void GameOver_FiredAfterMaxTicksInDebt()
+        {
+            // The timer fires every 16 ms; we need MaxTickInDebts (10) ticks below 0.
+            // This test manipulates economy to go negative then waits for the event.
+            var model = new GameModel();
+            model.Economy.Init(0);
+            model.GenerateMap(90, 0);
+
+            bool gameOverFired = false;
+            model.GameOver += (_, _) => gameOverFired = true;
+
+            // Balance is 0 after GenerateMap (GenerateMap re-inits economy internally,
+            // so we push it negative manually right after).
+            model.Economy.Spend(1); // balance = -1
+
+            // Wait enough wall-clock time for MaxTickInDebts timer ticks to elapse.
+            // Timer interval = 16 ms; 10 ticks = 160 ms. Give it 500 ms headroom.
+            var deadline = DateTime.UtcNow.AddMilliseconds(500);
+            while (!gameOverFired && DateTime.UtcNow < deadline)
+                Thread.Sleep(20);
+
+            Assert.True(gameOverFired);
+            // Simulation should auto-pause after game over
+            Assert.True(model.IsPaused);
+        }
+
+        [Fact]
+        public void GameOver_NotFiredWhileSolvent()
+        {
+            var model = new GameModel();
+            model.Economy.Init(9999);
+            model.GenerateMap(90, 9999);
+
+            bool gameOverFired = false;
+            model.GameOver += (_, _) => gameOverFired = true;
+
+            // Just wait a moment — balance stays positive so no game over
+            Thread.Sleep(100);
+
+            Assert.False(gameOverFired);
             model.PauseSimulation();
         }
     }
