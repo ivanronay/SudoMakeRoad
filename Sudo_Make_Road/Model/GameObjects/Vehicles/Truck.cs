@@ -36,7 +36,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return true;
 
             // 1) Unload at current stop if it wants what we carry.
-            if (_cargoCount > 0 && _hasCargoType)
+            if (_cargoCount > 0 && _hasCargoType && _cargoOrigin != currentStation)
             {
                 if (currentStation.BoundStructure is IGoodsDemander demander &&
                     demander.WantsGoods(_cargoType)) 
@@ -55,7 +55,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             GoodsType desired = desiredForNext.Value;
 
             // Truck never carries People.
-            if (desired == GoodsType.People) return true; // Probably not needed because we cant add a City Station to a Truck route
+            if (desired == GoodsType.People) return true;
 
             // If we're already full, we're ready to go.
             int free = GetFreeCargoSpace();

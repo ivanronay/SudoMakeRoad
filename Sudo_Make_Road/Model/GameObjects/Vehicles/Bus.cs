@@ -27,7 +27,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return true;
 
             // 1) Unload at current stop if it wants People (cities do).
-            if (_cargoCount > 0 && _hasCargoType)
+            if (_cargoCount > 0 && _hasCargoType && _cargoOrigin != currentStation)
             {
                 if (_cargoType == GoodsType.People &&
                     currentStation.BoundStructure is IGoodsDemander demander &&

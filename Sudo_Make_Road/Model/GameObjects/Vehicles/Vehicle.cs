@@ -64,22 +64,17 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (_waitUntilTick >= 0)
             {
                 UpdateArrivedStationFromPosition();
-
                 Station current = GetLastArrivedStation();
                 Station next = GetNextStation();
 
-                if (current != null && next != null && IsReadyToDepartFromStation(current, next))
+                if (current != null && next != null)
                 {
-                    _waitUntilTick = -1;
+                    IsReadyToDepartFromStation(current, next);
                 }
-                else
-                {
-                    if (currentTick >= 0 && currentTick < _waitUntilTick)
-                    {
-                        return;
-                    }
 
-                    _waitUntilTick = -1;
+                if (IsWaiting(currentTick))
+                {
+                    return;
                 }
             }
 
@@ -110,9 +105,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                         // Default behavior: if a derived vehicle decides it's not ready, it can start waiting.
                         Station current = GetLastArrivedStation();
                         Station next = GetNextStation();
-                        if (current != null && next != null && !IsReadyToDepartFromStation(current, next))
+                        if (current != null && next != null) //!IsReadyToDepartFromStation(current, next))
                         {
-                            StartWaitTicks(currentTick, 10); // 5s @ 500ms/tick => 10 tick
+                            StartWaitTicks(currentTick, 500); // 5s @ 500ms/tick => 10 tick
                         }
                     }
                 }
