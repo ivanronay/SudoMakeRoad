@@ -59,7 +59,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
             ToolBar = new ToolBar
             (
-                new InspectTool(this),
                 new SingleTool
                 (
                     new SmartPathTool(this, TextureProvider.GetTexture(typeof(SmartPathTool)))
@@ -97,11 +96,13 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 new ToolGroup
                 (
                     TextureProvider.GetTexture(typeof(Bus)),
+                    new SimpleTool<TrafficLightJunction>(this, new TrafficLightJunction(_model), TextureProvider.GetTexture(typeof(TrafficLightJunction))),
                     new VehicleTool(this, new Bus(), TextureProvider.GetTexture(typeof(Bus))),
                     new VehicleTool(this, new Truck(VehicleIndustryType.Agri_Food), TextureProvider.GetTexture(typeof(Truck))),
                     new VehicleTool(this, new Truck(VehicleIndustryType.Metallurgy), TextureProvider.GetTexture(typeof(Truck)))
                 )
             );
+            ToolBar.DefaultTool = new InspectTool(this);
 
             NewGameCommand = new DelegateCommand((_) =>
             {

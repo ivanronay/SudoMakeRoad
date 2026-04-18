@@ -98,6 +98,7 @@ namespace Sudo_Make_Road
             if ((e.Key == Key.LeftShift || e.Key == Key.RightShift) && DataContext is GameViewModel vm)
             {
                 vm.ToolBar.SelectedTool?.OnModifierKeyDown(sender, e);
+                e.Handled = true;
             }
         }
         private void ToggleFullscreen()

@@ -43,11 +43,11 @@
 
             <!-- Popup's shell-->
             <Border HorizontalAlignment="Center" VerticalAlignment="Center"
-                Background="#2A2421" 
-                BorderBrush="#B89047" 
-                BorderThickness="1" 
-                CornerRadius="8" 
-                MinWidth="300" MinHeight="150">
+                    Background="#2A2421" 
+                    BorderBrush="#B89047" 
+                    BorderThickness="1" 
+                    CornerRadius="8" 
+                    MinWidth="400" MinHeight="200">
 
                 <!-- Shadow effcet -->
                 <Border.Effect>

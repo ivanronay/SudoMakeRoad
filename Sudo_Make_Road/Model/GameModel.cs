@@ -18,6 +18,7 @@ namespace Sudo_Make_Road.Model
         public Economy Economy { get; private set; } = new Economy();
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
         public List<Station> Stations { get; private set; } = new List<Station>();
+        public System.Timers.Timer Timer => _gameTimer;
 
         public event EventHandler? MapGenerated;
         public event EventHandler? GameOver;

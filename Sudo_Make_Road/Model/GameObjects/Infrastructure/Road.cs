@@ -11,15 +11,16 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
     public class Road : Structure, IPlaceable, IRemovable
     {
-        public double SpeedMultiplier { get; private set; }
+        public double SpeedMultiplier { get; protected set; }
         public int CostOfRemoval => 5;
         public Connection Connections { get; set; } // Represents which directions this road connects to other roads
 
         #region Constructors
+        protected Road() { }
         public Road(Connection connections, Vector<int> position = default, bool isLocked = false, double speedMultiplier = 1.0) : base(position)
         {
             IsLocked = isLocked;
-            this.SpeedMultiplier = speedMultiplier;
+            SpeedMultiplier = speedMultiplier;
             Connections = connections;
         }
         #endregion

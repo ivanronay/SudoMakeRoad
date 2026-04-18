@@ -6,11 +6,10 @@ namespace Sudo_Make_Road.ViewModel.Tools
     public class ToolBar
     {
         public Tool? SelectedTool { get; set; }
-        public Tool DefaultTool { get; set; }
+        public Tool? DefaultTool { get; set; }
         public ObservableCollection<ToolBarItem> Items { get; set; }
-        public ToolBar(Tool defaultTool, params ToolBarItem[] items)
+        public ToolBar(params ToolBarItem[] items)
         {
-            DefaultTool = defaultTool;
             Items = new ObservableCollection<ToolBarItem>(items);
         }
 
