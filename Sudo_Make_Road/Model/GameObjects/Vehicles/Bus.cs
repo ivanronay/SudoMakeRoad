@@ -11,7 +11,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public Bus() : base()
         {
             Type = VehicleType.BUS;
-            _cargoCapacity = 30;
+            Cargo = new CargoContainer(30);
         }
         public override bool IsStationCompatible(Station station)
         {
@@ -21,31 +21,29 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         {
             return new Bus();
         }
-// Teljesen próbáltam retard proofra írni a metódust, de igazából valszeg lehet egyszerűbben.
-        protected override bool IsReadyToDepartFromStation(Station currentStation, Station nextStation) // Lehet hogy ezt ki lehet majd szervezni
+
+        protected override bool IsReadyToDepartFromStation(Station currentStation, Station nextStation)
         {
             if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return true;
 
             // 1) Unload at current stop if it wants People (cities do).
-            if (_cargoCount > 0 && _hasCargoType)
+            if (Cargo.Count > 0 && Cargo.HasType && Cargo.Origin != currentStation)
             {
-                if (_cargoType == GoodsType.People &&
+                if (Cargo.Type == GoodsType.People &&
                     currentStation.BoundStructure is IGoodsDemander demander &&
                     demander.WantsGoods(GoodsType.People))
                 {
-                    currentStation.UnloadGoods(GoodsType.People, _cargoCount, _cargoOrigin);
-                    _cargoCount = 0;
-                    _hasCargoType = false;
-                    _cargoOrigin = null;
+                    currentStation.UnloadGoods(GoodsType.People, Cargo.Count, Cargo.Origin);
+                    Cargo.Unload();
                 }
             }
 
             // 2) Only ever pick up People.
-            int free = GetFreeCargoSpace();
+            int free = Cargo.FreeSpace;
             if (free <= 0) return true;
 
             // If we still have cargo we couldn't unload here, don't block departure.
-            if (_cargoCount > 0 && _hasCargoType) return true;
+            if (Cargo.Count > 0 && Cargo.HasType) return true;
 
             // Only wait for pickup if the next stop actually wants People.
             if (nextStation.BoundStructure is not IGoodsDemander nextDemander ||
@@ -62,10 +60,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             if (currentStation.LoadGoods(GoodsType.People, amountToPickup))
             {
-                _cargoType = GoodsType.People;
-                _hasCargoType = true;
-                _cargoCount += amountToPickup;
-                _cargoOrigin = currentStation;
+                Cargo.Load(GoodsType.People, amountToPickup, currentStation);
                 return true;
             }
 

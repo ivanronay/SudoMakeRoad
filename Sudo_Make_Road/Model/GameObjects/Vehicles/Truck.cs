@@ -9,8 +9,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         private readonly VehicleIndustryType _industryType;
         public Truck(VehicleIndustryType industryType) : base()
         {
+            Type = VehicleType.TRUCK;
             _industryType = industryType;
-            _cargoCapacity = 20;
+            Cargo = new CargoContainer(20);
         }
         public override bool IsStationCompatible(Station station)
         {
@@ -36,15 +37,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return true;
 
             // 1) Unload at current stop if it wants what we carry.
-            if (_cargoCount > 0 && _hasCargoType)
+            if (Cargo.Count > 0 && Cargo.HasType && Cargo.Origin != currentStation)
             {
                 if (currentStation.BoundStructure is IGoodsDemander demander &&
-                    demander.WantsGoods(_cargoType)) 
+                    demander.WantsGoods(Cargo.Type)) 
                 {
-                    currentStation.UnloadGoods(_cargoType, _cargoCount, _cargoOrigin);
-                    _cargoCount = 0;
-                    _hasCargoType = false;
-                    _cargoOrigin = null;
+                    currentStation.UnloadGoods(Cargo.Type, Cargo.Count, Cargo.Origin);
+                    Cargo.Unload();
                 }
             }
 
@@ -55,14 +54,14 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             GoodsType desired = desiredForNext.Value;
 
             // Truck never carries People.
-            if (desired == GoodsType.People) return true; // Probably not needed because we cant add a City Station to a Truck route
+            if (desired == GoodsType.People) return true;
 
             // If we're already full, we're ready to go.
-            int free = GetFreeCargoSpace();
+            int free = Cargo.FreeSpace;
             if (free <= 0) return true;
 
             // If we already have cargo (and couldn't unload here), don't block departure.
-            if (_cargoCount > 0 && _hasCargoType) return true;
+            if (Cargo.Count > 0 && Cargo.HasType) return true;
 
             int available = currentStation.BoundStructure.GetStock(desired);
             if (available <= 0) return false; // wait for production
@@ -73,10 +72,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             // Condition checks: space + stock (via GetStock) + actual TakeGoods via Station.LoadGoods.
             if (currentStation.LoadGoods(desired, amountToPickup))
             {
-                _cargoType = desired;
-                _hasCargoType = true;
-                _cargoCount += amountToPickup;
-                _cargoOrigin = currentStation;
+                Cargo.Load(desired, amountToPickup, currentStation);
                 return true;
             }
 
