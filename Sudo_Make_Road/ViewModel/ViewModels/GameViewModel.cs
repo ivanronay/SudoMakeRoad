@@ -57,10 +57,11 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             MapVM = new MapViewModel(model, this);
             _model = model;
             TextureProvider = new TextureProvider();
-
+            Tool defaultInspectTool = new InspectTool(this);
             ToolBar = new ToolBar
             (
-                new InspectTool(this),
+                defaultInspectTool,
+                new SingleTool(defaultInspectTool),
                 new SingleTool
                 (
                     new SmartPathTool(this, TextureProvider.GetTexture(typeof(SmartPathTool)))
