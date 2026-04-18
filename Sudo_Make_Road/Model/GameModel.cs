@@ -126,10 +126,10 @@ namespace Sudo_Make_Road.Model
                 Economy.Spend((int)cost);
                 vehicle.ApplyRepair();
 
-            vehicle.SendToRepair(bestGarage, bestPath);
+                return true; // Repair successful
+            }
 
             return false; // Not enough money, or already at 100% condition.
-
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
