@@ -9,6 +9,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         private readonly VehicleIndustryType _industryType;
         public Truck(VehicleIndustryType industryType) : base()
         {
+            Type = VehicleType.TRUCK;
             _industryType = industryType;
             Cargo = new CargoContainer(20);
         }
