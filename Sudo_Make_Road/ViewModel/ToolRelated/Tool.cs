@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.ViewModel.ViewModels;
+﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 
@@ -17,6 +18,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
     {
         #region Fields and Properties
         protected GameViewModel _gameVM;
+        public virtual List<(Vector<int>, BitmapSource)>? Preview => null;
         private BitmapSource _icon;
         public BitmapSource Icon
         {

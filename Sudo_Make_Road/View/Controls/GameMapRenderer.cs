@@ -6,7 +6,6 @@
 // No more pixelated things
 // https://learn.microsoft.com/en-us/dotnet/desktop/wpf/graphics-multimedia/wpf-graphics-rendering-overview
 #endregion
-using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
@@ -144,40 +143,16 @@ namespace Sudo_Make_Road
 
         private void DrawGhostLayer(DrawingContext dc)
         {
-            if (ViewModel.ToolBar.SelectedTool is RoadDrawingTool roadDrawer)
+            if (ViewModel.ToolBar.SelectedTool == null) return;
+            if (ViewModel.ToolBar.SelectedTool.Preview == null) return;
+
+            dc.PushOpacity(0.6);
+            foreach ((var pos, var texture) in ViewModel.ToolBar.SelectedTool.Preview)
             {
-                // Opacity to 60 -> player will see a ghost layer of roads that he created.
-                dc.PushOpacity(0.6);
-
-                foreach (var drawnTile in roadDrawer.BoundItem.RoadPath)
-                {
-                    Vector<int> tilePostion = drawnTile.Key;
-                    Road ghostRoad = drawnTile.Value;
-
-                    BitmapSource roadTexture = ViewModel.TextureProvider.GetTexture(ghostRoad);
-
-                    dc.DrawImage(roadTexture, new Rect(tilePostion.x * MapViewModel.WORLD_TILE_SIZE, tilePostion.y * MapViewModel.WORLD_TILE_SIZE,
+                dc.DrawImage(texture, new Rect(pos.x * MapViewModel.WORLD_TILE_SIZE, pos.y * MapViewModel.WORLD_TILE_SIZE,
                                                             MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
-                }
-                // delete the opacity modifier from the stack
-                dc.Pop();
             }
-
-            if (ViewModel.ToolBar.SelectedTool is SmartBridgeTool tool)
-            {
-                // Opacity to 60 -> player will see a ghost layer of roads that he created.
-                dc.PushOpacity(0.6);
-                foreach (var tilePosition in tool.BoundItem.PlannedBridgeTiles)
-                {
-                    int variant = 10 * (int)tool.BoundItem.PlannedBridgeType + (int)tool.BoundItem.Orientation;
-                    BitmapSource roadTexture = ViewModel.TextureProvider.GetTexture(typeof(Bridge), variant);
-
-                    dc.DrawImage(roadTexture, new Rect(tilePosition.x * MapViewModel.WORLD_TILE_SIZE, tilePosition.y * MapViewModel.WORLD_TILE_SIZE,
-                                                            MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
-                }
-                // delete the opacity modifier from the stack
-                dc.Pop();
-            }
+            dc.Pop();
         }
 
         private void DrawBackgroundChunks(DrawingContext dc, (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) bounds)
