@@ -14,13 +14,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public VehicleNavigator Navigator { get; }
 
         // Cargo container
-        //
-        // Simple container: type + count + capacity.
-        protected GoodsType _cargoType;
-        protected int _cargoCount;
-        protected int _cargoCapacity;
-        protected bool _hasCargoType;
-        protected Station _cargoOrigin;
+        public CargoContainer Cargo { get; protected set; }
 
         // Waiting at station
         private int _waitUntilTick = -1;
@@ -38,9 +32,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Motor = new VehicleMotor(speed: 2.0);
             Navigator = new VehicleNavigator();
             Condition = 100;
-            _cargoCapacity = 0;
-            _cargoCount = 0;
-            _hasCargoType = false;
+            Cargo = new CargoContainer(0);
         }
 
         public void Update(double deltaTime, Map map, int currentTick)
@@ -96,31 +88,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             }
         }
 
-        // --- CARGO HELPERS ---
-        public int GetCargoCount()
-        {
-            return _cargoCount;
-        }
 
-        public int GetCargoCapacity()
-        {
-            return _cargoCapacity;
-        }
-
-        public bool HasCargoType()
-        {
-            return _hasCargoType;
-        }
-
-        public GoodsType GetCargoType()
-        {
-            return _cargoType;
-        }
-
-        public int GetFreeCargoSpace()
-        {
-            return Math.Max(0, _cargoCapacity - _cargoCount);
-        }
 
         // --- WAITING HELPERS ---
         public void StartWaitTicks(int currentTick, int ticksToWait)
