@@ -109,11 +109,26 @@ namespace Sudo_Make_Road.Model
             if (bestGarage == null) return false;
             if (Economy.CurrentBalance < cost || vehicle.Condition == 100) return false;
 
+            TryRepairVehicle(vehicle);
             Economy.Spend(cost);
 
             vehicle.SendToRepair(bestGarage, bestPath);
 
             return true;
+        }
+        public bool TryRepairVehicle(Vehicle vehicle)
+        {
+            double cost = vehicle.GetRepairCost();
+            //Check if we afford the repair
+            if (vehicle.Condition < 100 && Economy.CurrentBalance >= cost)
+            {
+                Economy.Spend((int)cost);
+                vehicle.ApplyRepair();
+
+                return true; // Repair successful
+            }
+
+            return false; // Not enough money, or already at 100% condition.
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
