@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:Sudo_Make_Road.View.Popup_templates"
              mc:Ignorable="d" 
              xmlns:popups="clr-namespace:Sudo_Make_Road.ViewModel.Popups"
-             d:DesignHeight="200" d:DesignWidth="400">
+             d:DesignHeight="250" d:DesignWidth="500">
 
     <UserControl.Resources>
         <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
@@ -37,34 +37,42 @@
 
     <Border CornerRadius="20" Background="#3D332A">
     <Grid Margin="0" Background="#B89047">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="auto"></ColumnDefinition>
-                <ColumnDefinition Width="*"></ColumnDefinition>
-                <ColumnDefinition Width="auto"></ColumnDefinition>
-            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
         
-        <TextBlock Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0"
+        <TextBlock Grid.Row="0" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0"
                     Text="{Binding Name}" FontSize="34" FontFamily="{StaticResource Arcade_Classic}" FontWeight="Bold" Foreground="#3D332A"/>
 
-        <!--<TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding GreenLightDurationInSeconds, StringFormat='Green light duration: {0}'}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>-->
-            <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Center">
-                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="Green light duration " FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>
-                <Button Content="▲" FontSize="15"
-                        Command="{Binding IncreaseDurationCommand}" 
-                        Style="{StaticResource ArrowButtonStyle}"/>
+            <StackPanel Orientation="Vertical" Grid.Row="1" VerticalAlignment="Center"> 
+                <TextBlock Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,10"
+                        Text="Green light duration" FontSize="25" FontFamily="{StaticResource Arcade_Classic}" FontWeight="Bold" Foreground="#3A6351"/>
 
-                <TextBlock Text="{Binding GreenLightDurationInSeconds}" 
-                           VerticalAlignment="Center"
-                           TextAlignment="Center"
-                           Foreground="#E8D8C8" 
-                           FontSize="18" 
-                           FontWeight="Bold"/>          
+                <ItemsControl ItemsSource="{Binding Timers}" >
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,2">
+                            <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding DirectionName}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>
+                            <Button Grid.Column="1" Content="▼" FontSize="15"
+                                    Command="{Binding DecreaseCommand}" 
+                                    Style="{StaticResource ArrowButtonStyle}"
+                                    BorderBrush="#d8bda2"/>
 
-                <Button Grid.Column="1" Content="▼" FontSize="15"
-                        Command="{Binding DecreaseDurationCommand}" 
-                        Style="{StaticResource ArrowButtonStyle}"
-                        BorderBrush="#d8bda2"/>
-            </StackPanel>    
+                            <TextBlock Text="{Binding Duration}" 
+                                       VerticalAlignment="Center"
+                                       TextAlignment="Center"
+                                       Foreground="#E8D8C8" 
+                                       FontSize="18"/>
+
+                            <Button Content="▲" FontSize="15"
+                                    Command="{Binding IncreaseCommand}" 
+                                    Style="{StaticResource ArrowButtonStyle}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
         </Grid>
     </Border>
     

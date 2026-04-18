@@ -92,7 +92,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             {
                 if (_map.GetTile(kvp.Key).StaticObject is Road r)
                     kvp.Value.Connections |= r.Connections;
-                _model.PlaceObject<Road>(kvp.Value, kvp.Key);
+                _model.PlaceObject(kvp.Value, kvp.Key);
             }
         }
         public void Discard()

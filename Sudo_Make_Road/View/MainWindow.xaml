@@ -5,13 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Sudo_Make_Road"
         xmlns:vm="clr-namespace:Sudo_Make_Road.ViewModel"
-        xmlns:tools="clr-namespace:Sudo_Make_Road.ViewModel.Tools"
+        xmlns:tools="clr-namespace:Sudo_Make_Road.ViewModel.ToolRelated"
         mc:Ignorable="d"
         Title="MainWindow" Width="1280" Height="720" ResizeMode="CanResize"
         Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_PreviewKeyDown">
 
     <Window.Resources>
-        <FontFamily x:Key="Firlest_Regular" >/Fonts/#Firlest</FontFamily>
+        <FontFamily x:Key="Firlest_Regular" >/Assets/Fonts/#Firlest</FontFamily>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
     </Window.Resources>
     
@@ -43,11 +43,11 @@
 
             <!-- Popup's shell-->
             <Border HorizontalAlignment="Center" VerticalAlignment="Center"
-                Background="#2A2421" 
-                BorderBrush="#B89047" 
-                BorderThickness="1" 
-                CornerRadius="8" 
-                MinWidth="300" MinHeight="150">
+                    Background="#2A2421" 
+                    BorderBrush="#B89047" 
+                    BorderThickness="1" 
+                    CornerRadius="8" 
+                    MinWidth="400" MinHeight="200">
 
                 <!-- Shadow effcet -->
                 <Border.Effect>
@@ -70,9 +70,9 @@
                     <!-- THE MAGIC CONTENT CONTROL -->
                     <!-- It automatically injects the exact template XAML! -->
                     <ContentControl Grid.Row="1" Content="{Binding SelectedPopup}" Margin="15,0,15,15"/>
-
+            
                 </Grid>
-            </Border>
+        </Border>
         </Grid>
 
 

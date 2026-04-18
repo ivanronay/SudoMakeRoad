@@ -43,6 +43,9 @@
     <DataTemplate DataType="{x:Type popups:MessagePopup}">
         <views:MessagePopupView />
 	</DataTemplate>
+    <DataTemplate DataType="{x:Type popups:TrafficLightPopup}">
+        <views:TrafficLightPopupView />
+	</DataTemplate>
 
 	<!-- Map the Garage ViewModel to your Garage UserControl 
 	<DataTemplate DataType="{x:Type popupsVM:GaragePopupViewModel}">

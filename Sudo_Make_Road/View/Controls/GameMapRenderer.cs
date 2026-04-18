@@ -8,8 +8,9 @@
 #endregion
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.ViewModel;
-using Sudo_Make_Road.ViewModel.ForViews; // Ensure your namespaces match
+using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -44,6 +45,7 @@ namespace Sudo_Make_Road
             if (ViewModel == null || ViewModel.MapVM == null) return;
             // If the game is unpaused, or we need an animation (like blinking or car animation)
             // Tell WPF to redraw the screan (this uses Vsync)
+            ProcessDirtyChunks();
             this.InvalidateVisual();
         }
 
@@ -64,7 +66,7 @@ namespace Sudo_Make_Road
             var bounds = GetVisibleChunksBounds();
 
             // 4. DRAW! (Map AKA first layer)
-            DrawDefaultMapChunks(dc, bounds);
+            DrawBackgroundChunks(dc, bounds);
 
             //This part is for the ghost roads, when we dragged roads, but did not accept the changes yet.
             DrawGhostLayer(dc);
@@ -72,33 +74,64 @@ namespace Sudo_Make_Road
             DrawDynamicCars(dc);
 
             DrawStationBlinkLayer(dc);
+            DrawRemoveLayer(dc);
             // Cleanup the transforms
             //THIS IS CRUCIAL
             //dc.Pop();
             dc.Pop();
         }
 
-        private void DrawStationBlinkLayer(DrawingContext dc)
+        private void DrawRemoveLayer(DrawingContext dc)
         {
-            if (!ViewModel.MapVM.IsSelectingStation) return;
-            //The stations will blink, if we want to select one (pulse between 0.2 and 0.8 opacity)
+            if (!(ViewModel.ToolBar.SelectedTool is RemoveTool)) return;
+            dc.PushOpacity(0.5);
+
+            var bounds = GetVisibleTileBounds(); // Gets TILES, not chunks!
+
+            for (int y = bounds.startY; y <= bounds.endY; y++)
+            {
+                for (int x = bounds.startX; x <= bounds.endX; x++)
+                {
+                    var tileObj = ViewModel._model.Map.GetTile(new Vector<int>(x, y)).StaticObject;
+
+                    if (tileObj is IRemovable removable && !removable.IsLocked)
+                    {
+                        dc.DrawRectangle(Brushes.Red, new Pen(Brushes.DarkRed, 2), new Rect(
+                                        x * MapViewModel.WORLD_TILE_SIZE,
+                                        y * MapViewModel.WORLD_TILE_SIZE,
+                                        MapViewModel.WORLD_TILE_SIZE,
+                                        MapViewModel.WORLD_TILE_SIZE));
+                    }
+                }
+            }
+        }
+
+        private void DrawBlinkingHighlight(DrawingContext dc, IEnumerable<Vector<int>> tilePositions, Brush fillBrush, Brush borderBrush)
+        {
             double blinkOpacity = 0.5 + (Math.Sin(Environment.TickCount / 150.0) * 0.3);
             dc.PushOpacity(blinkOpacity);
 
-            foreach (var station in ViewModel._model.Stations)
-            {
-                if (ViewModel.MapVM.InvalidStationsForSelection != null &&
-                   ViewModel.MapVM.InvalidStationsForSelection.Contains(station)) continue;
+            Pen borderPen = new Pen(borderBrush, 2);
 
-                dc.DrawRectangle(Brushes.Gold, new Pen(Brushes.Yellow, 2), new Rect(
-                    station.Position.x * MapViewModel.WORLD_TILE_SIZE,
-                    station.Position.y * MapViewModel.WORLD_TILE_SIZE,
+            foreach (var pos in tilePositions)
+            {
+                dc.DrawRectangle(fillBrush, borderPen, new Rect(
+                    pos.x * MapViewModel.WORLD_TILE_SIZE,
+                    pos.y * MapViewModel.WORLD_TILE_SIZE,
                     MapViewModel.WORLD_TILE_SIZE,
                     MapViewModel.WORLD_TILE_SIZE));
             }
             dc.Pop();
         }
+        private void DrawStationBlinkLayer(DrawingContext dc)
+        {
+            if (!ViewModel.MapVM.IsSelectingStation) return;
+            var validStationPositions = ViewModel._model.Stations
+                    .Where(s => ViewModel.MapVM.InvalidStationsForSelection == null || !ViewModel.MapVM.InvalidStationsForSelection.Contains(s))
+                    .Select(s => s.Position);
 
+            DrawBlinkingHighlight(dc, validStationPositions, Brushes.Gold, Brushes.Yellow);
+        }
         private void DrawDynamicCars(DrawingContext dc)
         {
             foreach (var vehicle in ViewModel._model.Vehicles)
@@ -111,26 +144,43 @@ namespace Sudo_Make_Road
 
         private void DrawGhostLayer(DrawingContext dc)
         {
-            if (ViewModel.MapVM.DrawnRoads == null) return;
-
-            // Opacity to 60 -> player will see a ghost layer of roads that he created.
-            dc.PushOpacity(0.6);
-
-            foreach (var drawnTile in ViewModel.MapVM.DrawnRoads)
+            if (ViewModel.ToolBar.SelectedTool is RoadDrawingTool roadDrawer)
             {
-                Vector<int> tilePostion = drawnTile.Key;
-                Road ghostRoad = drawnTile.Value;
+                // Opacity to 60 -> player will see a ghost layer of roads that he created.
+                dc.PushOpacity(0.6);
 
-                BitmapSource roadTexture = ViewModel.TextureProvider.GetTexture(ghostRoad);
+                foreach (var drawnTile in roadDrawer.BoundItem.RoadPath)
+                {
+                    Vector<int> tilePostion = drawnTile.Key;
+                    Road ghostRoad = drawnTile.Value;
 
-                dc.DrawImage(roadTexture, new Rect(tilePostion.x * MapViewModel.WORLD_TILE_SIZE, tilePostion.y * MapViewModel.WORLD_TILE_SIZE,
-                                                        MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
+                    BitmapSource roadTexture = ViewModel.TextureProvider.GetTexture(ghostRoad);
+
+                    dc.DrawImage(roadTexture, new Rect(tilePostion.x * MapViewModel.WORLD_TILE_SIZE, tilePostion.y * MapViewModel.WORLD_TILE_SIZE,
+                                                            MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
+                }
+                // delete the opacity modifier from the stack
+                dc.Pop();
             }
-            // delete the opacity modifier from the stack
-            dc.Pop();
+
+            if (ViewModel.ToolBar.SelectedTool is SmartBridgeTool tool)
+            {
+                // Opacity to 60 -> player will see a ghost layer of roads that he created.
+                dc.PushOpacity(0.6);
+                foreach (var tilePosition in tool.BoundItem.PlannedBridgeTiles)
+                {
+                    int variant = 10 * (int)tool.BoundItem.PlannedBridgeType + (int)tool.BoundItem.Orientation;
+                    BitmapSource roadTexture = ViewModel.TextureProvider.GetTexture(typeof(Bridge), variant);
+
+                    dc.DrawImage(roadTexture, new Rect(tilePosition.x * MapViewModel.WORLD_TILE_SIZE, tilePosition.y * MapViewModel.WORLD_TILE_SIZE,
+                                                            MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
+                }
+                // delete the opacity modifier from the stack
+                dc.Pop();
+            }
         }
 
-        private void DrawDefaultMapChunks(DrawingContext dc, (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) bounds)
+        private void DrawBackgroundChunks(DrawingContext dc, (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) bounds)
         {
             int chunkWorldSize = MapViewModel.CHUNK_SIZE_TILES * MapViewModel.WORLD_TILE_SIZE;//1280 now
 
@@ -143,6 +193,26 @@ namespace Sudo_Make_Road
                         dc.DrawImage(chunkTexture, new Rect(chunkX * chunkWorldSize, chunkY * chunkWorldSize, chunkWorldSize, chunkWorldSize));
                         //If you want to hide borders between tiles.
                         //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
+                    }
+                }
+            }
+        }
+        private void ProcessDirtyChunks()
+        {
+            int rebakeBudget = 2;
+            var bounds = GetVisibleChunksBounds();
+
+            for (int chunkY = bounds.firstChunkRenderedY; chunkY <= bounds.lastChunkRenderedY; chunkY++)
+            {
+                for (int chunkX = bounds.firstChunkRenderedX; chunkX <= bounds.lastChunkRenderedX; chunkX++)
+                {
+                    Vector<int> chunkPos = new Vector<int>(chunkX, chunkY);
+                    if (ViewModel.MapVM.chunkManager.DirtyChunks.Contains(chunkPos))
+                    {
+                        ViewModel.MapVM.chunkManager.RebakeSpecificChunk(chunkPos);
+                        ViewModel.MapVM.chunkManager.DirtyChunks.Remove(chunkPos);
+                        rebakeBudget--;
+                        if (rebakeBudget <= 0) return;
                     }
                 }
             }
@@ -170,12 +240,25 @@ namespace Sudo_Make_Road
             return (firstChunkRenderedX, firstChunkRenderedY, lastChunkRenderedX, lastChunkRenderedY);
         }
 
+        private (int startX, int startY, int endX, int endY) GetVisibleTileBounds()
+        {
+            double tileSize = MapViewModel.WORLD_TILE_SIZE;
+            double visibleWidth = ActualWidth / ViewModel.MapVM.Zoom;
+            double visibleHeight = ActualHeight / ViewModel.MapVM.Zoom;
+
+            int startX = Math.Max(0, (int)(ViewModel.MapVM.CameraX / tileSize));
+            int startY = Math.Max(0, (int)(ViewModel.MapVM.CameraY / tileSize));
+
+            int endX = Math.Min(ViewModel._model.Map.Width - 1, (int)((ViewModel.MapVM.CameraX + visibleWidth) / tileSize) + 1);
+            int endY = Math.Min(ViewModel._model.Map.Height - 1, (int)((ViewModel.MapVM.CameraY + visibleHeight) / tileSize) + 1);
+
+            return (startX, startY, endX, endY);
+        }
+
         private void PushCameraTransform(DrawingContext dc)
         {
             //This will do any (Affin) transformation (Translate, Scale, Rotate)
             //DirectX has fix for zoom 😁
-            //dc.PushTransform(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
-            //dc.PushTransform(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
             TransformGroup cameraTransform = new TransformGroup();
             cameraTransform.Children.Add(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
             cameraTransform.Children.Add(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));

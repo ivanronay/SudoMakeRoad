@@ -14,6 +14,11 @@
     <None Remove="Assets\Images\Bridges\bridge_weak_short_vertical.png" />
     <None Remove="Assets\Images\Logo.png" />
     <None Remove="Assets\Images\LogoBackground_Field_Wheat.png" />
+    <None Remove="Assets\Images\Nontiles\EditSmart.png" />
+    <None Remove="Assets\Images\Nontiles\EditWithGrass.png" />
+    <None Remove="Assets\Images\Nontiles\EditWithWater.png" />
+    <None Remove="Assets\Images\Nontiles\GarageIcon.png" />
+    <None Remove="Assets\Images\Nontiles\TrafficLightIcon.png" />
     <None Remove="Assets\Images\SimpleTiles\tree_with_bgr.png" />
     <None Remove="Assets\Images\SimpleTiles\water.png" />
     <None Remove="Assets\Images\SimpleTiles\water2.jpg" />
@@ -24,7 +29,7 @@
     <None Remove="Assets\Images\Structures\Farm.jpg" />
     <None Remove="Assets\Images\Structures\Station.jpg" />
     <None Remove="Assets\Images\Vehicles\bus.png" />
-
+	<None Remove="Assets\Fonts\ARCADECLASSIC.TTF" />
   </ItemGroup>
 
   <ItemGroup>
@@ -36,6 +41,9 @@
   </ItemGroup>
 
   <ItemGroup>
+	  <Resource Include="Assets\Fonts\ARCADECLASSIC.TTF">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Resource>
     <Resource Include="Assets\Fonts\Firlest-Regular.otf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
@@ -55,6 +63,21 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Bridges\bridge_weak_short.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\EditSmart.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\EditWithGrass.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\EditWithWater.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\GarageIcon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\TrafficLightIcon.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\StartMenu\Logo.png">

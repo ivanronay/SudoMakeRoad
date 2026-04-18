@@ -14,10 +14,11 @@ namespace Sudo_Make_Road.Model
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
         public bool IsPaused { get; private set; }
-        public Map Map { get; private set; }
+        public Map? Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
         public List<Station> Stations { get; private set; } = new List<Station>();
+        public System.Timers.Timer Timer => _gameTimer;
 
         public event EventHandler? MapGenerated;
         public event EventHandler? GameOver;
@@ -27,13 +28,13 @@ namespace Sudo_Make_Road.Model
         public GameModel()
         {
             _rng = new Random(_seed);
-            _gameTimer = new System.Timers.Timer(500);
+            _gameTimer = new System.Timers.Timer(16);
             _gameTimer.Elapsed += new System.Timers.ElapsedEventHandler(tmr_Elapsed);
         }
-        public void GenerateMap(int size, int startingMoney)
+        public void GenerateMap(int size, int chosenMoney)
         {
-            Forest.Initialize(this, _rng, 10, 60d);
-            Economy.Init(startingMoney);
+            Forest.Initialize(this, _rng, 60 * 30, 20d);
+            Economy.Init(chosenMoney);
             Map = new Map(size, size, _rng);
             StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
@@ -44,7 +45,7 @@ namespace Sudo_Make_Road.Model
             foreach (Vehicle vehicle in Vehicles)
             {
                 vehicle.DegradateCondition(0.01);
-                vehicle.Update(deltaTimeForCars, Map);
+                vehicle.Update(deltaTimeForCars, Map, elapsedTime);
             }
             if (Economy.CurrentBalance < 0)
             {
@@ -58,6 +59,18 @@ namespace Sudo_Make_Road.Model
             Forest.Update();
             Map.FlushChanges();
             elapsedTime++;
+
+            if (Map != null)
+            {
+                foreach (var structure in Map.Structures.OfType<IndustrialBuilding>().ToList())
+                {
+                    structure.TryProduce(elapsedTime);
+                }
+                foreach (var city in Map.Structures.OfType<City>().ToList())
+                {
+                    city.GeneratePassengers(elapsedTime);
+                }
+            }   
         }
         public bool TryRepairVehicle(Vehicle vehicle)
         {
@@ -75,8 +88,12 @@ namespace Sudo_Make_Road.Model
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
-            if (IsPaused) return;
-            Map?.SetTile(position, new Grass());
+            if (IsPaused || Map == null) return;
+            if (!obj.IsLocked)
+            {
+                Economy.Spend(obj.CostOfRemoval(position, Map));
+                obj.RemoveFrom(position, Map);
+            }
         }
         public bool PlaceObject<T>(T obj, Vector<int> position)
         where T : IPlaceable
@@ -87,6 +104,11 @@ namespace Sudo_Make_Road.Model
             {
                 Economy.Spend(obj.CostOfPlacement(position, Map));
                 obj.PlaceOn(position, Map);
+
+                // Ensure Station always has an Economy reference, regardless of how it was constructed.
+                if (obj is Station station)
+                    station.Initialize(station.BoundStructure, Economy);
+
                 return true;
 
             }

@@ -5,16 +5,15 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class Mine : IndustrialBuilding
     {
-        public Mine(Vector<int> position) : base(position, 10)
+        public Mine(Vector<int> position) : base(position)
         {
-            _storage[GoodsType.IronOre] += _productionRate;
         }
 
         public Mine() : base() { }
 
         public override void Produce()
         {
-            throw new NotImplementedException();
+            AddToStorage(GoodsType.IronOre, ProductionRate);
         }
     }
 }

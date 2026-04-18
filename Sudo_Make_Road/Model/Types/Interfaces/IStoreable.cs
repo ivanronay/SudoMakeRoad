@@ -1,4 +1,4 @@
-using Sudo_Make_Road.Model.Types.Enums;
+﻿using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model.Types.Interfaces
 {

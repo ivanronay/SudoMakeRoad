@@ -1,0 +1,87 @@
+﻿using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
+using Sudo_Make_Road.Model.Types.Interfaces;
+using System.Timers;
+
+namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
+{
+    public class TrafficLightJunction : Road, IStaticObject, IPlaceable, IRemovable, IInteractive, IDeepCopy<TrafficLightJunction>
+    {
+        #region Fields and Properties
+        private int _ticks;
+        private int _dirIndex;
+        private int[] _timeControl;
+        private Road? _baseRoad; // The underlying road tile this traffic light is on (for connectivity)
+        private GameModel _model;
+        public Vector<int> GreenLight => Vector.Directions[_dirIndex];
+
+        #endregion
+
+        #region Constructor
+        public TrafficLightJunction(GameModel model)
+        {
+            _model = model;
+            _ticks = 0;
+            _dirIndex = 0;
+            _timeControl = new int[4] { 0, 0, 0, 0 };
+        }
+        #endregion
+
+        #region Traffic Light Logic
+        public int GetTimeControl(Directions dir) => _timeControl[(uint)dir];
+        public void SetTimeControl(Directions direction, int ticksPerDir)
+        {
+            _timeControl[(uint)direction] = ticksPerDir;
+        }
+        public void Update(object? sender, ElapsedEventArgs e)
+        {
+            _ticks++;
+            if (_timeControl[_dirIndex] <= _ticks)
+            {
+                _dirIndex = (_dirIndex + 1) % 4;
+                _ticks = 0;
+            }
+        }
+        #endregion
+
+        #region IPlaceable
+        public new bool CanPlaceOn(Vector<int> pos, Map map)
+        {
+            // check for road with at least 3 connections (intersection)
+            if (map.GetTile(pos).StaticObject is Road road and not TrafficLightJunction)
+                return System.Numerics.BitOperations.PopCount((uint)road.Connections) >= 3;
+            return false;
+        }
+        public new int CostOfPlacement(Vector<int> pos, Map map) => 50;
+        public new void PlaceOn(Vector<int> pos, Map map)
+        {
+            _baseRoad = (Road)map.GetTile(pos).StaticObject;
+            Connections = _baseRoad.Connections;
+            SpeedMultiplier = _baseRoad.SpeedMultiplier;
+            _model.Timer.Elapsed += Update;
+            map.SetTile(pos, this);
+        }
+        #endregion
+
+        #region IRemovable
+        public new bool IsLocked { get; private set; } = false;
+        public new int CostOfRemoval(Vector<int> pos, Map map) => 20;
+        public new void RemoveFrom(Vector<int> pos, Map map)
+        {
+            _baseRoad?.PlaceOn(pos, map);
+        }
+        #endregion
+
+        #region DeepCopy
+        public TrafficLightJunction DeepCopy()
+        {
+            TrafficLightJunction copy = new TrafficLightJunction(_model);
+            copy._ticks = this._ticks;
+            copy._dirIndex = this._dirIndex;
+            copy._timeControl = (int[])_timeControl.Clone();
+            return copy;
+        }
+        #endregion
+    }
+}

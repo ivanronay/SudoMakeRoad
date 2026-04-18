@@ -1,13 +1,11 @@
 ﻿using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
-using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.ViewModel.ForViews;
 using Sudo_Make_Road.ViewModel.Prerendering;
 using System.Windows;
 using System.Windows.Media;
 
-namespace Sudo_Make_Road.ViewModel
+namespace Sudo_Make_Road.ViewModel.ViewModels
 {
     public class MapViewModel
     {
@@ -16,7 +14,6 @@ namespace Sudo_Make_Road.ViewModel
         public ChunkManager chunkManager;
         public const int CHUNK_SIZE_TILES = 10;// 10x10 tile will be 1 chunk
         public const int WORLD_TILE_SIZE = 128;
-        public Dictionary<Vector<int>, Road>? DrawnRoads { get; set; }
         public double CameraX { get; set; }
         public double CameraY { get; set; }
         public double Zoom { get; set; }
@@ -45,7 +42,6 @@ namespace Sudo_Make_Road.ViewModel
             int height = _model.Map.Height;
             int pixelWidth = width * WORLD_TILE_SIZE;
             int pixelHeight = height * WORLD_TILE_SIZE;
-            DrawnRoads = null;
             chunkManager.BakeAllMapChunks(_gameVM.TextureProvider);
             CameraX = 0;
             CameraY = 0;
@@ -57,9 +53,12 @@ namespace Sudo_Make_Road.ViewModel
             {
                 Application.Current.Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    // One fast stamping operation, then one screen redraw!
-                    chunkManager.StampTilesOntoChunks(dirtyTiles, _gameVM.TextureProvider);
-                    RequestRedrawMap();
+                    foreach (var pos in dirtyTiles)
+                    {
+                        int cX = pos.x / CHUNK_SIZE_TILES;
+                        int cY = pos.y / CHUNK_SIZE_TILES;
+                        chunkManager.DirtyChunks.Add(new Vector<int>(cX, cY));
+                    }
                 }));
             };
         }

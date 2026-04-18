@@ -1,16 +1,17 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types; // Assuming Vector is here
 using Sudo_Make_Road.Model.Types.Interfaces;
-using Sudo_Make_Road.ViewModel.ForViews;
+using Sudo_Make_Road.ViewModel.Tools;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road.ViewModel.Tools.Tools
+namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 {
     // Inherit from Tool<Vehicle> since Vehicle is your abstract base class
     public class VehicleTool : Tool<Vehicle>
     {
-        public VehicleTool(GameViewModel gameVM, Vehicle bindedItem, BitmapSource icon) : base(gameVM, bindedItem, icon) { }
+        public VehicleTool(GameViewModel gameVM, Vehicle boundItem, BitmapSource icon) : base(gameVM, boundItem, icon) { }
 
         public override void OnMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
@@ -30,7 +31,7 @@ namespace Sudo_Make_Road.ViewModel.Tools.Tools
             if (isRoad)
             {
 
-                Vehicle newVehicle = (Vehicle)Activator.CreateInstance(BindedItem.GetType());
+                Vehicle newVehicle = BoundItem.Clone();
 
                 newVehicle.GridPosition = position;
 

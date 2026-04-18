@@ -1,7 +1,7 @@
 using Sudo_Make_Road.ViewModel.TextureHandling;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road.ViewModel.ForViews
+namespace Sudo_Make_Road.ViewModel.ViewModels
 {
     internal class GenerationSettingsViewModel : ViewModelBase
     {
@@ -94,7 +94,7 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         {
             if (IsSandboxSelected)
             {
-                StartingMoney = int.MaxValue;
+                StartingMoney = 999999;
             }
             else if (IsStandardSelected)
             {

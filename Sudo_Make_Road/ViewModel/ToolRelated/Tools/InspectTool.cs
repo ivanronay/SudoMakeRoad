@@ -1,7 +1,7 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using Sudo_Make_Road.ViewModel.ForViews;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.Tools;
 using System.Windows;
@@ -51,6 +51,10 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             else if (tile.StaticObject is IndustrialBuilding clickedIndustry)
             {
                 _gameVM.SelectedPopup = new IndustryPopup(clickedIndustry);
+            }
+            else if (tile.StaticObject is TrafficLightJunction clickedLight)
+            {
+                _gameVM.SelectedPopup = new TrafficLightPopup(clickedLight);
             }
             else if (tile.StaticObject is Road clickedRoad)
             {

@@ -1,5 +1,5 @@
-﻿using Sudo_Make_Road.ViewModel.ForViews;
-using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
+﻿using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 using System.Windows.Input;
 
@@ -91,9 +91,14 @@ namespace Sudo_Make_Road
                 }
                 else
                 {
-                    viewModel.ToolBar.SelectedTool = viewModel.DefaultInspectTool;
+                    viewModel.ToolBar.ResetToDefault();
                 }
                 e.Handled = true; // We have to say WPF we got the focus
+            }
+            if ((e.Key == Key.LeftShift || e.Key == Key.RightShift) && DataContext is GameViewModel vm)
+            {
+                vm.ToolBar.SelectedTool?.OnModifierKeyDown(sender, e);
+                e.Handled = true;
             }
         }
         private void ToggleFullscreen()
