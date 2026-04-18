@@ -32,27 +32,23 @@ namespace Sudo_Make_Road.Model.MapRelated
                     this[x, y] = new Tile(new Grass());
 
             // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
-            int riverCount = Math.Max(1, area / 2500);
-            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 3, MaxNumberOfRivers: riverCount, Width: 3));
+            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, riverCountPercent: 0.03d, Width: 3));
 
             // Random seed points for water and grow them into clumps (cellular approach)
-            int lakeCount = Math.Max(1, area / 1300);
-            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, NumberOfLakes: lakeCount, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.6));
+            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, DensityPercent: 5d, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.6));
             lg.Generate(this);
 
 
             // # 4 Forests: Scatter forests across the map (can be in clusters)
-            ForestGenerator fg = new ForestGenerator(new ForestConfig(Rng: _rng, Density: 0.005, BaseSize: 20, SizeVariance: 10, ClusterRadius: 10));
+            ForestGenerator fg = new ForestGenerator(new ForestConfig(Rng: _rng, DensityPercent: 1d, BaseSize: 20, SizeVariance: 10, ClusterRadius: 10));
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
-            int cityCount = Math.Max(2, area / 840);
-            CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, numberOfCities: cityCount));
+            CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, densityPercent: 1d));
             var placedCities = cityGen.GenerateCities(this); // We take
 
-            int industrialCount = Math.Max(2, area / 730);
             // # 6 Resource Structures: Scattered across the map
-            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
+            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, densityPercent: 1d));
             industrialGen.Generate(this, placedCities);
             // Néhány város lerakása véletlenszerűen
 

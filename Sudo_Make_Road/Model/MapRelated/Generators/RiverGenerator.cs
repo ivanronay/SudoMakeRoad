@@ -1,23 +1,21 @@
-﻿using Sudo_Make_Road.Model.GameObjects;
-using Sudo_Make_Road.Model.GameObjects.Terrain;
+﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
 {
     public record RiverConfig(
         Random rng,
-        int MinNumberOfRivers,
-        int MaxNumberOfRivers,
+        double riverCountPercent,
         int Width
     );
     public class RiverGenerator
     {
-        private static Dictionary<Vector<int>,int>? occupiedTiles;
+        private static Dictionary<Vector<int>, int>? occupiedTiles;
         public static void Generate(Map map, RiverConfig config)
         {
             occupiedTiles = new Dictionary<Vector<int>, int>();
+            int numberOfRivers = (int)(map.Width * map.Height * config.riverCountPercent / 100d);
 
-            int numberOfRivers = config.rng.Next(config.MinNumberOfRivers, config.MaxNumberOfRivers + 1);
             for (int i = 0; i < numberOfRivers; i++)
             {
                 GenerateRiver(i, map, config);
@@ -25,11 +23,6 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
         }
         private static void GenerateRiver(int index, Map map, RiverConfig config)
         {
-            // The point where the river heads towards
-            // The ideal point will move linearly in the direction of deltaIdeal
-            Vector<int> idealPoint = new Vector<int>(config.rng.Next(map.Width),config.rng.Next(map.Height));
-            Vector<int> deltaIdeal = Vector.DoubleToInt(Vector.FromPolar(2 * Math.PI * config.rng.NextDouble(), 1.99));
-
             int edge = config.rng.Next(4); // 0: top, 1: right, 2: bottom, 3: left
             Vector<int> pos = edge switch
             {
@@ -40,7 +33,14 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 _ => throw new Exception("This should never happen")
             };
 
-            Vector<int> direction;
+            // The point where the river heads towards
+            // The ideal point will move linearly in the direction of deltaIdeal
+            Vector<int> idealPoint = new Vector<int>(config.rng.Next(map.Width), config.rng.Next(map.Height));
+            Vector<int> deltaIdeal = Vector.DoubleToInt(Vector.FromPolar(2 * Math.PI * config.rng.NextDouble(), 1.99));
+
+
+            Vector<int> direction = idealPoint - pos;
+            deltaIdeal *= (Vector.NormalizeTwo(direction) * Vector.NormalizeTwo(deltaIdeal) < -0.8) ? -1 : 1;
             // worm iterations
             do
             {
@@ -53,13 +53,13 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 // or not at all
                 int randomState = config.rng.Next(-1, 1); // 1: rotateright, 0: no rotation, -1: rotateleft
                 direction += randomState == 0 ? direction.Rotate90(randomState == 1 ? true : false) : Vector.ZERO;
-                
+
                 // add thickness
                 // could optimize but I don't think its necessary
                 FillRect(map, pos, config.Width);
 
                 // if we run into another river we stop
-                if(occupiedTiles?.TryGetValue(pos, out int i) == true && i != index ||
+                if (occupiedTiles?.TryGetValue(pos, out int i) == true && i != index ||
                    occupiedTiles?.TryGetValue(pos + Vector.LEFT, out int j) == true && j != index ||
                    occupiedTiles?.TryGetValue(pos + Vector.RIGHT, out int k) == true && k != index)
                     break;
@@ -67,18 +67,18 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 occupiedTiles?.TryAdd(pos, index);
                 pos += direction;
                 // by moving the idealPoint we can create more interesting dynamic systems
-                idealPoint += 2*deltaIdeal;
+                idealPoint += 2 * deltaIdeal;
             } while (!map.OutOfBounds(pos));
         }
         private static void FillCapsule(Map map, Vector<int> pos1, Vector<int> pos2, int radius)
         {
-            for(int i = pos1.x - radius; i < pos2.x + radius; i++)
+            for (int i = pos1.x - radius; i < pos2.x + radius; i++)
             {
-                for(int j = pos1.y - radius; j < pos2.y + radius; j++)
+                for (int j = pos1.y - radius; j < pos2.y + radius; j++)
                 {
                     Vector<int> tilePos = new Vector<int>(i, j);
                     // this is wrong yet
-                    if(!map.OutOfBounds(tilePos) && Vector.TwoNormSquared(tilePos - pos2) <= radius * radius)
+                    if (!map.OutOfBounds(tilePos) && Vector.TwoNormSquared(tilePos - pos2) <= radius * radius)
                     {
                         map.SetTile(tilePos, new Water());
                     }

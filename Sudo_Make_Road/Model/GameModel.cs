@@ -9,7 +9,7 @@ namespace Sudo_Make_Road.Model
 {
     public class GameModel
     {
-        private int _seed = 105;
+        private int _seed = 104;
         private Random _rng;
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
@@ -70,7 +70,7 @@ namespace Sudo_Make_Road.Model
                 {
                     city.GeneratePassengers(elapsedTime);
                 }
-            }   
+            }
         }
         public bool TryRepairVehicle(Vehicle vehicle)
         {

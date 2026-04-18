@@ -1,19 +1,13 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.Model.Types.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Sudo_Make_Road.Model.MapRelated.Generators
 {
 
-// Lake gen with blob like growth
+    // Lake gen with blob like growth
     public record LakeConfig(
         Random rng,
-        int NumberOfLakes,
+        double DensityPercent,
         int MinTiles,
         int MaxTiles,
         int MinDistanceFromLakes,
@@ -35,11 +29,11 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
         public void Generate(Map map)
         {
-            int placed = 0;
+            int count = (int)(map.Width * map.Height * Config.DensityPercent / 100d);
             int attempts = 0;
-            int maxAttempts = 10 * Config.NumberOfLakes;
+            int maxAttempts = 5 * count;
 
-            while (placed < Config.NumberOfLakes && attempts < maxAttempts)
+            while (count > 0 && attempts < maxAttempts)
             {
                 attempts++;
 
@@ -51,7 +45,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 if (IsValidLocation(map, position))
                 {
                     GrowLake(map, position);
-                    placed++;
+                    count--;
                 }
             }
         }
@@ -79,7 +73,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     {
                         if (Config.rng.NextDouble() < Config.GrowthChance)
                         {
-                            map.SetTile(next, new Water() );
+                            map.SetTile(next, new Water());
                             targets.Enqueue(next);
                             lakeTiles.Add(next);
                             tiles++;
@@ -117,7 +111,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 foreach (var dir in Vector.Directions)
                 {
                     var neighbour = tile + dir;
-                    if(!map.OutOfBounds(neighbour) && map.GetTile(neighbour).StaticObject is Water)
+                    if (!map.OutOfBounds(neighbour) && map.GetTile(neighbour).StaticObject is Water)
                     {
                         waterNeighbours++;
                     }
@@ -127,13 +121,13 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     toRemove.Add(tile);
                 }
 
-                }
-                foreach (var tile in toRemove)
+            }
+            foreach (var tile in toRemove)
             {
                 map.SetTile(tile, new Grass());
                 lakeTiles.Remove(tile);
             }
-            }
+        }
         private bool IsValidLocation(Map map, Vector<int> position)
         {
             if (map.GetTile(position).StaticObject is not Grass)
@@ -149,9 +143,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             int endX = Math.Min(map.Width - 1, position.x + dist);
             int endY = Math.Min(map.Height - 1, position.y + dist);
 
-            for (int ix = startX;  ix < endX; ix++)
+            for (int ix = startX; ix < endX; ix++)
             {
-                for (int iy =  startY; iy < endY; iy++)
+                for (int iy = startY; iy < endY; iy++)
                 {
                     if (map.GetTile(ix, iy).StaticObject is Water)
                     {

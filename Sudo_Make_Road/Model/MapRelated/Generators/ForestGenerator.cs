@@ -5,7 +5,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 {
     public record ForestConfig(
         Random Rng,
-        double Density, // number of clusters per tile
+        double DensityPercent, // number of clusters per tile
         double BaseSize, // base number of trees in a cluster
         double SizeVariance, // manipulates number of trees in the cluster
         double ClusterRadius);
@@ -18,11 +18,11 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
         }
         public void Generate(Map map)
         {
-            int numOfClusters = (int)(Config.Density * map.Width * map.Height);
+            int numOfClusters = (int)(Config.DensityPercent * map.Width * map.Height / 100d);
             List<Vector<int>> centerLocations = new List<Vector<int>>();
 
             // Generate cluster centers
-            int attempts = 10 * numOfClusters;
+            int attempts = 5 * numOfClusters;
             while (centerLocations.Count < numOfClusters && attempts > 0)
             {
                 Vector<int> pos = new Vector<int>(Config.Rng.Next(0, map.Width), Config.Rng.Next(0, map.Height));

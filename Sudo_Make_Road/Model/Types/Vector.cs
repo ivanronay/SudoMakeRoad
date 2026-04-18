@@ -109,6 +109,8 @@ namespace Sudo_Make_Road.Model.Types
         #endregion
 
         #region Norms
+        public static Vector<double> NormalizeTwo(Vector<double> vec) => vec / TwoNorm(vec);
+        public static Vector<double> NormalizeTwo(Vector<int> vec) => IntToDouble(vec) / TwoNorm(vec);
         public static double TwoNorm(Vector<double> vec) => Math.Sqrt(vec.x * vec.x + vec.y * vec.y);
         public static double TwoNorm(Vector<float> vec) => Math.Sqrt(vec.x * vec.x + vec.y * vec.y);
         public static double TwoNorm(Vector<int> vec) => Math.Sqrt(vec.x * vec.x + vec.y * vec.y);

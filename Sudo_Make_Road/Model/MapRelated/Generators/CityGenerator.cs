@@ -10,7 +10,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
     public record CityConfig
  (
      Random rng,
-     int numberOfCities,
+     double densityPercent,
      int padding = 4,
      int minDistance = 8
 
@@ -74,9 +74,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
         public List<Vector<int>> GenerateCities(Map map)
         {
-            int placed = 0;
+            int count = (int)(map.Width * map.Height * Config.densityPercent / 100d);
             int attempts = 0;
-            int maxAttempts = 10 * Config.numberOfCities;
+            int maxAttempts = 5 * count;
             int padding = Config.padding;
             int minDistance = Config.minDistance;
 
@@ -91,7 +91,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             int minXY = Config.padding;
 
 
-            while (placed < Config.numberOfCities && attempts < maxAttempts)
+            while (count > 0 && attempts < maxAttempts)
             {
                 attempts++;
 
@@ -114,7 +114,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 {
                     PlaceCityWithRoads(map, position, selected, sizeW, sizeH);
                     placedCities.Add(position);
-                    placed++;
+                    count--;
 
                     // Improvement: Remove all the positions that are impossible because of the city's radius
 
@@ -206,7 +206,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), cityInstance, new Vector<int>(j - minX, i - minY));
                     else if (selected[i, j] is Road r)
                     {
-                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), new Road(r.Connections, isLocked: r.IsLocked, speedMultiplier: r.SpeedMultiplier ));
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), new Road(r.Connections, isLocked: r.IsLocked, speedMultiplier: r.SpeedMultiplier));
                     }
                     else
                     {
