@@ -26,6 +26,7 @@ namespace Sudo_Make_Road.Model
         public List<Station> Stations { get; private set; } = new List<Station>();
         public List<Garage> Garages { get; private set; } = new();
 
+        public System.Timers.Timer Timer => _gameTimer;
         public event EventHandler? MapGenerated;
         public event EventHandler? GameOver;
 
