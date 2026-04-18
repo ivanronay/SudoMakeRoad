@@ -52,7 +52,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             {
                 _gameVM.SelectedPopup = new IndustryPopup(clickedIndustry);
             }
-            else if (tile.StaticObject is Road clickedRoad)
+            else if (tile.StaticObject is Road)
             {
                 foreach (var vehicle in _gameVM._model.Vehicles)
                 {
@@ -62,11 +62,28 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
                     }
                 }
             }
-            //else if (tile.StaticObject is Garage clickedGarage)
-            //{
-            //    //_gameVM.SelectedPopup = new GaragePopup(clickedGarage);
-            //    _gameVM.SelectedPopup = new GaragePopup();
-            //}
+            else if (tile.StaticObject is Station)
+            {
+                foreach (var vehicle in _gameVM._model.Vehicles)
+                {
+                    if (vehicle.GridPosition == pos)
+                    {
+                        _gameVM.SelectedPopup = new VehiclePopup(vehicle, _gameVM);
+                    }
+                }
+            }
+            else if (tile.StaticObject is Garage clickedGarage)
+            {
+                foreach (var vehicle in _gameVM._model.Vehicles)
+                {
+                    if (vehicle.GridPosition == pos)
+                    {
+                        _gameVM.SelectedPopup = new VehiclePopup(vehicle, _gameVM);
+                    }
+                }
+                //_gameVM.SelectedPopup = new GaragePopup(clickedGarage);
+                //_gameVM.SelectedPopup = new GaragePopup();
+            }
             else
             {
                 _gameVM.SelectedPopup = null;
