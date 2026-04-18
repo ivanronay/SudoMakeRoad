@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Pathfinding;
 using Sudo_Make_Road.Model.Types;
@@ -66,5 +66,44 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         // Removes the tile from the queue once the car physically reaches it
         public void PopTile() => _currentPath.Dequeue();
+
+        // --- Station-arrival tracking ---
+        private int _lastArrivedStationIndex = -1;
+
+        public void UpdateArrivedStationFromPosition(Vector<int> gridPosition)
+        {
+            if (_route == null || _route.Count == 0) return;
+
+            for (int i = 0; i < _route.Count; i++)
+            {
+                Vector<int> stationPos = _route[i].Position;
+                if (stationPos.x == gridPosition.x && stationPos.y == gridPosition.y)
+                {
+                    _lastArrivedStationIndex = i;
+                    return;
+                }
+            }
+        }
+
+        public int GetLastArrivedStationIndex() => _lastArrivedStationIndex;
+
+        public Station GetLastArrivedStation()
+        {
+            if (_route == null) return null;
+            if (_lastArrivedStationIndex < 0) return null;
+            if (_lastArrivedStationIndex >= _route.Count) return null;
+            return _route[_lastArrivedStationIndex];
+        }
+
+        public Station GetNextStation()
+        {
+            if (_route == null || _route.Count == 0) return null;
+            if (_route.Count == 1) return _route[0];
+
+            int nextIndex = _lastArrivedStationIndex >= 0
+                ? (_lastArrivedStationIndex + 1) % _route.Count
+                : 0;
+            return _route[nextIndex];
+        }
     }
 }

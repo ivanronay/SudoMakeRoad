@@ -13,13 +13,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public VehicleMotor Motor { get; }
         public VehicleNavigator Navigator { get; }
 
-        // Station-arrival tracking
-        //
-        // Miért kell?
-        // - A jármű mozgása tile-ok között történik, de a későbbi pickup/unload logika "Station megérkezésre" épül.
-        // - Az állapotot a Vehicleben tartjuk (Akár lehetne a navigátorban is)
-        private int _lastArrivedStationIndex = -1;
-
         // Cargo container
         //
         // Simple container: type + count + capacity.
@@ -30,26 +23,20 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         protected Station _cargoOrigin;
 
         // Waiting at station
-        //
-        // 
-        // We are getting the current tick from the GameModel.
         private int _waitUntilTick = -1;
 
         // -- Stats --
-        protected Vector<double> _velocity; // should be a vector type
         public double Condition { get; protected set; } = 100;
-        protected int _creationTime;
         protected int _initialCost;
         public int ActualPrice() => _initialCost;
         public VehicleType Type { get; protected set; }
         public event Action ConditionChanged;
-        Random rand = new Random();
+
         // Prototype design pattern. This is needed when we place a truck
         public Vehicle()
         {
             Motor = new VehicleMotor(speed: 2.0);
             Navigator = new VehicleNavigator();
-            //Condition = rand.Next(40, 100);
             Condition = 100;
             _cargoCapacity = 0;
             _cargoCount = 0;
@@ -59,13 +46,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public void Update(double deltaTime, Map map, int currentTick)
         {
             // If we're waiting at a station, re-check readiness every tick.
-            // - If the station becomes ready before the timeout, depart immediately.
-            // - Otherwise keep waiting until the timeout expires, then depart anyway.
             if (_waitUntilTick >= 0)
             {
-                UpdateArrivedStationFromPosition();
-                Station current = GetLastArrivedStation();
-                Station next = GetNextStation();
+                Navigator.UpdateArrivedStationFromPosition(Motor.GridPosition);
+                Station current = Navigator.GetLastArrivedStation();
+                Station next = Navigator.GetNextStation();
 
                 if (current != null && next != null)
                 {
@@ -94,77 +79,21 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
                 if (arrivedAtTile)
                 {
-                    Navigator.PopTile(); // Tell the brain to target the next tile in the queue
+                    Navigator.PopTile();
 
                     if (!Navigator.HasPath)
                     {
-                        // A* finished
-                        // Check for station position
-                        UpdateArrivedStationFromPosition();
+                        Navigator.UpdateArrivedStationFromPosition(Motor.GridPosition);
 
-                        // Default behavior: if a derived vehicle decides it's not ready, it can start waiting.
-                        Station current = GetLastArrivedStation();
-                        Station next = GetNextStation();
-                        if (current != null && next != null) //!IsReadyToDepartFromStation(current, next))
+                        Station current = Navigator.GetLastArrivedStation();
+                        Station next = Navigator.GetNextStation();
+                        if (current != null && next != null)
                         {
-                            StartWaitTicks(currentTick, 500); // 5s @ 500ms/tick => 10 tick
+                            StartWaitTicks(currentTick, 250);
                         }
                     }
                 }
             }
-        }
-
-        private void UpdateArrivedStationFromPosition()
-        {
-            IReadOnlyList<Station> route = Navigator.Route;
-            if (route == null) return;
-            if (route.Count == 0) return;
-
-            Vector<int> pos = Motor.GridPosition;
-            for (int i = 0; i < route.Count; i++)
-            {
-                Vector<int> stationPos = route[i].Position;
-                if (stationPos.x == pos.x && stationPos.y == pos.y)
-                {
-                    _lastArrivedStationIndex = i;
-                    return;
-                }
-            }
-        }
-
-        public int GetLastArrivedStationIndex()
-        {
-            return _lastArrivedStationIndex;
-        }
-
-        public Station GetLastArrivedStation()
-        {
-            IReadOnlyList<Station> route = Navigator.Route;
-            if (route == null) return null;
-            if (_lastArrivedStationIndex < 0) return null;
-            if (_lastArrivedStationIndex >= route.Count) return null;
-            return route[_lastArrivedStationIndex];
-        }
-
-        public Station GetNextStation()
-        {
-            // A route loop-ol. A "next" a legutóbbi érkezés utáni stop.
-            // Ha még nem volt érkezés, akkor az első stop felé tartunk.
-            IReadOnlyList<Station> route = Navigator.Route;
-            if (route == null) return null;
-            if (route.Count == 0) return null;
-            if (route.Count == 1) return route[0];
-
-            int nextIndex;
-            if (_lastArrivedStationIndex >= 0)
-            {
-                nextIndex = (_lastArrivedStationIndex + 1) % route.Count;
-            }
-            else
-            {
-                nextIndex = 0;
-            }
-            return route[nextIndex];
         }
 
         // --- CARGO HELPERS ---
