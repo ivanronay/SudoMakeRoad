@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 using System;
@@ -38,6 +38,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             int placed = 0;
             int attempts = 0;
             int maxAttempts = 10 * Config.NumberOfLakes;
+
+            int maxX = Math.Max(3, map.Width - 4);
+            int maxY = Math.Max(3, map.Height - 4);
 
             while (placed < Config.NumberOfLakes && attempts < maxAttempts)
             {

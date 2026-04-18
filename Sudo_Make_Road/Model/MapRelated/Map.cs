@@ -33,7 +33,7 @@ namespace Sudo_Make_Road.Model.MapRelated
 
             // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
             int riverCount = Math.Max(1, area / 2500);
-            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 3, MaxNumberOfRivers: riverCount, Width: 3));
+            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 0, MaxNumberOfRivers: riverCount, Width: 3));
 
             // Random seed points for water and grow them into clumps (cellular approach)
             int lakeCount = Math.Max(1, area / 1300);

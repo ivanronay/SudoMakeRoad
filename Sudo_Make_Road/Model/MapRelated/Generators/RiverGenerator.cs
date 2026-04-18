@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects;
+using Sudo_Make_Road.Model.GameObjects;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 
@@ -12,18 +12,17 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
     );
     public class RiverGenerator
     {
-        private static Dictionary<Vector<int>,int>? occupiedTiles;
         public static void Generate(Map map, RiverConfig config)
         {
-            occupiedTiles = new Dictionary<Vector<int>, int>();
+            var occupiedTiles = new Dictionary<Vector<int>, int>();
 
             int numberOfRivers = config.rng.Next(config.MinNumberOfRivers, config.MaxNumberOfRivers + 1);
             for (int i = 0; i < numberOfRivers; i++)
             {
-                GenerateRiver(i, map, config);
+                GenerateRiver(i, map, config, occupiedTiles);
             }
         }
-        private static void GenerateRiver(int index, Map map, RiverConfig config)
+        private static void GenerateRiver(int index, Map map, RiverConfig config, Dictionary<Vector<int>, int> occupiedTiles)
         {
             // The point where the river heads towards
             // The ideal point will move linearly in the direction of deltaIdeal

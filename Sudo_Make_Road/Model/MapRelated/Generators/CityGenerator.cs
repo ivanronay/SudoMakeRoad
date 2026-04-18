@@ -84,11 +84,12 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             bool[,] isForbidden = new bool[map.Width, map.Height];
 
             List<Vector<int>> placedCities = new List<Vector<int>>();
-
-            int maxX = map.Width - Config.padding - 4;
-            int maxY = map.Height - Config.padding - 4;
-
             int minXY = Config.padding;
+
+            int maxX = Math.Max(map.Width - Config.padding - 4, minXY);
+            int maxY = Math.Max(map.Height - Config.padding - 4, minXY);
+
+           
 
 
             while (placed < Config.numberOfCities && attempts < maxAttempts)

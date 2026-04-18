@@ -4,7 +4,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
-    class Bus : Vehicle
+    public class Bus : Vehicle
     {
 
 
