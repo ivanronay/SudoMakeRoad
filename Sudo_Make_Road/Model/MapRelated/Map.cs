@@ -11,18 +11,19 @@ namespace Sudo_Make_Road.Model.MapRelated
         public Tile[,] Tiles { get; private set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
-        public List<Structure> Structures { get; private set; } = new List<Structure>();
         // Add old and new object to the TileChanged
         public event Action<Vector<int>, IStaticObject, IStaticObject> TileChanged;
+        public HashSet<Structure> Structures { get; private set; }
+        private HashSet<Vector<int>> _dirtyTilesAtTick = new(1000);
         private Random _rng;
         public Map(int width, int height, Random rng)
         {
             Width = width;
             Height = height;
-            Tiles = new Tile[Width, Height];
-            Structures = new List<Structure>();
-            _rng = rng;
             int area = Width * Height;
+            Tiles = new Tile[Width, Height];
+            Structures = new HashSet<Structure>(50);
+            _rng = rng;
 
             // Pálya feltöltése fűvel
             for (int y = 0; y < Height; y++)
@@ -30,8 +31,8 @@ namespace Sudo_Make_Road.Model.MapRelated
                     this[x, y] = new Tile(new Grass());
 
             // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
-            int riverCount = Math.Max(1, area / 2500);
-            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 0, MaxNumberOfRivers: riverCount, Width: 3));
+            int riverCount = Math.Max(2, area / 2500);
+            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 1, MaxNumberOfRivers: riverCount, Width: 3));
 
             // Random seed points for water and grow them into clumps (cellular approach)
             int lakeCount = Math.Max(1, area / 1300);
@@ -53,6 +54,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
             industrialGen.Generate(this, placedCities);
             // Néhány város lerakása véletlenszerűen
+
 
         }
 

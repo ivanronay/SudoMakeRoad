@@ -67,7 +67,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             }
 
             _boundStructure.StoreGoods(type, amount);
-
             double distMultiplier = 1.0;
             if (origin != null && origin.Position != this.Position)
             {
@@ -78,6 +77,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             _economy.EarnForGoods(type, amount, distMultiplier);
             return true;
         }
+
         #region IPlaceable
         public bool CanPlaceOn(Vector<int> pos, Map map)
         {
@@ -120,6 +120,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             }
         }
         #endregion
+
         #region IDeepCopy
         public Station DeepCopy() => new Station(_boundStructure, _economy, Position);
         #endregion

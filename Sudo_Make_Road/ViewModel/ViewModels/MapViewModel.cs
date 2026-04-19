@@ -2,10 +2,9 @@
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.Prerendering;
+using System.Collections.Concurrent;
 using System.Windows;
 using System.Windows.Media;
-using System.Collections.Concurrent;
-using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 
 namespace Sudo_Make_Road.ViewModel.ViewModels
 {
@@ -13,10 +12,12 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
     {
         private GameModel _model;
         private GameViewModel _gameVM;
+        private ConcurrentQueue<Vector<int>> _pendingTileChanges = new();
+
         public ChunkManager chunkManager;
         public const int CHUNK_SIZE_TILES = 10;// 10x10 tile will be 1 chunk
         public const int WORLD_TILE_SIZE = 128;
-        private ConcurrentQueue<Vector<int>> _pendingTileChanges = new();
+
         public double CameraX { get; set; }
         public double CameraY { get; set; }
         public double Zoom { get; set; }
@@ -160,7 +161,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         }
         public void ProcessPendingTileChanged()
         {
-            while(_pendingTileChanges.TryDequeue(out Vector<int> pos))
+            while (_pendingTileChanges.TryDequeue(out Vector<int> pos))
             {
                 int chunkX = pos.x / CHUNK_SIZE_TILES;
                 int chunkY = pos.y / CHUNK_SIZE_TILES;

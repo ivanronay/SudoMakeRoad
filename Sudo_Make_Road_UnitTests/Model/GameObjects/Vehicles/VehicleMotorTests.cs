@@ -18,7 +18,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition = target;
             motor.WorldPosition = Vector.IntToDouble(target);
 
-            bool arrived = motor.DriveTowards(target, deltaTime: 0.016);
+            bool arrived = motor.DriveTowards(target, deltaTime: 0.016, null);
             Assert.True(arrived);
         }
 
@@ -29,7 +29,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition = new Vector<int>(0, 0);
             motor.WorldPosition = new Vector<double>(0, 0);
 
-            bool arrived = motor.DriveTowards(new Vector<int>(5, 0), deltaTime: 0.016);
+            bool arrived = motor.DriveTowards(new Vector<int>(5, 0), deltaTime: 0.016, null);
             Assert.False(arrived);
         }
 
@@ -41,7 +41,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition = new Vector<int>(0, 0);
             motor.WorldPosition = new Vector<double>(0.96, 0); // very close
 
-            motor.DriveTowards(target, deltaTime: 0.016);
+            motor.DriveTowards(target, deltaTime: 0.016, null);
 
             Assert.Equal(target, motor.GridPosition);
         }
@@ -54,7 +54,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.WorldPosition = new Vector<double>(0, 0);
 
             var target = new Vector<int>(10, 0);
-            motor.DriveTowards(target, deltaTime: 0.1);
+            motor.DriveTowards(target, deltaTime: 0.1, null);
 
             // World position should have advanced towards x=10
             Assert.True(motor.WorldPosition.x > 0);
@@ -71,7 +71,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition = new Vector<int>(0, 0);
             motor.WorldPosition = new Vector<double>(0, 0);
 
-            motor.DriveTowards(new Vector<int>(1, 0), deltaTime: 0.016);
+            motor.DriveTowards(new Vector<int>(1, 0), deltaTime: 0.016, null);
 
             // Moving right → x component of facing should be positive
             Assert.True(motor.FacingDirection.x > 0);
@@ -93,8 +93,8 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             fast.WorldPosition = new Vector<double>(0, 0);
 
             var target = new Vector<int>(10, 0);
-            slow.DriveTowards(target, deltaTime: 0.1);
-            fast.DriveTowards(target, deltaTime: 0.1);
+            slow.DriveTowards(target, deltaTime: 0.1, null);
+            fast.DriveTowards(target, deltaTime: 0.1, null);
 
             Assert.True(fast.WorldPosition.x > slow.WorldPosition.x);
         }

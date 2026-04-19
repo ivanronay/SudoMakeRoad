@@ -12,6 +12,20 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
     {
         private bool _isDragging = false;
         private Vector<int> _prevPos;
+
+        public override List<(Vector<int>, BitmapSource)>? Preview => GetPreview();
+
+        private List<(Vector<int>, BitmapSource)>? GetPreview()
+        {
+            var preview = new List<(Vector<int>, BitmapSource)>();
+            foreach (var kvp in BoundItem.RoadPath)
+            {
+                var road = kvp.Value;
+                var previewImage = _gameVM.TextureProvider.GetTexture(road);
+                preview.Add((kvp.Key, previewImage));
+            }
+            return preview;
+        }
         public RoadDrawingTool(GameViewModel gameVM, BitmapSource icon) : base(gameVM, new RoadDrawer(gameVM._model), icon)
         {
         }
@@ -31,7 +45,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
                 {
                     BoundItem.Step(currentPos - _prevPos);
                     _prevPos = currentPos;
-                    _gameVM.MapVM.RequestRedrawMap();
+                    //_gameVM.MapVM.RequestRedrawMap();
                 }
             }
         }

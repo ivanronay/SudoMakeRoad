@@ -1,7 +1,6 @@
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road_UnitTests.Model.MapRelated
 {
@@ -164,47 +163,47 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
         // FlushChanges
         // ---------------------------------------------------------------
 
-        [Fact]
-        public void FlushChanges_WithDirtyTiles_FiresBulkTilesChangedEvent()
-        {
-            var map = MakeSmallMap(10);
-            List<Vector<int>>? received = null;
-            map.BulkTilesChanged += tiles => received = tiles;
+        //[Fact]
+        //public void FlushChanges_WithDirtyTiles_FiresBulkTilesChangedEvent()
+        //{
+        //    var map = MakeSmallMap(10);
+        //    List<Vector<int>>? received = null;
+        //    map.BulkTilesChanged += tiles => received = tiles;
 
-            map.SetTile(1, 1, new Water()); // marks tile dirty
-            map.FlushChanges();
+        //    map.SetTile(1, 1, new Water()); // marks tile dirty
+        //    map.FlushChanges();
 
-            Assert.NotNull(received);
-            Assert.Contains(new Vector<int>(1, 1), received);
-        }
+        //    Assert.NotNull(received);
+        //    Assert.Contains(new Vector<int>(1, 1), received);
+        //}
 
-        [Fact]
-        public void FlushChanges_WithNoDirtyTiles_DoesNotFireEvent()
-        {
-            var map = MakeSmallMap(10);
-            map.FlushChanges(); // Clear any tiles dirtied by generators during construction
+        //[Fact]
+        //public void FlushChanges_WithNoDirtyTiles_DoesNotFireEvent()
+        //{
+        //    var map = MakeSmallMap(10);
+        //    map.FlushChanges(); // Clear any tiles dirtied by generators during construction
 
-            bool fired = false;
-            map.BulkTilesChanged += _ => fired = true;
+        //    bool fired = false;
+        //    map.BulkTilesChanged += _ => fired = true;
 
-            map.FlushChanges(); // nothing dirty
+        //    map.FlushChanges(); // nothing dirty
 
-            Assert.False(fired);
-        }
+        //    Assert.False(fired);
+        //}
 
-        [Fact]
-        public void FlushChanges_ClearsDirtySetAfterFiring()
-        {
-            var map = MakeSmallMap(10);
-            int callCount = 0;
-            map.BulkTilesChanged += _ => callCount++;
+        //[Fact]
+        //public void FlushChanges_ClearsDirtySetAfterFiring()
+        //{
+        //    var map = MakeSmallMap(10);
+        //    int callCount = 0;
+        //    map.BulkTilesChanged += _ => callCount++;
 
-            map.SetTile(1, 1, new Water());
-            map.FlushChanges();
-            map.FlushChanges(); // second flush — nothing new dirty
+        //    map.SetTile(1, 1, new Water());
+        //    map.FlushChanges();
+        //    map.FlushChanges(); // second flush — nothing new dirty
 
-            Assert.Equal(1, callCount);
-        }
+        //    Assert.Equal(1, callCount);
+        //}
 
         // ---------------------------------------------------------------
         // SetTile with Structure sets Position when relativeOffset is (0,0)

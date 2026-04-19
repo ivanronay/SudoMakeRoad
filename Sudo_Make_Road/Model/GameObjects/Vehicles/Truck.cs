@@ -40,7 +40,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (Cargo.Count > 0 && Cargo.HasType && Cargo.Origin != currentStation)
             {
                 if (currentStation.BoundStructure is IGoodsDemander demander &&
-                    demander.WantsGoods(Cargo.Type)) 
+                    demander.WantsGoods(Cargo.Type))
                 {
                     currentStation.UnloadGoods(Cargo.Type, Cargo.Count, Cargo.Origin);
                     Cargo.Unload();

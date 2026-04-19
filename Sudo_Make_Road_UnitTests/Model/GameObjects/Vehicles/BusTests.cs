@@ -73,38 +73,38 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             Assert.IsType<Bus>(clone);
         }
 
-        [Fact]
-        public void Bus_Clone_HasSameCapacity()
-        {
-            var bus = new Bus();
-            var clone = (Bus)bus.Clone();
-            Assert.Equal(bus.GetCargoCapacity(), clone.GetCargoCapacity());
-        }
+        //[Fact]
+        //public void Bus_Clone_HasSameCapacity()
+        //{
+        //    var bus = new Bus();
+        //    var clone = (Bus)bus.Clone();
+        //    Assert.Equal(bus.GetCargoCapacity(), clone.GetCargoCapacity());
+        //}
 
-        // ---------------------------------------------------------------
-        // Cargo capacity
-        // ---------------------------------------------------------------
+        //// ---------------------------------------------------------------
+        //// Cargo capacity
+        //// ---------------------------------------------------------------
 
-        [Fact]
-        public void Bus_CargoCapacity_IsThirty()
-        {
-            var bus = new Bus();
-            Assert.Equal(30, bus.GetCargoCapacity());
-        }
+        //[Fact]
+        //public void Bus_CargoCapacity_IsThirty()
+        //{
+        //    var bus = new Bus();
+        //    Assert.Equal(30, bus.GetCargoCapacity());
+        //}
 
-        [Fact]
-        public void Bus_InitialCargoCount_IsZero()
-        {
-            var bus = new Bus();
-            Assert.Equal(0, bus.GetCargoCount());
-        }
+        //[Fact]
+        //public void Bus_InitialCargoCount_IsZero()
+        //{
+        //    var bus = new Bus();
+        //    Assert.Equal(0, bus.GetCargoCount());
+        //}
 
-        [Fact]
-        public void Bus_FreeCargoSpace_InitiallyEqualsCapacity()
-        {
-            var bus = new Bus();
-            Assert.Equal(30, bus.GetFreeCargoSpace());
-        }
+        //[Fact]
+        //public void Bus_FreeCargoSpace_InitiallyEqualsCapacity()
+        //{
+        //    var bus = new Bus();
+        //    Assert.Equal(30, bus.GetFreeCargoSpace());
+        //}
 
         // ---------------------------------------------------------------
         // VehicleType

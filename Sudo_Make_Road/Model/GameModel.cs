@@ -11,7 +11,7 @@ namespace Sudo_Make_Road.Model
 {
     public class GameModel
     {
-        private int _seed = 105;
+        private int _seed = 104;
         private Random _rng;
         private System.Timers.Timer _gameTimer;
         private int elapsedTime = 0;
@@ -19,6 +19,7 @@ namespace Sudo_Make_Road.Model
         private bool _roadNetworkChangedThisTick = false;
         public bool IsPaused { get; private set; }
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
+
         public Map? Map { get; private set; }
         public Economy Economy { get; private set; } = new Economy();
         public IPathfinder Pathfinder { get; } = new Pathfinder();
@@ -74,7 +75,7 @@ namespace Sudo_Make_Road.Model
                 {
                     city.GeneratePassengers(elapsedTime);
                 }
-            }   
+            }
             if (_roadNetworkChangedThisTick)
             {
                 foreach (Vehicle vehicle in Vehicles)
@@ -99,7 +100,7 @@ namespace Sudo_Make_Road.Model
             foreach (Garage garage in Garages)
             {
                 var path = await Pathfinder.FindPathAsync(Map, vehicle.Motor.GridPosition, garage.Position);
-                if(path.Count > 0 && path.Count < shortestDistance)
+                if (path.Count > 0 && path.Count < shortestDistance)
                 {
                     shortestDistance = path.Count;
                     bestGarage = garage;
@@ -162,7 +163,7 @@ namespace Sudo_Make_Road.Model
                 }
                 return true;
             }
-            
+
             return false;
         }
         public void StartSimulation()
@@ -191,7 +192,7 @@ namespace Sudo_Make_Road.Model
         }
         private void OnTileChanged(Vector<int> pos, IStaticObject oldObj, IStaticObject newObj)
         {
-            if(newObj is Road || newObj is Bridge  || oldObj is Road || oldObj is Bridge)
+            if (newObj is Road || newObj is Bridge || oldObj is Road || oldObj is Bridge)
             {
                 _roadNetworkChangedThisTick = true;
             }

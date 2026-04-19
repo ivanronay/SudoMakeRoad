@@ -84,6 +84,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             map.SetTile(pos, new Grass());
         }
         #endregion
+
         #region IDeepCopy
         public Garage DeepCopy() => new Garage(_economy, Vehicles, Position);
         #endregion

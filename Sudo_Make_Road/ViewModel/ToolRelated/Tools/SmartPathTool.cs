@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.ViewModel.Tools;
 using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
@@ -10,6 +11,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
     public class SmartPathTool : Tool
     {
         public Tool SelectedTool { get; private set; }
+        public override List<(Vector<int>, BitmapSource)>? Preview => SelectedTool.Preview;
         private RoadDrawingTool roadTool;
         private SmartBridgeTool bridgeTool;
         public SmartPathTool(GameViewModel gameVM, BitmapSource icon) : base(gameVM, icon)
@@ -28,9 +30,21 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             base.OnMouseDown(sender, e);
             var position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
             if (_gameVM._model.Map.GetTile(position).StaticObject is Water)
-                SelectedTool = bridgeTool;
+            {
+                if (SelectedTool != bridgeTool)
+                {
+                    SelectedTool = bridgeTool;
+                    return;
+                }
+            }
             else
-                SelectedTool = roadTool;
+            {
+                if (SelectedTool != roadTool)
+                {
+                    SelectedTool = roadTool;
+                    return;
+                }
+            }
             SelectedTool.OnMouseDown(sender, e);
         }
         public override void OnMouseMove(object sender, MouseEventArgs e)

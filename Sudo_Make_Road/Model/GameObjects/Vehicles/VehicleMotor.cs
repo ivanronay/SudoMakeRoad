@@ -6,7 +6,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
     public class VehicleMotor
     {
-        private Map _map;
         // Position on the grid
         public Vector<int> GridPosition { get; set; }
         // Position on the world (for smooth animation)
@@ -20,11 +19,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Speed = speed;
         }
         // Moves the car slightly towards the target. Returns TRUE if it arrived.
-        public bool DriveTowards(Vector<int> targetGrid, double deltaTime)
+        public bool DriveTowards(Vector<int> targetGrid, double deltaTime, Map map)
         {
-            //if (_map.GetTile(targetGrid).StaticObject is TrafficLightJunction tj)
-            //    if (tj.GreenLight != GridPosition - targetGrid)
-            //        return false;
+            if (map != null && map.GetTile(targetGrid).StaticObject is TrafficLightJunction tj)
+                if (tj.GreenLight != GridPosition - targetGrid)
+                    return false;
 
             // Convert GRID destination into decimal WORLD coordinates
             Vector<double> targetWorld = Vector.IntToDouble(targetGrid);

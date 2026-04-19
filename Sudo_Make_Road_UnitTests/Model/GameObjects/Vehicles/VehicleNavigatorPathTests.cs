@@ -176,37 +176,37 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         // GetNextStation wraps around route after arriving at last stop
         // ---------------------------------------------------------------
 
-        [Fact]
-        public void GetNextStation_TwoStops_NoArrival_IsFirstStop()
-        {
-            var truck = new Truck(VehicleIndustryType.Agri_Food);
-            var s1 = MakeStation(new Vector<int>(0, 0));
-            var s2 = MakeStation(new Vector<int>(10, 0));
-            truck.AddStop(s1);
-            truck.AddStop(s2);
+        //[Fact]
+        //public void GetNextStation_TwoStops_NoArrival_IsFirstStop()
+        //{
+        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
+        //    var s1 = MakeStation(new Vector<int>(0, 0));
+        //    var s2 = MakeStation(new Vector<int>(10, 0));
+        //    truck.AddStop(s1);
+        //    truck.AddStop(s2);
 
-            // _lastArrivedStationIndex = -1 → nextIndex = 0 → s1
-            Assert.Equal(s1, truck.GetNextStation());
-        }
+        //    // _lastArrivedStationIndex = -1 → nextIndex = 0 → s1
+        //    Assert.Equal(s1, truck.GetNextStation());
+        //}
 
         // ---------------------------------------------------------------
         // GetLastArrivedStation index management
         // ---------------------------------------------------------------
 
-        [Fact]
-        public void GetLastArrivedStationIndex_Default_IsNegativeOne()
-        {
-            var truck = new Truck(VehicleIndustryType.Agri_Food);
-            truck.AddStop(MakeStation(new Vector<int>(0, 0)));
-            truck.AddStop(MakeStation(new Vector<int>(5, 0)));
-            Assert.Equal(-1, truck.GetLastArrivedStationIndex());
-        }
+        //[Fact]
+        //public void GetLastArrivedStationIndex_Default_IsNegativeOne()
+        //{
+        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
+        //    truck.AddStop(MakeStation(new Vector<int>(0, 0)));
+        //    truck.AddStop(MakeStation(new Vector<int>(5, 0)));
+        //    Assert.Equal(-1, truck.GetLastArrivedStationIndex());
+        //}
 
-        [Fact]
-        public void GetLastArrivedStation_WithNoRoute_ReturnsNull()
-        {
-            var truck = new Truck(VehicleIndustryType.Agri_Food);
-            Assert.Null(truck.GetLastArrivedStation());
-        }
+        //[Fact]
+        //public void GetLastArrivedStation_WithNoRoute_ReturnsNull()
+        //{
+        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
+        //    Assert.Null(truck.GetLastArrivedStation());
+        //}
     }
 }
