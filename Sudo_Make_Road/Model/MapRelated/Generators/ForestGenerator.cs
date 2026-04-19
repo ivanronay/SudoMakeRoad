@@ -19,7 +19,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
         public void Generate(Map map)
         {
             int numOfClusters = (int)(Config.DensityPercent * map.Width * map.Height / 100d);
-            List<Vector<int>> centerLocations = new List<Vector<int>>();
+            HashSet<Vector<int>> centerLocations = new HashSet<Vector<int>>();
 
             // Generate cluster centers
             int attempts = 5 * numOfClusters;

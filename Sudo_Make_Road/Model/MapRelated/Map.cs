@@ -11,20 +11,20 @@ namespace Sudo_Make_Road.Model.MapRelated
         public Tile[,] Tiles { get; private set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
-        public List<Structure> Structures { get; private set; } = new List<Structure>();
+        public HashSet<Structure> Structures { get; private set; }
 
         //private Dictionary<Vector<int>, IStaticObject> _dirtyTiles = new();
         public event Action<List<Vector<int>>> BulkTilesChanged;
-        private HashSet<Vector<int>> _dirtyTilesAtTick = new();
+        private HashSet<Vector<int>> _dirtyTilesAtTick = new(1000);
         private Random _rng;
         public Map(int width, int height, Random rng)
         {
             Width = width;
             Height = height;
-            Tiles = new Tile[Width, Height];
-            Structures = new List<Structure>();
-            _rng = rng;
             int area = Width * Height;
+            Tiles = new Tile[Width, Height];
+            Structures = new HashSet<Structure>(50);
+            _rng = rng;
 
             // Pálya feltöltése fűvel
             for (int y = 0; y < Height; y++)
