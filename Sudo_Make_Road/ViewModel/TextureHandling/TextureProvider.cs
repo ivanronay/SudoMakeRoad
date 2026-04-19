@@ -95,7 +95,8 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
 
             img.EndInit();
             img.Freeze();
-            Vector<int> textureSize = new Vector<int>(32, 32);
+
+            BitmapSource finalImg = img;
 
             BitmapSource finalImg = img;
 
