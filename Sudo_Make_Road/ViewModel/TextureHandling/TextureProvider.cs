@@ -35,8 +35,11 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
  
             _textureCache.TryAdd(new TextureKey(typeof(Station), 0), LoadTexture("Assets/Images/Structures/Station.jpg"));
             _textureCache.TryAdd(new TextureKey(typeof(Garage), 0), LoadTexture("Assets/Images/Nontiles/GarageIcon.png"));
-            _textureCache.TryAdd(new TextureKey(typeof(Bakery), 0), LoadTexture("Assets/Images/Structures/Bakery.jpg", textureSize * 4));
+            _textureCache.TryAdd(new TextureKey(typeof(Bakery), 0), LoadTexture("Assets/Images/Structures/Bakery2.png", textureSize * 4));
             _textureCache.TryAdd(new TextureKey(typeof(Farm), 0), LoadTexture("Assets/Images/Structures/Farm.jpg", textureSize * 4));
+            _textureCache.TryAdd(new TextureKey(typeof(Mine), 0), LoadTexture("Assets/Images/Structures/Mine.png", textureSize * 4));
+            _textureCache.TryAdd(new TextureKey(typeof(IronSmelter), 0), LoadTexture("Assets/Images/Structures/IronSmelter.png", textureSize * 4));
+            _textureCache.TryAdd(new TextureKey(typeof(RailFactory), 0), LoadTexture("Assets/Images/Structures/RailFactory.png", textureSize * 4));
             _textureCache.TryAdd(new TextureKey(typeof(Bus), 0), LoadTexture("Assets/Images/Vehicles/bus.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Truck), 0), LoadTexture("Assets/Images/Vehicles/truck.png"));
             _textureCache.TryAdd(new TextureKey(typeof(RemoveTool), 0), LoadTexture("Assets/Images/Nontiles/discard.png"));
