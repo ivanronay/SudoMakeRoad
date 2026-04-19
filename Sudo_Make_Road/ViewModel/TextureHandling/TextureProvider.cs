@@ -98,8 +98,6 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
 
             BitmapSource finalImg = img;
 
-            BitmapSource finalImg = img;
-
             // Convert format if necessary
             if (finalImg.Format != PixelFormats.Bgra32)
             {
@@ -136,32 +134,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
 
             return finalImg;
         }
-        public BitmapSource LoadTexture(string sourcePath, Vector<int> textureSize)
-        {
-            var uri = new Uri($"pack://application:,,,/{sourcePath}");
 
-            var img = new BitmapImage();
-            img.BeginInit();
-            img.UriSource = uri;
-            img.CacheOption = BitmapCacheOption.OnLoad; // Crucial for freezing
 
-            // This tells WPF to do a HIGH-QUALITY resize directly while reading the file!
-            img.DecodePixelWidth = textureSize.x;
-            img.DecodePixelHeight = textureSize.y;
-
-            img.EndInit();
-            img.Freeze();
-
-            BitmapSource finalImg = img;
-
-            // Convert format if necessary
-            if (finalImg.Format != PixelFormats.Bgra32)
-            {
-                finalImg = new FormatConvertedBitmap(finalImg, PixelFormats.Bgra32, null, 0);
-                finalImg.Freeze();
-            }
-
-            return finalImg;
-        }
     }
 }

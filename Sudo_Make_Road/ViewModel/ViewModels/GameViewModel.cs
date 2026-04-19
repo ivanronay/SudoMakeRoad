@@ -62,7 +62,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             ToolBar = new ToolBar
             (
                 defaultInspectTool,
-                new SingleTool(defaultInspectTool),
                 new SingleTool
                 (
                     new SmartPathTool(this, TextureProvider.GetTexture(typeof(SmartPathTool)))
