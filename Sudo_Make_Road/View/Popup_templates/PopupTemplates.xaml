@@ -40,6 +40,9 @@
 	<DataTemplate DataType="{x:Type popups:VehiclePopup}">
         <views:VehiclePopupView />
 	</DataTemplate>
+	<DataTemplate DataType="{x:Type popups:GaragePopup}">
+        <views:GaragePopupView/>
+	</DataTemplate>
     <DataTemplate DataType="{x:Type popups:MessagePopup}">
         <views:MessagePopupView />
 	</DataTemplate>

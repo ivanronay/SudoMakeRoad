@@ -186,7 +186,7 @@ namespace Sudo_Make_Road.Model
         public bool SpawnVehicle(Vehicle vehicle)
         {
             if (IsPaused) return false;
-            Economy.Spend(vehicle.ActualPrice());
+            //Economy.Spend(vehicle.ActualPrice());
             Vehicles.Add(vehicle);
             return true;
         }
