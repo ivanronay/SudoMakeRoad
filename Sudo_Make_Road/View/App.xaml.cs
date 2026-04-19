@@ -9,89 +9,92 @@ namespace Sudo_Make_Road
     {
         public static event Action RequestNewGame;
 
-        private MainWindow _currentMainWindow;
+        private MainWindow _mainWindow;
 
         public App()
         {
             Startup += App_Startup;
-
-            // Subscribe to the new game request event.
             RequestNewGame += App_RequestNewGame;
         }
 
         private void App_Startup(object sender, StartupEventArgs e)
         {
-            StartNewGame();
+            // Start the very first game
+            StartGameProcess();
         }
 
         private void App_RequestNewGame()
         {
-            // When a new game is requested, close the current window and start the process again.
-            _currentMainWindow?.Close();
-            StartNewGame();
-        }
-
-        private void StartNewGame()
-        {
+            // 1. Show the settings window as a dialog
             var settingVM = new GenerationSettingsViewModel();
             var settingsView = new GenerationSettingsWindow
             {
                 DataContext = settingVM,
-                WindowStartupLocation = WindowStartupLocation.CenterScreen
+                WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                Owner = _mainWindow // Keeps it centered over the game and blocks input to the game
             };
 
             bool? result = settingsView.ShowDialog();
 
+            // 2. If result is true, the user clicked "Generate"
             if (result == true)
             {
+                // Setup new game data
                 int chosenSize = settingVM.MapSize;
                 int chosenMoney = settingVM.StartingMoney;
 
+                // CLEANUP: Remove old ViewModel references and stop timers
+                if (_mainWindow.DataContext is GameViewModel oldVM)
+                {
+                    oldVM.Cleanup();
+                }
+
+                // Create new Model and ViewModel
                 var gameModel = new GameModel();
                 var viewModel = new GameViewModel(gameModel, chosenSize, chosenMoney);
-                _currentMainWindow = new MainWindow
-                {
-                    DataContext = viewModel,
-                    WindowStartupLocation = WindowStartupLocation.CenterScreen
-                };
 
+                // SWAP: Replace the DataContext. 
+                // This instantly updates the entire UI because of WPF Binding.
+                _mainWindow.DataContext = viewModel;
+
+                // Re-subscribe to Game Over event for the new model
                 gameModel.GameOver += (s, args) =>
                 {
                     MessageBox.Show("Game Over");
-                    _currentMainWindow.Dispatcher.Invoke(() => _currentMainWindow.Close());
+                    _mainWindow.Dispatcher.Invoke(() => _mainWindow.Close());
+                };
+            }
+            // If result is false/null, we do nothing. 
+            // The settings window closes, and the player is back in their existing game.
+        }
+
+        private void StartGameProcess()
+        {
+            // This is the same logic as RequestNewGame but for the very first launch
+            var settingVM = new GenerationSettingsViewModel();
+            var settingsView = new GenerationSettingsWindow { DataContext = settingVM, WindowStartupLocation = WindowStartupLocation.CenterScreen };
+
+            if (settingsView.ShowDialog() == true)
+            {
+                var gameModel = new GameModel();
+                var viewModel = new GameViewModel(gameModel, settingVM.MapSize, settingVM.StartingMoney);
+
+                _mainWindow = new MainWindow { DataContext = viewModel, WindowStartupLocation = WindowStartupLocation.CenterScreen };
+
+                gameModel.GameOver += (s, args) => {
+                    MessageBox.Show("Game Over");
+                    _mainWindow.Dispatcher.Invoke(() => _mainWindow.Close());
                 };
 
-                // Ensure the application shuts down when the main window is closed.
-                _currentMainWindow.Closed += (s, args) =>
-                {
-                    // Unsubscribe to prevent memory leaks
-                    if (s is MainWindow mw && mw.DataContext is GameViewModel gvm)
-                    {
-                        gvm.Cleanup();
-                    }
-                    Application.Current.Shutdown();
-                };
-                _currentMainWindow.Show();
+                _mainWindow.Closed += (s, args) => Application.Current.Shutdown();
+                _mainWindow.Show();
             }
             else
             {
-                // If this is the initial startup and the user cancels, shut down.
-                // If a game is already running, canceling will just close the dialog
-                // and the current game will continue, so we only shut down if there's no main window.
-                if (_currentMainWindow == null || !_currentMainWindow.IsVisible)
-                {
-                    Application.Current.Shutdown();
-                }
+                Application.Current.Shutdown();
             }
         }
-        public static void TriggerNewGameRequest()
-        {
-            RequestNewGame?.Invoke();
-        }
-        protected override void OnExit(ExitEventArgs e)
-        {
-            RequestNewGame -= App_RequestNewGame;
-            base.OnExit(e);
-        }
+
+        public static void TriggerNewGameRequest() => RequestNewGame?.Invoke();
     }
 }

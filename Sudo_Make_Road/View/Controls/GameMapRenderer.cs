@@ -19,11 +19,32 @@ namespace Sudo_Make_Road
 {
     public class GameMapRenderer : FrameworkElement
     {
-        //THIS IS SOME KIND OF BLACK MAGIC
-        //binds ViewModel directly to XAML
         public static readonly DependencyProperty ViewModelProperty =
-        DependencyProperty.Register("ViewModel", typeof(GameViewModel), typeof(GameMapRenderer),
-        new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+        DependencyProperty.Register(
+            "ViewModel",
+            typeof(GameViewModel),
+            typeof(GameMapRenderer),
+            new FrameworkPropertyMetadata(
+                null,
+                FrameworkPropertyMetadataOptions.AffectsRender,
+                OnViewModelChanged // <--- ADD THIS CALLBACK
+            ));
+
+        // This method runs every time the ViewModel is swapped (e.g., New Game)
+        private static void OnViewModelChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            // 'd' is the GameMapRenderer instance
+            if (d is GameMapRenderer renderer && e.NewValue is GameViewModel newVM)
+            {
+                // IMMEDIATELY push the current ActualSize to the new ViewModel
+                // This prevents the (0,0) size bug on New Game
+                if (newVM.MapVM != null)
+                {
+                    newVM.MapVM.ViewportSize = renderer.RenderSize;
+                }
+            }
+        }
+
         public GameViewModel ViewModel
         {
             get { return (GameViewModel)GetValue(ViewModelProperty); }
