@@ -12,6 +12,8 @@ namespace Sudo_Make_Road.ViewModel.Popups
         private GameViewModel _gameVM;
         private readonly Vehicle _vehicle;
         public string Name { get; set; }
+        public string CargoType => _vehicle.Cargo.HasType ? _vehicle.Cargo.Type.ToString() : "Empty";
+        public string CargoCount => $"{_vehicle.Cargo.Count} / {_vehicle.Cargo.Capacity}";
         public double CurrentCondition => _vehicle.Condition;
         public ObservableCollection<RouteStation> Stops { get; } = new();
         public DelegateCommand AddStopCommand { get; }
@@ -21,6 +23,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
         {
             _gameVM = gameViewModel;
             _vehicle = vehicle;
+            _vehicle.Cargo.CargoChanged += OnVehicleCargoChanged;
             _vehicle.ConditionChanged += OnVehicleConditionChanged;
             Name = "Vehicle"; // This could be changed, like with an ID
             if (_vehicle.Route != null)
@@ -41,6 +44,11 @@ namespace Sudo_Make_Road.ViewModel.Popups
                 }
             });
         }
+        private void OnVehicleCargoChanged()
+        {
+            OnPropertyChanged(nameof(CargoType));
+            OnPropertyChanged(nameof(CargoCount));
+        }
         private void OnVehicleConditionChanged()
         {
             OnPropertyChanged(nameof(CurrentCondition));
@@ -49,6 +57,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
         public void Cleanup()
         {
             _vehicle.ConditionChanged -= OnVehicleConditionChanged;
+            _vehicle.Cargo.CargoChanged -= OnVehicleCargoChanged;
         }
 
 

@@ -15,7 +15,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         // A város fejlődéséhez szükséges pontok. Amikor eléri a limitet, nő egyet a population.
         private double _growthPoints = 0;
         private const double POINTS_PER_POPULATION_GROWTH = 100.0;
-
+        public event Action StorageChanged;
         public City(Vector<int> position, int population) : base(position)
         {
             _rng = new Random();
@@ -69,6 +69,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 return true;
             }
             _storage[type] -= amount;
+            StorageChanged?.Invoke();
             return true;
         }
         public void StoreGoods(GoodsType type, int amount)
@@ -104,6 +105,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 WaitingPassengers + newPassengers,
                 maxWaiting
             );
+            StorageChanged?.Invoke();
         }
     }
 }

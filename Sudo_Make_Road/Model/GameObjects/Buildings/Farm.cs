@@ -9,10 +9,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
         }
         public Farm() : base() { }
-
         public override void Produce()
         {
             AddToStorage(GoodsType.Grain, ProductionRate);
+            OnStorageChanged();
         }
     }
 }

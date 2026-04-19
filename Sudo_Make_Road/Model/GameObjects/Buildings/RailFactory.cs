@@ -22,6 +22,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             if (TakeGoods(GoodsType.Iron, ProductionRate))
             {
                 AddToStorage(GoodsType.Rail, ProductionRate);
+                OnStorageChanged();
             }
         }
     }
