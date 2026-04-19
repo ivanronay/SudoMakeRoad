@@ -7,7 +7,7 @@ using System.Windows.Media;
 
 namespace Sudo_Make_Road.ViewModel.ViewModels
 {
-    public class MapViewModel
+    public class MapViewModel : ViewModelBase
     {
         private GameModel _model;
         private GameViewModel _gameVM;
@@ -17,8 +17,12 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public double CameraX { get; set; }
         public double CameraY { get; set; }
         public double Zoom { get; set; }
-        public int ViewportWidth { get; set; }
-        public int ViewportHeight { get; set; }
+        private System.Windows.Size _viewportSize;
+        public System.Windows.Size ViewportSize
+        {
+            get => _viewportSize;
+            set { _viewportSize = value; OnPropertyChanged(); }
+        }
         //STATION BLINKING
         // Set this to true if you want to debug the station blinking. Another part is in: InspectTool -> ExitSelectionMode
         public bool IsSelectingStation { get; set; } = false;
@@ -61,6 +65,46 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                     }
                 }));
             };
+        }
+        public (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) GetVisibleChunksBounds()
+        {
+            int chunkWorldSize = CHUNK_SIZE_TILES * WORLD_TILE_SIZE;
+
+            double visibleWorldWidth = ViewportSize.Width / Zoom;
+            double visibleWorldHeight = ViewportSize.Height / Zoom;
+
+            // Use Floor for the start to ensure we capture the leftmost/topmost partial chunk
+            int firstChunkRenderedX = (int)Math.Floor(CameraX / chunkWorldSize);
+            int firstChunkRenderedY = (int)Math.Floor(CameraY / chunkWorldSize);
+
+            // Use Ceiling for the end to ensure we capture the rightmost/bottommost partial chunk
+            int lastChunkRenderedX = (int)Math.Ceiling((CameraX + visibleWorldWidth) / chunkWorldSize);
+            int lastChunkRenderedY = (int)Math.Ceiling((CameraY + visibleWorldHeight) / chunkWorldSize);
+
+            // Clamp to map boundaries
+            int maxChunkX = (_model.Map.Width / CHUNK_SIZE_TILES) - 1;
+            int maxChunkY = (_model.Map.Height / CHUNK_SIZE_TILES) - 1;
+
+            return (
+                Math.Max(0, firstChunkRenderedX),
+                Math.Max(0, firstChunkRenderedY),
+                Math.Min(maxChunkX, lastChunkRenderedX),
+                Math.Min(maxChunkY, lastChunkRenderedY)
+            );
+        }
+        public (int startX, int startY, int endX, int endY) GetVisibleTileBounds()
+        {
+            double tileSize = WORLD_TILE_SIZE;
+            double visibleWidth = ViewportSize.Width / Zoom;
+            double visibleHeight = ViewportSize.Height / Zoom;
+
+            int startX = Math.Max(0, (int)(CameraX / tileSize));
+            int startY = Math.Max(0, (int)(CameraY / tileSize));
+
+            int endX = Math.Min(_model.Map.Width - 1, (int)((CameraX + visibleWidth) / tileSize) + 1);
+            int endY = Math.Min(_model.Map.Height - 1, (int)((CameraY + visibleHeight) / tileSize) + 1);
+
+            return (startX, startY, endX, endY);
         }
 
         public (int gridX, int gridY) GetGridPositionFromScreen(double screenX, double screenY)
