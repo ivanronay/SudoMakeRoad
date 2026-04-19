@@ -1,22 +1,17 @@
+default:
+  tags: [windows]
+  image: mcr.microsoft.com/dotnet/sdk:8.0-windowsservercore-ltsc2022
+
 stages:
   - build
   - test
 
-default:
-  tags:
-    - windows   # WPF requires a Windows runner
-
 build:
   stage: build
   script:
-    - dotnet restore Sudo_Make_Road\Sudo_Make_Road.sln
-    - dotnet build Sudo_Make_Road\Sudo_Make_Road.sln -c Release --no-restore
+    - dotnet build Sudo_Make_Road\Sudo_Make_Road.sln
 
 test:
   stage: test
   script:
-    - dotnet test Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.csproj -c Release --no-build --logger "junit;LogFilePath=test-results.xml"
-  artifacts:
-    when: always
-    reports:
-      junit: test-results.xml
+    - dotnet test Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.csproj
