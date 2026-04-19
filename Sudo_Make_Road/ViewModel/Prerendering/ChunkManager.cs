@@ -149,6 +149,8 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
 
             //Creates a blank canvas
             DrawingVisual visual = new DrawingVisual();
+            BitmapSource grassTexture = textureProvider.GetTexture(typeof(Grass));
+            BitmapSource waterTexture = textureProvider.GetTexture(typeof(Water));
 
             using (DrawingContext dc = visual.RenderOpen())
             {
@@ -161,8 +163,6 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         int wordY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + localY;
 
                         if (wordX >= _model.Map.Width || wordY >= _model.Map.Height) continue;
-
-                        BitmapSource grassTexture = textureProvider.GetTexture(typeof(Grass));
                         dc.DrawImage(grassTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
                     }
 
@@ -189,14 +189,11 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
 
                         if (currentObj is Bridge)
                         {
-                            BitmapSource waterTexture = textureProvider.GetTexture(typeof(Water));
                             dc.DrawImage(waterTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
 
                             BitmapSource texture = textureProvider.GetTexture(currentObj);
                             dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
                         }
-
-
                         else
                         {
                             if (drawnObjectsInChunk.Contains(currentObj)) continue;
@@ -213,6 +210,25 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
 
                             BitmapSource texture = textureProvider.GetTexture(currentObj);
                             dc.DrawImage(texture, new Rect(localRootX * resolution, localRootY * resolution, texture.PixelWidth, texture.PixelHeight));
+                        }
+                    }
+                }
+                for (int localY = 0; localY < MapViewModel.CHUNK_SIZE_TILES; localY++)
+                {
+                    for (int localX = 0; localX < MapViewModel.CHUNK_SIZE_TILES; localX++)
+                    {
+                        int wordX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + localX;
+                        int wordY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + localY;
+
+                        if (wordX >= _model.Map.Width || wordY >= _model.Map.Height) continue;
+
+                        Tile currentTile = _model.Map[wordX, wordY];
+                        IStaticObject currentObj = currentTile.StaticObject;
+
+                        if (currentObj is Road)
+                        {
+                            BitmapSource texture = textureProvider.GetTexture(currentObj);
+                            dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
                         }
                     }
 
