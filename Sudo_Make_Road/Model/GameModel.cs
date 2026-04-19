@@ -130,6 +130,7 @@ namespace Sudo_Make_Road.Model
             }
 
             return false; // Not enough money, or already at 100% condition.
+
         }
         public void RemoveObject(IRemovable obj, Vector<int> position)
         {
@@ -149,9 +150,8 @@ namespace Sudo_Make_Road.Model
             {
                 Economy.Spend(obj.CostOfPlacement(position, Map));
                 obj.PlaceOn(position, Map);
-
                 // Ensure Station always has an Economy reference, regardless of how it was constructed.
-                if (obj is Station station)
+                if (obj is Station newStation)
                 {
                     newStation.Initialize(newStation.BoundStructure, Economy);
                     Stations.Add(newStation);
@@ -161,8 +161,8 @@ namespace Sudo_Make_Road.Model
                     Garages.Add(newGarage);
                 }
                 return true;
-
             }
+            
             return false;
         }
         public void StartSimulation()
