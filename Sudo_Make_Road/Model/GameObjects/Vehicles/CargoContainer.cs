@@ -11,6 +11,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public int Capacity { get; private set; }
         public bool HasType { get; private set; }
         public Station Origin { get; private set; }
+        public event Action CargoChanged;
 
         public CargoContainer(int capacity)
         {
@@ -27,6 +28,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             HasType = true;
             Count += amount;
             Origin = origin;
+            CargoChanged.Invoke();
         }
 
         public void Unload()
@@ -34,6 +36,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Count = 0;
             HasType = false;
             Origin = null;
+            CargoChanged.Invoke();
         }
     }
 }

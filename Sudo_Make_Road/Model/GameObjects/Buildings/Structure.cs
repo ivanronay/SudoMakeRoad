@@ -87,5 +87,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             int current = _storage.GetValueOrDefault(type, 0);
             _storage[type] = Math.Min(current + amount, MaxStorage);
         }
+        protected void OnStorageChanged()
+        {
+            StorageChanged?.Invoke();
+        }
     }
 }
