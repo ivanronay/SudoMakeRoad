@@ -2,9 +2,18 @@ using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 {
+    /// <summary>
+    /// Tests for VehicleNavigator route management:
+    ///   AddStop, RemoveStop, route state, NeedsPath/HasPath,
+    ///   and station-tracking helpers (all on truck.Navigator).
+    ///
+    /// Note: GetLastArrivedStation, GetNextStation, GetLastArrivedStationIndex
+    ///       are methods on VehicleNavigator, accessed via truck.Navigator.
+    /// </summary>
     public class VehicleNavigatorTests
     {
         private static Station MakeStation(Vector<int> pos)
@@ -23,8 +32,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void AddStop_NewStation_ReturnsTrue()
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
-            var station = MakeStation(new Vector<int>(0, 0));
-            bool result = truck.AddStop(station);
+            bool result = truck.AddStop(MakeStation(new Vector<int>(0, 0)));
             Assert.True(result);
         }
 
@@ -34,8 +42,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var truck = new Truck(VehicleIndustryType.Agri_Food);
             var station = MakeStation(new Vector<int>(0, 0));
             truck.AddStop(station);
-            bool result = truck.AddStop(station);
-            Assert.False(result);
+            Assert.False(truck.AddStop(station));
         }
 
         [Fact]
@@ -70,16 +77,14 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var truck = new Truck(VehicleIndustryType.Agri_Food);
             var station = MakeStation(new Vector<int>(0, 0));
             truck.AddStop(station);
-            bool result = truck.RemoveStop(station);
-            Assert.True(result);
+            Assert.True(truck.RemoveStop(station));
         }
 
         [Fact]
         public void RemoveStop_NonExistentStation_ReturnsFalse()
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
-            var station = MakeStation(new Vector<int>(0, 0));
-            bool result = truck.RemoveStop(station);
+            bool result = truck.RemoveStop(MakeStation(new Vector<int>(0, 0)));
             Assert.False(result);
         }
 
@@ -107,7 +112,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         }
 
         // ---------------------------------------------------------------
-        // NeedsPath / HasPath via Route state
+        // Route initial state
         // ---------------------------------------------------------------
 
         [Fact]
@@ -118,46 +123,79 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         }
 
         // ---------------------------------------------------------------
-        // GetLastArrivedStation / GetNextStation
+        // NeedsPath / HasPath
+        // NeedsPath = path empty AND route >= 1 stop AND not calculating
         // ---------------------------------------------------------------
 
-        //[Fact]
-        //public void GetLastArrivedStation_BeforeAnyMovement_ReturnsNull()
-        //{
-        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
-        //    var s1 = MakeStation(new Vector<int>(0, 0));
-        //    var s2 = MakeStation(new Vector<int>(5, 0));
-        //    truck.AddStop(s1);
-        //    truck.AddStop(s2);
-        //    Assert.Null(truck.GetLastArrivedStation());
-        //}
+        [Fact]
+        public void NewTruck_NoStops_NeedsPath_IsFalse()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            Assert.False(truck.Navigator.NeedsPath);
+        }
 
-        //[Fact]
-        //public void GetNextStation_WithOneStop_ReturnsThatStop()
-        //{
-        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
-        //    var station = MakeStation(new Vector<int>(0, 0));
-        //    truck.AddStop(station);
-        //    Assert.Equal(station, truck.GetNextStation());
-        //}
+        [Fact]
+        public void NewTruck_OneStop_NeedsPath_IsTrue()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            truck.AddStop(MakeStation(new Vector<int>(0, 0)));
+            Assert.True(truck.Navigator.NeedsPath);
+        }
 
-        //[Fact]
-        //public void GetNextStation_WithNoStops_ReturnsNull()
-        //{
-        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
-        //    Assert.Null(truck.GetNextStation());
-        //}
+        [Fact]
+        public void NewTruck_HasPath_IsFalse()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            Assert.False(truck.Navigator.HasPath);
+        }
 
-        //[Fact]
-        //public void GetNextStation_WithTwoStops_ReturnsFirstBeforeMoving()
-        //{
-        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
-        //    var s1 = MakeStation(new Vector<int>(0, 0));
-        //    var s2 = MakeStation(new Vector<int>(5, 0));
-        //    truck.AddStop(s1);
-        //    truck.AddStop(s2);
-        //    // _lastArrivedStationIndex = -1 → nextIndex = 0 → s1
-        //    Assert.Equal(s1, truck.GetNextStation());
-        //}
+        // ---------------------------------------------------------------
+        // GetLastArrivedStation / GetNextStation
+        // All accessed via truck.Navigator
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void GetLastArrivedStation_BeforeAnyMovement_ReturnsNull()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            truck.AddStop(MakeStation(new Vector<int>(0, 0)));
+            truck.AddStop(MakeStation(new Vector<int>(5, 0)));
+            Assert.Null(truck.Navigator.GetLastArrivedStation());
+        }
+
+        [Fact]
+        public void GetNextStation_WithOneStop_ReturnsThatStop()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            var station = MakeStation(new Vector<int>(0, 0));
+            truck.AddStop(station);
+            Assert.Equal(station, truck.Navigator.GetNextStation());
+        }
+
+        [Fact]
+        public void GetNextStation_WithNoStops_ReturnsNull()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            Assert.Null(truck.Navigator.GetNextStation());
+        }
+
+        [Fact]
+        public void GetNextStation_WithTwoStops_ReturnsFirstBeforeMoving()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            var s1 = MakeStation(new Vector<int>(0, 0));
+            var s2 = MakeStation(new Vector<int>(5, 0));
+            truck.AddStop(s1);
+            truck.AddStop(s2);
+            // _lastArrivedStationIndex = -1 → nextIndex = 0 → s1
+            Assert.Equal(s1, truck.Navigator.GetNextStation());
+        }
+
+        [Fact]
+        public void GetLastArrivedStationIndex_Default_IsNegativeOne()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            Assert.Equal(-1, truck.Navigator.GetLastArrivedStationIndex());
+        }
     }
 }

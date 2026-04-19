@@ -1,3 +1,4 @@
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
@@ -5,21 +6,20 @@ using Sudo_Make_Road.Model.Types;
 namespace Sudo_Make_Road_UnitTests.Model.MapRelated
 {
     /// <summary>
-    /// Helper that creates a minimal Map without calling the full generator
-    /// (which touches Forests/Rivers/Cities). We build a plain Grass map by
-    /// constructing via reflection to bypass the generator, OR we use a small
-    /// Map normally and accept that it has terrain noise – because we can still
-    /// set individual tiles after construction.
+    /// Tests for Map: construction, OutOfBounds, SetTile/GetTile, indexer,
+    /// Structures list management, and the TileChanged event.
     ///
-    /// Strategy: construct Map normally (small size so generators are cheap),
-    /// then overwrite individual tiles as needed with SetTile.
+    /// Strategy: construct Map normally with a small size so the terrain
+    /// generators are cheap, then overwrite individual tiles as needed.
+    ///
+    /// Note: Map does NOT have BulkTilesChanged or FlushChanges().
+    ///       It has a TileChanged event fired on every individual SetTile call.
     /// </summary>
     public class MapTests
     {
-        private static Map MakeSmallMap(int size = 90)
+        private static Map MakeSmallMap(int size = 10)
         {
-            var rng = new Random(42);
-            return new Map(size, size, rng);
+            return new Map(size, size, new Random(42));
         }
 
         // ---------------------------------------------------------------
@@ -50,30 +50,34 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
         }
 
         // ---------------------------------------------------------------
-        // OutOfBounds
+        // OutOfBounds (Vector overload)
         // ---------------------------------------------------------------
 
         [Theory]
-        [InlineData(0, 0, false)]
-        [InlineData(89, 89, false)]
-        [InlineData(-1, 0, true)]
-        [InlineData(0, -1, true)]
-        [InlineData(90, 0, true)]
-        [InlineData(0, 90, true)]
+        [InlineData(0,  0,  false)]
+        [InlineData(9,  9,  false)]
+        [InlineData(-1, 0,  true)]
+        [InlineData(0,  -1, true)]
+        [InlineData(10, 0,  true)]
+        [InlineData(0,  10, true)]
         public void OutOfBounds_Vector_ReturnsCorrectly(int x, int y, bool expected)
         {
-            var map = MakeSmallMap(90);
+            var map = MakeSmallMap(10);
             Assert.Equal(expected, map.OutOfBounds(new Vector<int>(x, y)));
         }
 
+        // ---------------------------------------------------------------
+        // OutOfBounds (int x, int y overload)
+        // ---------------------------------------------------------------
+
         [Theory]
-        [InlineData(0, 0, false)]
-        [InlineData(89, 89, false)]
-        [InlineData(-1, 5, true)]
-        [InlineData(5, 90, true)]
+        [InlineData(0,  0,  false)]
+        [InlineData(9,  9,  false)]
+        [InlineData(-1, 5,  true)]
+        [InlineData(5,  10, true)]
         public void OutOfBounds_IntXY_ReturnsCorrectly(int x, int y, bool expected)
         {
-            var map = MakeSmallMap(90);
+            var map = MakeSmallMap(10);
             Assert.Equal(expected, map.OutOfBounds(x, y));
         }
 
@@ -85,7 +89,7 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
         public void SetTile_AndGetTile_ByVector_RoundTrips()
         {
             var map = MakeSmallMap(10);
-            var pos = new Vector<int>(3, 4);
+            var pos   = new Vector<int>(3, 4);
             var water = new Water();
             map.SetTile(pos, water);
             Assert.Same(water, map.GetTile(pos).StaticObject);
@@ -94,7 +98,7 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
         [Fact]
         public void SetTile_AndGetTile_ByXY_RoundTrips()
         {
-            var map = MakeSmallMap(10);
+            var map   = MakeSmallMap(10);
             var water = new Water();
             map.SetTile(3, 4, water);
             Assert.Same(water, map.GetTile(3, 4).StaticObject);
@@ -105,10 +109,10 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
         {
             var map = MakeSmallMap(10);
             int countBefore = map.Structures.Count;
-            var grass = new Grass();
-            // Place a structure (City is a Structure)
-            var city = new Sudo_Make_Road.Model.GameObjects.Buildings.City(new Vector<int>(5, 5), 3);
+
+            var city = new City(new Vector<int>(5, 5), 3);
             map.SetTile(5, 5, city);
+
             Assert.Contains(city, map.Structures);
             Assert.Equal(countBefore + 1, map.Structures.Count);
         }
@@ -130,13 +134,27 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
         [Fact]
         public void SetTile_SameStructureTwice_OnlyAddedOnce()
         {
-            var map = MakeSmallMap(10);
-            var city = new Sudo_Make_Road.Model.GameObjects.Buildings.City(new Vector<int>(5, 5), 3);
+            var map  = MakeSmallMap(10);
+            var city = new City(new Vector<int>(5, 5), 3);
             map.SetTile(5, 5, city);
             int countAfterFirst = map.Structures.Count;
-            // Place the same structure again at an adjacent tile (using relativeOffset)
+
+            // Place same structure again (relativeOffset default keeps it from re-adding)
             map.SetTile(5, 5, city, new Vector<int>(0, 0));
             Assert.Equal(countAfterFirst, map.Structures.Count);
+        }
+
+        // ---------------------------------------------------------------
+        // SetTile sets Position when relativeOffset is (0, 0)
+        // ---------------------------------------------------------------
+
+        [Fact]
+        public void SetTile_Structure_SetsPositionToTileCoordinates()
+        {
+            var map  = MakeSmallMap(10);
+            var city = new City(new Vector<int>(0, 0), 3);
+            map.SetTile(5, 6, city);
+            Assert.Equal(new Vector<int>(5, 6), city.Position);
         }
 
         // ---------------------------------------------------------------
@@ -153,69 +171,44 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
         [Fact]
         public void Indexer_Set_UpdatesTile()
         {
-            var map = MakeSmallMap(10);
+            var map   = MakeSmallMap(10);
             var water = new Water();
+            // The Tile setter calls SetTile(int, int, Tile) which uses Tile.StaticObject
             map[4, 4] = new Tile(water);
             Assert.Same(water, map.GetTile(4, 4).StaticObject);
         }
 
         // ---------------------------------------------------------------
-        // FlushChanges
+        // TileChanged event (fires on every SetTile call)
         // ---------------------------------------------------------------
 
-        //[Fact]
-        //public void FlushChanges_WithDirtyTiles_FiresBulkTilesChangedEvent()
-        //{
-        //    var map = MakeSmallMap(10);
-        //    List<Vector<int>>? received = null;
-        //    map.BulkTilesChanged += tiles => received = tiles;
-
-        //    map.SetTile(1, 1, new Water()); // marks tile dirty
-        //    map.FlushChanges();
-
-        //    Assert.NotNull(received);
-        //    Assert.Contains(new Vector<int>(1, 1), received);
-        //}
-
-        //[Fact]
-        //public void FlushChanges_WithNoDirtyTiles_DoesNotFireEvent()
-        //{
-        //    var map = MakeSmallMap(10);
-        //    map.FlushChanges(); // Clear any tiles dirtied by generators during construction
-
-        //    bool fired = false;
-        //    map.BulkTilesChanged += _ => fired = true;
-
-        //    map.FlushChanges(); // nothing dirty
-
-        //    Assert.False(fired);
-        //}
-
-        //[Fact]
-        //public void FlushChanges_ClearsDirtySetAfterFiring()
-        //{
-        //    var map = MakeSmallMap(10);
-        //    int callCount = 0;
-        //    map.BulkTilesChanged += _ => callCount++;
-
-        //    map.SetTile(1, 1, new Water());
-        //    map.FlushChanges();
-        //    map.FlushChanges(); // second flush — nothing new dirty
-
-        //    Assert.Equal(1, callCount);
-        //}
-
-        // ---------------------------------------------------------------
-        // SetTile with Structure sets Position when relativeOffset is (0,0)
-        // ---------------------------------------------------------------
 
         [Fact]
-        public void SetTile_Structure_SetsPositionToTileCoordinates()
+        public void SetTile_FiresTileChangedEvent()
         {
             var map = MakeSmallMap(10);
-            var city = new Sudo_Make_Road.Model.GameObjects.Buildings.City(new Vector<int>(0, 0), 3);
-            map.SetTile(5, 6, city);
-            Assert.Equal(new Vector<int>(5, 6), city.Position);
+            Vector<int>? receivedPos = null;
+            map.TileChanged += (pos, oldObj, newObj) => receivedPos = pos;
+
+            map.SetTile(1, 1, new Water());
+
+            Assert.NotNull(receivedPos);
+            Assert.Equal(new Vector<int>(1, 1), receivedPos.Value);
+        }
+
+        
+        [Fact]
+        public void SetTile_CalledTwice_TileChangedFiredBothTimes()
+        {
+            var map = MakeSmallMap(10);
+            int callCount = 0;
+            map.TileChanged += (_, __, ___) => callCount++;
+
+            map.SetTile(1, 1, new Water());
+            map.SetTile(1, 1, new Grass());
+
+            Assert.Equal(2, callCount);
+
         }
     }
 }

@@ -5,10 +5,21 @@ using Sudo_Make_Road.Model.Types;
 
 namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 {
+    /// <summary>
+    /// Tests for Vehicle base class behaviour via the concrete Truck implementation:
+    ///   - Condition / DegradateCondition / ApplyRepair
+    ///   - GetRepairCost  (formula: damage * 5)
+    ///   - Cargo helpers  (via truck.Cargo – CargoContainer)
+    ///   - Waiting helpers (StartWaitTicks / IsWaiting)
+    ///   - IsStationCompatible / Clone
+    ///   - Route management (AddStop / RemoveStop)
+    ///   - GameModel.TryRepairVehicle integration
+    ///   - GridPosition setter
+    /// </summary>
     public class VehicleTests
     {
         // ---------------------------------------------------------------
-        // Condition / DegradadeCondition / ApplyRepair
+        // Condition / DegradateCondition / ApplyRepair
         // ---------------------------------------------------------------
 
         [Fact]
@@ -49,9 +60,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var truck = new Truck(VehicleIndustryType.Agri_Food);
             bool fired = false;
             truck.ConditionChanged += () => fired = true;
-
             truck.DegradateCondition(10);
-
             Assert.True(fired);
         }
 
@@ -61,14 +70,12 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var truck = new Truck(VehicleIndustryType.Agri_Food);
             bool fired = false;
             truck.ConditionChanged += () => fired = true;
-
             truck.ApplyRepair();
-
             Assert.True(fired);
         }
 
         // ---------------------------------------------------------------
-        // GetRepairCost
+        // GetRepairCost  (damage * 5)
         // ---------------------------------------------------------------
 
         [Fact]
@@ -94,33 +101,37 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             Assert.Equal(500.0, truck.GetRepairCost());
         }
 
-        // ---------------------------------------------------------------
-        // Cargo helpers
-        // ---------------------------------------------------------------
+        [Fact]
+        public void NewTruck_CargoCount_IsZero()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            Assert.Equal(0, truck.Cargo.Count);
+        }
 
-        //[Fact]
-        //public void NewTruck_CargoCount_IsZero()
-        //{
-        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
-        //    Assert.Equal(0, truck.GetCargoCount());
-        //}
+        [Fact]
+        public void Truck_CargoCapacity_IsTwenty()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            Assert.Equal(20, truck.Cargo.Capacity);
+        }
 
-        //[Fact]
-        //public void Truck_CargoCapacity_IsTwenty()
-        //{
-        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
-        //    Assert.Equal(20, truck.GetCargoCapacity());
-        //}
+        [Fact]
+        public void NewTruck_FreeCargoSpace_EqualsCapacity()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            Assert.Equal(20, truck.Cargo.FreeSpace);
+        }
 
-        //[Fact]
-        //public void NewTruck_FreeCargoSpace_EqualsCapacity()
-        //{
-        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
-        //    Assert.Equal(20, truck.GetFreeCargoSpace());
-        //}
+        [Fact]
+        public void NewTruck_CargoHasType_IsFalse()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            Assert.False(truck.Cargo.HasType);
+        }
 
         // ---------------------------------------------------------------
         // Waiting helpers
+        // IsWaiting: returns false if _waitUntilTick < 0 OR currentTick >= _waitUntilTick.
         // ---------------------------------------------------------------
 
         [Fact]
@@ -135,15 +146,25 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
             truck.StartWaitTicks(currentTick: 0, ticksToWait: 10);
+            // currentTick=5 < _waitUntilTick=10 AND 5 >= 0 → true
             Assert.True(truck.IsWaiting(5));
         }
 
         [Fact]
-        public void IsWaiting_AfterTimeoutExpires_ReturnsFalse()
+        public void IsWaiting_AtExactEndTick_ReturnsFalse()
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
             truck.StartWaitTicks(currentTick: 0, ticksToWait: 5);
-            Assert.False(truck.IsWaiting(5)); // at or past _waitUntilTick
+            // currentTick=5 >= _waitUntilTick=5 → not waiting (and resets to -1)
+            Assert.False(truck.IsWaiting(5));
+        }
+
+        [Fact]
+        public void IsWaiting_PastEndTick_ReturnsFalse()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            truck.StartWaitTicks(currentTick: 0, ticksToWait: 5);
+            Assert.False(truck.IsWaiting(10));
         }
 
         [Fact]
@@ -155,7 +176,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         }
 
         [Fact]
-        public void StartWaitTicks_NegativeCurrentTick_NormalizesToZero()
+        public void StartWaitTicks_NegativeCurrentTick_ClampedToZero()
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
             truck.StartWaitTicks(currentTick: -5, ticksToWait: 10);
@@ -168,12 +189,29 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         // ---------------------------------------------------------------
 
         [Fact]
+        public void Truck_AgriFood_IsCompatibleWithFarmStation()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            var station = new Station();
+            station.Initialize(new Farm(), new Economy());
+            Assert.True(truck.IsStationCompatible(station));
+        }
+
+        [Fact]
+        public void Truck_AgriFood_IsCompatibleWithBakeryStation()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            var station = new Station();
+            station.Initialize(new Bakery(), new Economy());
+            Assert.True(truck.IsStationCompatible(station));
+        }
+
+        [Fact]
         public void Truck_AgriFood_IsCompatibleWithCityStation()
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
-            var city = new City(new Vector<int>(0, 0), 5);
             var station = new Station(new Vector<int>(1, 0));
-            station.Initialize(city, new Economy());
+            station.Initialize(new City(new Vector<int>(0, 0), 5), new Economy());
             Assert.True(truck.IsStationCompatible(station));
         }
 
@@ -181,9 +219,26 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void Truck_Metallurgy_IsCompatibleWithMineStation()
         {
             var truck = new Truck(VehicleIndustryType.Metallurgy);
-            var mine = new Mine();
             var station = new Station();
-            station.Initialize(mine, new Economy());
+            station.Initialize(new Mine(), new Economy());
+            Assert.True(truck.IsStationCompatible(station));
+        }
+
+        [Fact]
+        public void Truck_Metallurgy_IsCompatibleWithIronSmelterStation()
+        {
+            var truck = new Truck(VehicleIndustryType.Metallurgy);
+            var station = new Station();
+            station.Initialize(new IronSmelter(), new Economy());
+            Assert.True(truck.IsStationCompatible(station));
+        }
+
+        [Fact]
+        public void Truck_Metallurgy_IsCompatibleWithRailFactoryStation()
+        {
+            var truck = new Truck(VehicleIndustryType.Metallurgy);
+            var station = new Station();
+            station.Initialize(new RailFactory(), new Economy());
             Assert.True(truck.IsStationCompatible(station));
         }
 
@@ -191,9 +246,8 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void Truck_AgriFood_IsNotCompatibleWithMineStation()
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
-            var mine = new Mine();
             var station = new Station();
-            station.Initialize(mine, new Economy());
+            station.Initialize(new Mine(), new Economy());
             Assert.False(truck.IsStationCompatible(station));
         }
 
@@ -201,9 +255,8 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void Truck_Metallurgy_IsNotCompatibleWithFarmStation()
         {
             var truck = new Truck(VehicleIndustryType.Metallurgy);
-            var farm = new Farm();
             var station = new Station();
-            station.Initialize(farm, new Economy());
+            station.Initialize(new Farm(), new Economy());
             Assert.False(truck.IsStationCompatible(station));
         }
 
@@ -220,13 +273,13 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             Assert.IsType<Truck>(clone);
         }
 
-        //[Fact]
-        //public void Truck_Clone_HasSameCapacity()
-        //{
-        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
-        //    var clone = (Truck)truck.Clone();
-        //    Assert.Equal(truck.GetCargoCapacity(), clone.GetCargoCapacity());
-        //}
+        [Fact]
+        public void Truck_Clone_HasSameCapacity()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            var clone = (Truck)truck.Clone();
+            Assert.Equal(truck.Cargo.Capacity, clone.Cargo.Capacity);
+        }
 
         // ---------------------------------------------------------------
         // Route management (AddStop / RemoveStop)
@@ -236,12 +289,9 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void AddStop_StationIsPresentInRoute()
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
-            var city = new City(new Vector<int>(0, 0), 5);
             var station = new Station(new Vector<int>(1, 0));
-            station.Initialize(city, new Economy());
-
+            station.Initialize(new City(new Vector<int>(0, 0), 5), new Economy());
             truck.AddStop(station);
-
             Assert.Contains(station, truck.Route);
         }
 
@@ -249,18 +299,16 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void RemoveStop_StationIsRemovedFromRoute()
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
-            var city = new City(new Vector<int>(0, 0), 5);
             var station = new Station(new Vector<int>(1, 0));
-            station.Initialize(city, new Economy());
-
+            station.Initialize(new City(new Vector<int>(0, 0), 5), new Economy());
             truck.AddStop(station);
             truck.RemoveStop(station);
-
             Assert.DoesNotContain(station, truck.Route);
         }
 
         // ---------------------------------------------------------------
         // GameModel.TryRepairVehicle
+        // Cost formula: (int)(100 - condition) * 5
         // ---------------------------------------------------------------
 
         [Fact]
@@ -269,7 +317,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var model = new GameModel();
             model.Economy.Init(10000);
             var truck = new Truck(VehicleIndustryType.Agri_Food);
-            truck.DegradateCondition(50.0); // repair cost = 250
+            truck.DegradateCondition(50.0); // repair cost = 50 * 5 = 250
 
             bool result = model.TryRepairVehicle(truck);
 
@@ -305,87 +353,49 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         }
 
         // ---------------------------------------------------------------
-        // HasCargoType
+        // GridPosition setter
         // ---------------------------------------------------------------
 
-        //[Fact]
-        //public void NewTruck_HasCargoType_ReturnsFalse()
-        //{
-        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
-        //    Assert.False(truck.HasCargoType());
-        //}
+        [Fact]
+        public void GridPosition_Set_UpdatesGridPosition()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            var pos = new Vector<int>(4, 7);
+            truck.GridPosition = pos;
+            Assert.Equal(pos, truck.GridPosition);
+        }
 
-        // ---------------------------------------------------------------
-        // GetLastArrivedStationIndex
-        // ---------------------------------------------------------------
-
-        //[Fact]
-        //public void NewTruck_GetLastArrivedStationIndex_IsNegativeOne()
-        //{
-        //    var truck = new Truck(VehicleIndustryType.Agri_Food);
-        //    Assert.Equal(-1, truck.GetLastArrivedStationIndex());
-        //}
+        [Fact]
+        public void GridPosition_Set_UpdatesMotorWorldPosition()
+        {
+            var truck = new Truck(VehicleIndustryType.Agri_Food);
+            var pos = new Vector<int>(4, 7);
+            truck.GridPosition = pos;
+            // Vehicle.GridPosition setter: Motor.WorldPosition = Vector.IntToDouble(value)
+            Assert.Equal(4.0, truck.Motor.WorldPosition.x);
+            Assert.Equal(7.0, truck.Motor.WorldPosition.y);
+        }
 
         // ---------------------------------------------------------------
         // ActualPrice
         // ---------------------------------------------------------------
 
         [Fact]
-        public void ActualPrice_ReturnsInitialCost()
+        public void ActualPrice_ReturnsNonNegativeNumber()
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
-            // Default _initialCost is 0 in the base constructor (not overridden in Truck),
-            // so just ensure the method doesn't throw and returns a non-negative number.
             Assert.True(truck.ActualPrice() >= 0);
         }
 
         // ---------------------------------------------------------------
-        // GridPosition setter
+        // GetLastArrivedStationIndex (on Navigator)
         // ---------------------------------------------------------------
 
         [Fact]
-        public void GridPosition_Set_UpdatesGridAndWorldPosition()
+        public void NewTruck_Navigator_GetLastArrivedStationIndex_IsNegativeOne()
         {
             var truck = new Truck(VehicleIndustryType.Agri_Food);
-            var pos = new Vector<int>(4, 7);
-            truck.GridPosition = pos;
-            Assert.Equal(pos, truck.GridPosition);
-            Assert.Equal(4.0, truck.Motor.WorldPosition.x);
-            Assert.Equal(7.0, truck.Motor.WorldPosition.y);
-        }
-
-        // ---------------------------------------------------------------
-        // Truck.IsStationCompatible – IronSmelter and RailFactory branches
-        // ---------------------------------------------------------------
-
-        [Fact]
-        public void Truck_Metallurgy_IsCompatibleWithIronSmelterStation()
-        {
-            var truck = new Truck(VehicleIndustryType.Metallurgy);
-            var smelter = new IronSmelter();
-            var station = new Station();
-            station.Initialize(smelter, new Economy());
-            Assert.True(truck.IsStationCompatible(station));
-        }
-
-        [Fact]
-        public void Truck_Metallurgy_IsCompatibleWithRailFactoryStation()
-        {
-            var truck = new Truck(VehicleIndustryType.Metallurgy);
-            var factory = new RailFactory();
-            var station = new Station();
-            station.Initialize(factory, new Economy());
-            Assert.True(truck.IsStationCompatible(station));
-        }
-
-        [Fact]
-        public void Truck_AgriFood_IsCompatibleWithBakeryStation()
-        {
-            var truck = new Truck(VehicleIndustryType.Agri_Food);
-            var bakery = new Bakery();
-            var station = new Station();
-            station.Initialize(bakery, new Economy());
-            Assert.True(truck.IsStationCompatible(station));
+            Assert.Equal(-1, truck.Navigator.GetLastArrivedStationIndex());
         }
     }
 }

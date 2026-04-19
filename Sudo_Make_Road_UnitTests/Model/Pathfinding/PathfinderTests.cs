@@ -11,7 +11,9 @@ namespace Sudo_Make_Road_UnitTests.Model.Pathfinding
 {
     public class PathfinderTests
     {
-        private Map MakeSmallMap(int size = 10)
+        // Minimum safe size for Map constructor: LakeGenerator calls rng.Next(3, width-4),
+        // so we need width > 7 (i.e. at least 8). Use 20 to be safe for all generators.
+        private Map MakeSmallMap(int size = 20)
         {
             return new Map(size, size, new Random(1));
         }
@@ -40,7 +42,7 @@ namespace Sudo_Make_Road_UnitTests.Model.Pathfinding
             map.SetTile(2, 1, new Road(Connection.LEFT | Connection.RIGHT));
             map.SetTile(3, 1, new Road(Connection.LEFT | Connection.RIGHT));
             // destination station
-            map.SetTile(4, 1, new Station(default!, default!));
+            map.SetTile(4, 1, new Station(new Vector<int>(4, 1)));
 
             var path = await pathfinder.FindPathAsync(map, new Vector<int>(1, 1), new Vector<int>(4, 1));
 
@@ -62,7 +64,7 @@ namespace Sudo_Make_Road_UnitTests.Model.Pathfinding
             map.SetTile(1, 1, new Road(Connection.RIGHT));
             // Neighbor DOES NOT connect left
             map.SetTile(2, 1, new Road(Connection.UP | Connection.DOWN));
-            map.SetTile(3, 1, new Station(default!, default!));
+            map.SetTile(3, 1, new Station(new Vector<int>(3, 1)));
 
             var path = await pathfinder.FindPathAsync(map, new Vector<int>(1, 1), new Vector<int>(3, 1));
 
@@ -73,16 +75,16 @@ namespace Sudo_Make_Road_UnitTests.Model.Pathfinding
         [Fact]
         public async Task FindPathAsync_AvoidsOutOfBounds()
         {
-            var map = MakeSmallMap(5);
+            // Use default safe map size (20). Size=5 crashes the LakeGenerator.
+            var map = MakeSmallMap();
             var pathfinder = new Pathfinder();
 
-            // Setup a road at the edge
+            // Setup a road at the edge – searching from (0,0) to an out-of-bounds target
             map.SetTile(0, 0, new Road(Connection.RIGHT));
 
-            // Will try to search LEFT which is out of bounds
+            // Target (-1,0) is out of bounds → pathfinder must return empty without crashing
             var path = await pathfinder.FindPathAsync(map, new Vector<int>(0, 0), new Vector<int>(-1, 0));
 
-            // Shouldn't crash and should return empty path
             Assert.Empty(path);
         }
     }

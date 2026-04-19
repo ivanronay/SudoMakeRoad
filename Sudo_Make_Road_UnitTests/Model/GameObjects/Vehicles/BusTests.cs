@@ -8,20 +8,21 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 {
     /// <summary>
     /// Tests for Bus: IsStationCompatible, Clone, cargo capacity,
-    /// and IsReadyToDepartFromStation People pickup/unload logic.
+    /// and cargo pickup/unload logic via Station.LoadGoods.
+    /// Note: cargo helpers live on bus.Cargo (CargoContainer), not directly on Bus.
     /// </summary>
     public class BusTests
     {
-        // Helper: station kötve egy Cityhez
-        private static Station MakeCityStation(Vector<int> cityPos)
+        // Helper: station bound to a City
+        private static Station MakeCityStation(Vector<int> pos)
         {
-            var city = new City(cityPos, 10); // 5 waiting passenger
-            var station = new Station(new Vector<int>(cityPos.x + 1, cityPos.y));
+            var city = new City(pos, 10); // population=10 → WaitingPassengers = 5
+            var station = new Station(new Vector<int>(pos.x + 1, pos.y));
             station.Initialize(city, new Economy());
             return station;
         }
 
-        // Helper: station kötve farm-hoz (nem-City)
+        // Helper: station bound to a Farm (non-City)
         private static Station MakeFarmStation()
         {
             var farm = new Farm();
@@ -73,38 +74,45 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             Assert.IsType<Bus>(clone);
         }
 
-        //[Fact]
-        //public void Bus_Clone_HasSameCapacity()
-        //{
-        //    var bus = new Bus();
-        //    var clone = (Bus)bus.Clone();
-        //    Assert.Equal(bus.GetCargoCapacity(), clone.GetCargoCapacity());
-        //}
+        [Fact]
+        public void Bus_Clone_HasSameCapacity()
+        {
+            var bus = new Bus();
+            var clone = (Bus)bus.Clone();
+            Assert.Equal(bus.Cargo.Capacity, clone.Cargo.Capacity);
+        }
 
-        //// ---------------------------------------------------------------
-        //// Cargo capacity
-        //// ---------------------------------------------------------------
+        // ---------------------------------------------------------------
+        // Cargo capacity (accessed via bus.Cargo)
+        // ---------------------------------------------------------------
 
-        //[Fact]
-        //public void Bus_CargoCapacity_IsThirty()
-        //{
-        //    var bus = new Bus();
-        //    Assert.Equal(30, bus.GetCargoCapacity());
-        //}
+        [Fact]
+        public void Bus_CargoCapacity_IsThirty()
+        {
+            var bus = new Bus();
+            Assert.Equal(30, bus.Cargo.Capacity);
+        }
 
-        //[Fact]
-        //public void Bus_InitialCargoCount_IsZero()
-        //{
-        //    var bus = new Bus();
-        //    Assert.Equal(0, bus.GetCargoCount());
-        //}
+        [Fact]
+        public void Bus_InitialCargoCount_IsZero()
+        {
+            var bus = new Bus();
+            Assert.Equal(0, bus.Cargo.Count);
+        }
 
-        //[Fact]
-        //public void Bus_FreeCargoSpace_InitiallyEqualsCapacity()
-        //{
-        //    var bus = new Bus();
-        //    Assert.Equal(30, bus.GetFreeCargoSpace());
-        //}
+        [Fact]
+        public void Bus_FreeCargoSpace_InitiallyEqualsCapacity()
+        {
+            var bus = new Bus();
+            Assert.Equal(30, bus.Cargo.FreeSpace);
+        }
+
+        [Fact]
+        public void Bus_InitialCargoHasType_IsFalse()
+        {
+            var bus = new Bus();
+            Assert.False(bus.Cargo.HasType);
+        }
 
         // ---------------------------------------------------------------
         // VehicleType
@@ -156,61 +164,58 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         }
 
         // ---------------------------------------------------------------
-        // IsReadyToDepartFromStation — People pickup
-        // Station.LoadGoods-t a bus IsReadyToDepartFromStation hívja belül,
-        // ami viszont a station.BoundStructure.TakeGoods-n keresztül működik.
-        // Tesztelni tudjuk a hatást az aktuális waiting passengers számán.
+        // Station.LoadGoods side-effect: City.TakeGoods reduces WaitingPassengers
         // ---------------------------------------------------------------
 
         [Fact]
-        public void Bus_IsReadyToDepartFromStation_PicksUpPeople_WhenNextCityWants()
+        public void Station_LoadGoods_People_ReducesWaitingPassengers()
         {
-            // Két City-állomás: pickup helyen van utas, célállomás is City → wants People
+            // City(population=10) → WaitingPassengers = 10/2 = 5
             var economy = new Economy();
             economy.Init(0);
 
-            var cityA = new City(new Vector<int>(0, 0), 10); // 5 waiting
-            var stA = new Station(new Vector<int>(1, 0));
-            stA.Initialize(cityA, economy);
+            var city = new City(new Vector<int>(0, 0), 10);
+            var station = new Station(new Vector<int>(1, 0));
+            station.Initialize(city, economy);
 
-            var cityB = new City(new Vector<int>(5, 0), 10);
-            var stB = new Station(new Vector<int>(6, 0));
-            stB.Initialize(cityB, economy);
+            Assert.Equal(5, city.WaitingPassengers);
 
-            var bus = new Bus();
-            bus.AddStop(stA);
-            bus.AddStop(stB);
-
-            // Szimulálj arriválást stA-ra: GridPosition = stA.Position
-            bus.GridPosition = stA.Position;
-
-            // IsReadyToDepartFromStation belülről hívódik a Update loop-ból,
-            // de meghívhatjuk indirekt módon a StartWaitTicks + IsWaiting-gal.
-            // Ehelyett ellenőrizzük a mellékhatást: TestHelper metódus nem létezik,
-            // ezért a GetCargoCount-on keresztül validálunk.
-            // Mivel a metódus protected, a legtisztább teszt: 0 tick wait → azonnal pickup.
-
-            // A direct hívás nem lehetséges (protected), de az Update-en keresztül sem
-            // (túl komplex setup). Ehelyett a Station.LoadGoods side-effect-jét teszteljük:
-            bool loaded = stA.LoadGoods(GoodsType.People, 3);
+            bool loaded = station.LoadGoods(GoodsType.People, 3);
             Assert.True(loaded);
-            Assert.Equal(2, cityA.WaitingPassengers); // 5 - 3 = 2
+            Assert.Equal(2, city.WaitingPassengers); // 5 - 3 = 2
         }
 
         [Fact]
-        public void Bus_IsReadyToDepartFromStation_NoPickup_WhenNoPassengers()
+        public void Station_LoadGoods_People_ReturnsFalse_WhenNoPassengers()
         {
             var economy = new Economy();
             economy.Init(0);
 
-            // City with 0 passengers (population 1 → waiting = 0)
-            var cityA = new City(new Vector<int>(0, 0), 1); // 1/2 = 0 waiting
-            var stA = new Station(new Vector<int>(1, 0));
-            stA.Initialize(cityA, economy);
+            // population=1 → WaitingPassengers = 1/2 = 0
+            var city = new City(new Vector<int>(0, 0), 1);
+            var station = new Station(new Vector<int>(1, 0));
+            station.Initialize(city, economy);
 
-            // LoadGoods returns false with 0 stock
-            bool loaded = stA.LoadGoods(GoodsType.People, 1);
+            Assert.Equal(0, city.WaitingPassengers);
+
+            bool loaded = station.LoadGoods(GoodsType.People, 1);
             Assert.False(loaded);
+        }
+
+        [Fact]
+        public void Station_LoadGoods_People_ReturnsFalse_WhenRequestExceedsStock()
+        {
+            var economy = new Economy();
+            economy.Init(0);
+
+            var city = new City(new Vector<int>(0, 0), 4); // WaitingPassengers = 2
+            var station = new Station(new Vector<int>(1, 0));
+            station.Initialize(city, economy);
+
+            // Requesting more than available
+            bool loaded = station.LoadGoods(GoodsType.People, 5);
+            Assert.False(loaded);
+            Assert.Equal(2, city.WaitingPassengers); // unchanged
         }
     }
 }
