@@ -153,8 +153,8 @@ namespace Sudo_Make_Road.Model
                 // Ensure Station always has an Economy reference, regardless of how it was constructed.
                 if (obj is Station station)
                 {
-                    station.Initialize(station.BoundStructure, Economy);
-                    Stations.Add(station);
+                    newStation.Initialize(newStation.BoundStructure, Economy);
+                    Stations.Add(newStation);
                 }
                 if (obj is Garage newGarage)
                 {
