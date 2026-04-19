@@ -28,7 +28,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             HasType = true;
             Count += amount;
             Origin = origin;
-            CargoChanged.Invoke();
+            CargoChanged?.Invoke();
         }
 
         public void Unload()
@@ -36,7 +36,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Count = 0;
             HasType = false;
             Origin = null;
-            CargoChanged.Invoke();
+            CargoChanged?.Invoke();
         }
     }
 }

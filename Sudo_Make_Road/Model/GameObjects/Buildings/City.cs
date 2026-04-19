@@ -69,7 +69,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 return true;
             }
             _storage[type] -= amount;
-            StorageChanged.Invoke();
+            StorageChanged?.Invoke();
             return true;
         }
         public void StoreGoods(GoodsType type, int amount)
@@ -105,7 +105,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 WaitingPassengers + newPassengers,
                 maxWaiting
             );
-            StorageChanged.Invoke();
+            StorageChanged?.Invoke();
         }
     }
 }
