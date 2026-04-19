@@ -16,6 +16,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 {
     public class GameViewModel : ViewModelBase
     {
+        private System.Windows.Threading.DispatcherTimer _memoryCleanupTimer;
         public GameModel _model { get; private set; }
         public MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
@@ -38,6 +39,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         #endregion
 
         public DelegateCommand NewGameCommand { get; set; }
+        public DelegateCommand SelectToolCommand { get; set; }
+        public DelegateCommand ClosePopupCommand { get; }
         private IPopup _selectedPopup;
         public IPopup SelectedPopup
         {
@@ -50,15 +53,15 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             }
         }
         public bool IsPopupVisible => SelectedPopup != null;
-        public DelegateCommand ClosePopupCommand { get; }
         public GameViewModel(GameModel model, int mapSize, int chosenMoney)
         {
             MapVM = new MapViewModel(model, this);
             _model = model;
             TextureProvider = new TextureProvider();
-
+            Tool defaultInspectTool = new InspectTool(this);
             ToolBar = new ToolBar
             (
+                defaultInspectTool,
                 new SingleTool
                 (
                     new SmartPathTool(this, TextureProvider.GetTexture(typeof(SmartPathTool)))
@@ -106,12 +109,33 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
             NewGameCommand = new DelegateCommand((_) =>
             {
-                OpenNewGameMenu();
+                _model.PauseSimulation();
+                App.TriggerNewGameRequest();
             });
             ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
             _model.GenerateMap(mapSize, chosenMoney);
+            
+            _memoryCleanupTimer = new System.Windows.Threading.DispatcherTimer();
+            _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(5);
+            _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
+            _memoryCleanupTimer.Start();
+        }
+
+        private void MemoryCleanupTimer_Tick(object? sender, EventArgs e)
+        {
+            // We pass the current camera position from the MapVM
+            // so the ChunkManager knows what is "far away"
+            var bounds = MapVM.GetVisibleChunksBounds();
+
+            // 2. Prune based on those bounds
+            MapVM.chunkManager.PruneFarChunks(
+                bounds.firstChunkRenderedX,
+                bounds.firstChunkRenderedY,
+                bounds.lastChunkRenderedX,
+                bounds.lastChunkRenderedY
+            );
         }
 
         private void ClosePopup()
@@ -140,28 +164,9 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         {
             OnPropertyChanged(nameof(CurrentBalance));
         }
-
-        private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
+        public void Cleanup()
         {
-            _model.PauseSimulation();
-            GenerationSettingsViewModel setupViewModel = new GenerationSettingsViewModel();
-            GenerationSettingsWindow setupWindow = new GenerationSettingsWindow
-            {
-                DataContext = setupViewModel,
-            };
-            bool? result = setupWindow.ShowDialog();
-
-            setupWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-
-            if (result == true)
-            {
-                //Board.Clear();
-                _model.GenerateMap(setupViewModel.MapSize, 0);//HAVE TO FIX
-                _model.StartSimulation();
-            }
-            _model.UnPauseSimulation();
+            _model.Economy.BalanceChanged -= Economy_BalanceChanged;
         }
-
-
     }
 }

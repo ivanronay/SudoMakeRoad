@@ -18,11 +18,32 @@ namespace Sudo_Make_Road
 {
     public class GameMapRenderer : FrameworkElement
     {
-        //THIS IS SOME KIND OF BLACK MAGIC
-        //binds ViewModel directly to XAML
         public static readonly DependencyProperty ViewModelProperty =
-        DependencyProperty.Register("ViewModel", typeof(GameViewModel), typeof(GameMapRenderer),
-        new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+        DependencyProperty.Register(
+            "ViewModel",
+            typeof(GameViewModel),
+            typeof(GameMapRenderer),
+            new FrameworkPropertyMetadata(
+                null,
+                FrameworkPropertyMetadataOptions.AffectsRender,
+                OnViewModelChanged // <--- ADD THIS CALLBACK
+            ));
+
+        // This method runs every time the ViewModel is swapped (e.g., New Game)
+        private static void OnViewModelChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            // 'd' is the GameMapRenderer instance
+            if (d is GameMapRenderer renderer && e.NewValue is GameViewModel newVM)
+            {
+                // IMMEDIATELY push the current ActualSize to the new ViewModel
+                // This prevents the (0,0) size bug on New Game
+                if (newVM.MapVM != null)
+                {
+                    newVM.MapVM.ViewportSize = renderer.RenderSize;
+                }
+            }
+        }
+
         public GameViewModel ViewModel
         {
             get { return (GameViewModel)GetValue(ViewModelProperty); }
@@ -34,7 +55,8 @@ namespace Sudo_Make_Road
             //RenderOptions.SetEdgeMode(this, EdgeMode.Aliased);
 
             // Disable blur
-            RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.NearestNeighbor);
+            RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);
+            this.SizeChanged += GameMapRenderer_SizeChanged;
 
 
             CompositionTarget.Rendering += OnCompositionTargetRendering;
@@ -43,10 +65,17 @@ namespace Sudo_Make_Road
         {
             if (ViewModel == null || ViewModel.MapVM == null) return;
 
-            ViewModel.MapVM.ProcessPendingTileChanged();
+            var bounds = ViewModel.MapVM.GetVisibleChunksBounds();
+
+            ViewModel.MapVM.chunkManager.UpdateVisibleChunks(
+                bounds.firstChunkRenderedX,
+                bounds.firstChunkRenderedY,
+                bounds.lastChunkRenderedX,
+                bounds.lastChunkRenderedY
+            );
+
+            ViewModel.MapVM.ProcessPendingTileChanges();
             ProcessDirtyChunks();
-            // If the game is unpaused, or we need an animation (like blinking or car animation)
-            // Tell WPF to redraw the screan (this uses Vsync)
             this.InvalidateVisual();
         }
 
@@ -64,7 +93,7 @@ namespace Sudo_Make_Road
             PushCameraTransform(dc);
 
             //this is (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) tupple
-            var bounds = GetVisibleChunksBounds();
+            var bounds = ViewModel.MapVM.GetVisibleChunksBounds();
 
             // 4. DRAW! (Map AKA first layer)
             DrawBackgroundChunks(dc, bounds);
@@ -87,7 +116,7 @@ namespace Sudo_Make_Road
             if (!(ViewModel.ToolBar.SelectedTool is RemoveTool)) return;
             dc.PushOpacity(0.5);
 
-            var bounds = GetVisibleTileBounds(); // Gets TILES, not chunks!
+            var bounds = ViewModel.MapVM.GetVisibleTileBounds(); // Gets TILES, not chunks!
 
             for (int y = bounds.startY; y <= bounds.endY; y++)
             {
@@ -177,7 +206,7 @@ namespace Sudo_Make_Road
         private void ProcessDirtyChunks()
         {
             int rebakeBudget = 2;
-            var bounds = GetVisibleChunksBounds();
+            var bounds = ViewModel.MapVM.GetVisibleChunksBounds();
 
             for (int chunkY = bounds.firstChunkRenderedY; chunkY <= bounds.lastChunkRenderedY; chunkY++)
             {
@@ -195,41 +224,13 @@ namespace Sudo_Make_Road
             }
         }
 
-        private (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) GetVisibleChunksBounds()
+        private void GameMapRenderer_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            int chunkWorldSize = MapViewModel.CHUNK_SIZE_TILES * MapViewModel.WORLD_TILE_SIZE;//1280 now
-
-            var map = ViewModel._model.Map;
-
-            // Calculate what is on the screen
-            double visibleWorldWidth = ActualWidth / ViewModel.MapVM.Zoom;
-            double visibleWorldHeight = ActualHeight / ViewModel.MapVM.Zoom;
-
-            int firstChunkRenderedX = Math.Max(0, (int)(ViewModel.MapVM.CameraX / chunkWorldSize));
-            int firstChunkRenderedY = Math.Max(0, (int)(ViewModel.MapVM.CameraY / chunkWorldSize));
-
-            int lastPhisicalChunkX = (map.Width / MapViewModel.CHUNK_SIZE_TILES) - 1;
-            int lastPhisicalChunkY = (map.Height / MapViewModel.CHUNK_SIZE_TILES) - 1;
-
-            int lastChunkRenderedX = Math.Min(lastPhisicalChunkX, (int)((ViewModel.MapVM.CameraX + visibleWorldWidth) / chunkWorldSize));
-            int lastChunkRenderedY = Math.Min(lastPhisicalChunkY, (int)((ViewModel.MapVM.CameraY + visibleWorldHeight) / chunkWorldSize));
-
-            return (firstChunkRenderedX, firstChunkRenderedY, lastChunkRenderedX, lastChunkRenderedY);
-        }
-
-        private (int startX, int startY, int endX, int endY) GetVisibleTileBounds()
-        {
-            double tileSize = MapViewModel.WORLD_TILE_SIZE;
-            double visibleWidth = ActualWidth / ViewModel.MapVM.Zoom;
-            double visibleHeight = ActualHeight / ViewModel.MapVM.Zoom;
-
-            int startX = Math.Max(0, (int)(ViewModel.MapVM.CameraX / tileSize));
-            int startY = Math.Max(0, (int)(ViewModel.MapVM.CameraY / tileSize));
-
-            int endX = Math.Min(ViewModel._model.Map.Width - 1, (int)((ViewModel.MapVM.CameraX + visibleWidth) / tileSize) + 1);
-            int endY = Math.Min(ViewModel._model.Map.Height - 1, (int)((ViewModel.MapVM.CameraY + visibleHeight) / tileSize) + 1);
-
-            return (startX, startY, endX, endY);
+            // Push the current actual size of the renderer to the ViewModel
+            if (ViewModel?.MapVM != null)
+            {
+                ViewModel.MapVM.ViewportSize = e.NewSize;
+            }
         }
 
         private void PushCameraTransform(DrawingContext dc)
