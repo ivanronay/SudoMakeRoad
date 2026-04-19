@@ -45,13 +45,13 @@ namespace Sudo_Make_Road.Model.MapRelated
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
-            int cityCount = Math.Max(2, area / 840);
+            int cityCount = Math.Max(2, area / 2000);
             CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, numberOfCities: cityCount));
             var placedCities = cityGen.GenerateCities(this); // We take
 
-            int industrialCount = Math.Max(2, area / 730);
+            int industrialCount = Math.Max(3, area / 1000);
             // # 6 Resource Structures: Scattered across the map
-            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
+            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: industrialCount));
             industrialGen.Generate(this, placedCities);
             // Néhány város lerakása véletlenszerűen
 
