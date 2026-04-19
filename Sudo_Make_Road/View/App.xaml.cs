@@ -69,8 +69,8 @@ namespace Sudo_Make_Road
                     {
                         gvm.Cleanup();
                     }
+                    Application.Current.Shutdown();
                 };
-
                 _currentMainWindow.Show();
             }
             else
