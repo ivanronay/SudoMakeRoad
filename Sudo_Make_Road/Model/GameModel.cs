@@ -67,11 +67,11 @@ namespace Sudo_Make_Road.Model
             Forest.Update();
             if (Map != null)
             {
-                foreach (var structure in Map.Structures.OfType<IndustrialBuilding>().ToList())
+                foreach (var structure in Map.GetStructuresSnapshot().OfType<IndustrialBuilding>())
                 {
                     structure.TryProduce(elapsedTime);
                 }
-                foreach (var city in Map.Structures.OfType<City>().ToList())
+                foreach (var city in Map.GetStructuresSnapshot().OfType<City>())
                 {
                     city.GeneratePassengers(elapsedTime);
                 }

@@ -14,6 +14,16 @@ namespace Sudo_Make_Road.Model.MapRelated
         // Add old and new object to the TileChanged
         public event Action<Vector<int>, IStaticObject, IStaticObject> TileChanged;
         public HashSet<Structure> Structures { get; private set; }
+        private readonly object _structuresLock = new object();
+
+        /// <summary>Returns a thread-safe snapshot of Structures for iteration.</summary>
+        public List<Structure> GetStructuresSnapshot()
+        {
+            lock (_structuresLock)
+            {
+                return new List<Structure>(Structures);
+            }
+        }
         private HashSet<Vector<int>> _dirtyTilesAtTick = new(1000);
         private Random _rng;
         public Map(int width, int height, Random rng)
@@ -45,13 +55,13 @@ namespace Sudo_Make_Road.Model.MapRelated
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
-            int cityCount = Math.Max(2, area / 840);
+            int cityCount = Math.Max(2, area / 2000);
             CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, numberOfCities: cityCount));
             var placedCities = cityGen.GenerateCities(this); // We take
 
-            int industrialCount = Math.Max(2, area / 730);
+            int industrialCount = Math.Max(3, area / 1000);
             // # 6 Resource Structures: Scattered across the map
-            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: 12));
+            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: industrialCount));
             industrialGen.Generate(this, placedCities);
             // Néhány város lerakása véletlenszerűen
 
@@ -73,9 +83,12 @@ namespace Sudo_Make_Road.Model.MapRelated
             Tiles[x, y] = new Tile(type, relativeOffset);
             if (type is Structure s)
             {
-                if (!Structures.Contains(s))
+                lock (_structuresLock)
                 {
-                    Structures.Add(s);
+                    if (!Structures.Contains(s))
+                    {
+                        Structures.Add(s);
+                    }
                 }
                 if (relativeOffset.x == 0 && relativeOffset.y == 0)
                 {
