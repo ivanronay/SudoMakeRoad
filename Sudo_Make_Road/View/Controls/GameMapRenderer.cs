@@ -43,8 +43,15 @@ namespace Sudo_Make_Road
         private void OnCompositionTargetRendering(object sender, EventArgs e)
         {
             if (ViewModel == null || ViewModel.MapVM == null) return;
-            // If the game is unpaused, or we need an animation (like blinking or car animation)
-            // Tell WPF to redraw the screan (this uses Vsync)
+
+            var bounds = GetVisibleChunksBounds();
+
+            ViewModel.MapVM.chunkManager.UpdateVisibleChunks(
+                bounds.firstChunkRenderedX,
+                bounds.firstChunkRenderedY,
+                bounds.lastChunkRenderedX,
+                bounds.lastChunkRenderedY
+            );
             ProcessDirtyChunks();
             this.InvalidateVisual();
         }
@@ -218,7 +225,7 @@ namespace Sudo_Make_Road
             }
         }
 
-        private (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) GetVisibleChunksBounds()
+        public (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) GetVisibleChunksBounds()
         {
             int chunkWorldSize = MapViewModel.CHUNK_SIZE_TILES * MapViewModel.WORLD_TILE_SIZE;//1280 now
 

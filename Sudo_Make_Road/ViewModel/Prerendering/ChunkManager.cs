@@ -1,4 +1,8 @@
-﻿using Sudo_Make_Road.Model;
+﻿#region Referances
+// ConcurrentHashSet source referance
+// https://stackoverflow.com/questions/18922985/concurrent-hashsett-in-net-framework
+#endregion
+using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
@@ -7,6 +11,8 @@ using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ViewModels;
+using System.Collections.Concurrent; // IMPORTANT. WHIS NEEDED TO BE ASYNC
+using BlahBlah.Utilities; // CODE FROM BlahBlah, A CONCURRENT HASHSET IMPLEMENTATION ()
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -17,29 +23,108 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
     {
         private GameModel _model;
         private GameViewModel _gameVM;
-        public Dictionary<Vector<int>, ImageSource> Chunks { get; private set; }
-        public HashSet<Vector<int>> DirtyChunks { get; private set; }
+        public ConcurrentDictionary<Vector<int>, ImageSource> Chunks { get; private set; }
+        public ConcurrentHashSet<Vector<int>> DirtyChunks { get; private set; }
+
+        // Tracks chunks that are CURRENTLY being baked so we don't enqueue them 100 times.
+        private ConcurrentDictionary<Vector<int>, byte> _pendingChunks;
+        private ConcurrentQueue<Vector<int>> _bakeQueue;
+
+        // Use an integer for atomic locking (0 = idle, 1 = baking)
+        private int _isBaking;
         public ChunkManager(GameModel _model, GameViewModel _gameVM)
         {
             this._model = _model;
             this._gameVM = _gameVM;
-            Chunks = new();
-            DirtyChunks = new();
+            Chunks = new ConcurrentDictionary<Vector<int>, ImageSource>();
+            DirtyChunks = new ConcurrentHashSet<Vector<int>>();
+            _pendingChunks = new ConcurrentDictionary<Vector<int>, byte>();
+            _bakeQueue = new ConcurrentQueue<Vector<int>>();
+            _isBaking = 0;
         }
-        public void BakeAllMapChunks(TextureProvider textureProvider)
+        public void UpdateVisibleChunks(int firstChunkX, int firstChunkY, int lastChunkX, int lastChunkY)
         {
-            //Calculate how many chunks we need
-            int chunksX_cnt = _model.Map.Width / MapViewModel.CHUNK_SIZE_TILES;
-            int chunksY_cnt = _model.Map.Height / MapViewModel.CHUNK_SIZE_TILES;
+            if (_model == null || _model.Map == null) return;
+            int buffer = 2;
+            int startX = Math.Max(0, firstChunkX - buffer);
+            int startY = Math.Max(0, firstChunkY - buffer);
+            int endX = Math.Min(_model.Map.Width / MapViewModel.CHUNK_SIZE_TILES, lastChunkX + buffer);
+            int endY = Math.Min(_model.Map.Width / MapViewModel.CHUNK_SIZE_TILES, lastChunkY + buffer);
 
-            for (int chunkY = 0; chunkY < chunksY_cnt; chunkY++)
+            for (int x = startX; x <= endX; x++)
             {
-                for (int chunkX = 0; chunkX < chunksX_cnt; chunkX++)
+                for (int y = startY; y <= endY; y++)
                 {
-                    Chunks[new Vector<int>(chunkX, chunkY)] = BakeSingleChunk(textureProvider, chunkX, chunkY, 32);
+                    Vector<int> pos = new Vector<int>(x, y);
+
+                    // ATOMIC CHECK:
+                    // 1. Is it already baked? 
+                    // 2. Is it already waiting in the queue?
+                    if (!Chunks.ContainsKey(pos) && _pendingChunks.TryAdd(pos, 0))
+                    {
+                        _bakeQueue.Enqueue(pos);
+                    }
                 }
             }
+            // Use Interlocked to ensure only ONE background task is ever running.
+            if (System.Threading.Interlocked.CompareExchange(ref _isBaking, 1, 0) == 0)
+            {
+                Task.Run(ProcessBakeQueue);
+            }
         }
+        private async Task ProcessBakeQueue()
+        {
+            try
+            {
+                while (_bakeQueue.TryDequeue(out Vector<int> pos))
+                {
+                    // Bake the chunk on the background thread.
+                    var texture = BakeSingleChunk(_gameVM.TextureProvider, pos.x, pos.y, 32);
+                    // This is thread safe, ConcurrentDictionary handles the lock.
+                    Chunks[pos] = texture;
+
+                    // Remove from pending so it can be re-baked if it becomes dirty later.
+                    _pendingChunks.TryRemove(pos, out _);
+                }
+            }
+            finally
+            {
+                // Reset the lock so the next UpdateVisibleChunks call can start a new task.
+                System.Threading.Interlocked.Exchange(ref _isBaking, 1);
+            }
+        }
+
+        // Memory Management: Call this occasionally
+        // to prevent RAM from exploding on a 5000x5000 map.
+        public void PruneFarChunks(int firstX, int firstY, int lastX, int lastY)
+        {
+            // The "Safe Zone" to not delete chunks that are currently on the screen
+            int margin = 10;
+
+            int safeStartX = firstX - margin;
+            int safeStartY = firstY - margin;
+            int safeEndX = lastX + margin;
+            int safeEndY = lastY + margin;
+
+            // Find all chunks that are OUTSIDE the safe zone
+            var keysToRemove = Chunks.Keys.Where(pos =>
+                pos.x < safeStartX ||
+                pos.x > safeEndX ||
+                pos.y < safeStartY ||
+                pos.y > safeEndY
+            ).ToList();
+
+            foreach (var key in keysToRemove)
+            {
+                // ATOMIC FIX: 
+                // We must remove it from BOTH the cache and the pending set.
+                // If we leave it in _pendingChunks, UpdateVisibleChunks will think 
+                // it's still baking and will NEVER re-enqueue it, leaving a blank hole.
+                Chunks.TryRemove(key, out _);
+                _pendingChunks.TryRemove(key, out _);
+            }
+        }
+
         //Resolution variable is not needed, leave it, so we can easily change default image size
         public ImageSource BakeSingleChunk(TextureProvider textureProvider, int chunkX, int chunkY, int resolution)
         {

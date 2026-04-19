@@ -16,6 +16,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 {
     public class GameViewModel : ViewModelBase
     {
+        private System.Windows.Threading.DispatcherTimer _memoryCleanupTimer;
         public GameModel _model { get; private set; }
         public MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
@@ -114,6 +115,26 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
             _model.GenerateMap(mapSize, chosenMoney);
+            
+            _memoryCleanupTimer = new System.Windows.Threading.DispatcherTimer();
+            _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(25);
+            _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
+            _memoryCleanupTimer.Start();
+        }
+
+        private void MemoryCleanupTimer_Tick(object? sender, EventArgs e)
+        {
+            //// We pass the current camera position from the MapVM
+            //// so the ChunkManager knows what is "far away"
+            //var bounds = MapVM.GetVisibleChunksBounds();
+
+            //// 2. Prune based on those bounds
+            //MapVM.chunkManager.PruneFarChunks(
+            //    bounds.firstChunkRenderedX,
+            //    bounds.firstChunkRenderedY,
+            //    bounds.lastChunkRenderedX,
+            //    bounds.lastChunkRenderedY
+            //);
         }
 
         private void ClosePopup()
