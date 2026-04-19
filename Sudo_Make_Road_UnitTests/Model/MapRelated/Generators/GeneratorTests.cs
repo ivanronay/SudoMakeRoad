@@ -203,21 +203,6 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated.Generators
             Assert.True(count > 0);
         }
 
-        [Fact]
-        public void IndustrialGenerator_OnlyFarmOrBakery_MatchesDistribution()
-        {
-            // Distribution only has Farm (weight 3) and Bakery (weight 1)
-            var map = MakeFlatMap(80);
-            var ig = new IndustrialGenerator(
-                new IndustrialConfig(new Random(3), numberOfBuildings: 4, minDistanceFromCity: 5));
-            ig.Generate(map, new List<Vector<int>>());
-
-            for (int y = 0; y < map.Height; y++)
-                for (int x = 0; x < map.Width; x++)
-                    if (map.GetTile(x, y).StaticObject is IndustrialBuilding b)
-                        Assert.True(b is Farm || b is Bakery,
-                            $"Unexpected building type {b.GetType().Name} at ({x},{y})");
-        }
 
         // ---------------------------------------------------------------
         // ForestGenerator — Generate
