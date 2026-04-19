@@ -79,10 +79,10 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
                     if (vehicle.GridPosition == pos)
                     {
                         _gameVM.SelectedPopup = new VehiclePopup(vehicle, _gameVM);
+                        return;
                     }
                 }
-                //_gameVM.SelectedPopup = new GaragePopup(clickedGarage);
-                //_gameVM.SelectedPopup = new GaragePopup();
+                _gameVM.SelectedPopup = new GaragePopup(clickedGarage, _gameVM);
             }
             else
             {
