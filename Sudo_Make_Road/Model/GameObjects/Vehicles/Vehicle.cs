@@ -74,6 +74,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
                     if (!Navigator.HasPath)
                     {
+                        Navigator.CheckArrival(this, 5.0);
+
                         Navigator.UpdateArrivedStationFromPosition(Motor.GridPosition);
 
                         Station current = Navigator.GetLastArrivedStation();
@@ -89,7 +91,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
 
 
-        // --- WAITING HELPERS ---
+        # region WAITING HELPERS
         public void StartWaitTicks(int currentTick, int ticksToWait)
         {
             if (ticksToWait <= 0) return;
@@ -112,8 +114,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         {
             return true;
         }
-
-        // --- HELPER METHODS FOR MODEL ---
+        #endregion
+        #region HELPER METHODS FOR MODEL
         public void DegradateCondition(double amount)
         {
             Condition -= amount;
@@ -131,8 +133,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             return damage * 5;
         }
         public void SendToRepair(Garage garage, Queue<Vector<int>> path) => Navigator.SetRepairDetour(garage, path);
-
-        #region HELPER METHODS FOR UI
+        #endregion
+        #region HELPER METHODS FOR VM
+        public int Count { get; }
         public IReadOnlyList<Station> Route => Navigator.Route;
         public Vector<int> GridPosition
         {

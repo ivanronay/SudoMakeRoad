@@ -14,6 +14,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         public override void Produce()
         {
             AddToStorage(GoodsType.IronOre, ProductionRate);
+            OnStorageChanged();
         }
     }
 }

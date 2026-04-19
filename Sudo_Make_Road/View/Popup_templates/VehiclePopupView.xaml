@@ -80,38 +80,43 @@
 
             <ProgressBar Width="100" Margin="10,0,0,0" Value="{Binding CurrentCondition, Mode=OneWay}" Style="{StaticResource ConditionBarStyle}" />
         </StackPanel>
-        
 
-        <!--This will prevent the window growing insainly high (basically set the stations scrollable)-->
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="20,15,20,10">
-            <!-- ItemsControl loops through the ObservableCollection -->
-            <ItemsControl ItemsSource="{Binding Stops}">
-                <ItemsControl.ItemTemplate>
-                    <!-- This DataTemplate defines how ONE single station looks in the list -->
-                    <DataTemplate>
-                        <Border BorderBrush="#E8D8C8" BorderThickness="0,0,0,1" Margin="0,5,0,5" Padding="0,0,0,5">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="2" Margin="20,15,20,10">
+            <TextBlock Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" Text="{Binding CargoType}" Foreground="#E8D8C8" FontFamily="{StaticResource Arcade_Classic}" FontSize="16" Margin="0,0,0,0"/>
+            <TextBlock Grid.Row="2" VerticalAlignment="Top" HorizontalAlignment="Center" Text="{Binding CargoCount}" Foreground="#E8D8C8" FontFamily="{StaticResource Arcade_Classic}" FontSize="16" Margin="0,0,0,0"/>
+
+            <!--This will prevent the window growing insainly high (basically set the stations scrollable)-->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                <!-- ItemsControl loops through the ObservableCollection -->
+                <ItemsControl ItemsSource="{Binding Stops}">
+                    <ItemsControl.ItemTemplate>
+                        <!-- This DataTemplate defines how ONE single station looks in the list -->
+                        <DataTemplate>
+                            <Border BorderBrush="#E8D8C8" BorderThickness="0,0,0,1" Margin="0,5,0,5" Padding="0,0,0,5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
                                 
-                                <TextBlock Grid.Column="0" Text="{Binding StationName}" 
-                                           Foreground="#E8D8C8" FontSize="12" 
-                                           FontFamily="{StaticResource Arcade_Classic}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="0" Text="{Binding StationName}" 
+                                               Foreground="#E8D8C8" FontSize="12" 
+                                               FontFamily="{StaticResource Arcade_Classic}" VerticalAlignment="Center" />
                                 
-                                <Button Grid.Column="1" Content="X" Command="{Binding DeleteStopCommand}"
-                                        Foreground="#800000" Background="Transparent" BorderThickness="0" 
-                                        FontWeight="Bold" FontSize="10" FontFamily="{StaticResource Arcade_Classic}" 
-                                        Cursor="Hand" ToolTip="Remove Stop"/>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                                    <Button Grid.Column="1" Content="X" Command="{Binding DeleteStopCommand}"
+                                            Foreground="#800000" Background="Transparent" BorderThickness="0" 
+                                            FontWeight="Bold" FontSize="10" FontFamily="{StaticResource Arcade_Classic}" 
+                                            Cursor="Hand" ToolTip="Remove Stop"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            
 
-        </ScrollViewer>
-
+            </ScrollViewer>
+        </StackPanel>
     </Grid>
     <!--</Border>-->
 
