@@ -26,7 +26,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public VehicleType Type { get; protected set; }
         public event Action ConditionChanged;
 
-        // Prototype design pattern. This is needed when we place a truck
         public Vehicle(double speed = 5.0)
         {
             Motor = new VehicleMotor(speed);

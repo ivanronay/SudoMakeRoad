@@ -150,20 +150,19 @@ namespace Sudo_Make_Road.Model
             {
                 Economy.Spend(obj.CostOfPlacement(position, Map));
                 obj.PlaceOn(position, Map);
-
                 // Ensure Station always has an Economy reference, regardless of how it was constructed.
-                if (obj is Station station)
+                if (obj is Station newStation)
                 {
-                    station.Initialize(station.BoundStructure, Economy);
-                    Stations.Add(station);
+                    station.Initialize(newStation.BoundStructure, Economy);
+                    Stations.Add(newStation);
                 }
                 if (obj is Garage newGarage)
                 {
                     Garages.Add(newGarage);
                 }
                 return true;
-
             }
+            
             return false;
         }
         public void StartSimulation()
