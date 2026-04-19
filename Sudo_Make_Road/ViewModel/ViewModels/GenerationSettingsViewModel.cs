@@ -60,7 +60,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 {
                     _isSmallSelected = false;
                     _isMediumSelected = false;
-                    MapSize = 150;
+                    MapSize = 1000;
                     UpdateStartingMoney();
                 }
             }
