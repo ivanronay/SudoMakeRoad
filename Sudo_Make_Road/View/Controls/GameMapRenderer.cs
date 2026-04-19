@@ -74,6 +74,8 @@ namespace Sudo_Make_Road
                 bounds.lastChunkRenderedX,
                 bounds.lastChunkRenderedY
             );
+
+            ViewModel.MapVM.ProcessPendingTileChanges();
             ProcessDirtyChunks();
             this.InvalidateVisual();
         }

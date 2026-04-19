@@ -1,11 +1,12 @@
 ﻿using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.Prerendering;
+using System.Collections.Concurrent;
 using System.Windows;
 using System.Windows.Media;
-using System.Collections.Concurrent;
-using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 
 namespace Sudo_Make_Road.ViewModel.ViewModels
 {
@@ -202,14 +203,24 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         {
             RequestRedraw?.Invoke();
         }
-        public void ProcessPendingTileChanged()
+        public void ProcessPendingTileChanges()
         {
-            while(_pendingTileChanges.TryDequeue(out Vector<int> pos))
+            if (_pendingTileChanges.IsEmpty) return;
+
+            // 1. Collect all changes from the queue into a dictionary
+            // We use a dictionary so if the same tile changed 5 times, we only bake it once.
+            var changes = new Dictionary<Vector<int>, IStaticObject>();
+
+            while (_pendingTileChanges.TryDequeue(out Vector<int> pos))
             {
-                int chunkX = pos.x / CHUNK_SIZE_TILES;
-                int chunkY = pos.y / CHUNK_SIZE_TILES;
-                chunkManager.DirtyChunks.Add(new Vector<int>(chunkX, chunkY));
+                // Get the CURRENT object at that position from the model
+                var currentObj = _model.Map.GetTile(pos).StaticObject;
+                changes[pos] = currentObj;
             }
+
+            // 2. Tell the ChunkManager that these specific chunks are now "dirty"
+            // This marks the chunks for rebaking in the next frame.
+            chunkManager.MarkChunksAsDirty(changes);
         }
     }
 }
