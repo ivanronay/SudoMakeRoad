@@ -69,28 +69,50 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
             // Use Interlocked to ensure only ONE background task is ever running.
             if (System.Threading.Interlocked.CompareExchange(ref _isBaking, 1, 0) == 0)
             {
-                Task.Run(ProcessBakeQueue);
+                Task.Run(ProcessBakeQueueAsync);
             }
         }
-        private async Task ProcessBakeQueue()
+        private async Task ProcessBakeQueueAsync()
         {
             try
             {
-                while (_bakeQueue.TryDequeue(out Vector<int> pos))
+                // We process in BATCHES to allow the CPU to use all cores
+                while (!_bakeQueue.IsEmpty)
                 {
-                    // Bake the chunk on the background thread.
-                    var texture = BakeSingleChunk(_gameVM.TextureProvider, pos.x, pos.y, 32);
-                    // This is thread safe, ConcurrentDictionary handles the lock.
-                    Chunks[pos] = texture;
+                    List<Vector<int>> batch = new List<Vector<int>>();
 
-                    // Remove from pending so it can be re-baked if it becomes dirty later.
-                    _pendingChunks.TryRemove(pos, out _);
+                    // Grab up to 16 chunks at a time for parallel processing
+                    while (batch.Count < 16 && _bakeQueue.TryDequeue(out Vector<int> pos))
+                    {
+                        batch.Add(pos);
+                    }
+
+                    // PARALLEL BAKE: Use all CPU cores to bake this batch
+                    Parallel.ForEach(batch, pos =>
+                    {
+                        try
+                        {
+                            var texture = BakeSingleChunk(_gameVM.TextureProvider, pos.x, pos.y, 32);
+                            Chunks[pos] = texture;
+                        }
+                        finally
+                        {
+                            // Always remove from pending, even if baking failed
+                            _pendingChunks.TryRemove(pos, out _);
+                        }
+                    });
+
+                    // Give the UI thread a tiny breathing room between batches
+                    await Task.Yield();
                 }
+            }
+            catch (System.Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Bake Error: {ex.Message}");
             }
             finally
             {
-                // Reset the lock so the next UpdateVisibleChunks call can start a new task.
-                System.Threading.Interlocked.Exchange(ref _isBaking, 1);
+                System.Threading.Interlocked.Exchange(ref _isBaking, 0);
             }
         }
 
@@ -98,28 +120,19 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
         // to prevent RAM from exploding on a 5000x5000 map.
         public void PruneFarChunks(int firstX, int firstY, int lastX, int lastY)
         {
-            // The "Safe Zone" to not delete chunks that are currently on the screen
             int margin = 10;
-
             int safeStartX = firstX - margin;
             int safeStartY = firstY - margin;
             int safeEndX = lastX + margin;
             int safeEndY = lastY + margin;
 
-            // Find all chunks that are OUTSIDE the safe zone
             var keysToRemove = Chunks.Keys.Where(pos =>
-                pos.x < safeStartX ||
-                pos.x > safeEndX ||
-                pos.y < safeStartY ||
-                pos.y > safeEndY
+                pos.x < safeStartX || pos.x > safeEndX ||
+                pos.y < safeStartY || pos.y > safeEndY
             ).ToList();
 
             foreach (var key in keysToRemove)
             {
-                // ATOMIC FIX: 
-                // We must remove it from BOTH the cache and the pending set.
-                // If we leave it in _pendingChunks, UpdateVisibleChunks will think 
-                // it's still baking and will NEVER re-enqueue it, leaving a blank hole.
                 Chunks.TryRemove(key, out _);
                 _pendingChunks.TryRemove(key, out _);
             }

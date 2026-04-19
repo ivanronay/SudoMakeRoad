@@ -119,24 +119,24 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             _model.GenerateMap(mapSize, chosenMoney);
             
             _memoryCleanupTimer = new System.Windows.Threading.DispatcherTimer();
-            _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(25);
+            _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(5);
             _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
             _memoryCleanupTimer.Start();
         }
 
         private void MemoryCleanupTimer_Tick(object? sender, EventArgs e)
         {
-            //// We pass the current camera position from the MapVM
-            //// so the ChunkManager knows what is "far away"
-            //var bounds = MapVM.GetVisibleChunksBounds();
+            // We pass the current camera position from the MapVM
+            // so the ChunkManager knows what is "far away"
+            var bounds = MapVM.GetVisibleChunksBounds();
 
-            //// 2. Prune based on those bounds
-            //MapVM.chunkManager.PruneFarChunks(
-            //    bounds.firstChunkRenderedX,
-            //    bounds.firstChunkRenderedY,
-            //    bounds.lastChunkRenderedX,
-            //    bounds.lastChunkRenderedY
-            //);
+            // 2. Prune based on those bounds
+            MapVM.chunkManager.PruneFarChunks(
+                bounds.firstChunkRenderedX,
+                bounds.firstChunkRenderedY,
+                bounds.lastChunkRenderedX,
+                bounds.lastChunkRenderedY
+            );
         }
 
         private void ClosePopup()
