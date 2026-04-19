@@ -15,10 +15,8 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         {
             base.OnMouseDown(sender, e);
             Vector<int> position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
-            // Create a fresh station instance per placement to avoid sharing one object.
-            Station newStation = new Station(_gameVM._model);
-            _gameVM._model.PlaceObject(newStation, position);
-            _gameVM.MapVM.RequestRedrawMap(); // need: lokalized redraw
+            _gameVM._model.PlaceObject(BoundItem, position); // need: copy construct
+            _gameVM._model.Stations.Add(BoundItem);
         }
     }
 }

@@ -78,7 +78,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             _economy.EarnForGoods(type, amount, distMultiplier);
             return true;
         }
-
+        #region IPlaceable
         public bool CanPlaceOn(Vector<int> pos, Map map)
         {
             // Valid 1x1 area
@@ -119,6 +119,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 }
             }
         }
+        #endregion
+        #region IDeepCopy
         public Station DeepCopy() => new Station(_boundStructure, _economy, Position);
+        #endregion
     }
 }

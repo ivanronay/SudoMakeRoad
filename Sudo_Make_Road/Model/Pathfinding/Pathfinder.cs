@@ -4,6 +4,7 @@ using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using System.Reflection;
 
 
 namespace Sudo_Make_Road.Model.Pathfinding
@@ -64,19 +65,17 @@ namespace Sudo_Make_Road.Model.Pathfinding
 
             // Can we EXIT the current tile in this direction?
             bool canExit = false;
-            if (currentObj is Road currentRoad)
-                canExit = currentRoad.Connections.HasFlag(outwardConnection);
-            else if (currentObj is Station)
-                canExit = true;
+            if (currentObj is Road currentRoad)          canExit = currentRoad.Connections.HasFlag(outwardConnection);
+            else if (currentObj is Bridge currentBridge) canExit = IsBridgeConnected(currentBridge, outwardConnection);
+            else if (currentObj is Station || currentObj is Garage) canExit = true;
 
             if (!canExit) return false;
 
             // Can we ENTER the neighbor tile from this direction?
             bool canEnter = false;
-            if (neighborObj is Road neighborRoad)
-                canEnter = neighborRoad.Connections.HasFlag(inwardConnection);
-            else if (neighborObj is Station && neighbor == destination) // Have we found the end?
-                canEnter = true;
+            if (neighborObj is Road neighborRoad) canEnter = neighborRoad.Connections.HasFlag(inwardConnection);
+            else if (neighborObj is Bridge neighborBridge) canEnter = IsBridgeConnected(neighborBridge, inwardConnection);
+            else if (neighborObj is Station || neighborObj is Garage && neighbor == destination && currentObj is Road || currentObj is Bridge) canEnter = true;
 
             return canEnter;
         }
@@ -99,6 +98,13 @@ namespace Sudo_Make_Road.Model.Pathfinding
             }
             path.Reverse();
             return new Queue<Vector<int>>(path);
+        }
+        private bool IsBridgeConnected(Bridge bridge, Connection dir)
+        {
+            if (bridge.Orientation == Orientation.VERTICAL)
+                return dir == Connection.UP || dir == Connection.DOWN;
+            else
+                return dir == Connection.LEFT || dir == Connection.RIGHT;
         }
     }
 }

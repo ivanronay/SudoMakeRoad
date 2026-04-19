@@ -8,41 +8,66 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
     public class VehicleNavigator
     {
-        private List<Station> _route;
+        private Garage? _repairTarget = null;
+        public bool IsHeadingToRepair => _repairTarget != null;
+        private List<Station> _route = new();
         public IReadOnlyList<Station> Route => _route;
 
         // The Physical Path (A* output)
-        private Queue<Vector<int>> _currentPath;
+        private Queue<Vector<int>> _currentPath = new();
         private int _currentStationIndex = 0;
-        public bool IsCalculatingPath { get; private set; }
-
         private IPathfinder _pathfinder;
+
+        public bool IsCalculatingPath { get; private set; }
 
         // Tells the vehicle if it's currently holding a path to follow
         public bool HasPath => _currentPath.Count > 0;
 
         // Tells the vehicle if it needs to ask A* for a new path
-        public bool NeedsPath => _currentPath.Count == 0 && _route.Count >= 2 && !IsCalculatingPath;
+        public bool NeedsPath => (_currentPath?.Count ?? 0) == 0 && (_route?.Count ?? 0) >= 1 && !IsCalculatingPath;
+        public double WaitTimeRemaining { get; set; } = 0;
 
         public VehicleNavigator()
         {
-            _route = new();
-            _currentPath = new();
             IsCalculatingPath = false;
             _currentStationIndex = 0;
             _pathfinder = new Pathfinder();
         }
-        public bool AddStop(Station station)
+        public void SetRepairDetour(Garage garage, Queue<Vector<int>> routeToGarage)
         {
-            if (_route.Contains(station)) return false; // Prevent duplicates
-            _route.Add(station);
+            _repairTarget = garage;
+            _currentPath = routeToGarage;
+
+            _currentStationIndex++;
+            if (_currentStationIndex < 0) _currentStationIndex = _route.Count - 1;
+        }
+        public void CheckArrival(Vehicle vehicle, double waitingInSec)
+        {
+            if (_repairTarget != null)
+            {
+                vehicle.ApplyRepair();
+                _repairTarget = null;
+
+                InvalidatePath();
+
+                WaitTimeRemaining = waitingInSec;
+            }
+            else
+            {
+                WaitTimeRemaining = 1.0;
+            }
+        }
+        public bool AddStop(Station stop)
+        {
+            if (_route.Contains(stop)) return false;
+            _route.Add(stop);
             return true;
         }
 
-        public bool RemoveStop(Station station)
+        public bool RemoveStop(Station stop)
         {
-            if (!_route.Contains(station)) return false;
-            _route.Remove(station);
+            if (!_route.Contains(stop)) return false;
+            _route.Remove(stop);
             return true;
         }
 
@@ -59,6 +84,16 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             _currentPath = await _pathfinder.FindPathAsync(map, currentGridPosition, end);
 
             IsCalculatingPath = false;
+        }
+        public void InvalidatePath()
+        {
+            if(_currentPath.Count > 0)
+            {
+                _currentPath.Clear();
+
+                _currentStationIndex--;
+                if (_currentStationIndex < 0) _currentStationIndex = _route.Count - 1;
+            }
         }
 
         // Looks at the next tile without removing it from the queue

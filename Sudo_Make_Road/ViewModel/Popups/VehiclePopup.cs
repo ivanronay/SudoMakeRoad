@@ -32,7 +32,14 @@ namespace Sudo_Make_Road.ViewModel.Popups
             }
 
             AddStopCommand = new DelegateCommand(_ => AddNewStop());
-            RepairCommand = new DelegateCommand(_ => _gameVM._model.TryRepairVehicle(_vehicle));
+            RepairCommand = new DelegateCommand(async _ =>
+            {
+                bool success = await _gameVM._model.TrySendVehicleToRepairAsync(_vehicle);
+                if (!success)
+                {
+                    _gameVM.SelectedPopup = new MessagePopup("ERROR", "Cannot reach garage or money is less than 0", _gameVM, this);
+                }
+            });
         }
         private void OnVehicleConditionChanged()
         {
