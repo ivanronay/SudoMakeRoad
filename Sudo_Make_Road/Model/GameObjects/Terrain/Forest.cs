@@ -13,11 +13,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Terrain
         private static int _ticks;
         private static double _maxPercentOfMap;
         public static bool IsInitialized { get; private set; } = false;
+        public static HashSet<Forest> Forests { get; private set; }
         #endregion
 
         #region Fields and Properties
         public Vector<int> Position { get; private set; }
-        public static List<Forest> Forests { get; } = new List<Forest>();
         #endregion
 
         #region Constructor
@@ -47,36 +47,41 @@ namespace Sudo_Make_Road.Model.GameObjects.Terrain
             _maxPercentOfMap = maxPercentOfMap;
             _ticks = 0;
             IsInitialized = true;
+            Forests = new HashSet<Forest>();
         }
         public static void Update()
         {
-            if (!IsInitialized) return;
+            if (!IsInitialized && _model != null && _model.Map != null) return;
             _ticks++;
             if (_ticks >= _spreadAfterTicks)
             {
-                Spread(_model!.Map); // IsInitialized == true
+                Spread(_model.Map); // IsInitialized == true
                 _ticks = 0;
             }
         }
         private static void Spread(Map map)
         {
-            int numberOfNewTrees = Forests.Count / 3;
-            int forestCount = Forests.Count; // Save original Count
-
-            for (int i = 0; i < numberOfNewTrees; i++)
+            lock (Forests)
             {
-                // Clamp number of trees
-                if (Forests.Count / (map.Width * map.Height) >= _maxPercentOfMap) return;
+                int numberOfNewTrees = Forests.Count / 3;
+                int forestCount = Forests.Count; // Save original Count
+                var forestsList = Forests.ToList<Forest>();
 
-                // Spread
-                Forest randomForest = Forests[_rng!.Next(forestCount)]; // private method called by Update -> IsInitialized == true
-                int directionIndex = _rng.Next(4);
-                Vector<int> newPos = randomForest.Position + Vector.Directions[directionIndex];
-                if (!map.OutOfBounds(newPos) && map.GetTile(newPos).StaticObject is Grass)
+                for (int i = 0; i < numberOfNewTrees; i++)
                 {
-                    Forest newForest = new Forest(newPos);
-                    map.SetTile(newPos, newForest);
-                    //Forests.Add(newForest);
+                    // Clamp number of trees
+                    if (Forests.Count / (map.Width * map.Height) >= _maxPercentOfMap) return;
+
+                    // Spread
+                    Forest randomForest = forestsList[_rng!.Next(forestCount)]; // private method called by Update -> IsInitialized == true
+                    int directionIndex = _rng.Next(4);
+                    Vector<int> newPos = randomForest.Position + Vector.Directions[directionIndex];
+                    if (!map.OutOfBounds(newPos) && map.GetTile(newPos).StaticObject is Grass)
+                    {
+                        Forest newForest = new Forest(newPos);
+                        map.SetTile(newPos, newForest);
+                        //Forests.Add(newForest);
+                    }
                 }
             }
         }
