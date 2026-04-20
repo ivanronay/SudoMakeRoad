@@ -40,11 +40,12 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             };
 
         // Kör alakú (vagy lekerekített) város (4x4)
+        // Qshape
         public static readonly IStaticObject[,] Circle_Shape = {
-                { RDR, RLR, RLR,  RLD },
-                { RUD, C,  C,  RUD },
-                { RUD, C,  C,  RUD },
-                { RRU, RLR, RLR, RUL  }
+                { RDR, RLR, RLDR,   RLR },
+                { RUD, C,   RUD,    C },
+                { RUD, C,   C,      C },
+                { RRU, RLR, RLR,    RLR  }
             };
 
         // L alakú város (4x4)
@@ -89,7 +90,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             int maxX = Math.Max(map.Width - Config.padding - 4, minXY);
             int maxY = Math.Max(map.Height - Config.padding - 4, minXY);
 
-           
+
 
 
             while (placed < Config.numberOfCities && attempts < maxAttempts)
@@ -207,7 +208,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), cityInstance, new Vector<int>(j - minX, i - minY));
                     else if (selected[i, j] is Road r)
                     {
-                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), new Road(r.Connections, isLocked: r.IsLocked, speedMultiplier: r.SpeedMultiplier ));
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), new Road(r.Connections, isLocked: r.IsLocked, speedMultiplier: r.SpeedMultiplier));
                     }
                     else
                     {
