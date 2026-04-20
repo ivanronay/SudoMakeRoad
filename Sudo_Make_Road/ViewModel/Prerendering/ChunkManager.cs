@@ -195,6 +195,13 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                             BitmapSource texture = textureProvider.GetTexture(currentObj);
                             dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
                         }
+                        else if(currentObj is Garage)
+                        {
+                            dc.DrawImage(grassTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
+
+                            BitmapSource texture = textureProvider.GetTexture(currentObj);
+                            dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
+                        }
                         else
                         {
                             if (drawnObjectsInChunk.Contains(currentObj)) continue;
@@ -231,7 +238,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                             BitmapSource texture = textureProvider.GetTexture(currentObj);
                             dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
                         }
-                        if (currentObj is Grass)
+                        else if (currentObj is Grass)
                         {
                             dc.DrawImage(grassTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
                         }
