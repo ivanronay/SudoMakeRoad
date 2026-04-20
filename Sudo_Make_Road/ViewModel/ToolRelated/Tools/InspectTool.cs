@@ -1,9 +1,9 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using Sudo_Make_Road.ViewModel.ViewModels;
 using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.Tools;
+using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 using System.Windows.Input;
 
@@ -20,7 +20,6 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 
             //BLINKING YEEEEEEEEEEE
             _gameVM.IsSelectingStation = true;
-            _gameVM.MapVM.RequestRedrawMap();
         }
 
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)
@@ -104,7 +103,6 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             _gameVM.IsSelectingStation = false;
             _gameVM.SelectedPopup = null;
             _gameVM.ToolBar.SelectedTool = new InspectTool(_gameVM);
-            _gameVM.MapVM.RequestRedrawMap();
         }
         public override void OnMouseMove(object sender, MouseEventArgs e) { }
         public override void OnMouseUp(object sender, MouseButtonEventArgs e) { }

@@ -18,7 +18,6 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             base.OnMouseDown(sender, e);
             Vector<int> position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
             _gameVM._model.PlaceObject(new Road(BoundItem.Connections), position); // need: copy construct
-            _gameVM.MapVM.RequestRedrawMap(); // need: lokalized redraw
         }
         public override void OnModifierKeyDown(object sender, KeyEventArgs e)
         {

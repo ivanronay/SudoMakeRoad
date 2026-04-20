@@ -36,7 +36,6 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         {
             base.OnMouseUp(sender, e);
             BoundItem.Accept();
-            _gameVM.MapVM.RequestRedrawMap();
         }
         public override void OnModifierKeyDown(object sender, KeyEventArgs e)
         {

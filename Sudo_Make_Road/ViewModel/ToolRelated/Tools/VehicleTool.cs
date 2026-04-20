@@ -36,11 +36,6 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
                 newVehicle.GridPosition = position;
 
                 bool success = _gameVM._model.SpawnVehicle(newVehicle);
-
-                if (success)
-                {
-                    _gameVM.MapVM.RequestRedrawMap();
-                }
             }
         }
     }
