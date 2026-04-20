@@ -19,7 +19,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             _onStationSelected = onStationSelected;
 
             //BLINKING YEEEEEEEEEEE
-            _gameVM.MapVM.IsSelectingStation = true;
+            _gameVM.IsSelectingStation = true;
             _gameVM.MapVM.RequestRedrawMap();
         }
 
@@ -97,7 +97,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         private void ExitSelectionMode()//When user clicks the X or clicks on grayed part
         {
             //Comment this, to test station blinking
-            _gameVM.MapVM.IsSelectingStation = false;
+            _gameVM.IsSelectingStation = false;
             _gameVM.SelectedPopup = null;
             _gameVM.ToolBar.SelectedTool = new InspectTool(_gameVM);
             _gameVM.MapVM.RequestRedrawMap();

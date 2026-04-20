@@ -50,9 +50,31 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 _selectedPopup = value;
                 OnPropertyChanged(nameof(SelectedPopup));
                 OnPropertyChanged(nameof(IsPopupVisible));
+                OnPropertyChanged(nameof(IsMenuVisible));
             }
         }
         public bool IsPopupVisible => SelectedPopup != null;
+
+        //STATION BLINKING
+        // Set this to true if you want to debug the station blinking. Another part is in: InspectTool -> ExitSelectionMode
+        private bool _isSelectingStation = false;
+        public bool IsSelectingStation
+        {
+            get => _isSelectingStation;
+            set
+            {
+                if (_isSelectingStation != value)
+                {
+                    _isSelectingStation = value;
+                    OnPropertyChanged(); // Notifies if anything binds to IsSelectingStation directly
+                    OnPropertyChanged(nameof(IsMenuVisible)); // Notifies the Menu Grid to hide/show!
+                }
+            }
+        }
+
+        private bool _isMenuVisible;
+        public bool IsMenuVisible => !IsSelectingStation && !IsPopupVisible;
+
         public GameViewModel(GameModel model, int mapSize, int chosenMoney)
         {
             MapVM = new MapViewModel(model, this);
@@ -144,7 +166,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             }
             else if (SelectedPopup is VehiclePopup vehiclePopup)
             {
-                MapVM.IsSelectingStation = false;
+                IsSelectingStation = false;
                 // This is not nessesary, just for safety
                 MapVM.InvalidStationsForSelection = null;
                 vehiclePopup.Cleanup();

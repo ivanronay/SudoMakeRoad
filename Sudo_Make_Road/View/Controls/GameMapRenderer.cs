@@ -155,7 +155,7 @@ namespace Sudo_Make_Road
         }
         private void DrawStationBlinkLayer(DrawingContext dc)
         {
-            if (!ViewModel.MapVM.IsSelectingStation) return;
+            if (!ViewModel.IsSelectingStation) return;
             var validStationPositions = ViewModel._model.Stations
                     .Where(s => ViewModel.MapVM.InvalidStationsForSelection == null || !ViewModel.MapVM.InvalidStationsForSelection.Contains(s))
                     .Select(s => s.Position);

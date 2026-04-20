@@ -21,7 +21,6 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             base.OnMouseDown(sender, e);
             Vector<int> position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
             _gameVM._model.PlaceObject(BoundItem.DeepCopy(), position);
-            _gameVM.MapVM.RequestRedrawMap(); // need: localized redraw
         }
     }
 }

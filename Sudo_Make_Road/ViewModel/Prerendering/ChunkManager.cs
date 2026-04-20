@@ -2,6 +2,7 @@
 // ConcurrentHashSet source referance
 // https://stackoverflow.com/questions/18922985/concurrent-hashsett-in-net-framework
 #endregion
+using BlahBlah.Utilities; // CODE FROM BlahBlah, A CONCURRENT HASHSET IMPLEMENTATION ()
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
@@ -12,10 +13,10 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Collections.Concurrent; // IMPORTANT. WHIS NEEDED TO BE ASYNC
-using BlahBlah.Utilities; // CODE FROM BlahBlah, A CONCURRENT HASHSET IMPLEMENTATION ()
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Media.TextFormatting;
 
 namespace Sudo_Make_Road.ViewModel.Prerendering
 {
@@ -229,6 +230,10 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         {
                             BitmapSource texture = textureProvider.GetTexture(currentObj);
                             dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
+                        }
+                        if (currentObj is Grass)
+                        {
+                            dc.DrawImage(grassTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
                         }
                     }
 

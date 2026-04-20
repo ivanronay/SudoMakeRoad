@@ -29,9 +29,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             get => _viewportSize;
             set { _viewportSize = value; OnPropertyChanged(); }
         }
-        //STATION BLINKING
-        // Set this to true if you want to debug the station blinking. Another part is in: InspectTool -> ExitSelectionMode
-        public bool IsSelectingStation { get; set; } = false;
         public event Action RequestRedraw; //Think like we rerender the map when we call this.
         public event Action RequestCameraRecenter; // This fixes going to the everblack.
 

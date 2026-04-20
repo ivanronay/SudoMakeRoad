@@ -89,7 +89,7 @@
 
         <!-- 1. FELSŐ MENÜ -->
         <Border Margin="10,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">
-            <Grid>
+            <Grid Visibility="{Binding IsMenuVisible, Converter={StaticResource BoolToVis}}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
