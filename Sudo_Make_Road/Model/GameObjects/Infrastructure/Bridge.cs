@@ -54,16 +54,18 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
             Vector<int> dir = Orientation == Orientation.HORIZONTAL ? Vector.RIGHT : Vector.DOWN;
             // Find the two shores
             Vector<int> shore1 = pos;
-            while (!map.OutOfBounds(shore1) && map.GetTile(shore1).StaticObject is Water)
+            while (map.GetTile(shore1).StaticObject is Water)
             {
                 shore1 -= dir;
+                if (map.OutOfBounds(shore1)) return 0;
             }
             Vector<int> shore2 = pos;
-            while (!map.OutOfBounds(shore2) && map.GetTile(shore2).StaticObject is Water)
+            while (map.GetTile(shore2).StaticObject is Water)
             {
                 shore2 += dir;
+                if (map.OutOfBounds(shore2)) return 0;
             }
-
+            if (map.GetTile(shore1).StaticObject is Bridge || map.GetTile(shore2).StaticObject is Bridge) return 0;
             // Length validation
             return (shore2 - shore1).OneNorm() - 1;
 
