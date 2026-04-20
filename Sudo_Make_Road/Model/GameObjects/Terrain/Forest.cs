@@ -24,7 +24,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Terrain
         public Forest(Vector<int> position)
         {
             Position = position;
-            Forests.Add(this);
+            Forests?.Add(this);
         }
         #endregion
 
