@@ -52,6 +52,10 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             {
                 _gameVM.SelectedPopup = new IndustryPopup(clickedIndustry);
             }
+            else if (tile.StaticObject is TrafficLightJunction clickedTrafficLight)
+            {
+                _gameVM.SelectedPopup = new TrafficLightPopup(clickedTrafficLight);
+            }
             else if (tile.StaticObject is Road)
             {
                 foreach (var vehicle in _gameVM._model.Vehicles)
