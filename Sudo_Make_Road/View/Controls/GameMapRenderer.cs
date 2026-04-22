@@ -8,6 +8,7 @@
 #endregion
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.ViewModel.Prerendering;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
@@ -75,7 +76,6 @@ namespace Sudo_Make_Road
             );
 
             ViewModel.MapVM.ProcessPendingTileChanges();
-            ProcessDirtyChunks();
             this.InvalidateVisual();
         }
 
@@ -194,31 +194,14 @@ namespace Sudo_Make_Road
             {
                 for (int chunkX = bounds.firstChunkRenderedX; chunkX <= bounds.lastChunkRenderedX; chunkX++)
                 {
-                    if (ViewModel.MapVM.chunkManager.Chunks.TryGetValue(new(chunkX, chunkY), out ImageSource chunkTexture))
+                    if (ViewModel.MapVM.chunkManager.Chunks.TryGetValue(new Vector<int>(chunkX, chunkY), out ChunkLayers layers))
                     {
-                        dc.DrawImage(chunkTexture, new Rect(chunkX * chunkWorldSize, chunkY * chunkWorldSize, chunkWorldSize, chunkWorldSize));
-                        //If you want to hide borders between tiles.
-                        //dc.DrawImage(texture, new Rect(x * tileSize, y * tileSize, tileSize + 0.5, tileSize + 0.5));
-                    }
-                }
-            }
-        }
-        private void ProcessDirtyChunks()
-        {
-            int rebakeBudget = 2;
-            var bounds = ViewModel.MapVM.GetVisibleChunksBounds();
+                        Rect rect = new Rect(chunkX * chunkWorldSize, chunkY * chunkWorldSize, chunkWorldSize, chunkWorldSize);
 
-            for (int chunkY = bounds.firstChunkRenderedY; chunkY <= bounds.lastChunkRenderedY; chunkY++)
-            {
-                for (int chunkX = bounds.firstChunkRenderedX; chunkX <= bounds.lastChunkRenderedX; chunkX++)
-                {
-                    Vector<int> chunkPos = new Vector<int>(chunkX, chunkY);
-                    if (ViewModel.MapVM.chunkManager.DirtyChunks.Contains(chunkPos))
-                    {
-                        ViewModel.MapVM.chunkManager.RebakeSpecificChunk(chunkPos);
-                        ViewModel.MapVM.chunkManager.DirtyChunks.Remove(chunkPos);
-                        rebakeBudget--;
-                        if (rebakeBudget <= 0) return;
+                        // Draw in Z-Order!
+                        if (layers.StaticLayer != null) dc.DrawImage(layers.StaticLayer, rect);
+                        if (layers.PlaceableLayer != null) dc.DrawImage(layers.PlaceableLayer, rect);
+                        if (layers.FoliageLayer != null) dc.DrawImage(layers.FoliageLayer, rect);
                     }
                 }
             }
