@@ -88,43 +88,49 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                 // Process only one chunk at a time (maybe UI wont lagg that much)
                 while (_bakeQueue.TryDequeue(out Vector<int> pos))
                 {
-                    if (!Chunks.ContainsKey(pos))
+                    try
                     {
-                        var newLayers = new ChunkLayers
+                        if (!Chunks.ContainsKey(pos))
                         {
-                            StaticLayer = BakeStaticLayer(pos.x, pos.y),
-                            PlaceableLayer = BakePlaceableLayer(pos.x, pos.y),
-                            FoliageLayer = BakeFoliageLayer(pos.x, pos.y)
-                        };
-                        Chunks[pos] = newLayers;
-                    }
-                    else
-                    {
-                        var existingLayers = Chunks[pos];
-                        if (DirtyPlaceable.Contains(pos))
-                        {
-                            // Rebake the chunk that was changed
-                            existingLayers.PlaceableLayer = BakePlaceableLayer(pos.x, pos.y);
-                            // Remove the chunk from diries
                             DirtyPlaceable.TryRemove(pos);
-                        }
-                        if (DirtyFoilage.Contains(pos))
-                        {
-                            // Rebake the chunk that was changed
-                            existingLayers.FoliageLayer = BakeFoliageLayer(pos.x, pos.y);
-                            // Remove the chunk from diries
                             DirtyFoilage.TryRemove(pos);
+                            var newLayers = new ChunkLayers
+                            {
+                                StaticLayer = BakeStaticLayer(pos.x, pos.y),
+                                PlaceableLayer = BakePlaceableLayer(pos.x, pos.y),
+                                FoliageLayer = BakeFoliageLayer(pos.x, pos.y)
+                            };
+                            Chunks[pos] = newLayers;
                         }
-                    }
-                    _pendingChunks.TryRemove(pos, out _);
+                        else
+                        {
+                            var existingLayers = Chunks[pos];
+                            if (DirtyPlaceable.Contains(pos))
+                            {
+                                // Rebake the chunk that was changed
+                                existingLayers.PlaceableLayer = BakePlaceableLayer(pos.x, pos.y);
+                                // Remove the chunk from diries
+                                DirtyPlaceable.TryRemove(pos);
+                            }
+                            if (DirtyFoilage.Contains(pos))
+                            {
+                                // Rebake the chunk that was changed
+                                existingLayers.FoliageLayer = BakeFoliageLayer(pos.x, pos.y);
+                                // Remove the chunk from diries
+                                DirtyFoilage.TryRemove(pos);
+                            }
+                        }
+                        _pendingChunks.TryRemove(pos, out _);
 
-                    // Give a litle breathing time to the UI
-                    await Task.Delay(16);
+                        // Give a litle breathing time to the UI
+                        //await Task.Delay(2);
+                        await Task.Yield();
+                    }
+                    catch (System.Exception ex)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Bake Error: {ex.Message}");
+                    }
                 }
-            }
-            catch (System.Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Bake Error: {ex.Message}");
             }
             finally
             {
@@ -271,8 +277,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
             int chunkY = pos.y / MapViewModel.CHUNK_SIZE_TILES;
             Vector<int> chunkPos = new Vector<int>(chunkX, chunkY);
 
-            //Add what chunk is changed
-            if(newObj is Forest || oldObj is Forest)
+            if (newObj is Forest || oldObj is Forest)
             {
                 DirtyFoilage.TryAdd(chunkPos);
             }
@@ -281,14 +286,20 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                 DirtyPlaceable.TryAdd(chunkPos);
             }
 
-            if(_pendingChunks.TryAdd(chunkPos, 0))
+            // THE MAGIC FIX: Only queue it if the chunk is CURRENTLY ON SCREEN (or in the buffer).
+            // If it's not in the Chunks dictionary, it means it's far away. Let it stay dirty. 
+            // It will be baked perfectly the next time the player moves the camera there.
+            if (Chunks.ContainsKey(chunkPos))
             {
-                _bakeQueue.Enqueue(chunkPos);
-            }
+                if (_pendingChunks.TryAdd(chunkPos, 0))
+                {
+                    _bakeQueue.Enqueue(chunkPos);
+                }
 
-            if (System.Threading.Interlocked.CompareExchange(ref _isBaking, 1, 0) == 0)
-            {
-                Task.Run(ProcessBakeQueueAsync);
+                if (System.Threading.Interlocked.CompareExchange(ref _isBaking, 1, 0) == 0)
+                {
+                    Task.Run(ProcessBakeQueueAsync);
+                }
             }
         }
         // Memory Management: Call this occasionally

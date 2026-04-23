@@ -136,7 +136,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             _model.GenerateMap(mapSize, chosenMoney);
             
             _memoryCleanupTimer = new System.Windows.Threading.DispatcherTimer();
-            _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(5);
+            _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(2);
             _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
             _memoryCleanupTimer.Start();
         }
