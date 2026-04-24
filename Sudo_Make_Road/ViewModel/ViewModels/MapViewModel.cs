@@ -18,7 +18,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
         public ChunkManager chunkManager;
         public const int CHUNK_SIZE_TILES = 10;// 10x10 tile will be 1 chunk
-        public const int WORLD_TILE_SIZE = 128;
+        public const int WORLD_TILE_SIZE = 64;
 
         public double CameraX { get; set; }
         public double CameraY { get; set; }

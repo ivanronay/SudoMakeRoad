@@ -12,7 +12,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         // -- Pathfinding related --
         public VehicleMotor Motor { get; }
         public VehicleNavigator Navigator { get; } = new();
-
+        public VehicleAnimator Animator { get; } = new();
         // Cargo container
         public CargoContainer Cargo { get; protected set; }
 
@@ -26,7 +26,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public VehicleType Type { get; protected set; }
         public event Action ConditionChanged;
 
-        public Vehicle(double speed = 5.0)
+        public Vehicle(double speed = 1.0)
         {
             Motor = new VehicleMotor(speed);
             Navigator = new VehicleNavigator();
@@ -87,6 +87,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                     }
                 }
             }
+            //Update the animation
+            Animator.Update(deltaTime, Motor.FacingDirection, IsWaiting(currentTick));
         }
 
 

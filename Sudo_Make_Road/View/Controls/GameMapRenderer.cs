@@ -166,9 +166,32 @@ namespace Sudo_Make_Road
         {
             foreach (var vehicle in ViewModel._model.Vehicles)
             {
-                // Optional Culling: Only draw the car if it's currently on the screen
-                BitmapSource vehicleTexture = ViewModel.TextureProvider.GetTexture(vehicle.GetType());
-                dc.DrawImage(vehicleTexture, new Rect(vehicle.Motor.WorldPosition.x * MapViewModel.WORLD_TILE_SIZE, vehicle.Motor.WorldPosition.y * MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE, MapViewModel.WORLD_TILE_SIZE));
+                // 1. Get the current frame from the Animator state machine
+                string vType = vehicle.GetType().Name; // e.g., "Truck" or "Bus"
+                BitmapSource vehicleTexture = ViewModel.AnimationTextureProvider.GetFrame(
+                    vType,
+                    vehicle.Animator.State,
+                    vehicle.Animator.CurrentDirection,
+                    vehicle.Animator.CurrentTurn,
+                    vehicle.Animator.CurrentFrame
+                );
+
+                // 2. Mathematically calculate Right-Side Offset
+                // Perpendicular vector for "right" is (-y, x)
+                Vector<double> rightOffset = new Vector<double>(
+                    -vehicle.Motor.FacingDirection.y,
+                    vehicle.Motor.FacingDirection.x
+                ) * 0.25;
+
+                // 3. Apply offset to world position
+                Vector<double> renderPos = vehicle.Motor.WorldPosition + rightOffset;
+
+                dc.DrawImage(vehicleTexture, new Rect(
+                    renderPos.x * MapViewModel.WORLD_TILE_SIZE,
+                    renderPos.y * MapViewModel.WORLD_TILE_SIZE,
+                    MapViewModel.WORLD_TILE_SIZE,
+                    MapViewModel.WORLD_TILE_SIZE
+                ));
             }
         }
 

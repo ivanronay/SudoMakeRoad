@@ -20,6 +20,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public GameModel _model { get; private set; }
         public MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
+        public AnimationTextureProvider AnimationTextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
 
         #region UI elements
@@ -80,6 +81,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             MapVM = new MapViewModel(model, this);
             _model = model;
             TextureProvider = new TextureProvider();
+            AnimationTextureProvider = new AnimationTextureProvider(TextureProvider);
             Tool defaultInspectTool = new InspectTool(this);
             ToolBar = new ToolBar
             (
