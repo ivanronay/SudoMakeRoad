@@ -11,7 +11,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
 {
     public class AnimationTextureProvider
     {
-        // Key format: "VehicleTypeName_State_DirectionOrTurn" -> Array of 6 frames
+        // Key format: "VehicleTypeName_State_DirectionOrTurn" -> Array of 12 frames
         private readonly ConcurrentDictionary<string, BitmapSource[]> _animCache = new();
         private readonly TextureProvider _baseProvider; // Reuse base loader (GetTexture, LoadTexture)
 
@@ -45,8 +45,8 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
 
         private void LoadSequence(string key, string pathPrefix)
         {
-            BitmapSource[] frames = new BitmapSource[6];
-            for (int i = 0; i < 6; i++)
+            BitmapSource[] frames = new BitmapSource[12];
+            for (int i = 0; i < 12; i++)
             {
                 // Loads temp names like Assets/Images/Animations/Vehicle/Truck/Drive_North_0.png
                 frames[i] = _baseProvider.LoadTexture($"{pathPrefix}_{i}.png");
@@ -56,6 +56,11 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
 
         public BitmapSource GetFrame(string vehicleType, AnimState state, Direction dir, TurnType turn, int frameIndex)
         {
+            if (state == AnimState.Turning && turn == TurnType.None)
+            {
+                state = AnimState.Driving;
+            }
+
             string key = state switch
             {
                 AnimState.Turning => $"{vehicleType}_{state}_{turn}",
@@ -65,7 +70,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
 
             if (_animCache.TryGetValue(key, out var frames))
             {
-                return frames[Math.Clamp(frameIndex, 0, 5)];
+                return frames[Math.Clamp(frameIndex, 0, 11)];
             }
 
             // Fallback to void texture

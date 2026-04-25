@@ -140,5 +140,15 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 : 0;
             return _route[nextIndex];
         }
+
+        // Predict corners
+        public Vector<int>? PeekNextNextTile()
+        {
+            if (_currentPath != null && _currentPath.Count > 1)
+            {
+                return _currentPath.ElementAt(1);
+            }
+            return null;
+        }
     }
 }

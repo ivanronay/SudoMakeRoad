@@ -167,7 +167,7 @@ namespace Sudo_Make_Road
             foreach (var vehicle in ViewModel._model.Vehicles)
             {
                 // 1. Get the current frame from the Animator state machine
-                string vType = vehicle.GetType().Name; // e.g., "Truck" or "Bus"
+                string vType = vehicle.GetType().Name;
                 BitmapSource vehicleTexture = ViewModel.AnimationTextureProvider.GetFrame(
                     vType,
                     vehicle.Animator.State,
@@ -176,19 +176,10 @@ namespace Sudo_Make_Road
                     vehicle.Animator.CurrentFrame
                 );
 
-                // 2. Mathematically calculate Right-Side Offset
-                // Perpendicular vector for "right" is (-y, x)
-                Vector<double> rightOffset = new Vector<double>(
-                    -vehicle.Motor.FacingDirection.y,
-                    vehicle.Motor.FacingDirection.x
-                ) * 0.25;
-
-                // 3. Apply offset to world position
-                Vector<double> renderPos = vehicle.Motor.WorldPosition + rightOffset;
-
+                // USE VISUAL POSITION HERE (It has the Right-Side offset and Bezier Curves applied!)
                 dc.DrawImage(vehicleTexture, new Rect(
-                    renderPos.x * MapViewModel.WORLD_TILE_SIZE,
-                    renderPos.y * MapViewModel.WORLD_TILE_SIZE,
+                    vehicle.Animator.VisualPosition.x * MapViewModel.WORLD_TILE_SIZE,
+                    vehicle.Animator.VisualPosition.y * MapViewModel.WORLD_TILE_SIZE,
                     MapViewModel.WORLD_TILE_SIZE,
                     MapViewModel.WORLD_TILE_SIZE
                 ));
