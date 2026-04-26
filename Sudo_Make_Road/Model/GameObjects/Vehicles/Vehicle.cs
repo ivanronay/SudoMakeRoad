@@ -32,7 +32,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         Random random = new();
         public Vehicle()
         {
-            Motor = new VehicleMotor(random.Next(1,10));
+            Motor = new VehicleMotor(random.Next(1,5));
             Navigator = new VehicleNavigator();
             Condition = 100;
             Cargo = new CargoContainer(0);
