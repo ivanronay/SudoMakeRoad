@@ -96,8 +96,8 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                             DirtyFoilage.TryRemove(pos);
                             var newLayers = new ChunkLayers
                             {
-                                StaticLayer = BakeStaticLayer(pos.x, pos.y),
                                 PlaceableLayer = BakePlaceableLayer(pos.x, pos.y),
+                                StaticLayer = BakeStaticLayer(pos.x, pos.y),
                                 FoliageLayer = BakeFoliageLayer(pos.x, pos.y)
                             };
                             Chunks[pos] = newLayers;
@@ -163,11 +163,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
 
                         var currentObj = _model.Map[worldX, worldY].StaticObject;
-                        if(currentObj is Bridge || currentObj is Water)
-                        {
-                            dc.DrawImage(waterTexture, new Rect(x * resolution, y * resolution, resolution, resolution));
-                        }
-                        else
+                        if (currentObj is City || currentObj is IndustrialBuilding)
                         {
                             dc.DrawImage(grassTexture, new Rect(x * resolution, y * resolution, resolution, resolution));
                         }
@@ -198,6 +194,30 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                                 BitmapSource texture = _gameVM.TextureProvider.GetTexture(currentTile.StaticObject);
                                 dc.DrawImage(texture, new Rect(localRootX * resolution, localRootY * resolution, texture.PixelWidth, texture.PixelHeight));
                             }
+                        }
+                    }
+                }                
+                // Draw water, then all the other tiles become grass
+                for (int y = 0; y < MapViewModel.CHUNK_SIZE_TILES; y++)
+                {
+                    for (int x = 0; x < MapViewModel.CHUNK_SIZE_TILES; x++)
+                    {
+                        int worldX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + x;
+                        int worldY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + y;
+                        if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
+
+                        var currentObj = _model.Map[worldX, worldY].StaticObject;
+                        if (currentObj is Bridge || currentObj is Water)
+                        {
+                            dc.DrawImage(waterTexture, new Rect(x * resolution, y * resolution, resolution, resolution));
+                        }
+                        else if (currentObj is City || currentObj is IndustrialBuilding)
+                        {
+                            continue;
+                        }
+                        else
+                        {
+                            dc.DrawImage(grassTexture, new Rect(x * resolution, y * resolution, resolution, resolution));
                         }
                     }
                 }

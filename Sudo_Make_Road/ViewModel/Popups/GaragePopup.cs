@@ -35,6 +35,21 @@ namespace Sudo_Make_Road.ViewModel.Popups
                 }
             });
         }
+        public GaragePopup()
+        {
+            // Define the 3 vehicle types
+            AvailableVehicles.Add(new VehicleOption("City Bus", () => new Bus()));
+            AvailableVehicles.Add(new VehicleOption("Agri-Truck", () => new Truck(VehicleIndustryType.Agri_Food)));
+            AvailableVehicles.Add(new VehicleOption("Metal-Truck", () => new Truck(VehicleIndustryType.Metallurgy)));
+
+            BuyVehicleCommand = new DelegateCommand(param =>
+            {
+                if (param is VehicleOption option)
+                {
+                    ExecutePurchase(option);
+                }
+            });
+        }
 
         private void ExecutePurchase(VehicleOption option)
         {
