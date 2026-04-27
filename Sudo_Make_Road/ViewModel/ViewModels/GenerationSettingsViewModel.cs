@@ -106,15 +106,15 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         #endregion
 
 
-        private Dictionary<string, BitmapImage> _textureCache;
-        public BitmapImage LogoTexture => _textureCache["Logo"];
-        public BitmapImage BackgroundTexture => _textureCache["Background"];
-        public BitmapImage GenerateButtonTexture => _textureCache["Generate"];
+        private Dictionary<string, BitmapImage?> _textureCache;
+        public BitmapImage? LogoTexture => _textureCache["Logo"];
+        public BitmapImage? BackgroundTexture => _textureCache["Background"];
+        public BitmapImage? GenerateButtonTexture => _textureCache["Generate"];
 
 
         public GenerationSettingsViewModel()
         {
-            _textureCache = new Dictionary<string, BitmapImage>
+            _textureCache = new Dictionary<string, BitmapImage?>
             {
                 {"Logo", ImageLoader.Load("Assets/Images/StartMenu/Logo.png") },
                 {"Background", ImageLoader.Load("Assets/Images/StartMenu/LogoBackground_Field_Wheat.png") },

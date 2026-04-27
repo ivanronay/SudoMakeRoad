@@ -29,11 +29,9 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             get => _viewportSize;
             set { _viewportSize = value; OnPropertyChanged(); }
         }
-        public event Action RequestRedraw; //Think like we rerender the map when we call this.
-        public event Action RequestCameraRecenter; // This fixes going to the everblack.
 
         //For station blinking when we want to select route.
-        public HashSet<Station> InvalidStationsForSelection { get; set; } = null; //This may not be here
+        public HashSet<Station>? InvalidStationsForSelection { get; set; } = null; //This may not be here
         public MapViewModel(GameModel model, GameViewModel gameVM)
         {
             _model = model;
@@ -44,6 +42,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
         public void OnMapGenerated(object? sender, EventArgs e)
         {
+            if (_model == null || _model.Map == null) throw new Exception("model or map was null");
+
             // I'd put this in MapVM
             int width = _model.Map.Width;
             int height = _model.Map.Height;
@@ -53,8 +53,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             CameraX = 0;
             CameraY = 0;
             Zoom = 1;
-            RequestCameraRecenter?.Invoke();
-            RequestRedraw?.Invoke();
 
             _model.Map.TileChanged += (pos, oldObj, newObj) =>
             {
@@ -63,6 +61,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         }
         public (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) GetVisibleChunksBounds()
         {
+            if (_model == null || _model.Map == null) throw new Exception("model or map was null");
+
             int chunkWorldSize = CHUNK_SIZE_TILES * WORLD_TILE_SIZE;
 
             double visibleWorldWidth = ViewportSize.Width / Zoom;
@@ -89,6 +89,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         }
         public (int startX, int startY, int endX, int endY) GetVisibleTileBounds()
         {
+            if (_model == null || _model.Map == null) throw new Exception("model or map was null");
+
             double tileSize = WORLD_TILE_SIZE;
             double visibleWidth = ViewportSize.Width / Zoom;
             double visibleHeight = ViewportSize.Height / Zoom;

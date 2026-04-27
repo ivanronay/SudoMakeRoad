@@ -34,6 +34,8 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         }
         private void Remove(object sender, MouseEventArgs e)
         {
+            if (_gameVM == null || _gameVM._model == null || _gameVM._model.Map == null) throw new ArgumentException("view model or model or map was null");
+
             var currentPos = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
             if (_gameVM._model.Map.GetTile(currentPos).StaticObject is IRemovable rem)
             {

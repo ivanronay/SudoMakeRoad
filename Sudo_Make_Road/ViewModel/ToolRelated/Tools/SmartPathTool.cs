@@ -27,6 +27,8 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         }
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
+            if (_gameVM == null || _gameVM._model == null || _gameVM._model.Map == null) throw new ArgumentException("view model or model or map was null");
+
             base.OnMouseDown(sender, e);
             var position = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
             if (_gameVM._model.Map.GetTile(position).StaticObject is Water)

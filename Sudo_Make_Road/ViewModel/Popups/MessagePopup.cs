@@ -20,10 +20,10 @@ namespace Sudo_Make_Road.ViewModel.Popups
                 gameVM.SelectedPopup = previousPopup;
             });
         }
-        public MessagePopup() // Just to see view
-        {
-            Title = "An error occured";
-            Message = "YOU GOT RICKROLLED";
-        }
+        //public MessagePopup() // Just to see view
+        //{
+        //    Title = "An error occured";
+        //    Message = "YOU GOT RICKROLLED";
+        //}
     }
 }

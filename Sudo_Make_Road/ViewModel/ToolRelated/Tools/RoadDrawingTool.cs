@@ -26,7 +26,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             }
             return preview;
         }
-        public RoadDrawingTool(GameViewModel gameVM, BitmapSource icon) : base(gameVM, new RoadDrawer(gameVM._model), icon)
+        public RoadDrawingTool(GameViewModel gameVM, BitmapSource? icon) : base(gameVM, new RoadDrawer(gameVM._model), icon)
         {
         }
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)

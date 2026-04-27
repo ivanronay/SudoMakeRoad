@@ -22,9 +22,9 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
 {
     public class ChunkLayers
     {
-        public ImageSource StaticLayer { get; set; }
-        public ImageSource PlaceableLayer { get; set; }
-        public ImageSource FoliageLayer { get; set; }
+        public ImageSource? StaticLayer { get; set; } = null;
+        public ImageSource? PlaceableLayer { get; set; } = null;
+        public ImageSource? FoliageLayer { get; set; } = null;
     }
     public class ChunkManager
     {
@@ -141,6 +141,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
 
         private ImageSource BakeStaticLayer(int chunkX, int chunkY)
         {
+            if (_model == null || _model.Map == null) throw new ArgumentException("model or map was null in BakeStaticLayer");
             int resolution = 32;
             int imageSizeInPixels = MapViewModel.CHUNK_SIZE_TILES * resolution;
             //Creates blank image (96 is standard Windows DPI, Pbgra32 is fastest rendering format)
@@ -228,6 +229,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
         }
         private ImageSource BakePlaceableLayer(int chunkX, int chunkY)
         {
+            if (_model == null || _model.Map == null) throw new ArgumentException("model or map was null in BakePlaceableLayer");
             int resolution = 32;
             int imageSizeInPixels = MapViewModel.CHUNK_SIZE_TILES * resolution;
             RenderTargetBitmap chunkImg = new RenderTargetBitmap(imageSizeInPixels, imageSizeInPixels, 96, 96, PixelFormats.Pbgra32);
@@ -259,6 +261,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
         }
         private ImageSource BakeFoliageLayer(int chunkX, int chunkY)
         {
+            if (_model == null || _model.Map == null) throw new ArgumentException("model or map was null in BakeFoliageLayer");
             int resolution = 32;
             int imageSizeInPixels = MapViewModel.CHUNK_SIZE_TILES * resolution;
             RenderTargetBitmap chunkImg = new RenderTargetBitmap(imageSizeInPixels, imageSizeInPixels, 96, 96, PixelFormats.Pbgra32);

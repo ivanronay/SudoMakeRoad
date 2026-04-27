@@ -21,12 +21,11 @@ namespace Sudo_Make_Road.ViewModel.Popups
             _industrialBuilding.StorageChanged += UpdateGoodsString;
             Goods = string.Join("\n", industrialBuilding.GetStorage().Select(goods => $"{goods.Key} : {goods.Value}"));
         }
-        public IndustryPopup()
-        {
-            _industrialBuilding = null;
-            Name = "INDUSTRIAL BUILDING";
-            Goods = "apple: 10 \nblueberry: 30";
-        }
+        //public IndustryPopup()
+        //{
+        //    Name = "INDUSTRIAL BUILDING";
+        //    Goods = "apple: 10 \nblueberry: 30";
+        //}
 
         private void UpdateGoodsString()
         {

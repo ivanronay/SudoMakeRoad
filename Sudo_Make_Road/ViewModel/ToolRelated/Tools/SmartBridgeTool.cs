@@ -12,7 +12,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
     public class SmartBridgeTool : Tool<BridgePlacer>
     {
         public override List<(Vector<int>, BitmapSource)>? Preview => GetPreview();
-        public SmartBridgeTool(GameViewModel gameVM, BitmapSource icon) : base(gameVM, new BridgePlacer(gameVM._model), icon)
+        public SmartBridgeTool(GameViewModel gameVM, BitmapSource? icon) : base(gameVM, new BridgePlacer(gameVM._model), icon)
         {
         }
         protected override void _OnClick()
