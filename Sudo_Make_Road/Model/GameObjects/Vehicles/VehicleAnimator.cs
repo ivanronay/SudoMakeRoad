@@ -22,11 +22,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         private double _loadingTimer = 0;
         private bool _isInitialized = false;
 
-        public void UpdateVisuals(VehicleMotor motor, VehicleNavigator navigator, bool isWaiting, double deltaTime)
+        public void UpdateVisuals(Vehicle vehicle, bool isWaiting, double deltaTime)
         {
+            VehicleMotor _motor = vehicle.Motor;
+            VehicleNavigator _navigator = vehicle.Navigator;
             if (!_isInitialized)
             {
-                VisualPosition = motor.WorldPosition;
+                VisualPosition = _motor.WorldPosition;
                 _isInitialized = true;
             }
 
@@ -35,26 +37,26 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 State = AnimState.Loading;
                 _activeTurn = TurnType.None;
                 _loadingTimer += deltaTime;
-                CurrentFrame = (int)(_loadingTimer * 8) % 12; // '8' controls animation speed
+                CurrentFrame = (int)(_loadingTimer * 8) % vehicle.LoadFrames; // '8' controls animation speed
                 return;
             }
 
-            if (!navigator.HasPath)
+            if (!_navigator.HasPath)
             {
                 State = AnimState.Idle;
                 _activeTurn = TurnType.None;
                 CurrentFrame = 0;
-                VisualPosition = motor.WorldPosition; // Keep it exactly where it parked
+                VisualPosition = _motor.WorldPosition; // Keep it exactly where it parked
                 return;
             }
 
-            Vector<int> currentGrid = motor.GridPosition;
-            Vector<int> targetGrid = navigator.PeekNextTile();
-            Vector<int>? nextTargetGrid = navigator.PeekNextNextTile();
+            Vector<int> currentGrid = _motor.GridPosition;
+            Vector<int> targetGrid = _navigator.PeekNextTile();
+            Vector<int>? nextTargetGrid = _navigator.PeekNextNextTile();
 
             // 1. Recalculate exact distance to avoid floating point drift
             Vector<double> targetWorld = Vector.IntToDouble(targetGrid);
-            Vector<double> rawDir = targetWorld - motor.WorldPosition;
+            Vector<double> rawDir = targetWorld - _motor.WorldPosition;
             double distance = Vector.TwoNorm(rawDir);
 
             // 2. Pure Integer direction for the current segment (Removes ALL Jitter!)
@@ -81,7 +83,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                     _turnDirOut = nextDir;
 
                     // Maps distance 0.5 -> 0.0 into t = 0.0 -> 0.5
-                    ProcessTurnCurve(0.5 - distance);
+                    ProcessTurnCurve(0.5 - distance, vehicle.TurnFrames);
                     return;
                 }
             }
@@ -90,7 +92,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (distance > 0.5 && _activeTurn != TurnType.None)
             {
                 // Maps distance 1.0 -> 0.5 into t = 0.5 -> 1.0
-                ProcessTurnCurve(1.5 - distance);
+                ProcessTurnCurve(1.5 - distance, vehicle.TurnFrames);
                 return;
             }
 
@@ -100,14 +102,14 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             CurrentTurn = TurnType.None;
 
             Vector<double> rightOffset = new Vector<double>(-travelDir.y, travelDir.x) * 0.25;
-            VisualPosition = motor.WorldPosition + rightOffset;
+            VisualPosition = _motor.WorldPosition + rightOffset;
 
             // Rolling wheels animation based on pure map distance covered
-            double odometer = Math.Abs(motor.WorldPosition.x) + Math.Abs(motor.WorldPosition.y);
-            CurrentFrame = (int)(odometer * 4) % 12;
+            double odometer = Math.Abs(_motor.WorldPosition.x) + Math.Abs(_motor.WorldPosition.y);
+            CurrentFrame = (int)(odometer * 4) % vehicle.DriveFrames;
         }
 
-        private void ProcessTurnCurve(double t)
+        private void ProcessTurnCurve(double t, int totalTurnFrames)
         {
             State = AnimState.Turning;
             CurrentTurn = _activeTurn;
@@ -126,11 +128,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             double u = 1 - t;
             VisualPosition = (P0 * (u * u)) + (P1 * (2 * u * t)) + (P2 * (t * t));
 
-            // Perfectly map the 12 frames to the physical curve progress!
-            CurrentFrame = Math.Clamp((int)(t * 12), 0, 11);
+            // Perfectly map the frames to the physical curve progress!
+            CurrentFrame = Math.Clamp((int)(t * totalTurnFrames), 0, totalTurnFrames - 1);
         }
 
-        // Helper: Converts A* grid jumps into perfect 1D cardinal vectors
         private Vector<double> GetDirectionVector(Vector<int> diff)
         {
             if (Math.Abs(diff.x) > Math.Abs(diff.y))

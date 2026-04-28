@@ -19,71 +19,44 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
         {
             _baseProvider = baseProvider;
             PreloadVehicle("Truck");
-            //PreloadVehicle("Bus");
+            PreloadVehicle("Bus", 6, 6, 21);
         }
 
-        private void PreloadVehicle(string vehicleName)
+        private void PreloadVehicle(string vehicleName, int driveFrameCount = 12, int turnFrameCount = 12, int loadFrameCount = 12)
         {
             string basePath = $"Assets/Images/Animations/Vehicle/{vehicleName}";
 
             // 1. Driving (4 directions)
             foreach (Direction dir in Enum.GetValues(typeof(Direction)))
             {
-                LoadSequence($"{vehicleName}_Hue230_{AnimState.Driving}_{dir}", $"{basePath}/Drive_{dir}");
+                LoadSequence($"{vehicleName}_Hue230_{AnimState.Driving}_{dir}", $"{basePath}/Drive_{dir}", driveFrameCount);
             }
 
             // 2. Turning (8 types)
             foreach (TurnType turn in Enum.GetValues(typeof(TurnType)))
             {
                 if (turn == TurnType.None) continue;
-                LoadSequence($"{vehicleName}_Hue230_{AnimState.Turning}_{turn}", $"{basePath}/Turn_{turn}");
+                LoadSequence($"{vehicleName}_Hue230_{AnimState.Turning}_{turn}", $"{basePath}/Turn_{turn}", turnFrameCount);
             }
 
             // 3. Loading
-            LoadSequence($"{vehicleName}_Hue230_{AnimState.Loading}_Station", $"{basePath}/Loading");
+            LoadSequence($"{vehicleName}_Hue230_{AnimState.Loading}_Station", $"{basePath}/Loading", loadFrameCount);
         }
 
-        private void LoadSequence(string key, string pathPrefix)
+        private void LoadSequence(string key, string pathPrefix, int frameCount)
         {
-            BitmapSource[] frames = new BitmapSource[12];
-            for (int i = 0; i < 12; i++)
+            BitmapSource[] frames = new BitmapSource[frameCount];
+            for (int i = 0; i < frameCount; i++)
             {
-                // Loads temp names like Assets/Images/Animations/Vehicle/Truck/Drive_North_0.png
                 frames[i] = _baseProvider.LoadTexture($"{pathPrefix}_{i}.png");
             }
             _animCache.TryAdd(key, frames);
         }
-
-        //public BitmapSource GetFrame(string vehicleType, AnimState state, Direction dir, TurnType turn, int frameIndex)
-        //{
-        //    if (state == AnimState.Turning && turn == TurnType.None)
-        //    {
-        //        state = AnimState.Driving;
-        //    }
-
-        //    string key = state switch
-        //    {
-        //        AnimState.Turning => $"{vehicleType}_{state}_{turn}",
-        //        AnimState.Loading => $"{vehicleType}_{state}_Station",
-        //        _ => $"{vehicleType}_{AnimState.Driving}_{dir}" // Idle uses the Driving sprite, just frozen
-        //    };
-
-        //    if (_animCache.TryGetValue(key, out var frames))
-        //    {
-        //        return frames[Math.Clamp(frameIndex, 0, 11)];
-        //    }
-
-        //    // Fallback to void texture
-        //    return _baseProvider.GetTexture(typeof(void));
-        //}
-
-
         public BitmapSource GetFrame(string vehicleType, AnimState state, Direction dir, TurnType turn, int frameIndex, double targetHue)
         {
             if (state == AnimState.Turning && turn == TurnType.None)
                 state = AnimState.Driving;
 
-            // E.g., "Truck_Hue50_Driving_North"
             string stateKey = state switch
             {
                 AnimState.Turning => $"{state}_{turn}",
@@ -97,7 +70,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             // If we already generated this color before, just return it!
             if (_animCache.TryGetValue(fullKey, out var frames))
             {
-                return frames[Math.Clamp(frameIndex, 0, 11)];
+                return frames[Math.Clamp(frameIndex, 0, frames.Length-1)];
             }
 
             // IF WE ARE HERE: The player just bought a brand new color! 
@@ -108,9 +81,10 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             if (!_animCache.TryGetValue(baseKey, out var baseFrames))
                 return _baseProvider.GetTexture(typeof(void));
 
-            // Generate the new 12-frame sequence
-            BitmapSource[] recoloredFrames = new BitmapSource[12];
-            for (int i = 0; i < 12; i++)
+            // Generate the new frame sequence
+            int frameCount = baseFrames.Length;
+            BitmapSource[] recoloredFrames = new BitmapSource[frameCount];
+            for (int i = 0; i < frameCount; i++)
             {
                 recoloredFrames[i] = ImageRecolorer.RecolorImage(baseFrames[i], targetHue);
             }
@@ -118,7 +92,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             // Cache it forever so we NEVER do this math again for this color!
             _animCache.TryAdd(fullKey, recoloredFrames);
 
-            return recoloredFrames[Math.Clamp(frameIndex, 0, 11)];
+            return recoloredFrames[Math.Clamp(frameIndex, 0, frameCount - 1)];
         }
     }
 }

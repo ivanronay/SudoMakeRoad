@@ -18,6 +18,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public CargoContainer Cargo { get; protected set; }
         // Color (default is dark blue)
         public double HueColor { get; set; }
+        public virtual int DriveFrames => 12;
+        public virtual int TurnFrames => 12;
+        public virtual int LoadFrames => 12;
 
         // Waiting at station
         private int _waitUntilTick = -1;
@@ -27,7 +30,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         protected int _initialCost;
         public int ActualPrice() => _initialCost;
         public VehicleType Type { get; protected set; }
-        public event Action ConditionChanged;
+        public event Action? ConditionChanged;
 
         // -- Animation --
         public Vector<int>? PreviousGridPosition { get; private set; } = null;
@@ -65,7 +68,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 if (IsWaiting(currentTick))
                 {
                     // loading animation
-                    Animator.UpdateVisuals(Motor, Navigator, true, deltaTime);
+                    Animator.UpdateVisuals(this, true, deltaTime);
                     return;
                 }
             }
@@ -115,7 +118,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 }
             }
             //Update the animator
-            Animator.UpdateVisuals(Motor, Navigator, false, deltaTime);
+            Animator.UpdateVisuals(this, false, deltaTime);
         }
 
 

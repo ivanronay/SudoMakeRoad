@@ -9,6 +9,104 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_North_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_North_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_North_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_North_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_North_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_North_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_South_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_South_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_South_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_South_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_South_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_South_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_West_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_West_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_West_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_West_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_West_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_West_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_12.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_13.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_14.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_15.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_16.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_17.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_18.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_19.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_20.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_21.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_22.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_23.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_24.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_25.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_5.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_0.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_1.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_10.png" />
@@ -209,6 +307,300 @@
 	  </Resource>
     <Resource Include="Assets\Fonts\Firlest-Regular.otf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_East_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_East_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_East_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_East_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_East_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_East_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_North_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_North_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_North_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_North_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_North_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_North_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_South_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_South_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_South_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_South_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_South_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_South_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_West_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_West_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_West_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_West_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_West_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_West_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_10.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_11.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_12.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_13.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_14.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_15.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_16.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_17.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_18.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_19.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_20.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_21.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_22.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_23.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_24.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_25.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_6.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_7.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_8.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_9.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_N_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_E_to_S_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_E_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_N_to_W_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_E_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_S_to_W_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_N_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

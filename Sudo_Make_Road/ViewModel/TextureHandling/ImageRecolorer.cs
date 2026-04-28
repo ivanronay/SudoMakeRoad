@@ -17,7 +17,8 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             "0d0819", "292144", "2a2247", "161129", "292146", "281f40", "140e23", "261e3f",
             "251d3e", "271e40", "150f24", "3a305e", "292043", "17112a", "16112a", "2e1f01",
             "161128", "18122c", "17122b", "241c43", "01010d", "01010f", "010119", "010116",
-            "01010b", "010115", "010111"
+            "01010b", "010115", "010111",
+            "3a3a50", "46465e", "565972", "6c6e85", "8fa1c8", "9da3b7", "7e6151", "a4bbd5", "bad2e0", "8b8bab", "7d7f99", "838897"
         };
 
         public static BitmapSource RecolorImage(BitmapSource baseImage, double targetHue)
@@ -47,14 +48,13 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
                 if (!Blacklist.Contains(hexKey))
                 {
                     RgbToHsv(r, g, b, out double hue, out double sat, out double val);
-
                     // Search the blue colors
                     if (hue >= 212 && hue <= 246 && val > 0.06 && sat > 0.05)
                     {
-                        double newHue = targetHue; // Replaced 50 with dynamic targetHue
-                        double brightnessBoost = 1.0 + (val * 0.6) * (0.1 * random.Next(-10, 40));
-                        double newSat = Math.Clamp(sat * 1.3, 0.2, 0.9);
-                        double newVal = Math.Clamp(val * brightnessBoost, 0.2, 0.9);
+                        double newHue = targetHue; // dynamic targetHue
+                        double brightnessBoost = 1.0 + (val * 0.6);
+                        double newSat = Math.Min(1.0, sat * 1.3);
+                        double newVal = Math.Min(1.0, val * brightnessBoost);
 
                         HsvToRgb(newHue, newSat, newVal, out byte newR, out byte newG, out byte newB);
 
