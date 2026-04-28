@@ -16,6 +16,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public VehicleAnimator Animator { get; } = new();
         // Cargo container
         public CargoContainer Cargo { get; protected set; }
+        // Color (default is dark blue)
+        public double HueColor { get; set; }
 
         // Waiting at station
         private int _waitUntilTick = -1;
@@ -36,8 +38,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Navigator = new VehicleNavigator();
             Condition = 100;
             Cargo = new CargoContainer(0);
+            HueColor = random.Next(0, 360);
         }
-        //public Vehicle(double speed = 5.0)
+        //public Vehicle(double speed = 5.0, double hueColor = 230)
         //{
         //    Motor = new VehicleMotor(speed);
         //    Navigator = new VehicleNavigator();

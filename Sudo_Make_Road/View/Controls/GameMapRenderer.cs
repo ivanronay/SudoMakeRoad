@@ -173,7 +173,8 @@ namespace Sudo_Make_Road
                     vehicle.Animator.State,
                     vehicle.Animator.CurrentDirection,
                     vehicle.Animator.CurrentTurn,
-                    vehicle.Animator.CurrentFrame
+                    vehicle.Animator.CurrentFrame,
+                    vehicle.HueColor
                 );
 
                 // USE VISUAL POSITION HERE (It has the Right-Side offset and Bezier Curves applied!)
