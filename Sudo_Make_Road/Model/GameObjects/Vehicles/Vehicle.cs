@@ -34,22 +34,14 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         // -- Animation --
         public Vector<int>? PreviousGridPosition { get; private set; } = null;
-        Random random = new();
-        public Vehicle()
+        public Vehicle(double speed = 3.0, double hueColor = 230)
         {
-            Motor = new VehicleMotor(random.Next(1,5));
+            Motor = new VehicleMotor(speed);
             Navigator = new VehicleNavigator();
             Condition = 100;
             Cargo = new CargoContainer(0);
-            HueColor = random.Next(0, 360);
+            HueColor = hueColor;
         }
-        //public Vehicle(double speed = 5.0, double hueColor = 230)
-        //{
-        //    Motor = new VehicleMotor(speed);
-        //    Navigator = new VehicleNavigator();
-        //    Condition = 100;
-        //    Cargo = new CargoContainer(0);
-        //}
 
         public void Update(double deltaTime, Map map, int currentTick)
         {

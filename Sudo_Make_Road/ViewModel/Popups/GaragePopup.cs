@@ -16,6 +16,8 @@ namespace Sudo_Make_Road.ViewModel.Popups
         public string Name => "Garage";
         public ObservableCollection<VehicleOption> AvailableVehicles { get; } = new();
         public DelegateCommand BuyVehicleCommand { get; }
+        // 0=Red, 15=Orange, 45=Gold, 100=Olive, 130=Green, 180=Cyan, 220=Blue, 260=Purple, 300=Pink, 340=Crimson
+        private int[] _beautifulHues = new int[] { 0, 15, 45, 100, 130, 180, 220, 260, 300, 340 };
 
         public GaragePopup(Garage garage, GameViewModel gameViewModel)
         {
@@ -60,7 +62,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
                 _gameVM.SelectedPopup = new MessagePopup("Not Enough Money", "You cannot afford this vehicle!", _gameVM, this);
                 return;
             }
-
+            vehicle.HueColor = _beautifulHues[Random.Shared.Next(_beautifulHues.Length)];
             _garage.BuyVehicle(vehicle);
 
             _gameVM._model.SpawnVehicle(vehicle);
