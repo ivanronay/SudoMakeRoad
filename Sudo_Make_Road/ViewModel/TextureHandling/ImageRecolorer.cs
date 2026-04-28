@@ -48,6 +48,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
                 if (!Blacklist.Contains(hexKey))
                 {
                     RgbToHsv(r, g, b, out double hue, out double sat, out double val);
+
                     // Search the blue colors
                     if (hue >= 212 && hue <= 246 && val > 0.06 && sat > 0.05)
                     {
