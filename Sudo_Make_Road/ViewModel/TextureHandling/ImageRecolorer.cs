@@ -53,9 +53,9 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
                     if (hue >= 212 && hue <= 246 && val > 0.06 && sat > 0.05)
                     {
                         double newHue = targetHue; // dynamic targetHue
-                        double brightnessBoost = 1.0 + (val * 0.6);
-                        double newSat = Math.Min(1.0, sat * 1.3);
-                        double newVal = Math.Min(1.0, val * brightnessBoost);
+                        //double brightnessBoost = 1.0 + (val * 0.6);
+                        double newSat = Math.Min(1.0, sat);
+                        double newVal = Math.Min(1.0, val);
 
                         HsvToRgb(newHue, newSat, newVal, out byte newR, out byte newG, out byte newB);
 

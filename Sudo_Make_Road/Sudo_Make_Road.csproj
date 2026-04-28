@@ -52,6 +52,7 @@
     <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_23.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_24.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_25.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_26.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_3.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_4.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\loading_5.png" />
@@ -435,6 +436,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_25.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_26.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Animations\Vehicle\Bus\loading_3.png">

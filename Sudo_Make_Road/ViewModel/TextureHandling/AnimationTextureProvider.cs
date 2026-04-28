@@ -19,7 +19,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
         {
             _baseProvider = baseProvider;
             PreloadVehicle("Truck");
-            PreloadVehicle("Bus", 6, 6, 21);
+            PreloadVehicle("Bus", 6, 6, 27);
         }
 
         private void PreloadVehicle(string vehicleName, int driveFrameCount = 12, int turnFrameCount = 12, int loadFrameCount = 12)
