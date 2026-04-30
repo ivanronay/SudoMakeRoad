@@ -7,7 +7,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
     public class Bus : Vehicle
     {
 
-
+        public override int DriveFrames => 6;
+        public override int TurnFrames => 6;
+        public override int LoadFrames => 27;
         public Bus() : base()
         {
             Type = VehicleType.BUS;

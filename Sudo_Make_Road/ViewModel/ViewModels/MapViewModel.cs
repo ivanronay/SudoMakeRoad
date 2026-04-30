@@ -14,11 +14,11 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
     {
         private GameModel _model;
         private GameViewModel _gameVM;
-        private ConcurrentQueue<Vector<int>> _pendingTileChanges = new();
+        private ConcurrentQueue<(Vector<int> pos, IStaticObject oldObj, IStaticObject newObj)> _pendingTileChanges = new();
 
         public ChunkManager chunkManager;
         public const int CHUNK_SIZE_TILES = 10;// 10x10 tile will be 1 chunk
-        public const int WORLD_TILE_SIZE = 128;
+        public const int WORLD_TILE_SIZE = 64;
 
         public double CameraX { get; set; }
         public double CameraY { get; set; }
@@ -29,11 +29,9 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             get => _viewportSize;
             set { _viewportSize = value; OnPropertyChanged(); }
         }
-        public event Action RequestRedraw; //Think like we rerender the map when we call this.
-        public event Action RequestCameraRecenter; // This fixes going to the everblack.
 
         //For station blinking when we want to select route.
-        public HashSet<Station> InvalidStationsForSelection { get; set; } = null; //This may not be here
+        public HashSet<Station>? InvalidStationsForSelection { get; set; } = null; //This may not be here
         public MapViewModel(GameModel model, GameViewModel gameVM)
         {
             _model = model;
@@ -44,6 +42,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
         public void OnMapGenerated(object? sender, EventArgs e)
         {
+            if (_model == null || _model.Map == null) throw new Exception("model or map was null");
+
             // I'd put this in MapVM
             int width = _model.Map.Width;
             int height = _model.Map.Height;
@@ -53,16 +53,16 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             CameraX = 0;
             CameraY = 0;
             Zoom = 1;
-            RequestCameraRecenter?.Invoke();
-            RequestRedraw?.Invoke();
 
             _model.Map.TileChanged += (pos, oldObj, newObj) =>
             {
-                _pendingTileChanges.Enqueue(pos);
+                _pendingTileChanges.Enqueue((pos, oldObj, newObj));
             };
         }
         public (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) GetVisibleChunksBounds()
         {
+            if (_model == null || _model.Map == null) throw new Exception("model or map was null");
+
             int chunkWorldSize = CHUNK_SIZE_TILES * WORLD_TILE_SIZE;
 
             double visibleWorldWidth = ViewportSize.Width / Zoom;
@@ -89,6 +89,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         }
         public (int startX, int startY, int endX, int endY) GetVisibleTileBounds()
         {
+            if (_model == null || _model.Map == null) throw new Exception("model or map was null");
+
             double tileSize = WORLD_TILE_SIZE;
             double visibleWidth = ViewportSize.Width / Zoom;
             double visibleHeight = ViewportSize.Height / Zoom;
@@ -161,65 +163,14 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             else
                 CameraY = Math.Clamp(CameraY, 0, worldHeight - visibleWorldHeight);
         }
-
-
-
-        public void RebakeChunkAt(Vector<int> position)
-        {
-            // Calculate which chunk the modified tile belongs to.
-            int chunkX = position.x / CHUNK_SIZE_TILES;
-            int chunkY = position.y / CHUNK_SIZE_TILES;
-
-            // Rebake the chunk (the whole chunk, that could be a problem.)
-            ImageSource newChunkImage = chunkManager.BakeSingleChunk(_gameVM.TextureProvider, chunkX, chunkY, 32);
-
-
-            chunkManager.Chunks[new Vector<int>(chunkX, chunkY)] = newChunkImage;
-
-
-            RequestRedraw?.Invoke();
-        }
-
-        //This can update a list of chunks.
-        public void RebakeChunksForTiles(IEnumerable<Vector<int>> tileposition)
-        {
-            // We use HashSet -> no duplicated chunks
-            HashSet<Vector<int>> dirtyChunks = new HashSet<Vector<int>>();
-            // Adding the chunks that will be updated to the HasSet
-            foreach (var position in tileposition)
-            {
-                int ChunkX = position.x / CHUNK_SIZE_TILES;
-                int ChunkY = position.y / CHUNK_SIZE_TILES;
-                dirtyChunks.Add(new Vector<int>(ChunkX, ChunkY));
-            }
-
-            foreach (var chunkPosition in dirtyChunks)
-            {
-                chunkManager.Chunks[chunkPosition] = chunkManager.BakeSingleChunk(_gameVM.TextureProvider, chunkPosition.x, chunkPosition.y, 32);
-            }
-        }
-        public void RequestRedrawMap()
-        {
-            RequestRedraw?.Invoke();
-        }
         public void ProcessPendingTileChanges()
         {
             if (_pendingTileChanges.IsEmpty) return;
 
-            // 1. Collect all changes from the queue into a dictionary
-            // We use a dictionary so if the same tile changed 5 times, we only bake it once.
-            var changes = new Dictionary<Vector<int>, IStaticObject>();
-
-            while (_pendingTileChanges.TryDequeue(out Vector<int> pos))
+            while (_pendingTileChanges.TryDequeue(out var change))
             {
-                // Get the CURRENT object at that position from the model
-                var currentObj = _model.Map.GetTile(pos).StaticObject;
-                changes[pos] = currentObj;
+                chunkManager.MarkLayerDirty(change.pos, change.newObj, change.oldObj);
             }
-
-            // 2. Tell the ChunkManager that these specific chunks are now "dirty"
-            // This marks the chunks for rebaking in the next frame.
-            chunkManager.MarkChunksAsDirty(changes);
         }
     }
 }

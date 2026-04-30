@@ -40,7 +40,7 @@ namespace Sudo_Make_Road.Model
         public void GenerateMap(int size, int chosenMoney)
         {
             Economy.Init(chosenMoney);
-            Forest.Initialize(this, _rng, 60 * 3, 20d);
+            Forest.Initialize(this, _rng, 60 * 30, 20d);
             Map = new Map(size, size, _rng);
             Map.TileChanged += OnTileChanged;
             StartSimulation();

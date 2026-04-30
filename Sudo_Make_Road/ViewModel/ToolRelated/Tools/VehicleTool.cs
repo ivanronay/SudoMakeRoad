@@ -15,6 +15,8 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 
         public override void OnMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
+            if (_gameVM == null || _gameVM._model == null || _gameVM._model.Map == null) throw new ArgumentException("view model or model or map was null");
+
             base.OnMouseDown(sender, e);
 
             // Get the position from the screen  

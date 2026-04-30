@@ -12,6 +12,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public Vector<double> WorldPosition { get; set; }
         // Usefull for Render
         public Vector<double> FacingDirection { get; private set; }
+        public double DistanceToTarget { get; private set; }
         protected double Speed;
         public VehicleMotor(double speed)
         {
@@ -33,6 +34,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             // Calculate exact distance using Pythagorean theorem (from Vector library)
             double distanceToTarget = Vector.TwoNorm(direction);
+            DistanceToTarget = distanceToTarget;
 
             // Did we arrive? (0.05 is a tiny buffer to prevent floating-point math errors)
             if (distanceToTarget < 0.05)
@@ -49,6 +51,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             // Move the car smoothly based on time passed
             WorldPosition += FacingDirection * (Speed * deltaTime);
+
 
             return false; // Still driving
         }

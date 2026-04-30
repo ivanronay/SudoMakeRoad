@@ -18,12 +18,12 @@ namespace Sudo_Make_Road.ViewModel.Popups
             _city.StorageChanged += OnStorageChanged;
         }
         //This is only for the CityPopupWindow, so I can preview the popup window
-        public CityPopup()
-        {
-            this.Name = "Budapest";
-            this.Population = "Population: " + 123456789;
-            this.WaitingPassengers = "Waiting Passengers: " + 50;
-        }
+        //public CityPopup()
+        //{
+        //    this.Name = "Budapest";
+        //    this.Population = "Population: " + 123456789;
+        //    this.WaitingPassengers = "Waiting Passengers: " + 50;
+        //}
 
         private void OnStorageChanged()
         {

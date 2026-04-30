@@ -20,29 +20,30 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public GameModel _model { get; private set; }
         public MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
+        public AnimationTextureProvider AnimationTextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
 
         #region UI elements
 
-        public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/check.png");
-        public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/discard.png");
+        //public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/check.png");
+        //public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/discard.png");
 
-        private string _roadPopUp_text;
+        //private string _roadPopUp_text;
 
-        public string RoadPopUp_text
-        {
-            get => _roadPopUp_text;
-            set { _roadPopUp_text = value; OnPropertyChanged(); }
-        }
-
-        public int CurrentBalance => _model.Economy.CurrentBalance;
+        //public string RoadPopUp_text
+        //{
+        //    get => _roadPopUp_text;
+        //    set { _roadPopUp_text = value; OnPropertyChanged(); }
+        //}
         #endregion
+        public int CurrentBalance => _model.Economy.CurrentBalance;
+        
 
         public DelegateCommand NewGameCommand { get; set; }
-        public DelegateCommand SelectToolCommand { get; set; }
+        //public DelegateCommand SelectToolCommand { get; set; }
         public DelegateCommand ClosePopupCommand { get; }
-        private IPopup _selectedPopup;
-        public IPopup SelectedPopup
+        private IPopup? _selectedPopup;
+        public IPopup? SelectedPopup
         {
             get => _selectedPopup;
             set
@@ -71,8 +72,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 }
             }
         }
-
-        private bool _isMenuVisible;
         public bool IsMenuVisible => !IsSelectingStation && !IsPopupVisible;
 
         public GameViewModel(GameModel model, int mapSize, int chosenMoney)
@@ -80,6 +79,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             MapVM = new MapViewModel(model, this);
             _model = model;
             TextureProvider = new TextureProvider();
+            AnimationTextureProvider = new AnimationTextureProvider(TextureProvider);
             Tool defaultInspectTool = new InspectTool(this);
             ToolBar = new ToolBar
             (
@@ -136,7 +136,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             _model.GenerateMap(mapSize, chosenMoney);
             
             _memoryCleanupTimer = new System.Windows.Threading.DispatcherTimer();
-            _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(5);
+            _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(2);
             _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
             _memoryCleanupTimer.Start();
         }

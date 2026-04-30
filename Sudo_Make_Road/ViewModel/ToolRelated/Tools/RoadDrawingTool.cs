@@ -26,7 +26,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             }
             return preview;
         }
-        public RoadDrawingTool(GameViewModel gameVM, BitmapSource icon) : base(gameVM, new RoadDrawer(gameVM._model), icon)
+        public RoadDrawingTool(GameViewModel gameVM, BitmapSource? icon) : base(gameVM, new RoadDrawer(gameVM._model), icon)
         {
         }
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)
@@ -51,10 +51,10 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
         public override void OnMouseUp(object sender, MouseButtonEventArgs e)
         {
             _isDragging = false;
-            var dirtyTiles = BoundItem.RoadPath.Keys.ToList();
+            //var dirtyTiles = BoundItem.RoadPath.Keys.ToList();
             BoundItem.Accept(); // For now we just Accept() -> Later might await some async yes/no confirmation
             //Only changing the map, if player accept the roads.
-            _gameVM.MapVM.RebakeChunksForTiles(dirtyTiles);
+            //_gameVM.MapVM.RebakeChunksForTiles(dirtyTiles);
         }
     }
 }

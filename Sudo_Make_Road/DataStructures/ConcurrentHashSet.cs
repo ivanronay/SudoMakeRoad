@@ -14,7 +14,7 @@ namespace BlahBlah.Utilities
         private readonly HashSet<T> _hashSet = new HashSet<T>();
 
         #region Implementation of ICollection<T> ...ish
-        public bool Add(T item)
+        public bool TryAdd(T item)
         {
             _lock.EnterWriteLock();
             try
@@ -53,7 +53,7 @@ namespace BlahBlah.Utilities
             }
         }
 
-        public bool Remove(T item)
+        public bool TryRemove(T item)
         {
             _lock.EnterWriteLock();
             try

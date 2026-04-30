@@ -4,7 +4,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
 {
     public static class ImageLoader
     {
-        public static BitmapImage Load(string path)
+        public static BitmapImage? Load(string path)
         {
             try
             {

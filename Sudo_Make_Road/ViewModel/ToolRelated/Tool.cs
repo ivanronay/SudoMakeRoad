@@ -19,8 +19,8 @@ namespace Sudo_Make_Road.ViewModel.Tools
         #region Fields and Properties
         protected GameViewModel _gameVM;
         public virtual List<(Vector<int>, BitmapSource)>? Preview => null;
-        private BitmapSource _icon;
-        public BitmapSource Icon
+        private BitmapSource? _icon;
+        public BitmapSource? Icon
         {
             get => _icon;
             set { _icon = value; OnPropertyChanged(nameof(Icon)); }
@@ -28,7 +28,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
         #endregion
 
         #region Constructor
-        public Tool(GameViewModel gameVM, BitmapSource icon)
+        public Tool(GameViewModel gameVM, BitmapSource? icon)
         {
             _gameVM = gameVM;
             Icon = icon;
@@ -62,7 +62,7 @@ namespace Sudo_Make_Road.ViewModel.Tools
         #endregion
 
         #region Constructor
-        public Tool(GameViewModel gameVM, T boundItem, BitmapSource icon) : base(gameVM, icon)
+        public Tool(GameViewModel gameVM, T boundItem, BitmapSource? icon) : base(gameVM, icon)
         {
             BoundItem = boundItem;
         }

@@ -9,12 +9,12 @@ using System.Windows.Input;
 
 namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 {
-    public class InspectTool : Tool<IInteractive>
+    public class InspectTool : Tool
     {
-        private Action<Station> _onStationSelected;
-        public InspectTool(GameViewModel gameVM) : base(gameVM, null, null)
+        private Action<Station?>? _onStationSelected = null;
+        public InspectTool(GameViewModel gameVM) : base(gameVM, null)
         { }
-        public InspectTool(GameViewModel gameVM, Action<Station> onStationSelected) : base(gameVM, null, null)
+        public InspectTool(GameViewModel gameVM, Action<Station?>? onStationSelected) : base(gameVM,  null)
         {
             _onStationSelected = onStationSelected;
 
@@ -24,6 +24,7 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
 
         public override void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
+            if (_gameVM == null || _gameVM._model == null || _gameVM._model.Map == null) throw new ArgumentException("view model or model or map was null");
             var pos = _gameVM.MapVM.GetGridPositionFromScreen(e.GetPosition((IInputElement)sender));
 
             if (pos.x < 0 || pos.x >= _gameVM._model.Map.Width ||
@@ -53,6 +54,13 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
             }
             else if (tile.StaticObject is TrafficLightJunction clickedTrafficLight)
             {
+                foreach (var vehicle in _gameVM._model.Vehicles)
+                {
+                    if (vehicle.GridPosition == pos)
+                    {
+                        _gameVM.SelectedPopup = new VehiclePopup(vehicle, _gameVM);
+                    }
+                }
                 _gameVM.SelectedPopup = new TrafficLightPopup(clickedTrafficLight);
             }
             else if (tile.StaticObject is Road)

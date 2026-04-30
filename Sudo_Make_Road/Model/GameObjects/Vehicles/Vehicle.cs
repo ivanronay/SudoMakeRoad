@@ -1,4 +1,5 @@
 using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
@@ -12,9 +13,14 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         // -- Pathfinding related --
         public VehicleMotor Motor { get; }
         public VehicleNavigator Navigator { get; } = new();
-
+        public VehicleAnimator Animator { get; } = new();
         // Cargo container
         public CargoContainer Cargo { get; protected set; }
+        // Color (default is dark blue)
+        public double HueColor { get; set; }
+        public virtual int DriveFrames => 12;
+        public virtual int TurnFrames => 12;
+        public virtual int LoadFrames => 12;
 
         // Waiting at station
         private int _waitUntilTick = -1;
@@ -24,14 +30,17 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         protected int _initialCost;
         public int ActualPrice() => _initialCost;
         public VehicleType Type { get; protected set; }
-        public event Action ConditionChanged;
+        public event Action? ConditionChanged;
 
-        public Vehicle(double speed = 5.0)
+        // -- Animation --
+        public Vector<int>? PreviousGridPosition { get; private set; } = null;
+        public Vehicle(double speed = 3.0, double hueColor = 230)
         {
             Motor = new VehicleMotor(speed);
             Navigator = new VehicleNavigator();
             Condition = 100;
             Cargo = new CargoContainer(0);
+            HueColor = hueColor;
         }
 
         public void Update(double deltaTime, Map map, int currentTick)
@@ -50,6 +59,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
                 if (IsWaiting(currentTick))
                 {
+                    // loading animation
+                    Animator.UpdateVisuals(this, true, deltaTime);
                     return;
                 }
             }
@@ -64,12 +75,23 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (Navigator.HasPath)
             {
                 Vector<int> nextTile = Navigator.PeekNextTile();
-
+                // This is for dynamic turning speed
+                double speedMod = 1.0;
+                if (Animator.State == AnimState.Turning)
+                {
+                    // Turning fixes
+                    if (Animator.CurrentTurn is TurnType.E_to_N or TurnType.N_to_W or TurnType.W_to_S or TurnType.S_to_E)
+                        speedMod = 0.66;
+                    else
+                        speedMod = 1.5;
+                }
                 // Motor handles the float math and returns true when we hit the center of the tile
-                bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime, map);
+                bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime * speedMod, map);
 
                 if (arrivedAtTile)
                 {
+                    // Save previous position
+                    PreviousGridPosition = Motor.GridPosition;
                     Navigator.PopTile();
 
                     if (!Navigator.HasPath)
@@ -87,6 +109,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                     }
                 }
             }
+            //Update the animator
+            Animator.UpdateVisuals(this, false, deltaTime);
         }
 
 

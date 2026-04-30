@@ -20,12 +20,19 @@ using System.Windows.Media.TextFormatting;
 
 namespace Sudo_Make_Road.ViewModel.Prerendering
 {
+    public class ChunkLayers
+    {
+        public ImageSource? StaticLayer { get; set; } = null;
+        public ImageSource? PlaceableLayer { get; set; } = null;
+        public ImageSource? FoliageLayer { get; set; } = null;
+    }
     public class ChunkManager
     {
         private GameModel _model;
         private GameViewModel _gameVM;
-        public ConcurrentDictionary<Vector<int>, ImageSource> Chunks { get; private set; }
-        public ConcurrentHashSet<Vector<int>> DirtyChunks { get; private set; }
+        public ConcurrentDictionary<Vector<int>, ChunkLayers> Chunks { get; private set; }
+        public ConcurrentHashSet<Vector<int>> DirtyPlaceable { get; private set; }
+        public ConcurrentHashSet<Vector<int>> DirtyFoilage { get; private set; }
 
         // Tracks chunks that are CURRENTLY being baked so we don't enqueue them 100 times.
         private ConcurrentDictionary<Vector<int>, byte> _pendingChunks;
@@ -37,8 +44,9 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
         {
             this._model = _model;
             this._gameVM = _gameVM;
-            Chunks = new ConcurrentDictionary<Vector<int>, ImageSource>();
-            DirtyChunks = new ConcurrentHashSet<Vector<int>>();
+            Chunks = new ConcurrentDictionary<Vector<int>, ChunkLayers>();
+            DirtyPlaceable = new ConcurrentHashSet<Vector<int>>();
+            DirtyFoilage = new ConcurrentHashSet<Vector<int>>();
             _pendingChunks = new ConcurrentDictionary<Vector<int>, byte>();
             _bakeQueue = new ConcurrentQueue<Vector<int>>();
             _isBaking = 0;
@@ -77,247 +85,260 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
         {
             try
             {
-                // We process in BATCHES to allow the CPU to use all cores
-                while (!_bakeQueue.IsEmpty)
+                // Process only one chunk at a time (maybe UI wont lagg that much)
+                while (_bakeQueue.TryDequeue(out Vector<int> pos))
                 {
-                    List<Vector<int>> batch = new List<Vector<int>>();
-
-                    // Grab up to 16 chunks at a time for parallel processing
-                    while (batch.Count < 16 && _bakeQueue.TryDequeue(out Vector<int> pos))
+                    try
                     {
-                        batch.Add(pos);
+                        if (!Chunks.ContainsKey(pos))
+                        {
+                            DirtyPlaceable.TryRemove(pos);
+                            DirtyFoilage.TryRemove(pos);
+                            var newLayers = new ChunkLayers
+                            {
+                                PlaceableLayer = BakePlaceableLayer(pos.x, pos.y),
+                                StaticLayer = BakeStaticLayer(pos.x, pos.y),
+                                FoliageLayer = BakeFoliageLayer(pos.x, pos.y)
+                            };
+                            Chunks[pos] = newLayers;
+                        }
+                        else
+                        {
+                            var existingLayers = Chunks[pos];
+                            if (DirtyPlaceable.Contains(pos))
+                            {
+                                // Rebake the chunk that was changed
+                                existingLayers.PlaceableLayer = BakePlaceableLayer(pos.x, pos.y);
+                                // Remove the chunk from diries
+                                DirtyPlaceable.TryRemove(pos);
+                            }
+                            if (DirtyFoilage.Contains(pos))
+                            {
+                                // Rebake the chunk that was changed
+                                existingLayers.FoliageLayer = BakeFoliageLayer(pos.x, pos.y);
+                                // Remove the chunk from diries
+                                DirtyFoilage.TryRemove(pos);
+                            }
+                        }
+                        _pendingChunks.TryRemove(pos, out _);
+
+                        // Give a litle breathing time to the UI
+                        //await Task.Delay(2);
+                        await Task.Yield();
                     }
-
-                    // PARALLEL BAKE: Use all CPU cores to bake this batch
-                    Parallel.ForEach(batch, pos =>
+                    catch (System.Exception ex)
                     {
-                        try
-                        {
-                            var texture = BakeSingleChunk(_gameVM.TextureProvider, pos.x, pos.y, 32);
-                            Chunks[pos] = texture;
-                        }
-                        finally
-                        {
-                            // Always remove from pending, even if baking failed
-                            _pendingChunks.TryRemove(pos, out _);
-                        }
-                    });
-
-                    // Give the UI thread a tiny breathing room between batches
-                    await Task.Yield();
+                        System.Diagnostics.Debug.WriteLine($"Bake Error: {ex.Message}");
+                    }
                 }
-            }
-            catch (System.Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Bake Error: {ex.Message}");
             }
             finally
             {
+                //basically a Mutex lock/unlock from C++
                 System.Threading.Interlocked.Exchange(ref _isBaking, 0);
             }
         }
 
+        private ImageSource BakeStaticLayer(int chunkX, int chunkY)
+        {
+            if (_model == null || _model.Map == null) throw new ArgumentException("model or map was null in BakeStaticLayer");
+            int resolution = 32;
+            int imageSizeInPixels = MapViewModel.CHUNK_SIZE_TILES * resolution;
+            //Creates blank image (96 is standard Windows DPI, Pbgra32 is fastest rendering format)
+            RenderTargetBitmap chunkImg = new RenderTargetBitmap(imageSizeInPixels, imageSizeInPixels, 96, 96, PixelFormats.Pbgra32);
+            DrawingVisual visual = new DrawingVisual();
+
+            //Load the texture here, not 1000x1000 times, so we save some ram and cpu.
+            BitmapSource grassTexture = _gameVM.TextureProvider.GetTexture(typeof(Grass));
+            BitmapSource waterTexture = _gameVM.TextureProvider.GetTexture(typeof(Water));
+
+            using (DrawingContext dc = visual.RenderOpen())
+            {
+                // Draw water, then all the other tiles become grass
+                for (int y = 0; y < MapViewModel.CHUNK_SIZE_TILES; y++)
+                {
+                    for (int x = 0; x < MapViewModel.CHUNK_SIZE_TILES; x++)
+                    {
+                        int worldX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + x;
+                        int worldY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + y;
+                        if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
+
+                        var currentObj = _model.Map[worldX, worldY].StaticObject;
+                        if (currentObj is City || currentObj is IndustrialBuilding)
+                        {
+                            dc.DrawImage(grassTexture, new Rect(x * resolution, y * resolution, resolution, resolution));
+                        }
+                    }
+                }
+                // Draw every multitile things.
+                HashSet<IStaticObject> drawnMultitileObjects = new HashSet<IStaticObject>();
+                for(int y = 0; y < MapViewModel.CHUNK_SIZE_TILES; y++)
+                {
+                    for(int x = 0; x < MapViewModel.CHUNK_SIZE_TILES; x++)
+                    {
+                        int worldX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + x;
+                        int worldY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + y;
+                        if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
+
+                        var currentTile = _model.Map[worldX, worldY];
+                        if(currentTile.StaticObject is IndustrialBuilding || currentTile.StaticObject is City)
+                        {
+                            if (drawnMultitileObjects.Add(currentTile.StaticObject))
+                            {
+                                // Find the WORLD root coordinates of the entire object
+                                int rootworldX = worldX - currentTile.RelativeOffset.x;
+                                int rootworldY = worldY - currentTile.RelativeOffset.y;
+
+                                int localRootX = rootworldX - (chunkX * MapViewModel.CHUNK_SIZE_TILES);
+                                int localRootY = rootworldY - (chunkY * MapViewModel.CHUNK_SIZE_TILES);
+
+                                BitmapSource texture = _gameVM.TextureProvider.GetTexture(currentTile.StaticObject);
+                                dc.DrawImage(texture, new Rect(localRootX * resolution, localRootY * resolution, texture.PixelWidth, texture.PixelHeight));
+                            }
+                        }
+                    }
+                }                
+                // Draw water, then all the other tiles become grass
+                for (int y = 0; y < MapViewModel.CHUNK_SIZE_TILES; y++)
+                {
+                    for (int x = 0; x < MapViewModel.CHUNK_SIZE_TILES; x++)
+                    {
+                        int worldX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + x;
+                        int worldY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + y;
+                        if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
+
+                        var currentObj = _model.Map[worldX, worldY].StaticObject;
+                        if (currentObj is Bridge || currentObj is Water)
+                        {
+                            dc.DrawImage(waterTexture, new Rect(x * resolution, y * resolution, resolution, resolution));
+                        }
+                        else if (currentObj is City || currentObj is IndustrialBuilding)
+                        {
+                            continue;
+                        }
+                        else
+                        {
+                            dc.DrawImage(grassTexture, new Rect(x * resolution, y * resolution, resolution, resolution));
+                        }
+                    }
+                }
+            }
+            chunkImg.Render(visual);
+            chunkImg.Freeze();
+            return chunkImg;
+        }
+        private ImageSource BakePlaceableLayer(int chunkX, int chunkY)
+        {
+            if (_model == null || _model.Map == null) throw new ArgumentException("model or map was null in BakePlaceableLayer");
+            int resolution = 32;
+            int imageSizeInPixels = MapViewModel.CHUNK_SIZE_TILES * resolution;
+            RenderTargetBitmap chunkImg = new RenderTargetBitmap(imageSizeInPixels, imageSizeInPixels, 96, 96, PixelFormats.Pbgra32);
+            DrawingVisual visual = new DrawingVisual();
+
+            using (DrawingContext dc = visual.RenderOpen())
+            {
+                // Draw every placeable tile (station, garage, road, bridge)
+                for (int y = 0; y < MapViewModel.CHUNK_SIZE_TILES; y++)
+                {
+                    for (int x = 0; x < MapViewModel.CHUNK_SIZE_TILES; x++)
+                    {
+                        int worldX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + x;
+                        int worldY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + y;
+                        if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
+
+                        var currentObj = _model.Map[worldX, worldY].StaticObject;
+                        if (currentObj is IPlaceable)
+                        {
+                            BitmapSource texture = _gameVM.TextureProvider.GetTexture(currentObj);
+                            dc.DrawImage(texture, new Rect(x * resolution, y * resolution, resolution, resolution));
+                        }
+                    }
+                }
+            }
+            chunkImg.Render(visual);
+            chunkImg.Freeze();
+            return chunkImg;
+        }
+        private ImageSource BakeFoliageLayer(int chunkX, int chunkY)
+        {
+            if (_model == null || _model.Map == null) throw new ArgumentException("model or map was null in BakeFoliageLayer");
+            int resolution = 32;
+            int imageSizeInPixels = MapViewModel.CHUNK_SIZE_TILES * resolution;
+            RenderTargetBitmap chunkImg = new RenderTargetBitmap(imageSizeInPixels, imageSizeInPixels, 96, 96, PixelFormats.Pbgra32);
+            DrawingVisual visual = new DrawingVisual();
+
+            //Load the texture here, so we save some ram and cpu.
+            BitmapSource Forsttexture = _gameVM.TextureProvider.GetTexture(typeof(Forest));
+            using (DrawingContext dc = visual.RenderOpen())
+            {
+                // Draw every placeable tile (station, garage, road, bridge)
+                for (int y = 0; y < MapViewModel.CHUNK_SIZE_TILES; y++)
+                {
+                    for (int x = 0; x < MapViewModel.CHUNK_SIZE_TILES; x++)
+                    {
+                        int worldX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + x;
+                        int worldY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + y;
+                        if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
+
+                        var currentObj = _model.Map[worldX, worldY].StaticObject;
+                        if (currentObj is Forest)
+                        {
+                            
+                            dc.DrawImage(Forsttexture, new Rect(x * resolution, y * resolution, resolution, resolution));
+                        }
+                    }
+                }
+            }
+            chunkImg.Render(visual);
+            chunkImg.Freeze();
+            return chunkImg;
+        }
+
+        public void MarkLayerDirty(Vector<int> pos, IStaticObject newObj, IStaticObject oldObj)
+        {
+            int chunkX = pos.x / MapViewModel.CHUNK_SIZE_TILES;
+            int chunkY = pos.y / MapViewModel.CHUNK_SIZE_TILES;
+            Vector<int> chunkPos = new Vector<int>(chunkX, chunkY);
+
+            if (newObj is Forest || oldObj is Forest)
+            {
+                DirtyFoilage.TryAdd(chunkPos);
+            }
+            else
+            {
+                DirtyPlaceable.TryAdd(chunkPos);
+            }
+
+            // THE MAGIC FIX: Only queue it if the chunk is CURRENTLY ON SCREEN (or in the buffer).
+            // If it's not in the Chunks dictionary, it means it's far away. Let it stay dirty. 
+            // It will be baked perfectly the next time the player moves the camera there.
+            if (Chunks.ContainsKey(chunkPos))
+            {
+                if (_pendingChunks.TryAdd(chunkPos, 0))
+                {
+                    _bakeQueue.Enqueue(chunkPos);
+                }
+
+                if (System.Threading.Interlocked.CompareExchange(ref _isBaking, 1, 0) == 0)
+                {
+                    Task.Run(ProcessBakeQueueAsync);
+                }
+            }
+        }
         // Memory Management: Call this occasionally
         // to prevent RAM from exploding on a 5000x5000 map.
         public void PruneFarChunks(int firstX, int firstY, int lastX, int lastY)
         {
             int margin = 10;
-            int safeStartX = firstX - margin;
-            int safeStartY = firstY - margin;
-            int safeEndX = lastX + margin;
-            int safeEndY = lastY + margin;
-
             var keysToRemove = Chunks.Keys.Where(pos =>
-                pos.x < safeStartX || pos.x > safeEndX ||
-                pos.y < safeStartY || pos.y > safeEndY
-            ).ToList();
+                pos.x < firstX - margin || pos.x > lastX + margin ||
+                pos.y < firstY - margin || pos.y > lastY + margin).ToList();
 
             foreach (var key in keysToRemove)
             {
                 Chunks.TryRemove(key, out _);
                 _pendingChunks.TryRemove(key, out _);
             }
-        }
-
-        //Resolution variable is not needed, leave it, so we can easily change default image size
-        public ImageSource BakeSingleChunk(TextureProvider textureProvider, int chunkX, int chunkY, int resolution)
-        {
-            //the chunk's size in pixels
-            int chunkPixelSize = MapViewModel.CHUNK_SIZE_TILES * resolution;
-
-            //Creates blank image (96 is standard Windows DPI, Pbgra32 is fastest rendering format)
-            RenderTargetBitmap chunkImage = new RenderTargetBitmap(chunkPixelSize, chunkPixelSize, 96, 96, PixelFormats.Pbgra32);
-
-            //Creates a blank canvas
-            DrawingVisual visual = new DrawingVisual();
-            BitmapSource grassTexture = textureProvider.GetTexture(typeof(Grass));
-            BitmapSource waterTexture = textureProvider.GetTexture(typeof(Water));
-
-            using (DrawingContext dc = visual.RenderOpen())
-            {
-                for (int localY = 0; localY < MapViewModel.CHUNK_SIZE_TILES; localY++)
-                {
-                    for (int localX = 0; localX < MapViewModel.CHUNK_SIZE_TILES; localX++)
-                    {
-                        // Chunk's word cordinate
-                        int wordX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + localX;
-                        int wordY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + localY;
-
-                        if (wordX >= _model.Map.Width || wordY >= _model.Map.Height) continue;
-                        dc.DrawImage(grassTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
-                    }
-
-                }
-
-                // Track all objects once. So a 3x3 city will be in here once.
-                HashSet<IStaticObject> drawnObjectsInChunk = new HashSet<IStaticObject>();
-
-                // Loop trough the chunks
-                for (int localY = 0; localY < MapViewModel.CHUNK_SIZE_TILES; localY++)
-                {
-                    for (int localX = 0; localX < MapViewModel.CHUNK_SIZE_TILES; localX++)
-                    {
-                        // Chunk's word cordinate
-                        int wordX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + localX;
-                        int wordY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + localY;
-
-                        if (wordX >= _model.Map.Width || wordY >= _model.Map.Height) continue;
-                        
-                        Tile currentTile = _model.Map[wordX, wordY];
-                        IStaticObject currentObj = currentTile.StaticObject;
-                        
-                        if (currentObj == null) continue;
-
-                        if (currentObj is Bridge)
-                        {
-                            dc.DrawImage(waterTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
-
-                            BitmapSource texture = textureProvider.GetTexture(currentObj);
-                            dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
-                        }
-                        else if(currentObj is Garage)
-                        {
-                            dc.DrawImage(grassTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
-
-                            BitmapSource texture = textureProvider.GetTexture(currentObj);
-                            dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
-                        }
-                        else
-                        {
-                            if (drawnObjectsInChunk.Contains(currentObj)) continue;
-
-                            drawnObjectsInChunk.Add(currentObj);
-
-                            // Find the WORLD root coordinates of the entire object
-                            int rootWordX = wordX - currentTile.RelativeOffset.x;
-                            int rootWordY = wordY - currentTile.RelativeOffset.y;
-
-                            int localRootX = rootWordX - (chunkX * MapViewModel.CHUNK_SIZE_TILES);
-                            int localRootY = rootWordY - (chunkY * MapViewModel.CHUNK_SIZE_TILES);
-
-
-                            BitmapSource texture = textureProvider.GetTexture(currentObj);
-                            dc.DrawImage(texture, new Rect(localRootX * resolution, localRootY * resolution, texture.PixelWidth, texture.PixelHeight));
-                        }
-                    }
-                }
-                for (int localY = 0; localY < MapViewModel.CHUNK_SIZE_TILES; localY++)
-                {
-                    for (int localX = 0; localX < MapViewModel.CHUNK_SIZE_TILES; localX++)
-                    {
-                        int wordX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + localX;
-                        int wordY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + localY;
-
-                        if (wordX >= _model.Map.Width || wordY >= _model.Map.Height) continue;
-
-                        Tile currentTile = _model.Map[wordX, wordY];
-                        IStaticObject currentObj = currentTile.StaticObject;
-
-                        if (currentObj is Road)
-                        {
-                            BitmapSource texture = textureProvider.GetTexture(currentObj);
-                            dc.DrawImage(texture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
-                        }
-                        else if (currentObj is Grass)
-                        {
-                            dc.DrawImage(grassTexture, new Rect(localX * resolution, localY * resolution, resolution, resolution));
-                        }
-                    }
-
-                }
-            }
-
-            chunkImage.Render(visual);
-            chunkImage.Freeze();
-
-            return chunkImage;
-        }
-        public void StampTilesOntoChunks(Dictionary<Vector<int>, IStaticObject> newTiles, TextureProvider textureProvider)
-        {
-            // Group the changes by which Chunk they belong to
-            var changesByChunk = newTiles.GroupBy(kvp =>
-                new Vector<int>(kvp.Key.x / MapViewModel.CHUNK_SIZE_TILES, kvp.Key.y / MapViewModel.CHUNK_SIZE_TILES));
-
-            foreach (var chunkGroup in changesByChunk)
-            {
-                Vector<int> chunkPos = chunkGroup.Key;
-
-                // If for some reason the chunk isn't baked yet, do a full normal bake
-                if (!Chunks.TryGetValue(chunkPos, out ImageSource oldPhotograph))
-                {
-                    _gameVM.MapVM.RebakeChunkAt(chunkPos);
-                    continue;
-                }
-
-                // CREATE A NEW PHOTOGRAPH
-                int pxSize = MapViewModel.CHUNK_SIZE_TILES * 32;
-                RenderTargetBitmap newRtb = new RenderTargetBitmap(pxSize, pxSize, 96, 96, PixelFormats.Pbgra32);
-                DrawingVisual visual = new DrawingVisual();
-
-                using (DrawingContext dc = visual.RenderOpen())
-                {
-                    // Draw the OLD chunk background first. (This covers 99% of the work in 1 command!)
-                    dc.DrawImage(oldPhotograph, new Rect(0, 0, pxSize, pxSize));
-
-                    HashSet<IStaticObject> stampedObject = new HashSet<IStaticObject>();
-
-                    // STAMP the new tiles over the top of the old ones!
-                    foreach (var tileData in chunkGroup)
-                    {
-                        int localX = tileData.Key.x % MapViewModel.CHUNK_SIZE_TILES;
-                        int localY = tileData.Key.y % MapViewModel.CHUNK_SIZE_TILES;
-
-                        // (If a tree is removed, stamp an OPAQUE grass tile here to cover the old tree up!)
-                        BitmapSource newTexture = textureProvider.GetTexture(tileData.Value);
-
-                        dc.DrawImage(newTexture, new Rect(localX * 32, localY * 32, 32, 32));
-                    }
-                }
-
-                newRtb.Render(visual);
-                newRtb.Freeze();
-
-                // Replace the old chunk with the newly stamped chunk!
-                Chunks[chunkPos] = newRtb;
-            }
-        }
-        public void MarkChunksAsDirty(Dictionary<Vector<int>, IStaticObject> newTiles)
-        {
-            foreach (var tile in newTiles)
-            {
-                int chunkX = tile.Key.x / MapViewModel.CHUNK_SIZE_TILES;
-                int chunkY = tile.Key.y / MapViewModel.CHUNK_SIZE_TILES;
-
-                DirtyChunks.Add(new Vector<int>(chunkX, chunkY));
-            }
-        }
-        public void RebakeSpecificChunk(int chunkX, int chunkY)
-        {
-            Chunks[new Vector<int>(chunkX, chunkY)] = BakeSingleChunk(_gameVM.TextureProvider, chunkX, chunkY, 32);
-        }
-        public void RebakeSpecificChunk(Vector<int> chunkPos)
-        {
-            Chunks[chunkPos] = BakeSingleChunk(_gameVM.TextureProvider, chunkPos.x, chunkPos.y, 32);
         }
     }
 }

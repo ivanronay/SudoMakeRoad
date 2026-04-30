@@ -62,16 +62,16 @@ namespace Sudo_Make_Road.ViewModel.Popups
 
 
         //This is only for the VehiclePopupWindow, so I can preview the popup window
-        public VehiclePopup()
-        {
-            Name = "Vehicle";
-            Station station1 = new Station();
-            Station station2 = new Station();
-            Station station3 = new Station();
-            Stops.Add(new RouteStation(station1, this));
-            Stops.Add(new RouteStation(station2, this));
-            Stops.Add(new RouteStation(station3, this));
-        }
+        //public VehiclePopup()
+        //{
+        //    Name = "Vehicle";
+        //    Station station1 = new Station();
+        //    Station station2 = new Station();
+        //    Station station3 = new Station();
+        //    Stops.Add(new RouteStation(station1, this));
+        //    Stops.Add(new RouteStation(station2, this));
+        //    Stops.Add(new RouteStation(station3, this));
+        //}
 
         private void AddNewStop()
         {
