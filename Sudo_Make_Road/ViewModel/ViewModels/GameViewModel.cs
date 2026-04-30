@@ -2,18 +2,21 @@ using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
+using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.TextureHandling;
+using Sudo_Make_Road.ViewModel.ToolRelated;
+using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.Tools;
-using Sudo_Make_Road.ViewModel.Tools.Tools;
-using Sudo_Make_Road.ViewModel.Views;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
-namespace Sudo_Make_Road.ViewModel.ForViews
+namespace Sudo_Make_Road.ViewModel.ViewModels
 {
     public class GameViewModel : ViewModelBase
     {
+        private System.Windows.Threading.DispatcherTimer _memoryCleanupTimer;
         public GameModel _model { get; private set; }
         public MapViewModel MapVM { get; private set; }
         public TextureProvider TextureProvider { get; private set; }
@@ -21,8 +24,8 @@ namespace Sudo_Make_Road.ViewModel.ForViews
 
         #region UI elements
 
-        public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Images/Nontiles/check.png");
-        public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Images/Nontiles/discard.png");
+        public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/check.png");
+        public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/discard.png");
 
         private string _roadPopUp_text;
 
@@ -36,85 +39,152 @@ namespace Sudo_Make_Road.ViewModel.ForViews
         #endregion
 
         public DelegateCommand NewGameCommand { get; set; }
+        public DelegateCommand SelectToolCommand { get; set; }
+        public DelegateCommand ClosePopupCommand { get; }
+        private IPopup _selectedPopup;
+        public IPopup SelectedPopup
+        {
+            get => _selectedPopup;
+            set
+            {
+                _selectedPopup = value;
+                OnPropertyChanged(nameof(SelectedPopup));
+                OnPropertyChanged(nameof(IsPopupVisible));
+                OnPropertyChanged(nameof(IsMenuVisible));
+            }
+        }
+        public bool IsPopupVisible => SelectedPopup != null;
 
-        public GameViewModel(GameModel model, int mapSize)
+        //STATION BLINKING
+        // Set this to true if you want to debug the station blinking. Another part is in: InspectTool -> ExitSelectionMode
+        private bool _isSelectingStation = false;
+        public bool IsSelectingStation
+        {
+            get => _isSelectingStation;
+            set
+            {
+                if (_isSelectingStation != value)
+                {
+                    _isSelectingStation = value;
+                    OnPropertyChanged(); // Notifies if anything binds to IsSelectingStation directly
+                    OnPropertyChanged(nameof(IsMenuVisible)); // Notifies the Menu Grid to hide/show!
+                }
+            }
+        }
+
+        private bool _isMenuVisible;
+        public bool IsMenuVisible => !IsSelectingStation && !IsPopupVisible;
+
+        public GameViewModel(GameModel model, int mapSize, int chosenMoney)
         {
             MapVM = new MapViewModel(model, this);
             _model = model;
             TextureProvider = new TextureProvider();
-
+            Tool defaultInspectTool = new InspectTool(this);
             ToolBar = new ToolBar
             (
+                defaultInspectTool,
+                new SingleTool
+                (
+                    new SmartPathTool(this, TextureProvider.GetTexture(typeof(SmartPathTool)))
+                ),
                 new ToolGroup
                 (
-                    TextureProvider.GetTexture(typeof(Road), 15),
+                    TextureProvider.GetTexture(typeof(Road), 5),
+                    new RoadDrawingTool(this, TextureProvider.GetTexture(typeof(RoadDrawingTool), 0)),
                     new RoadTool(this, Connection.UP | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 5)),
                     new RoadTool(this, Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 6)),
                     new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN, TextureProvider.GetTexture(typeof(Road), 7)),
-                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15)),
-                    new RoadDrawingTool(this, _model, TextureProvider.GetTexture(typeof(void), 0))
+                    new RoadTool(this, Connection.UP | Connection.LEFT | Connection.DOWN | Connection.RIGHT, TextureProvider.GetTexture(typeof(Road), 15))
                 ),
                 new ToolGroup
                 (
                     TextureProvider.GetTexture(typeof(Bridge), 0),
 
-                    // Inside the dropdown, we put the 3 actual Bridge Tools
+                    new SmartBridgeTool(this, TextureProvider.GetTexture(typeof(SmartBridgeTool))),
                     new BridgeTool(this, new Bridge(BridgeType.WEAK_SHORT), TextureProvider.GetTexture(typeof(Bridge), 0)),
                     new BridgeTool(this, new Bridge(BridgeType.STRONG_SHORT), TextureProvider.GetTexture(typeof(Bridge), 10)),
                     new BridgeTool(this, new Bridge(BridgeType.STRONG_LONG), TextureProvider.GetTexture(typeof(Bridge), 20))
                 ),
                 new SingleTool
                 (
-                    new StationTool(this, new Station(model), TextureProvider.GetTexture(typeof(Station), 0))
+                    new SimpleTool<Station>(this, new Station(), TextureProvider.GetTexture(typeof(Station), 0))
                 ),
-                new ToolGroup
+                new SingleTool
                 (
-                    TextureProvider.GetTexture(typeof(Bus)),
-                    new VehicleTool(this, new Bus(), TextureProvider.GetTexture(typeof(Bus))),
-                    new VehicleTool(this, new Truck(), TextureProvider.GetTexture(typeof(Truck)))
-
+                    new SimpleTool<Garage>(this, new Garage(_model), TextureProvider.GetTexture(typeof(Garage), 0))
+                ),
+                new SingleTool
+                (
+                    new RemoveTool(this, TextureProvider.GetTexture(typeof(RemoveTool)))
+                ),
+                new SingleTool
+                (
+                    new SimpleTool<TrafficLightJunction>(this, new TrafficLightJunction(_model), TextureProvider.GetTexture(typeof(TrafficLightJunction)))
                 )
             );
-            //RoadDrawingTool = new RoadDrawingTool(_model, MapVM.TILE_SIZE);
-
+            ToolBar.DefaultTool = new InspectTool(this);
 
             NewGameCommand = new DelegateCommand((_) =>
             {
-                OpenNewGameMenu();
+                _model.PauseSimulation();
+                App.TriggerNewGameRequest();
             });
+            ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
-            _model.GenerateMap(mapSize);
+            _model.GenerateMap(mapSize, chosenMoney);
+            
+            _memoryCleanupTimer = new System.Windows.Threading.DispatcherTimer();
+            _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(5);
+            _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
+            _memoryCleanupTimer.Start();
         }
 
+        private void MemoryCleanupTimer_Tick(object? sender, EventArgs e)
+        {
+            // We pass the current camera position from the MapVM
+            // so the ChunkManager knows what is "far away"
+            var bounds = MapVM.GetVisibleChunksBounds();
 
+            // 2. Prune based on those bounds
+            MapVM.chunkManager.PruneFarChunks(
+                bounds.firstChunkRenderedX,
+                bounds.firstChunkRenderedY,
+                bounds.lastChunkRenderedX,
+                bounds.lastChunkRenderedY
+            );
+        }
+
+        private void ClosePopup()
+        {
+            if (SelectedPopup is IndustryPopup factoryPopup)
+            {
+                //IF WE IMPLEMENT VEHICLE ROUTES CORRECTLY, IT WILL NEED A CLEANUP
+                //Cleaning the Event
+                factoryPopup.Cleanup();
+            }
+            else if (SelectedPopup is VehiclePopup vehiclePopup)
+            {
+                IsSelectingStation = false;
+                // This is not nessesary, just for safety
+                MapVM.InvalidStationsForSelection = null;
+                vehiclePopup.Cleanup();
+            }
+            if (ToolBar.SelectedTool is InspectTool)
+            {
+                ToolBar.SelectedTool = new InspectTool(this);
+            }
+            SelectedPopup = null;
+        }
 
         private void Economy_BalanceChanged(object? sender, int e)
         {
             OnPropertyChanged(nameof(CurrentBalance));
         }
-
-        private void OpenNewGameMenu() //EZT MEG KELL BESZÉLNI, HOGY MVVM-BE BELEILLIK-E
+        public void Cleanup()
         {
-            _model.PauseSimulation();
-            GenerationSettingsViewModel setupViewModel = new GenerationSettingsViewModel();
-            GenerationSettingsWindow setupWindow = new GenerationSettingsWindow
-            {
-                DataContext = setupViewModel,
-            };
-            bool? result = setupWindow.ShowDialog();
-
-            setupWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-
-            if (result == true)
-            {
-                //Board.Clear();
-                _model.GenerateMap(setupViewModel.MapSize);
-                _model.StartSimulation();
-            }
-            _model.UnPauseSimulation();
+            _model.Economy.BalanceChanged -= Economy_BalanceChanged;
         }
-
-
     }
 }

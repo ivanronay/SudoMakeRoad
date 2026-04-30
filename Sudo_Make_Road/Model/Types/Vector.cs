@@ -31,6 +31,7 @@ namespace Sudo_Make_Road.Model.Types
         public static Vector<T> operator -(Vector<T> a) => new Vector<T>(-a.x, -a.y);
         public static Vector<T> operator *(Vector<T> a, T b) => new Vector<T>(a.x * b, a.y * b);
         public static Vector<T> operator *(T b, Vector<T> a) => new Vector<T>(a.x * b, a.y * b);
+        public static Vector<T> operator *(Vector<T> a, (T x, T y) b) => new Vector<T>(a.x * b.x, a.y * b.y);
         public static T operator *(Vector<T> a, Vector<T> b) => a.x * b.x + a.y * b.y;
         public static Vector<T> operator /(Vector<T> a, T b) => new Vector<T>(a.x / b, a.y / b);
         public static bool operator ==(Vector<T> a, Vector<T> b) => a.x == b.x && a.y == b.y;
@@ -109,6 +110,8 @@ namespace Sudo_Make_Road.Model.Types
         #endregion
 
         #region Norms
+        public static Vector<double> NormalizeTwo(Vector<double> vec) => vec / TwoNorm(vec);
+        public static Vector<double> NormalizeTwo(Vector<int> vec) => IntToDouble(vec) / TwoNorm(vec);
         public static double TwoNorm(Vector<double> vec) => Math.Sqrt(vec.x * vec.x + vec.y * vec.y);
         public static double TwoNorm(Vector<float> vec) => Math.Sqrt(vec.x * vec.x + vec.y * vec.y);
         public static double TwoNorm(Vector<int> vec) => Math.Sqrt(vec.x * vec.x + vec.y * vec.y);

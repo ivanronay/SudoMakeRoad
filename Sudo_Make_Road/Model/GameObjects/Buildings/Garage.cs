@@ -7,7 +7,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class Garage : Structure, IPlaceable, IRemovable, IInteractive
+    public class Garage : Structure, IPlaceable, IRemovable, IInteractive, IDeepCopy<Garage>
     {
         #region Fields And Properties
         private Economy _economy;
@@ -20,6 +20,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             _economy = model.Economy;
             Vehicles = new List<Vehicle>();
         }
+        private Garage(Economy economy, List<Vehicle> vehicles, Vector<int> position) : base(position)
+        {
+            _economy = economy;
+            Vehicles = new List<Vehicle>(vehicles); // Shallow copy
+        }
         #endregion
 
         #region Garage Logic
@@ -28,7 +33,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             if (vehicle == null) return;
             _economy.Spend(vehicle.ActualPrice());
             Vehicles.Add(vehicle);
-            vehicle.Position = Position;
+            vehicle.GridPosition = Position;
         }
         public void SellVehicle(Vehicle vehicle)
         {
@@ -78,6 +83,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             map.SetTile(pos, new Grass());
         }
+        #endregion
+
+        #region IDeepCopy
+        public Garage DeepCopy() => new Garage(_economy, Vehicles, Position);
         #endregion
     }
 }

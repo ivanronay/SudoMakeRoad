@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
@@ -40,11 +40,12 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             };
 
         // Kör alakú (vagy lekerekített) város (4x4)
+        // Qshape
         public static readonly IStaticObject[,] Circle_Shape = {
-                { RDR, RLR, RLR,  RLD },
-                { RUD, C,  C,  RUD },
-                { RUD, C,  C,  RUD },
-                { RRU, RLR, RLR, RUL  }
+                { RDR, RLR, RLDR,   RLR },
+                { RUD, C,   RUD,    C },
+                { RUD, C,   C,      C },
+                { RRU, RLR, RLR,    RLR  }
             };
 
         // L alakú város (4x4)
@@ -84,11 +85,12 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             bool[,] isForbidden = new bool[map.Width, map.Height];
 
             List<Vector<int>> placedCities = new List<Vector<int>>();
-
-            int maxX = map.Width - Config.padding - 4;
-            int maxY = map.Height - Config.padding - 4;
-
             int minXY = Config.padding;
+
+            int maxX = Math.Max(map.Width - Config.padding - 4, minXY);
+            int maxY = Math.Max(map.Height - Config.padding - 4, minXY);
+
+
 
 
             while (placed < Config.numberOfCities && attempts < maxAttempts)
@@ -179,7 +181,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
         private void PlaceCityWithRoads(Map map, Vector<int> pos, IStaticObject[,] selected, int sizeW, int sizeH)
         {
-            City cityInstance = new City();
+            City cityInstance = new City(Config.rng);
 
             int minX = int.MaxValue;
             int minY = int.MaxValue;
@@ -206,7 +208,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), cityInstance, new Vector<int>(j - minX, i - minY));
                     else if (selected[i, j] is Road r)
                     {
-                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), new Road(r.Connections, isLocked: r.IsLocked, speedMultiplier: r.speedMultiplier));
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), new Road(r.Connections, isLocked: r.IsLocked, speedMultiplier: r.SpeedMultiplier));
                     }
                     else
                     {

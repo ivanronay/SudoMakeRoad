@@ -1,28 +1,156 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
-    public abstract class Vehicle
+    public abstract class Vehicle : IInteractive
     {
-        public Vector<int> Position { get; set; }
-        protected Vector<double> _velocity; // should be a vector type
-        protected int _condition;
-        protected int _creationTime;
+        // -- Pathfinding related --
+        public VehicleMotor Motor { get; }
+        public VehicleNavigator Navigator { get; } = new();
+
+        // Cargo container
+        public CargoContainer Cargo { get; protected set; }
+
+        // Waiting at station
+        private int _waitUntilTick = -1;
+
+        // -- Stats --
+        public double Condition { get; protected set; } = 100;
         protected int _initialCost;
-        protected List<Station> _route;
+        public int ActualPrice() => _initialCost;
         public VehicleType Type { get; protected set; }
+        public event Action ConditionChanged;
 
-        public void Move()
+        public Vehicle(double speed = 5.0)
         {
-            throw new NotImplementedException();
+            Motor = new VehicleMotor(speed);
+            Navigator = new VehicleNavigator();
+            Condition = 100;
+            Cargo = new CargoContainer(0);
         }
 
-        public int ActualPrice()
+        public void Update(double deltaTime, Map map, int currentTick)
         {
-            return _initialCost;
+            // If we're waiting at a station, re-check readiness every tick.
+            if (_waitUntilTick >= 0)
+            {
+                Navigator.UpdateArrivedStationFromPosition(Motor.GridPosition);
+                Station current = Navigator.GetLastArrivedStation();
+                Station next = Navigator.GetNextStation();
+
+                if (current != null && next != null)
+                {
+                    IsReadyToDepartFromStation(current, next);
+                }
+
+                if (IsWaiting(currentTick))
+                {
+                    return;
+                }
+            }
+
+            // If we dont created pathfinder yet, we make one
+            if (Navigator.NeedsPath)
+            {
+                _ = Navigator.CalculateNextRouteSegmentAsync(map, Motor.GridPosition);
+                return;
+            }
+
+            if (Navigator.HasPath)
+            {
+                Vector<int> nextTile = Navigator.PeekNextTile();
+
+                // Motor handles the float math and returns true when we hit the center of the tile
+                bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime, map);
+
+                if (arrivedAtTile)
+                {
+                    Navigator.PopTile();
+
+                    if (!Navigator.HasPath)
+                    {
+                        Navigator.CheckArrival(this, 5.0);
+
+                        Navigator.UpdateArrivedStationFromPosition(Motor.GridPosition);
+
+                        Station current = Navigator.GetLastArrivedStation();
+                        Station next = Navigator.GetNextStation();
+                        if (current != null && next != null)
+                        {
+                            StartWaitTicks(currentTick, 250);
+                        }
+                    }
+                }
+            }
         }
+
+
+
+        # region WAITING HELPERS
+        public void StartWaitTicks(int currentTick, int ticksToWait)
+        {
+            if (ticksToWait <= 0) return;
+            if (currentTick < 0) currentTick = 0;
+            _waitUntilTick = currentTick + ticksToWait;
+        }
+
+        public bool IsWaiting(int currentTick)
+        {
+            if (_waitUntilTick < 0) return false;
+            if (currentTick >= _waitUntilTick)
+            {
+                _waitUntilTick = -1;
+                return false;
+            }
+            return currentTick >= 0;
+        }
+
+        protected virtual bool IsReadyToDepartFromStation(Station currentStation, Station nextStation)
+        {
+            return true;
+        }
+        #endregion
+        #region HELPER METHODS FOR MODEL
+        public void DegradateCondition(double amount)
+        {
+            Condition -= amount;
+            if (Condition <= 0) Condition = 0;
+            ConditionChanged?.Invoke();
+        }
+        public void ApplyRepair()
+        {
+            Condition = 100;
+            ConditionChanged?.Invoke();
+        }
+        public double GetRepairCost()
+        {
+            double damage = 100 - Condition;
+            return damage * 5;
+        }
+        public void SendToRepair(Garage garage, Queue<Vector<int>> path) => Navigator.SetRepairDetour(garage, path);
+        #endregion
+        #region HELPER METHODS FOR VM
+        public int Count { get; }
+        public IReadOnlyList<Station> Route => Navigator.Route;
+        public Vector<int> GridPosition
+        {
+            get => Motor.GridPosition;
+            set
+            {
+                Motor.GridPosition = value;
+                Motor.WorldPosition = Vector.IntToDouble(value);
+            }
+        }
+        public bool AddStop(Station station) => Navigator.AddStop(station);
+        public bool RemoveStop(Station station) => Navigator.RemoveStop(station);
+        public abstract bool IsStationCompatible(Station station);
+        #endregion
+        public abstract Vehicle Clone();
     }
+
 }

@@ -1,24 +1,26 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
+
+
 namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
     public class Road : Structure, IPlaceable, IRemovable
     {
-        #region Properties
-        public double speedMultiplier { get; private set; }
+        public double SpeedMultiplier { get; protected set; }
+        public int CostOfRemoval => 5;
         public Connection Connections { get; set; } // Represents which directions this road connects to other roads
-        #endregion
 
         #region Constructors
+        protected Road() { }
         public Road(Connection connections, Vector<int> position = default, bool isLocked = false, double speedMultiplier = 1.0) : base(position)
         {
             IsLocked = isLocked;
-            this.speedMultiplier = speedMultiplier;
+            SpeedMultiplier = speedMultiplier;
             Connections = connections;
         }
         #endregion
@@ -83,7 +85,22 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         #region IRemoveable
         public bool IsLocked { get; private set; }
         int IRemovable.CostOfRemoval(Vector<int> pos, Map map) => 5;
-        public void RemoveFrom(Vector<int> pos, Map map) => map.SetTile(pos, new Grass());
+        public void RemoveFrom(Vector<int> pos, Map map)
+        {
+            map.SetTile(pos, new Grass());
+            // Connect neighbors
+            var dir = Vector.UP;
+            // Iterating through all basic Connections (UP, LEFT, DOWN, RIGHT)
+            for (Int32 mask = 0b1; mask <= 0b1000; mask = mask << 1)
+            {
+                if (!map.OutOfBounds(pos + dir) && map.GetTile(pos + dir).StaticObject is Road r)
+                {
+                    if ((mask & (int)Connections) != 0)
+                        r.Disconnect(-dir);
+                }
+                dir = dir.Rotate90(false);
+            }
+        }
         #endregion
     }
 }

@@ -92,12 +92,14 @@ namespace Sudo_Make_Road.Model.MapRelated
             {
                 if (_map.GetTile(kvp.Key).StaticObject is Road r)
                     kvp.Value.Connections |= r.Connections;
-                _model.PlaceObject<Road>(kvp.Value, kvp.Key);
+                _model.PlaceObject(kvp.Value, kvp.Key);
             }
+            RoadPath.Clear();
         }
         public void Discard()
         {
             IsActive = false;
+            RoadPath.Clear();
         }
         private Connection GetConnectionFromDirection(Vector<int> dir)
         {

@@ -1,71 +1,100 @@
 ﻿using Sudo_Make_Road.Model;
-using Sudo_Make_Road.ViewModel.ForViews;
+using Sudo_Make_Road.ViewModel.ViewModels;
+using System;
 using System.Windows;
 
 namespace Sudo_Make_Road
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
-        private GameModel gameModel;
-        private GenerationSettingsViewModel settingVM;
-        private GameViewModel viewModel;
-        private MainWindow view;
+        public static event Action RequestNewGame;
+
+        private MainWindow _mainWindow;
+
         public App()
         {
-            Startup += new StartupEventHandler(App_Startup);
+            Startup += App_Startup;
+            RequestNewGame += App_RequestNewGame;
         }
 
         private void App_Startup(object sender, StartupEventArgs e)
         {
-            settingVM = new GenerationSettingsViewModel();
+            // Start the very first game
+            StartGameProcess();
+        }
+
+        private void App_RequestNewGame()
+        {
+            // 1. Show the settings window as a dialog
+            var settingVM = new GenerationSettingsViewModel();
             var settingsView = new GenerationSettingsWindow
             {
-                DataContext = settingVM
+                DataContext = settingVM,
+                WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                Owner = _mainWindow // Keeps it centered over the game and blocks input to the game
             };
 
-            settingsView.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             bool? result = settingsView.ShowDialog();
+
+            // 2. If result is true, the user clicked "Generate"
             if (result == true)
             {
+                // Setup new game data
                 int chosenSize = settingVM.MapSize;
                 int chosenMoney = settingVM.StartingMoney;
 
-                gameModel = new GameModel();
-                viewModel = new GameViewModel(gameModel, chosenSize);
-                view = new MainWindow
+                // CLEANUP: Remove old ViewModel references and stop timers
+                if (_mainWindow.DataContext is GameViewModel oldVM)
                 {
-                    DataContext = viewModel
+                    oldVM.Cleanup();
+                }
+
+                // Create new Model and ViewModel
+                var gameModel = new GameModel();
+                var viewModel = new GameViewModel(gameModel, chosenSize, chosenMoney);
+
+                // SWAP: Replace the DataContext. 
+                // This instantly updates the entire UI because of WPF Binding.
+                _mainWindow.DataContext = viewModel;
+
+                // Re-subscribe to Game Over event for the new model
+                gameModel.GameOver += (s, args) =>
+                {
+                    MessageBox.Show("Game Over");
+                    _mainWindow.Dispatcher.Invoke(() => _mainWindow.Close());
                 };
-                view.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            }
+            // If result is false/null, we do nothing. 
+            // The settings window closes, and the player is back in their existing game.
+        }
 
-                //MAGIC TO CLOSE SETUP WINDOW, BUT DO NOT END THE PROGRAM (Other part is in app.xaml)
-                gameModel.GameOver += _model_GameOver;
+        private void StartGameProcess()
+        {
+            // This is the same logic as RequestNewGame but for the very first launch
+            var settingVM = new GenerationSettingsViewModel();
+            var settingsView = new GenerationSettingsWindow { DataContext = settingVM, WindowStartupLocation = WindowStartupLocation.CenterScreen };
 
-                view.Closed += (s, args) => Application.Current.Shutdown();
+            if (settingsView.ShowDialog() == true)
+            {
+                var gameModel = new GameModel();
+                var viewModel = new GameViewModel(gameModel, settingVM.MapSize, settingVM.StartingMoney);
 
-                view.Show();
+                _mainWindow = new MainWindow { DataContext = viewModel, WindowStartupLocation = WindowStartupLocation.CenterScreen };
+
+                gameModel.GameOver += (s, args) => {
+                    MessageBox.Show("Game Over");
+                    _mainWindow.Dispatcher.Invoke(() => _mainWindow.Close());
+                };
+
+                _mainWindow.Closed += (s, args) => Application.Current.Shutdown();
+                _mainWindow.Show();
             }
             else
             {
                 Application.Current.Shutdown();
             }
+        }
 
-            //GameViewModel mainVM = new GameViewModel(100, 100);
-            //MainWindow mainView = new MainWindow
-            //{
-            //    DataContext = mainVM
-            //};
-            //mainView.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-            //mainView.Show();
-        }
-        private void _model_GameOver(object? sender, EventArgs e)
-        {
-            MessageBox.Show("Game Over");
-            view.Dispatcher.Invoke(() => view.Close());
-        }
+        public static void TriggerNewGameRequest() => RequestNewGame?.Invoke();
     }
-
 }

@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
@@ -67,9 +67,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
         {
             { Farm, 3 },
             { Bakery, 1 },
-            //{ RailFactory, 1 },
-            //{ IronSmelter, 3 },
-            //{ Mine, 3 }
+            { RailFactory, 1 },
+            { IronSmelter, 3 },
+            { Mine, 3 }
         };
     }
         public class IndustrialGenerator
@@ -183,7 +183,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     }
                     else
                     {
-                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[j, i]);
+                        map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[i, j]);
                     }
                         
                     }
@@ -199,7 +199,10 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             {
                 for (int dy = -1; dy <= sizeH; dy++)
                 {
-                    if (map.GetTile(pos.x + dx, pos.y + dy).StaticObject is not Grass)
+                    int checkX = pos.x + dx;
+                    int checkY = pos.y + dy;
+                    if (map.OutOfBounds(checkX, checkY)) return false;
+                    if (map.GetTile(checkX, checkY).StaticObject is not Grass)
                     {
                         return false;
                     }

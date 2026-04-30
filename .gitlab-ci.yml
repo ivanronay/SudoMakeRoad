@@ -1,0 +1,17 @@
+default:
+  tags: [windows]
+  image: mcr.microsoft.com/dotnet/sdk:8.0-windowsservercore-ltsc2022
+
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  script:
+    - dotnet build Sudo_Make_Road\Sudo_Make_Road.sln
+
+test:
+  stage: test
+  script:
+    - dotnet test Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.csproj

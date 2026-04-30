@@ -11,17 +11,29 @@ namespace Sudo_Make_Road.Model.MapRelated
         public Tile[,] Tiles { get; private set; }
         public int Width { get; private set; }
         public int Height { get; private set; }
-        public List<Structure> Structures { get; private set; } = new List<Structure>();
-        private Random _rng;
+        // Add old and new object to the TileChanged
+        public event Action<Vector<int>, IStaticObject, IStaticObject> TileChanged;
+        public HashSet<Structure> Structures { get; private set; }
+        private readonly object _structuresLock = new object();
 
+        /// <summary>Returns a thread-safe snapshot of Structures for iteration.</summary>
+        public List<Structure> GetStructuresSnapshot()
+        {
+            lock (_structuresLock)
+            {
+                return new List<Structure>(Structures);
+            }
+        }
+        private HashSet<Vector<int>> _dirtyTilesAtTick = new(1000);
+        private Random _rng;
         public Map(int width, int height, Random rng)
         {
             Width = width;
             Height = height;
-            Tiles = new Tile[Width, Height];
-            Structures = new List<Structure>();
-            _rng = rng;
             int area = Width * Height;
+            Tiles = new Tile[Width, Height];
+            Structures = new HashSet<Structure>(50);
+            _rng = rng;
 
             // Pálya feltöltése fűvel
             for (int y = 0; y < Height; y++)
@@ -29,8 +41,8 @@ namespace Sudo_Make_Road.Model.MapRelated
                     this[x, y] = new Tile(new Grass());
 
             // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
-            int riverCount = Math.Max(1, area / 2500);
-            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 3, MaxNumberOfRivers: riverCount, Width: 3));
+            int riverCount = Math.Max(2, area / 2500);
+            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 1, MaxNumberOfRivers: riverCount, Width: 3));
 
             // Random seed points for water and grow them into clumps (cellular approach)
             int lakeCount = Math.Max(1, area / 1300);
@@ -43,16 +55,16 @@ namespace Sudo_Make_Road.Model.MapRelated
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
-            int cityCount = Math.Max(2, area / 840);
+            int cityCount = Math.Max(2, area / 2000);
             CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, numberOfCities: cityCount));
             var placedCities = cityGen.GenerateCities(this); // We take
 
-            int industrialCount = Math.Max(2, area / 730);
+            int industrialCount = Math.Max(3, area / 1000);
             // # 6 Resource Structures: Scattered across the map
             IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: industrialCount));
             industrialGen.Generate(this, placedCities);
-
             // Néhány város lerakása véletlenszerűen
+
 
         }
 
@@ -67,7 +79,22 @@ namespace Sudo_Make_Road.Model.MapRelated
         public void SetTile(int x, int y, IStaticObject type, Vector<int> relativeOffset = default)
         {
             if (OutOfBounds(x, y)) throw new ArgumentOutOfRangeException("Tile position is out of bounds.");
+            TileChanged?.Invoke(new Vector<int>(x, y), Tiles[x, y]?.StaticObject, type);
             Tiles[x, y] = new Tile(type, relativeOffset);
+            if (type is Structure s)
+            {
+                lock (_structuresLock)
+                {
+                    if (!Structures.Contains(s))
+                    {
+                        Structures.Add(s);
+                    }
+                }
+                if (relativeOffset.x == 0 && relativeOffset.y == 0)
+                {
+                    s.SetPosition(new Vector<int>(x, y));
+                }
+            }
         }
         public void SetTile(Vector<int> pos, IStaticObject type, Vector<int> relativeOffset = default)
         {
@@ -91,7 +118,5 @@ namespace Sudo_Make_Road.Model.MapRelated
             get => GetTile(x, y);
             set => SetTile(x, y, value);
         }
-
-
     }
 }

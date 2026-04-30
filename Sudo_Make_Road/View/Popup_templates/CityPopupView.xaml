@@ -1,0 +1,37 @@
+<UserControl x:Class="Sudo_Make_Road.View.Popup_templates.CityPopupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Sudo_Make_Road"
+             mc:Ignorable="d" 
+             xmlns:popups="clr-namespace:Sudo_Make_Road.ViewModel.Popups"
+             d:DesignHeight="200" d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <FontFamily x:Key="Firlest_Regular" > /Assets//Fonts/#Firlest</FontFamily>
+        <FontFamily x:Key="Arcade_Classic" > /Assets/Fonts/#ArcadeClassic</FontFamily>
+    </UserControl.Resources>
+    <!-- This is only to se what I designed (it creates a blank constructor)-->
+    <d:UserControl.DataContext>
+        <popups:CityPopup/>
+    </d:UserControl.DataContext>
+
+    <!--<Border CornerRadius="20" Background="#3D332A">-->
+        <Grid Margin="0" Background="#B89047">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <TextBlock Grid.Row="0" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,15,0,5"
+                    Text="{Binding Name}" FontSize="34" FontFamily="{StaticResource Arcade_Classic}" FontWeight="Bold" Foreground="#3D332A"/>
+
+            <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock HorizontalAlignment="Center" Text="{Binding Population}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0,0,0,10"/>
+                <TextBlock HorizontalAlignment="Center" Text="{Binding WaitingPassengers}" FontSize="22" FontFamily="{StaticResource Arcade_Classic}" Foreground="#E8D8C8" Margin="0"/>
+            </StackPanel>
+        </Grid>
+    <!--</Border>-->
+
+</UserControl>

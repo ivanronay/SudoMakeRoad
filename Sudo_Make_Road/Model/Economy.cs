@@ -1,10 +1,11 @@
-﻿using Sudo_Make_Road.Model.Types.Enums;
+using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model
 {
     public class Economy
     {
         public int CurrentBalance { get; private set; }
+        public bool IsSandbox { get; private set; }
         public event EventHandler<int>? BalanceChanged;
 
 
@@ -17,13 +18,14 @@ namespace Sudo_Make_Road.Model
             {GoodsType.Rail, 50 },
             {GoodsType.Grain, 10 },
             {GoodsType.Bread, 20 },
+            {GoodsType.People, 15 },
         };
-        public void Init(int startingBalance)
+        public void Init(int startingBalance, bool isSandbox = false)
         {
-            CurrentBalance = startingBalance;
+            IsSandbox = isSandbox;
+            CurrentBalance = isSandbox ? 999999 : startingBalance;
             BalanceChanged?.Invoke(this, CurrentBalance);
         }
-
         public void Spend(int price)
         {
             CurrentBalance -= price;
@@ -36,9 +38,10 @@ namespace Sudo_Make_Road.Model
             BalanceChanged?.Invoke(this, CurrentBalance);
         }
 
-        public void EarnForGoods(GoodsType type, int amount)
+        public void EarnForGoods(GoodsType type, int amount, double multiplier = 1.0)
         {
-            Earn(GoodsValue.GetValueOrDefault(type, 0) * amount);
+            double baseValue = GoodsValue.GetValueOrDefault(type, 0) * amount;
+            Earn((int)(baseValue * multiplier));
         }
 
     }
