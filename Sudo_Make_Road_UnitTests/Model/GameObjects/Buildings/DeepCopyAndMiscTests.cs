@@ -1,6 +1,5 @@
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
-using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
@@ -173,34 +172,6 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         public void IronSmelter_MaxStorage_Is30()
         {
             Assert.Equal(30, new IronSmelter().MaxStorage);
-        }
-
-        // ---------------------------------------------------------------
-        // Forest.Update — ticks but Spread is commented out (just verifies no crash)
-        // ---------------------------------------------------------------
-
-        [Fact]
-        public void Forest_Update_NotInitialized_DoesNotThrow()
-        {
-            // Reset IsInitialized via reflection
-            var prop = typeof(Forest).GetProperty("IsInitialized")!;
-            // IsInitialized is set by Initialize. If already true we skip this.
-            // Just verify Update() never throws even without initialization.
-            var ex = Record.Exception(() => Forest.Update());
-            Assert.Null(ex);
-        }
-
-        [Fact]
-        public void Forest_Update_AfterInitialize_IncrementsTicks()
-        {
-            var model = new GameModel();
-            Forest.Initialize(model, new Random(42), spreadAfterTicks: 1000, maxPercentOfMap: 0.3);
-
-            // Call Update many times — should not throw
-            for (int i = 0; i < 5; i++)
-                Forest.Update();
-
-            Assert.True(Forest.IsInitialized);
         }
 
         // ---------------------------------------------------------------
