@@ -2,10 +2,6 @@
 // Posted by Jämes, modified by community. See post 'Timeline' for change history
 // Retrieved 2026-04-19, License - CC BY-SA 4.0
 
-using System;
-using System.Collections.Generic;
-using System.Threading;
-
 namespace BlahBlah.Utilities
 {
     public class ConcurrentHashSet<T> : IDisposable
@@ -52,7 +48,6 @@ namespace BlahBlah.Utilities
                 if (_lock.IsReadLockHeld) _lock.ExitReadLock();
             }
         }
-
         public bool TryRemove(T item)
         {
             _lock.EnterWriteLock();

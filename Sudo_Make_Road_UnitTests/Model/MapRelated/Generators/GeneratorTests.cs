@@ -211,7 +211,6 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated.Generators
         [Fact]
         public void ForestGenerator_ProducesForests_OnGrassTiles()
         {
-            Forest.Forests.Clear();
             var map = MakeFlatMap(30);
             var fg = new ForestGenerator(new ForestConfig(new Random(42), Density: 0.05, BaseSize: 5, SizeVariance: 2, ClusterRadius: 3));
             fg.Generate(map);
@@ -222,7 +221,6 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated.Generators
         [Fact]
         public void ForestGenerator_OnlyPlacesOnGrass_NotOnWater()
         {
-            Forest.Forests.Clear();
             var map = MakeFlatMap(30);
             // Fill a strip with Water
             for (int x = 0; x < 30; x++)
@@ -239,7 +237,6 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated.Generators
         [Fact]
         public void ForestGenerator_ZeroDensity_ProducesNothing()
         {
-            Forest.Forests.Clear();
             var map = MakeFlatMap(20);
             var fg = new ForestGenerator(new ForestConfig(new Random(1), Density: 0.0, BaseSize: 5, SizeVariance: 2, ClusterRadius: 3));
             fg.Generate(map);
@@ -250,12 +247,10 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated.Generators
         [Fact]
         public void ForestGenerator_ForestsList_GrowsAfterGeneration()
         {
-            Forest.Forests.Clear();
             var map = MakeFlatMap(30);
             var fg = new ForestGenerator(new ForestConfig(new Random(99), Density: 0.05, BaseSize: 5, SizeVariance: 2, ClusterRadius: 3));
             fg.Generate(map);
-
-            Assert.True(Forest.Forests.Count > 0);
+            Assert.True(map.Forests.Count > 0);
         }
 
         // ---------------------------------------------------------------

@@ -18,13 +18,16 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
         public TextureProvider()
         {
             _textureCache.Clear();
-            Vector<int> textureSize = new(32,32);
+            Vector<int> textureSize = new(32, 32);
             // Simple textures
             _textureCache.TryAdd(new TextureKey(typeof(void), 0), LoadTexture("Assets/Images/SimpleTiles/Fog.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Grass), 0), LoadTexture("Assets/Images/SimpleTiles/grass.png"));
             _textureCache.TryAdd(new TextureKey(typeof(City), 0), LoadTexture("Assets/Images/SimpleTiles/cities.png", textureSize * 4));
             _textureCache.TryAdd(new TextureKey(typeof(Water), 0), LoadTexture("Assets/Images/SimpleTiles/water3.png"));
-            _textureCache.TryAdd(new TextureKey(typeof(Forest), 0), LoadTexture("Assets/Images/SimpleTiles/tree_without_bgr.png"));
+            _textureCache.TryAdd(new TextureKey(typeof(Forest), 1), LoadTexture("Assets/Images/SimpleTiles/Forest_1.png"));
+            _textureCache.TryAdd(new TextureKey(typeof(Forest), 2), LoadTexture("Assets/Images/SimpleTiles/Forest_2.png"));
+            _textureCache.TryAdd(new TextureKey(typeof(Forest), 3), LoadTexture("Assets/Images/SimpleTiles/Forest_3.png"));
+            _textureCache.TryAdd(new TextureKey(typeof(Forest), 4), LoadTexture("Assets/Images/SimpleTiles/Forest_4.png"));
 
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.WEAK_SHORT + (int)Orientation.HORIZONTAL), LoadTexture("Assets/Images/Bridges/bridge_weak_short.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.STRONG_SHORT + (int)Orientation.HORIZONTAL), LoadTexture("Assets/Images/Bridges/bridge_strong_short.png"));
@@ -32,7 +35,6 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.WEAK_SHORT + (int)Orientation.VERTICAL), LoadTexture("Assets/Images/Bridges/bridge_weak_short_vertical.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.STRONG_SHORT + (int)Orientation.VERTICAL), LoadTexture("Assets/Images/Bridges/bridge_strong_short_vertical.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.STRONG_LONG + (int)Orientation.VERTICAL), LoadTexture("Assets/Images/Bridges/bridge_strong_long_vertical.png"));
- 
             _textureCache.TryAdd(new TextureKey(typeof(Station), 0), LoadTexture("Assets/Images/Structures/Station.jpg"));
             _textureCache.TryAdd(new TextureKey(typeof(Garage), 0), LoadTexture("Assets/Images/Nontiles/GarageIcon.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Bakery), 0), LoadTexture("Assets/Images/Structures/Bakery2.png", textureSize * 4));
@@ -43,7 +45,6 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             _textureCache.TryAdd(new TextureKey(typeof(Bus), 0), LoadTexture("Assets/Images/Vehicles/bus.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Truck), 0), LoadTexture("Assets/Images/Vehicles/truck.png"));
             _textureCache.TryAdd(new TextureKey(typeof(RemoveTool), 0), LoadTexture("Assets/Images/Nontiles/discard.png"));
-
             _textureCache.TryAdd(new TextureKey(typeof(RoadDrawingTool), 0), LoadTexture("Assets/Images/Nontiles/EditWithGrass.png"));
             _textureCache.TryAdd(new TextureKey(typeof(SmartBridgeTool), 0), LoadTexture("Assets/Images/Nontiles/EditWithWater.png"));
             _textureCache.TryAdd(new TextureKey(typeof(SmartPathTool), 0), LoadTexture("Assets/Images/Nontiles/EditSmart.png"));
@@ -69,6 +70,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
                         BridgeType.STRONG_LONG => 20 + (bridge.Orientation == Orientation.VERTICAL ? 1 : 0),
                         _ => 0
                     }),
+                Forest forest => new TextureKey(typeof(Forest), forest.NumberOfTrees),
                 _ => new TextureKey(obj.GetType(), 0)
             };
             return _textureCache.TryGetValue(key, out var img) ? img : _textureCache[new TextureKey(typeof(void), 0)];

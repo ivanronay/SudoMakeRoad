@@ -130,7 +130,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Infrastructure
         public void CostOfPlacement_OnForest_IsBaseAndForestRemovalCost()
         {
             var map = MakeFlatMap();
-            var forest = new Forest(new Vector<int>(5, 5));
+            var forest = new Forest(map, new Vector<int>(5, 5));
             map.SetTile(5, 5, forest);
 
             var road = new Road(Connection.NONE);
@@ -148,7 +148,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Infrastructure
         public void CanPlaceOn_ForestTile_ReturnsTrue()
         {
             var map = MakeFlatMap();
-            var forest = new Forest(new Vector<int>(5, 5));
+            var forest = new Forest(map, new Vector<int>(5, 5));
             map.SetTile(5, 5, forest);
 
             var road = new Road(Connection.NONE);

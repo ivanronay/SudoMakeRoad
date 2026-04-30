@@ -43,7 +43,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     if (treePos.x >= 0 && treePos.x < map.Width && treePos.y >= 0 && treePos.y < map.Height)
                     {
                         if (map.GetTile(treePos).StaticObject is Grass)
-                            map.SetTile(treePos, new Forest(treePos));
+                            map.SetTile(treePos, new Forest(map, treePos));
                     }
                 }
             }

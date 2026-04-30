@@ -21,22 +21,7 @@ namespace Sudo_Make_Road
         public MainWindow()
         {
             InitializeComponent();
-            //this.DataContextChanged += MainWindow_DataContextChanged;
         }
-
-        //private void MainWindow_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
-        //{
-        //    if (e.OldValue is GameViewModel oldViewModel)
-        //    {
-        //        oldViewModel.MapVM.RequestRedraw -= RedrawScreen;
-        //        oldViewModel.MapVM.RequestCameraRecenter -= RecenterCamera;
-        //    }
-        //    if (e.NewValue is GameViewModel newViewModel)
-        //    {
-        //        newViewModel.MapVM.RequestRedraw += RedrawScreen;
-        //        newViewModel.MapVM.RequestCameraRecenter += RecenterCamera;
-        //    }
-        //}
 
         private void RecenterCamera()
         {

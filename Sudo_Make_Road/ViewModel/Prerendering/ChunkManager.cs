@@ -7,16 +7,13 @@ using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
-using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Collections.Concurrent; // IMPORTANT. WHIS NEEDED TO BE ASYNC
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Media.TextFormatting;
 
 namespace Sudo_Make_Road.ViewModel.Prerendering
 {
@@ -138,7 +135,6 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                 System.Threading.Interlocked.Exchange(ref _isBaking, 0);
             }
         }
-
         private ImageSource BakeStaticLayer(int chunkX, int chunkY)
         {
             if (_model == null || _model.Map == null) throw new ArgumentException("model or map was null in BakeStaticLayer");
@@ -172,16 +168,16 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                 }
                 // Draw every multitile things.
                 HashSet<IStaticObject> drawnMultitileObjects = new HashSet<IStaticObject>();
-                for(int y = 0; y < MapViewModel.CHUNK_SIZE_TILES; y++)
+                for (int y = 0; y < MapViewModel.CHUNK_SIZE_TILES; y++)
                 {
-                    for(int x = 0; x < MapViewModel.CHUNK_SIZE_TILES; x++)
+                    for (int x = 0; x < MapViewModel.CHUNK_SIZE_TILES; x++)
                     {
                         int worldX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + x;
                         int worldY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + y;
                         if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
 
                         var currentTile = _model.Map[worldX, worldY];
-                        if(currentTile.StaticObject is IndustrialBuilding || currentTile.StaticObject is City)
+                        if (currentTile.StaticObject is IndustrialBuilding || currentTile.StaticObject is City)
                         {
                             if (drawnMultitileObjects.Add(currentTile.StaticObject))
                             {
@@ -197,7 +193,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                             }
                         }
                     }
-                }                
+                }
                 // Draw water, then all the other tiles become grass
                 for (int y = 0; y < MapViewModel.CHUNK_SIZE_TILES; y++)
                 {
@@ -283,7 +279,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         var currentObj = _model.Map[worldX, worldY].StaticObject;
                         if (currentObj is Forest)
                         {
-                            
+
                             dc.DrawImage(Forsttexture, new Rect(x * resolution, y * resolution, resolution, resolution));
                         }
                     }
