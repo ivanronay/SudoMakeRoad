@@ -1,6 +1,5 @@
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
-using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Pathfinding;
@@ -40,7 +39,6 @@ namespace Sudo_Make_Road.Model
         public void GenerateMap(int size, int chosenMoney)
         {
             Economy.Init(chosenMoney);
-            Forest.Initialize(this, _rng, 60 * 3, 20d);
             Map = new Map(size, size, _rng);
             Map.TileChanged += OnTileChanged;
             StartSimulation();
@@ -64,7 +62,7 @@ namespace Sudo_Make_Road.Model
                     GameOver?.Invoke(this, EventArgs.Empty);
                 }
             }
-            Forest.Update();
+            Map.Forests.Update();
             if (Map != null)
             {
                 foreach (var structure in Map.GetStructuresSnapshot().OfType<IndustrialBuilding>())

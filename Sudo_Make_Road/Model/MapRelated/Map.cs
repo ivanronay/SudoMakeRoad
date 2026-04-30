@@ -14,6 +14,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         // Add old and new object to the TileChanged
         public event Action<Vector<int>, IStaticObject, IStaticObject> TileChanged;
         public HashSet<Structure> Structures { get; private set; }
+        public ForestCollection Forests { get; private set; }
         private readonly object _structuresLock = new object();
 
         /// <summary>Returns a thread-safe snapshot of Structures for iteration.</summary>
@@ -33,6 +34,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             int area = Width * Height;
             Tiles = new Tile[Width, Height];
             Structures = new HashSet<Structure>(50);
+            Forests = new ForestCollection(this, rng, spreadAfterTicks: 60 * 30, maxPercentOfMap: 20d);
             _rng = rng;
 
             // Pálya feltöltése fűvel

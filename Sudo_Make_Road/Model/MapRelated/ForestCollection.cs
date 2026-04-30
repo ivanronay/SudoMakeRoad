@@ -5,36 +5,51 @@ namespace Sudo_Make_Road.Model.MapRelated
 {
     public class ForestCollection
     {
-        private GameModel _model;
+        private Map map;
         private Random _rng;
         private int _spreadAfterTicks;
         private int _ticks;
         private double _maxPercentOfMap;
         public HashSet<Forest> Forests { get; private set; }
-        public ForestCollection(GameModel model, Random rng, int spreadAfterTicks, double maxPercentOfMap)
+        public ForestCollection(Map map, Random rng, int spreadAfterTicks, double maxPercentOfMap)
         {
-            _model = model;
+            this.map = map;
             _rng = rng;
             _spreadAfterTicks = spreadAfterTicks;
             _maxPercentOfMap = maxPercentOfMap;
             _ticks = 0;
             Forests = new HashSet<Forest>();
         }
+        public void Add(Forest forest)
+        {
+            lock (Forests)
+            {
+                Forests.Add(forest);
+            }
+        }
+        public void Remove(Forest forest)
+        {
+            lock (Forests)
+            {
+                Forests.Remove(forest);
+            }
+        }
+        public int Count => Forests.Count;
         public void Update()
         {
-            if (_model == null || _model.Map == null) return;
+            if (map == null) return;
             lock (Forests)
             {
                 _ticks++;
                 if (_ticks >= _spreadAfterTicks)
                 {
-                    if ((double)Forests.Count / (_model.Map.Width * _model.Map.Height) >= _maxPercentOfMap / 100d) return;
-                    Spread(_model.Map); // IsInitialized == true
+                    if ((double)Forests.Count / (map.Width * map.Height) >= _maxPercentOfMap / 100d) return;
+                    Spread(); // IsInitialized == true
                     _ticks = 0;
                 }
             }
         }
-        private void Spread(Map map)
+        private void Spread()
         {
 
             int numberOfNewTrees = Forests.Count / 5;
