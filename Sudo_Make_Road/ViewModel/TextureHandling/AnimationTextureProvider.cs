@@ -21,6 +21,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             PreloadVehicle("Bus", 6, 6, 27);
             PreloadVehicle("MetallurgyTruck");
             PreloadVehicle("AgriTruck", 6, 6, 14);
+            LoadSequence("Forest_Tree", "Assets/Images/Animations/Forest/Tree", 6);
         }
 
         private void PreloadVehicle(string vehicleName, int driveFrameCount = 12, int turnFrameCount = 12, int loadFrameCount = 12)
@@ -53,7 +54,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             }
             _animCache.TryAdd(key, frames);
         }
-        public BitmapSource GetFrame(string vehicleType, AnimState state, Direction dir, TurnType turn, int frameIndex, double targetHue)
+        public BitmapSource GetVehicleFrame(string vehicleType, AnimState state, Direction dir, TurnType turn, int frameIndex, double targetHue)
         {
             if (state == AnimState.Turning && turn == TurnType.None)
                 state = AnimState.Driving;
@@ -94,6 +95,14 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             _animCache.TryAdd(fullKey, recoloredFrames);
 
             return recoloredFrames[Math.Clamp(frameIndex, 0, frameCount - 1)];
+        }
+        public BitmapSource GetTreeFrame(int frameIndex)
+        {
+            if (_animCache.TryGetValue("Forest_Tree", out var frames))
+            {
+                return frames[Math.Clamp(frameIndex, 0, frames.Length - 1)];
+            }
+            return _baseProvider.GetTexture(typeof(void));
         }
     }
 }
