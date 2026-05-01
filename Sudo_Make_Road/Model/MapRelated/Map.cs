@@ -26,7 +26,6 @@ namespace Sudo_Make_Road.Model.MapRelated
                 return new List<Structure>(Structures);
             }
         }
-        private HashSet<Vector<int>> _dirtyTilesAtTick = new(1000);
         private Random _rng;
         public Map(int width, int height, Random rng)
         {
