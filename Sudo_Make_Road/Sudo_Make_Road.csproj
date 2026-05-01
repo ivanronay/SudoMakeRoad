@@ -282,6 +282,10 @@
     <None Remove="Assets\Images\SimpleTiles\city.png" />
     <None Remove="Assets\Images\Nontiles\GarageIcon.png" />
     <None Remove="Assets\Images\Nontiles\TrafficLightIcon.png" />
+    <None Remove="Assets\Images\SimpleTiles\Forest_1.png" />
+    <None Remove="Assets\Images\SimpleTiles\Forest_2.png" />
+    <None Remove="Assets\Images\SimpleTiles\Forest_3.png" />
+    <None Remove="Assets\Images\SimpleTiles\Forest_4.png" />
     <None Remove="Assets\Images\SimpleTiles\tree_without_bgr.png" />
     <None Remove="Assets\Images\SimpleTiles\tree_with_bgr.png" />
     <None Remove="Assets\Images\SimpleTiles\water.png" />
@@ -1136,6 +1140,18 @@
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\city.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\Forest_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\Forest_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\Forest_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\Forest_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\tree_without_bgr.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

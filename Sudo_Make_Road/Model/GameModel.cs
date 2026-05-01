@@ -1,10 +1,12 @@
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Pathfinding;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using System.Windows.Media.Animation;
 
 namespace Sudo_Make_Road.Model
 {
@@ -64,9 +66,9 @@ namespace Sudo_Make_Road.Model
                     GameOver?.Invoke(this, EventArgs.Empty);
                 }
             }
-            Map.Forests.Update();
             if (Map != null)
             {
+                Map.Forests?.Update();
                 foreach (var structure in Map.GetStructuresSnapshot().OfType<IndustrialBuilding>())
                 {
                     structure.TryProduce(elapsedTime);
@@ -85,6 +87,8 @@ namespace Sudo_Make_Road.Model
                 }
                 _roadNetworkChangedThisTick = false;
             }
+            // Forest animation refresh
+            GlobalForestAnimator.UpdateForest(elapsedTime/ 10);
         }
         public async Task<bool> TrySendVehicleToRepairAsync(Vehicle vehicle)
         {
