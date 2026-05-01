@@ -49,7 +49,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             int height = _model.Map.Height;
             int pixelWidth = width * WORLD_TILE_SIZE;
             int pixelHeight = height * WORLD_TILE_SIZE;
-            //chunkManager.BakeAllMapChunks(_gameVM.TextureProvider);
             CameraX = 0;
             CameraY = 0;
             Zoom = 1;
