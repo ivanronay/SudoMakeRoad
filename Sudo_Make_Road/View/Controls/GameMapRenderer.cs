@@ -194,11 +194,6 @@ namespace Sudo_Make_Road
                     {
                         int frame = drawDetails ? garage.Animator.CurrentFrame : 0;
 
-                        if (frame > 1)
-                        {
-                            int a = 2;
-                        }
-
                         BitmapSource garageTexture = ViewModel.AnimationTextureProvider.GetGarageFrame(frame);
 
                         dc.DrawImage(garageTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
@@ -210,6 +205,10 @@ namespace Sudo_Make_Road
         {
             foreach (var vehicle in ViewModel._model.Vehicles)
             {
+                if (vehicle.IsCurrentlyRepairing)
+                {
+                    continue;
+                }
                 // 1. Get the current frame from the Animator state machine
                 string vType = vehicle.GetType().Name;
                 BitmapSource vehicleTexture = ViewModel.AnimationTextureProvider.GetVehicleFrame(
