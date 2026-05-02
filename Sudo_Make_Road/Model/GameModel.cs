@@ -67,13 +67,20 @@ namespace Sudo_Make_Road.Model
             if (Map != null)
             {
                 Map.Forests?.Update();
+                // Update Factories
                 foreach (var structure in Map.GetStructuresSnapshot().OfType<IndustrialBuilding>())
                 {
                     structure.TryProduce(elapsedTime);
                 }
+                // Update Cities
                 foreach (var city in Map.GetStructuresSnapshot().OfType<City>())
                 {
                     city.GeneratePassengers(elapsedTime);
+                }
+                // Update Garages
+                foreach (var garage in Map.GetStructuresSnapshot().OfType<Garage>())
+                {
+                    garage.Update(deltaTimeForCars);
                 }
             }
             if (_roadNetworkChangedThisTick)
@@ -126,9 +133,6 @@ namespace Sudo_Make_Road.Model
             //Check if we afford the repair
             if (vehicle.Condition < 100 && Economy.CurrentBalance >= cost)
             {
-                Economy.Spend((int)cost);
-                vehicle.ApplyRepair();
-
                 return true; // Repair successful
             }
 
