@@ -3,6 +3,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using System.Collections.Concurrent;
@@ -31,8 +32,8 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.WEAK_SHORT + (int)Orientation.VERTICAL), LoadTexture("Assets/Images/Bridges/bridge_weak_short_vertical.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.STRONG_SHORT + (int)Orientation.VERTICAL), LoadTexture("Assets/Images/Bridges/bridge_strong_short_vertical.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.STRONG_LONG + (int)Orientation.VERTICAL), LoadTexture("Assets/Images/Bridges/bridge_strong_long_vertical.png"));
-            _textureCache.TryAdd(new TextureKey(typeof(Station), 0), LoadTexture("Assets/Images/Structures/Station.jpg"));
-            _textureCache.TryAdd(new TextureKey(typeof(Garage), 0), LoadTexture("Assets/Images/Nontiles/GarageIcon.png"));
+            _textureCache.TryAdd(new TextureKey(typeof(Station), 0), LoadTexture("Assets/Images/Structures/Station.png"));
+            _textureCache.TryAdd(new TextureKey(typeof(Garage), 0), LoadTexture("Assets/Images/Structures/Garage.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Bakery), 0), LoadTexture("Assets/Images/Structures/Bakery2.png", textureSize * 4));
             _textureCache.TryAdd(new TextureKey(typeof(Farm), 0), LoadTexture("Assets/Images/Structures/Farm.jpg", textureSize * 4));
             _textureCache.TryAdd(new TextureKey(typeof(Mine), 0), LoadTexture("Assets/Images/Structures/Mine.png", textureSize * 4));
@@ -45,6 +46,12 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             _textureCache.TryAdd(new TextureKey(typeof(SmartBridgeTool), 0), LoadTexture("Assets/Images/Nontiles/EditWithWater.png"));
             _textureCache.TryAdd(new TextureKey(typeof(SmartPathTool), 0), LoadTexture("Assets/Images/Nontiles/EditSmart.png"));
             _textureCache.TryAdd(new TextureKey(typeof(TrafficLightJunction), 0), LoadTexture("Assets/Images/Nontiles/TrafficLightIcon.png"));
+
+            // Additional flowers
+            _textureCache.TryAdd(new TextureKey(typeof(Grass), 1), LoadTexture("Assets/Images/Nontiles/Flowers/Flower_Orange.png"));
+            _textureCache.TryAdd(new TextureKey(typeof(Grass), 2), LoadTexture("Assets/Images/Nontiles/Flowers/Flower_Red.png"));
+            _textureCache.TryAdd(new TextureKey(typeof(Grass), 3), LoadTexture("Assets/Images/Nontiles/Flowers/Flower_Yellow.png"));
+            _textureCache.TryAdd(new TextureKey(typeof(Grass), 4), LoadTexture("Assets/Images/Nontiles/Flowers/Flower_White.png"));
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)

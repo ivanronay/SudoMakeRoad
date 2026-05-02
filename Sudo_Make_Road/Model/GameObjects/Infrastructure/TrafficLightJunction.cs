@@ -15,6 +15,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         private Road? _baseRoad; // The underlying road tile this traffic light is on (for connectivity)
         private GameModel _model;
         public Vector<int> GreenLight => Vector.Directions[_dirIndex];
+        public int CurrentVisualFrame { get; private set; } = 0;
 
         #endregion
 
@@ -37,7 +38,28 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         public void Update(object? sender, ElapsedEventArgs e)
         {
             _ticks++;
-            if (_timeControl[_dirIndex] <= _ticks)
+
+            int remainingTicks = _timeControl[_dirIndex] - _ticks;
+
+            if (remainingTicks <= 1 || _timeControl[_dirIndex] == 0)
+            {
+                CurrentVisualFrame = 0; // All Red
+            }
+            else
+            {
+                // 0=Red, 1=Left, 2=Bottom, 3=Right, 4=Top
+                CurrentVisualFrame = (Directions)_dirIndex switch
+                {
+                    Directions.LEFT => 1,  // Traffic goes LEFT -> Right light is green
+                    Directions.DOWN => 2,  // Traffic goes DOWN -> Top light is green
+                    Directions.RIGHT => 3, // Traffic goes RIGHT -> Left light is green
+                    Directions.UP => 4,    // Traffic goes UP -> Bottom light is green
+                    _ => 0
+                };
+            }
+
+            // Move to next direction when timer expires
+            if (remainingTicks <= 0)
             {
                 _dirIndex = (_dirIndex + 1) % 4;
                 _ticks = 0;

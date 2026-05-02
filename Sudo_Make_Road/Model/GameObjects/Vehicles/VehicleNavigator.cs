@@ -45,12 +45,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         {
             if (_repairTarget != null)
             {
-                vehicle.ApplyRepair();
+                _repairTarget.EnterForRepair(vehicle);
                 _repairTarget = null;
 
                 InvalidatePath();
 
-                WaitTimeRemaining = waitingInSec;
+                return;
             }
             else
             {
@@ -87,10 +87,15 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         }
         public void InvalidatePath()
         {
-            if(_currentPath.Count > 0)
+            if(_currentPath.Count > 2)
             {
-                _currentPath.Clear();
+                // Save the 2 tiles the car is physically driving towards right now
+                Vector<int> immediateTarget = _currentPath.ElementAt(0);
+                Vector<int> lookaheadTarget = _currentPath.ElementAt(1);
 
+                _currentPath.Clear();
+                _currentPath.Enqueue(immediateTarget);
+                _currentPath.Enqueue(lookaheadTarget);
                 _currentStationIndex--;
                 if (_currentStationIndex < 0) _currentStationIndex = _route.Count - 1;
             }

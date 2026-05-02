@@ -6,6 +6,8 @@
 // No more pixelated things
 // https://learn.microsoft.com/en-us/dotnet/desktop/wpf/graphics-multimedia/wpf-graphics-rendering-overview
 #endregion
+using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
@@ -99,6 +101,8 @@ namespace Sudo_Make_Road
             // Draw Map
             DrawBackgroundChunks(dc, bounds);
 
+            // Draw all type of infrastructure animation
+            DrawDynamicInfrastructure(dc);
             // Draw the forests 
             DrawDynamicForests(dc);
             // This part is for the ghost roads, when we dragged roads, but did not accept the changes yet.
@@ -163,6 +167,44 @@ namespace Sudo_Make_Road
                     .Select(s => s.Position);
 
             DrawBlinkingHighlight(dc, validStationPositions, Brushes.Gold, Brushes.Yellow);
+        }
+        private void DrawDynamicInfrastructure(DrawingContext dc)
+        {
+            var bounds = ViewModel.MapVM.GetVisibleTileBounds();
+            double tileSize = MapViewModel.WORLD_TILE_SIZE;
+
+            // LOD: Same logic as in froest drawing
+            bool drawDetails = ViewModel.MapVM.Zoom >= 0.27;
+            for (int y = bounds.startY; y <= bounds.endY; y++)
+            {
+                for (int x = bounds.startX; x <= bounds.endX; x++)
+                {
+                    var staticObj = ViewModel._model.Map.GetTile(new Vector<int>(x, y)).StaticObject;
+
+                    // 1. Draw Animated Traffic Lights
+                    if (drawDetails && staticObj is TrafficLightJunction trafficLight)
+                    {
+                        BitmapSource lightTexture = ViewModel.AnimationTextureProvider.GetTrafficLightFrame(trafficLight.CurrentVisualFrame);
+                        dc.DrawImage(ViewModel.TextureProvider.GetTexture(typeof(Road),15), new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                        dc.DrawImage(lightTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                    }
+
+                    // 2. Draw Animated Garages
+                    else if (staticObj is Garage garage)
+                    {
+                        int frame = drawDetails ? garage.Animator.CurrentFrame : 0;
+
+                        if (frame > 1)
+                        {
+                            int a = 2;
+                        }
+
+                        BitmapSource garageTexture = ViewModel.AnimationTextureProvider.GetGarageFrame(frame);
+
+                        dc.DrawImage(garageTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                    }
+                }
+            }
         }
         private void DrawDynamicCars(DrawingContext dc)
         {
