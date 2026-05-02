@@ -9,6 +9,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Collections.Concurrent; // IMPORTANT. WHIS NEEDED TO BE ASYNC
 using System.Windows;
@@ -203,6 +204,14 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         else
                         {
                             dc.DrawImage(grassTexture, new Rect(x * resolution, y * resolution, resolution, resolution));
+                            // very simple noise pattern
+                            bool hasFlower = Math.Abs((x * 397) ^ (y * 71)) % 100 < 10;
+                            if (hasFlower)
+                            {
+                                int flowerType = Random.Shared.Next(1, 4);
+                                BitmapSource flowerTexture = _gameVM.TextureProvider.GetTexture(typeof(Grass), flowerType);
+                                dc.DrawImage(flowerTexture, new Rect((x * resolution) - flowerType, y * resolution + flowerType, resolution / 3, resolution / 3));
+                            }
                         }
                     }
                 }
@@ -231,7 +240,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
 
                         var currentObj = _model.Map[worldX, worldY].StaticObject;
-                        if (currentObj is IPlaceable)
+                        if (currentObj is IPlaceable && currentObj is not Garage && currentObj is not TrafficLightJunction)
                         {
                             BitmapSource texture = _gameVM.TextureProvider.GetTexture(currentObj);
                             dc.DrawImage(texture, new Rect(x * resolution, y * resolution, resolution, resolution));

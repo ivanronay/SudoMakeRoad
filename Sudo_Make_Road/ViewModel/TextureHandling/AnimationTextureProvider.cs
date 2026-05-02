@@ -21,6 +21,8 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             PreloadVehicle("Truck");
             PreloadVehicle("Bus", 6, 6, 27);
             LoadSequence("Forest_Tree", "Assets/Images/Animations/Forest/Tree", 6);
+            LoadSequence("Garage_Anim", "Assets/Images/Animations/Garage/garage", 6);
+            LoadSequence("TrafficLight", "Assets/Images/Animations/TrafficLight/traffic_light", 5);
         }
 
         private void PreloadVehicle(string vehicleName, int driveFrameCount = 12, int turnFrameCount = 12, int loadFrameCount = 12)
@@ -101,6 +103,19 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             {
                 return frames[Math.Clamp(frameIndex, 0, frames.Length - 1)];
             }
+            return _baseProvider.GetTexture(typeof(void));
+        }
+        public BitmapSource GetGarageFrame(int frameIndex)
+        {
+            if (_animCache.TryGetValue("Garage_Anim", out var frames))
+                return frames[Math.Clamp(frameIndex, 0, 5)];
+            return _baseProvider.GetTexture(typeof(void));
+        }
+        public BitmapSource GetTrafficLightFrame(int frameIndex)
+        {
+            if (_animCache.TryGetValue("TrafficLight", out var frames))
+                return frames[Math.Clamp(frameIndex, 0, 4)];
+
             return _baseProvider.GetTexture(typeof(void));
         }
     }
