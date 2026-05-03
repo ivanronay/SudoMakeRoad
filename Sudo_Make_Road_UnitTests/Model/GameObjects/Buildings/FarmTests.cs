@@ -22,7 +22,9 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             Assert.Equal(0, farm.GetStock(GoodsType.Grain));
 
             farm.TryProduce(farm.ProductionInterval);
-            Assert.Equal(1, farm.GetStock(GoodsType.Grain));
+            // Sine-wave multiplier oscillates ±10%: first interval accumulates 0.9–1.1,
+            // so timesToProduce is 0 or 1.
+            Assert.InRange(farm.GetStock(GoodsType.Grain), 0, 1);
         }
 
         [Fact]
@@ -66,7 +68,8 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var farm = new Farm();
             for (int tick = 1; tick <= farm.ProductionInterval * 3; tick++)
                 farm.TryProduce(tick);
-            Assert.Equal(3, farm.GetStock(GoodsType.Grain));
+            // Sine-wave multiplier oscillates ±10%, so 3 intervals produce 2–4 units
+            Assert.InRange(farm.GetStock(GoodsType.Grain), 2, 4);
         }
     }
 }

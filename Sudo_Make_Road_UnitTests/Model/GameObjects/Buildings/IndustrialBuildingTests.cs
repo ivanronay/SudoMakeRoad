@@ -31,7 +31,9 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             Assert.Equal(0, mine.GetStock(GoodsType.IronOre));
 
             mine.TryProduce(mine.ProductionInterval); // exactly at interval
-            Assert.Equal(1, mine.GetStock(GoodsType.IronOre));
+            // Sine-wave multiplier oscillates ±10%: first interval accumulates 0.9–1.1,
+            // so timesToProduce is 0 or 1.
+            Assert.InRange(mine.GetStock(GoodsType.IronOre), 0, 1);
         }
 
         [Fact]
@@ -209,10 +211,12 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             bakery.StoreGoods(GoodsType.Grain, 10);
 
             bakery.TryProduce(bakery.ProductionInterval - 1);
-            Assert.Equal(0, bakery.GetStock(GoodsType.Bread));
+            Assert.Equal(0, bakery.GetStock(GoodsType.Bread)); // never produces off-interval
 
             bakery.TryProduce(bakery.ProductionInterval);
-            Assert.Equal(1, bakery.GetStock(GoodsType.Bread));
+            // Sine-wave multiplier oscillates ±10%: first interval accumulates 0.9–1.1,
+            // so timesToProduce is 0 or 1.
+            Assert.InRange(bakery.GetStock(GoodsType.Bread), 0, 1);
         }
 
         // ---------------------------------------------------------------
