@@ -17,8 +17,8 @@ namespace Sudo_Make_Road.Model
         private int _ticksInDebt = 0;
         private bool _roadNetworkChangedThisTick = false;
         public bool IsPaused { get; private set; }
-        public double SpeedMultiplier { get; private set; } = GameSpeed.Normal;
-        private double _lastActiveSpeed = GameSpeed.Normal;
+        public double SpeedMultiplier { get; private set; } = 1.0;
+        private double _lastActiveSpeed = 1.0;
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
 
         public Map? Map { get; private set; }
@@ -176,7 +176,7 @@ namespace Sudo_Make_Road.Model
         {
             _gameTimer?.Stop();
             IsPaused = true;
-            SpeedMultiplier = GameSpeed.Paused;
+            SpeedMultiplier = 0.0;
         }
         public void UnPauseSimulation()
         {
@@ -187,15 +187,19 @@ namespace Sudo_Make_Road.Model
         // 0 = pause, 1 = normal, 2 = fast, 4 = very fast
         // Optimized for a WPF slider of 0-3, because the actual speed at 3 will be 4x
         // The slider knows inbetween values too
-        public void SetSpeed(double multiplier)
+        public void SetSpeed(double sliderValue)
         {
-            if (multiplier <= 0)
+            if (sliderValue <= 0)
             {
                 PauseSimulation();
                 return;
             }
 
-            _lastActiveSpeed  = multiplier;
+            // Map slider value [0..3] to multiplier [0..4]
+            // sliderValue <= 2 maps 1:1. For > 2, it scales up to 4.
+            double multiplier = sliderValue <= 2.0 ? sliderValue : (sliderValue * 2.0) - 2.0;
+
+            _lastActiveSpeed  = sliderValue;
             SpeedMultiplier   = multiplier;
             IsPaused          = false;
 
