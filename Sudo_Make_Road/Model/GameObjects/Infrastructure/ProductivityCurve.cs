@@ -9,9 +9,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         private readonly double _offset; 
 
         public ProductivityCurve(
-            double min = 0.5,
-            double max = 1.5,
-            double speed = 0.01)
+            double min = 0.9,
+            double max = 1.1,
+            double speed = 0.001)
         {
             _min = min;
             _max = max;

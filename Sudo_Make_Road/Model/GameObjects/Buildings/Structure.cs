@@ -26,6 +26,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         protected Dictionary<GoodsType, int> _storage = new();
         private ProductivityCurve _productivityCurve = new();
         private double _productionProgress = 0.0;
+        public double CurrentMultiplier { get; private set; } = 1.0;
 
         public event Action StorageChanged;
         public virtual int ProductionInterval => 20;
@@ -42,6 +43,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             if (elapsedTick > 0 && elapsedTick % ProductionInterval == 0)
             {
                 double multiplier = _productivityCurve.GetMultiplier(elapsedTick);
+                CurrentMultiplier = multiplier;
                 _productionProgress += multiplier;
 
                 int timesToProduce = (int)_productionProgress;
@@ -51,6 +53,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 {
                     Produce();
                 }
+                
+                // new multiplier in the popup
+                OnStorageChanged();
             }
         }
 
