@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
@@ -24,6 +24,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
     public abstract class IndustrialBuilding : Structure, IStoreable, IInteractive
     {
         protected Dictionary<GoodsType, int> _storage = new();
+        private ProductivityCurve _productivityCurve = new();
+        private double _productionProgress = 0.0;
 
         public event Action StorageChanged;
         public virtual int ProductionInterval => 20;
@@ -39,7 +41,16 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             if (elapsedTick > 0 && elapsedTick % ProductionInterval == 0)
             {
-                Produce();
+                double multiplier = _productivityCurve.GetMultiplier(elapsedTick);
+                _productionProgress += multiplier;
+
+                int timesToProduce = (int)_productionProgress;
+                _productionProgress -= timesToProduce;
+
+                for (int i = 0; i < timesToProduce; i++)
+                {
+                    Produce();
+                }
             }
         }
 
