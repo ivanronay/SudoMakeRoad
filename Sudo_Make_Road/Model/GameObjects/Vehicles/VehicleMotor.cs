@@ -34,10 +34,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             // Calculate exact distance using Pythagorean theorem (from Vector library)
             double distanceToTarget = Vector.TwoNorm(direction);
-            DistanceToTarget = distanceToTarget;
+            DistanceToTarget = distanceToTarget; // Only for the animatior
+
+            // Calculate how far the car wants to move this frame
+            double stepDistance = Speed * deltaTime;
 
             // Did we arrive? (0.05 is a tiny buffer to prevent floating-point math errors)
-            if (distanceToTarget < 0.05)
+            if (distanceToTarget <= stepDistance || distanceToTarget < 0.05)
             {
                 // Snap perfectly to the center of the tile
                 GridPosition = targetGrid;

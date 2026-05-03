@@ -49,7 +49,7 @@ namespace Sudo_Make_Road.Model
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
             elapsedTime++;
-            double deltaTimeForCars = 0.016;
+            double deltaTimeForCars = 0.016 * SpeedMultiplier;
             foreach (Vehicle vehicle in Vehicles)
             {
                 vehicle.DegradateCondition(0.01);
