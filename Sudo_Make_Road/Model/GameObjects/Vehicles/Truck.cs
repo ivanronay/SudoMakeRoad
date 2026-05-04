@@ -36,47 +36,58 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         {
             if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return false;
 
-            // 1) Unload at current stop if it wants what we carry.
+            // 1) Check if we CAN unload
+            bool canUnload = false;
             if (Cargo.Count > 0 && Cargo.HasType && Cargo.Origin != currentStation)
             {
                 if (currentStation.BoundStructure is IGoodsDemander demander &&
                     demander.WantsGoods(Cargo.Type))
                 {
-                    currentStation.UnloadGoods(Cargo.Type, Cargo.Count, Cargo.Origin);
-                    Cargo.Unload();
+                    canUnload = true;
                 }
             }
 
-            // 2) Determine what the next stop wants, and try to pick it up here.
+            // 2) Check if we can load
+            bool canLoad = false;
             GoodsType? desiredForNext = InferDesiredGoodsForNext(nextStation.BoundStructure);
-            if (desiredForNext == null) return false; // next doesn't demand anything we handle
 
-            GoodsType desired = desiredForNext.Value;
-
-            // Truck never carries People.
-            if (desired == GoodsType.People) return false;
-
-            // If we're already full, we're ready to go.
-            int free = Cargo.FreeSpace;
-            if (free <= 0) return false;
-
-            // If we already have cargo (and couldn't unload here), don't block departure.
-            if (Cargo.Count > 0 && Cargo.HasType) return false;
-
-            int available = currentStation.BoundStructure.GetStock(desired);
-            if (available <= 0) return true; // wait for production (returning true in TransferCargo means "stay")
-
-            int amountToPickup = Math.Min(free, available);
-            if (amountToPickup <= 0) return false;
-
-            // Condition checks: space + stock (via GetStock) + actual TakeGoods via Station.LoadGoods.
-            if (currentStation.LoadGoods(desired, amountToPickup))
+            // The god of all if statements: We check for: 1) not unloading, 2) we dont carry people, 3) we have space in the cargo, 4) we either dont have cargo yet or we have the same type of cargo we want to load, 5) the current station has the goods we want to load
+            if (desiredForNext != null && !canUnload && desiredForNext.Value != GoodsType.People
+                && Cargo.FreeSpace > 0 && (!Cargo.HasType || Cargo.Type == desiredForNext.Value)
+                && currentStation.BoundStructure.GetStock(desiredForNext.Value) > 0)
             {
-                Cargo.Load(desired, amountToPickup, currentStation);
-                return false;
+                canLoad = true;
             }
 
-            // If TakeGoods failed despite stock check (race / mismatch), try again later.
+            // 3) check if we have to sth
+            if (!canUnload && !canLoad) return false;
+
+            // 4) tick the timer
+            _transferTimer += deltaTime;
+
+            // 5) transfer one unit
+            if (_transferTimer >= TransferInterval)
+            {
+                // I. if we can Unload
+                if (canUnload)
+                {
+                    if (currentStation.UnloadGoods(Cargo.Type, 1, Cargo.Origin))
+                    {
+                      Cargo.Unload(1);
+                      _transferTimer = 0;
+                    }
+                }
+                // II. if we can Load (else if for priority)
+                else if (canLoad)
+                {
+                    if (currentStation.LoadGoods(desiredForNext.Value, 1))
+                    {
+                        Cargo.Load(desiredForNext.Value, 1, currentStation);
+                        _transferTimer = 0;
+                    }
+                }
+            }
+        
             return true;
         }
 
