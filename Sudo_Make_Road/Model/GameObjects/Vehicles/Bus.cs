@@ -23,49 +23,77 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             return new Bus();
         }
 
-        protected override bool IsReadyToDepartFromStation(Station currentStation, Station nextStation)
+        protected override bool TransferCargo(Station currentStation, Station nextStation, double deltaTime)
         {
-            if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return true;
 
-            // 1) Unload at current stop if it wants People (cities do).
+            // 0) null checks
+            if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null)
+            {
+                return false;
+            }
+
+            // 1) canUnload flag
+            bool canUnload = false;
+
             if (Cargo.Count > 0 && Cargo.HasType && Cargo.Origin != currentStation)
             {
-                if (Cargo.Type == GoodsType.People &&
-                    currentStation.BoundStructure is IGoodsDemander demander &&
+                if (currentStation.BoundStructure is IGoodsDemander demander &&
                     demander.WantsGoods(GoodsType.People))
                 {
-                    currentStation.UnloadGoods(GoodsType.People, Cargo.Count, Cargo.Origin);
-                    Cargo.Unload();
+                    canUnload = true;
                 }
             }
 
-            // 2) Only ever pick up People.
-            int free = Cargo.FreeSpace;
-            if (free <= 0) return true;
 
-            // If we still have cargo we couldn't unload here, don't block departure.
-            if (Cargo.Count > 0 && Cargo.HasType) return true;
+            // 2) canLoad flag
+            bool canLoad = false;
 
-            // Only wait for pickup if the next stop actually wants People.
-            if (nextStation.BoundStructure is not IGoodsDemander nextDemander ||
-                !nextDemander.WantsGoods(GoodsType.People))
+            // The mighty if (explained in Truck.cs)
+            if (!canUnload && nextStation.BoundStructure is IGoodsDemander nextDemander && nextDemander.WantsGoods(GoodsType.People)
+                && Cargo.FreeSpace > 0 && (!Cargo.HasType || Cargo.Type == GoodsType.People)
+                && currentStation.BoundStructure.GetStock(GoodsType.People) > 0)
             {
-                return true;
+                canLoad = true;
             }
 
-            int available = currentStation.BoundStructure.GetStock(GoodsType.People);
-            if (available <= 0) return false; // wait for people to appear
+            // 3) check if we have to do sth
+            if (!canUnload && !canLoad) return false;
 
-            int amountToPickup = Math.Min(free, available);
-            if (amountToPickup <= 0) return true;
+            // 4) tick the timer
+            _transferTimer += deltaTime;
 
-            if (currentStation.LoadGoods(GoodsType.People, amountToPickup))
+            // 5) transfer one unit
+            if (_transferTimer >= TransferInterval)
             {
-                Cargo.Load(GoodsType.People, amountToPickup, currentStation);
-                return true;
+                // I. if we can Unload
+                if (canUnload)
+                {
+                    if (currentStation.UnloadGoods(GoodsType.People, 1, Cargo.Origin))
+                    {
+                        Cargo.Unload(1);
+                        if (Cargo.Count == 0)
+                        {
+                            _transferTimer = -0.5; // Delay after loading for simulation
+                        }
+                        else
+                        {
+                            _transferTimer = 0;
+                        }
+                    }
+                }
+
+                // II. if we can Load
+                else if (canLoad)
+                {
+                    if (currentStation.LoadGoods(GoodsType.People, 1))
+                    {
+                        Cargo.Load(GoodsType.People, 1, currentStation);
+                        _transferTimer = 0;
+                    }
+                }
             }
 
-            return false;
+            return true;
         }
     }
 }

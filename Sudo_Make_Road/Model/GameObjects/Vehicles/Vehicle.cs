@@ -25,6 +25,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         // Waiting at station
         private int _waitUntilTick = -1;
 
+        // Continous cargo transfer timer
+        protected double _transferTimer = 0.0;
+        protected virtual double TransferInterval => 0.1;
+
         // -- Stats --
         public double Condition { get; protected set; } = 100;
         protected int _initialCost;
@@ -52,17 +56,21 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 Station current = Navigator.GetLastArrivedStation();
                 Station next = Navigator.GetNextStation();
 
+                bool activelyTransferring = false;
                 if (current != null && next != null)
                 {
-                    IsReadyToDepartFromStation(current, next);
+                    activelyTransferring = TransferCargo(current, next, deltaTime);
                 }
 
-                if (IsWaiting(currentTick))
+                if (IsWaiting(currentTick) || activelyTransferring)
                 {
                     // loading animation
                     Animator.UpdateVisuals(this, true, deltaTime);
                     return;
                 }
+
+                // Both conditions satisfied: time elapsed AND no more cargo to transfer.
+                _waitUntilTick = -1;
             }
 
             // If we dont created pathfinder yet, we make one
@@ -104,7 +112,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                         Station next = Navigator.GetNextStation();
                         if (current != null && next != null)
                         {
-                            StartWaitTicks(currentTick, 250);
+                            StartWaitTicks(currentTick, 100);
+                            _transferTimer = 0;
                         }
                     }
                 }
@@ -126,17 +135,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public bool IsWaiting(int currentTick)
         {
             if (_waitUntilTick < 0) return false;
-            if (currentTick >= _waitUntilTick)
-            {
-                _waitUntilTick = -1;
-                return false;
-            }
-            return currentTick >= 0;
+            return currentTick < _waitUntilTick;
         }
 
-        protected virtual bool IsReadyToDepartFromStation(Station currentStation, Station nextStation)
+        protected virtual bool TransferCargo(Station currentStation, Station nextStation, double deltaTime)
         {
-            return true;
+            return false;
         }
         #endregion
         #region HELPER METHODS FOR MODEL
