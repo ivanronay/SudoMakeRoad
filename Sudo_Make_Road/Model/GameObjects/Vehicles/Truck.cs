@@ -32,9 +32,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             return new Truck(this._industryType);
         }
 
-        protected override bool IsReadyToDepartFromStation(Station currentStation, Station nextStation)
+        protected override bool TransferCargo(Station currentStation, Station nextStation, double deltaTime)
         {
-            if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return true;
+            if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return false;
 
             // 1) Unload at current stop if it wants what we carry.
             if (Cargo.Count > 0 && Cargo.HasType && Cargo.Origin != currentStation)
@@ -49,35 +49,35 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             // 2) Determine what the next stop wants, and try to pick it up here.
             GoodsType? desiredForNext = InferDesiredGoodsForNext(nextStation.BoundStructure);
-            if (desiredForNext == null) return true; // next doesn't demand anything we handle
+            if (desiredForNext == null) return false; // next doesn't demand anything we handle
 
             GoodsType desired = desiredForNext.Value;
 
             // Truck never carries People.
-            if (desired == GoodsType.People) return true;
+            if (desired == GoodsType.People) return false;
 
             // If we're already full, we're ready to go.
             int free = Cargo.FreeSpace;
-            if (free <= 0) return true;
+            if (free <= 0) return false;
 
             // If we already have cargo (and couldn't unload here), don't block departure.
-            if (Cargo.Count > 0 && Cargo.HasType) return true;
+            if (Cargo.Count > 0 && Cargo.HasType) return false;
 
             int available = currentStation.BoundStructure.GetStock(desired);
-            if (available <= 0) return false; // wait for production
+            if (available <= 0) return true; // wait for production (returning true in TransferCargo means "stay")
 
             int amountToPickup = Math.Min(free, available);
-            if (amountToPickup <= 0) return true;
+            if (amountToPickup <= 0) return false;
 
             // Condition checks: space + stock (via GetStock) + actual TakeGoods via Station.LoadGoods.
             if (currentStation.LoadGoods(desired, amountToPickup))
             {
                 Cargo.Load(desired, amountToPickup, currentStation);
-                return true;
+                return false;
             }
 
             // If TakeGoods failed despite stock check (race / mismatch), try again later.
-            return false;
+            return true;
         }
 
         private GoodsType? InferDesiredGoodsForNext(IStoreable nextStructure)

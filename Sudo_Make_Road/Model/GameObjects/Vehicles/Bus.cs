@@ -23,9 +23,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             return new Bus();
         }
 
-        protected override bool IsReadyToDepartFromStation(Station currentStation, Station nextStation)
+        protected override bool TransferCargo(Station currentStation, Station nextStation, double deltaTime)
         {
-            if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return true;
+            if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return false;
 
             // 1) Unload at current stop if it wants People (cities do).
             if (Cargo.Count > 0 && Cargo.HasType && Cargo.Origin != currentStation)
@@ -41,31 +41,31 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             // 2) Only ever pick up People.
             int free = Cargo.FreeSpace;
-            if (free <= 0) return true;
+            if (free <= 0) return false;
 
             // If we still have cargo we couldn't unload here, don't block departure.
-            if (Cargo.Count > 0 && Cargo.HasType) return true;
+            if (Cargo.Count > 0 && Cargo.HasType) return false;
 
             // Only wait for pickup if the next stop actually wants People.
             if (nextStation.BoundStructure is not IGoodsDemander nextDemander ||
                 !nextDemander.WantsGoods(GoodsType.People))
             {
-                return true;
+                return false;
             }
 
             int available = currentStation.BoundStructure.GetStock(GoodsType.People);
-            if (available <= 0) return false; // wait for people to appear
+            if (available <= 0) return true; // wait for people to appear (returning true in TransferCargo means "stay")
 
             int amountToPickup = Math.Min(free, available);
-            if (amountToPickup <= 0) return true;
+            if (amountToPickup <= 0) return false;
 
             if (currentStation.LoadGoods(GoodsType.People, amountToPickup))
             {
                 Cargo.Load(GoodsType.People, amountToPickup, currentStation);
-                return true;
+                return false;
             }
 
-            return false;
+            return true;
         }
     }
 }
