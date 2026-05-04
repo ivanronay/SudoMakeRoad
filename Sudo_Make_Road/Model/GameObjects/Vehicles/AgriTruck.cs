@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 using System;
@@ -44,12 +44,25 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             // 2) Check if we can load
             bool canLoad = false;
-            GoodsType? desiredForNext = InferDesiredGoodsForNext(nextStation.BoundStructure);
+            GoodsType? producedHere = InferProducedGoods(currentStation.BoundStructure);
 
-            // The god of all if statements: We check for: 1) not unloading, 2) we dont carry people, 3) we have space in the cargo, 4) we either dont have cargo yet or we have the same type of cargo we want to load, 5) the current station has the goods we want to load
-            if (desiredForNext != null && !canUnload && desiredForNext.Value != GoodsType.People
-                && Cargo.FreeSpace > 0 && (!Cargo.HasType || Cargo.Type == desiredForNext.Value)
-                && currentStation.BoundStructure.GetStock(desiredForNext.Value) > 0)
+            bool routeDemandsIt = false;
+            if (producedHere != null)
+            {
+                foreach (Station s in Navigator.Route)
+                {
+                    if (s.BoundStructure is IGoodsDemander demander && demander.WantsGoods(producedHere.Value))
+                    {
+                        routeDemandsIt = true;
+                        break;
+                    }
+                }
+            }
+
+            // The god of all if statements: We check for: 1) not unloading, 2) we dont carry people, 3) we have space in the cargo, 4) we either dont have cargo yet or we have the same type of cargo we want to load, 5) the current station has the goods we want to load, 6) SOME station on our route demands this good
+            if (producedHere != null && routeDemandsIt && !canUnload && producedHere.Value != GoodsType.People
+                && Cargo.FreeSpace > 0 && (!Cargo.HasType || Cargo.Type == producedHere.Value)
+                && currentStation.BoundStructure.GetStock(producedHere.Value) > 0)
             {
                 canLoad = true;
             }
@@ -82,9 +95,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 // II. if we can Load (else if for priority)
                 else if (canLoad)
                 {
-                    if (currentStation.LoadGoods(desiredForNext.Value, 1))
+                    if (currentStation.LoadGoods(producedHere.Value, 1))
                     {
-                        Cargo.Load(desiredForNext.Value, 1, currentStation);
+                        Cargo.Load(producedHere.Value, 1, currentStation);
                         _transferTimer = 0;
                     }
                 }
@@ -94,13 +107,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         }
 
 
-        private GoodsType? InferDesiredGoodsForNext(IStoreable nextStructure)
+        private GoodsType? InferProducedGoods(IStoreable structure)
         {
-            // Use explicit inference rules to avoid having to "guess" from WantsGoods(bool).
-            return nextStructure switch
+            return structure switch
             {
-                Bakery => GoodsType.Grain,
-                City => GoodsType.Bread,
+                Farm => GoodsType.Grain,
+                Bakery => GoodsType.Bread,
                 _ => null
             };
         }
