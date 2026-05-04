@@ -1,35 +1,30 @@
-using Sudo_Make_Road.Model.GameObjects.Buildings;
-using Sudo_Make_Road.Model.Types;
+﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
-    public class Truck : Vehicle
+    public class AgriTruck : Vehicle
     {
-        private readonly VehicleIndustryType _industryType;
-        public Truck(VehicleIndustryType industryType) : base()
+        public AgriTruck() : base()
         {
-            //Type = VehicleType.TRUCK;
-            _industryType = industryType;
             Cargo = new CargoContainer(20);
         }
+
         public override bool IsStationCompatible(Station station)
         {
-            return (_industryType, station.BoundStructure) switch
+            return station.BoundStructure switch
             {
-                (VehicleIndustryType.Agri_Food, Farm) => true,
-                (VehicleIndustryType.Agri_Food, Bakery) => true,
-                (VehicleIndustryType.Agri_Food, City) => true,
-                (VehicleIndustryType.Metallurgy, Mine) => true,
-                (VehicleIndustryType.Metallurgy, IronSmelter) => true,
-                (VehicleIndustryType.Metallurgy, RailFactory) => true,
-                (VehicleIndustryType.Metallurgy, City) => true,
+                City => true,
+                Farm => true,
+                Bakery => true,
                 _ => false
             };
-        }
-        public override Vehicle Clone()
-        {
-            return new Truck(this._industryType);
         }
 
         protected override bool TransferCargo(Station currentStation, Station nextStation, double deltaTime)
@@ -73,8 +68,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 {
                     if (currentStation.UnloadGoods(Cargo.Type, 1, Cargo.Origin))
                     {
-                      Cargo.Unload(1);
-                      if (Cargo.Count == 0)
+                        Cargo.Unload(1);
+                        if (Cargo.Count == 0)
                         {
                             _transferTimer = -0.5; // Delay after loading for simulation
                         }
@@ -94,9 +89,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                     }
                 }
             }
-        
+
             return true;
         }
+
 
         private GoodsType? InferDesiredGoodsForNext(IStoreable nextStructure)
         {
@@ -104,11 +100,15 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             return nextStructure switch
             {
                 Bakery => GoodsType.Grain,
-                IronSmelter => GoodsType.IronOre,
-                RailFactory => GoodsType.Iron,
-                City => _industryType == VehicleIndustryType.Agri_Food ? GoodsType.Bread : GoodsType.Rail,
+                City => GoodsType.Bread,
                 _ => null
             };
+        }
+
+
+        public override Vehicle Clone()
+        {
+            return new MetallurgyTruck();
         }
     }
 }
