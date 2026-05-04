@@ -71,9 +71,17 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                     if (currentStation.UnloadGoods(GoodsType.People, 1, Cargo.Origin))
                     {
                         Cargo.Unload(1);
-                        _transferTimer = 0;
+                        if (Cargo.Count == 0)
+                        {
+                            _transferTimer = -0.5; // Delay after loading for simulation
+                        }
+                        else
+                        {
+                            _transferTimer = 0;
+                        }
                     }
                 }
+
                 // II. if we can Load
                 else if (canLoad)
                 {
