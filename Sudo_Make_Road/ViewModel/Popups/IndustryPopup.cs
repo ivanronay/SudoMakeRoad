@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 
 namespace Sudo_Make_Road.ViewModel.Popups
 {
@@ -14,6 +14,13 @@ namespace Sudo_Make_Road.ViewModel.Popups
             set { _goods = value; OnPropertyChanged(); }
         }
 
+        private string _productionRate;
+        public string ProductionRate
+        {
+            get => _productionRate;
+            set { _productionRate = value; OnPropertyChanged(); }
+        }
+
         public IndustryPopup(IndustrialBuilding industrialBuilding)
         {
             this._industrialBuilding = industrialBuilding;
@@ -21,15 +28,18 @@ namespace Sudo_Make_Road.ViewModel.Popups
             _industrialBuilding.StorageChanged += UpdateGoodsString;
             Goods = string.Join("\n", industrialBuilding.GetStorage().Select(goods => $"{goods.Key} : {goods.Value}"));
         }
-        //public IndustryPopup()
-        //{
-        //    Name = "INDUSTRIAL BUILDING";
-        //    Goods = "apple: 10 \nblueberry: 30";
-        //}
+        public IndustryPopup()
+        {
+            _industrialBuilding = null;
+            Name = "INDUSTRIAL BUILDING";
+            Goods = "apple: 10 \nblueberry: 30";
+            ProductionRate = "Efficiency: 1.00x";
+        }
 
         private void UpdateGoodsString()
         {
             Goods = string.Join("\n", _industrialBuilding.GetStorage().Select(goods => $"{goods.Key} : {goods.Value}"));
+            ProductionRate = $"Efficiency: {_industrialBuilding.CurrentMultiplier:0.00}x";
         }
 
         public void Cleanup()
