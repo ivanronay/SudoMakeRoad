@@ -17,6 +17,8 @@ namespace Sudo_Make_Road.Model
         private int _ticksInDebt = 0;
         private bool _roadNetworkChangedThisTick = false;
         public bool IsPaused { get; private set; }
+        public double SpeedMultiplier { get; private set; } = 1.0;
+        private double _lastActiveSpeed = 1.0;
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
 
         public Map? Map { get; private set; }
@@ -47,7 +49,7 @@ namespace Sudo_Make_Road.Model
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
             elapsedTime++;
-            double deltaTimeForCars = 0.016;
+            double deltaTimeForCars = 0.016 * SpeedMultiplier;
             foreach (Vehicle vehicle in Vehicles)
             {
                 vehicle.DegradateCondition(0.01);
@@ -174,11 +176,36 @@ namespace Sudo_Make_Road.Model
         {
             _gameTimer?.Stop();
             IsPaused = true;
+            SpeedMultiplier = 0.0;
         }
         public void UnPauseSimulation()
         {
-            _gameTimer?.Start();
-            IsPaused = false;
+// restore last active speed
+            SetSpeed(_lastActiveSpeed);
+        }
+
+        // 0 = pause, 1 = normal, 2 = fast, 4 = very fast
+        // Optimized for a WPF slider of 0-3, because the actual speed at 3 will be 4x
+        // The slider knows inbetween values too
+        public void SetSpeed(double sliderValue)
+        {
+            if (sliderValue <= 0)
+            {
+                PauseSimulation();
+                return;
+            }
+
+            // Map slider value [0..3] to multiplier [0..4]
+            // sliderValue <= 2 maps 1:1. For > 2, it scales up to 4.
+            double multiplier = sliderValue <= 2.0 ? sliderValue : (sliderValue * 2.0) - 2.0;
+
+            _lastActiveSpeed  = sliderValue;
+            SpeedMultiplier   = multiplier;
+            IsPaused          = false;
+
+            _gameTimer.Interval = 16.0 / multiplier;
+            if (!_gameTimer.Enabled)
+                _gameTimer.Start();
         }
 
         public bool SpawnVehicle(Vehicle vehicle)
