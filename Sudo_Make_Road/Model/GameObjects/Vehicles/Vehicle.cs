@@ -165,6 +165,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             ConditionChanged?.Invoke();
         }
+        public void IncreaseCondition(double amount)
+        {
+            Condition += amount;
+            if (Condition > 100) Condition = 100;
+
+            ConditionChanged?.Invoke();
+        }
 
         protected virtual bool TransferCargo(Station currentStation, Station nextStation, double deltaTime)
         {
