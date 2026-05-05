@@ -240,7 +240,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
 
                         var currentObj = _model.Map[worldX, worldY].StaticObject;
-                        if (currentObj is IPlaceable && currentObj is not Garage && currentObj is not TrafficLightJunction)
+                        if (currentObj is IPlaceable && currentObj is not Garage)
                         {
                             BitmapSource texture = _gameVM.TextureProvider.GetTexture(currentObj);
                             dc.DrawImage(texture, new Rect(x * resolution, y * resolution, resolution, resolution));

@@ -119,6 +119,7 @@ namespace Sudo_Make_Road
 
         private void DrawRemoveLayer(DrawingContext dc)
         {
+            if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
             if (!(ViewModel.ToolBar.SelectedTool is RemoveTool)) return;
             dc.PushOpacity(0.5);
 
@@ -170,6 +171,7 @@ namespace Sudo_Make_Road
         }
         private void DrawDynamicInfrastructure(DrawingContext dc)
         {
+            if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
             var bounds = ViewModel.MapVM.GetVisibleTileBounds();
             double tileSize = MapViewModel.WORLD_TILE_SIZE;
 
@@ -185,7 +187,7 @@ namespace Sudo_Make_Road
                     if (drawDetails && staticObj is TrafficLightJunction trafficLight)
                     {
                         BitmapSource lightTexture = ViewModel.AnimationTextureProvider.GetTrafficLightFrame(trafficLight.CurrentVisualFrame);
-                        dc.DrawImage(ViewModel.TextureProvider.GetTexture(typeof(Road),15), new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                        //dc.DrawImage(ViewModel.TextureProvider.GetTexture(typeof(Road),15), new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
                         dc.DrawImage(lightTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
                     }
 
@@ -231,6 +233,7 @@ namespace Sudo_Make_Road
         }
         private void DrawDynamicForests(DrawingContext dc)
         {
+            if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
             // LOD: Don't draw animated trees if zoomed out too far
             if (ViewModel.MapVM.Zoom < 0.27) return;
 

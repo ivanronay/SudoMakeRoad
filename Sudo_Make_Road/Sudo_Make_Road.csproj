@@ -16,6 +16,23 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Images\Animations\Forest\Tree_0.png" />
+    <None Remove="Assets\Images\Animations\Forest\Tree_1.png" />
+    <None Remove="Assets\Images\Animations\Forest\Tree_2.png" />
+    <None Remove="Assets\Images\Animations\Forest\Tree_3.png" />
+    <None Remove="Assets\Images\Animations\Forest\Tree_4.png" />
+    <None Remove="Assets\Images\Animations\Forest\Tree_5.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_0.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_1.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_2.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_3.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_4.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_5.png" />
+    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_0.png" />
+    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_1.png" />
+    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_2.png" />
+    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_3.png" />
+    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_4.png" />
     <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_0.png" />
     <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_1.png" />
     <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_2.png" />
@@ -102,23 +119,6 @@
     <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_3.png" />
     <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_4.png" />
     <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_5.png" />
-    <None Remove="Assets\Images\Animations\Forest\Tree_0.png" />
-    <None Remove="Assets\Images\Animations\Forest\Tree_1.png" />
-    <None Remove="Assets\Images\Animations\Forest\Tree_2.png" />
-    <None Remove="Assets\Images\Animations\Forest\Tree_3.png" />
-    <None Remove="Assets\Images\Animations\Forest\Tree_4.png" />
-    <None Remove="Assets\Images\Animations\Forest\Tree_5.png" />
-    <None Remove="Assets\Images\Animations\Garage\garage_0.png" />
-    <None Remove="Assets\Images\Animations\Garage\garage_1.png" />
-    <None Remove="Assets\Images\Animations\Garage\garage_2.png" />
-    <None Remove="Assets\Images\Animations\Garage\garage_3.png" />
-    <None Remove="Assets\Images\Animations\Garage\garage_4.png" />
-    <None Remove="Assets\Images\Animations\Garage\garage_5.png" />
-    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_0.png" />
-    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_1.png" />
-    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_2.png" />
-    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_3.png" />
-    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_4.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_0.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_1.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_2.png" />
@@ -429,6 +429,57 @@
 	  </Resource>
     <Resource Include="Assets\Fonts\Firlest-Regular.otf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\TrafficLight\traffic_light_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\TrafficLight\traffic_light_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\TrafficLight\traffic_light_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\TrafficLight\traffic_light_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\TrafficLight\traffic_light_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
