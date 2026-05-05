@@ -19,7 +19,7 @@ namespace Sudo_Make_Road.Model
         private int _ticksInDebt = 0;
         private bool _roadNetworkChangedThisTick = false;
         public bool IsPaused { get; private set; }
-        public double SpeedMultiplier { get; private set; } = 10.0;
+        public double SpeedMultiplier { get; private set; } = 1.0;
         private double _lastActiveSpeed = 1.0;
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
 

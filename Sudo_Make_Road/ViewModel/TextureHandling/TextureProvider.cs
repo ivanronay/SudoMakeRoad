@@ -23,7 +23,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             // Simple textures
             _textureCache.TryAdd(new TextureKey(typeof(void), 0), LoadTexture("Assets/Images/SimpleTiles/Fog.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Grass), 0), LoadTexture("Assets/Images/SimpleTiles/grass.png"));
-            _textureCache.TryAdd(new TextureKey(typeof(City), 0), LoadTexture("Assets/Images/SimpleTiles/cities.png", textureSize * 4));
+            _textureCache.TryAdd(new TextureKey(typeof(City), 0), LoadTexture("Assets/Images/SimpleTiles/cities.png", textureSize * 4 * 4));
             _textureCache.TryAdd(new TextureKey(typeof(Water), 0), LoadTexture("Assets/Images/SimpleTiles/water3.png"));
 
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.WEAK_SHORT + (int)Orientation.HORIZONTAL), LoadTexture("Assets/Images/Bridges/bridge_weak_short.png"));
@@ -34,11 +34,11 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.STRONG_LONG + (int)Orientation.VERTICAL), LoadTexture("Assets/Images/Bridges/bridge_strong_long_vertical.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Station), 0), LoadTexture("Assets/Images/Structures/Station.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Garage), 0), LoadTexture("Assets/Images/Structures/Garage.png"));
-            _textureCache.TryAdd(new TextureKey(typeof(Bakery), 0), LoadTexture("Assets/Images/Structures/Bakery2.png", textureSize * 4));
-            _textureCache.TryAdd(new TextureKey(typeof(Farm), 0), LoadTexture("Assets/Images/Structures/Farm.jpg", textureSize * 4));
-            _textureCache.TryAdd(new TextureKey(typeof(Mine), 0), LoadTexture("Assets/Images/Structures/Mine.png", textureSize * 4));
-            _textureCache.TryAdd(new TextureKey(typeof(IronSmelter), 0), LoadTexture("Assets/Images/Structures/IronSmelter.png", textureSize * 4));
-            _textureCache.TryAdd(new TextureKey(typeof(RailFactory), 0), LoadTexture("Assets/Images/Structures/RailFactory.png", textureSize * 4));
+            _textureCache.TryAdd(new TextureKey(typeof(Bakery), 0), LoadTexture("Assets/Images/Structures/Bakery2.png", textureSize * 4 * 4));
+            _textureCache.TryAdd(new TextureKey(typeof(Farm), 0), LoadTexture("Assets/Images/Structures/Farm.jpg", textureSize * 4 * 4));
+            _textureCache.TryAdd(new TextureKey(typeof(Mine), 0), LoadTexture("Assets/Images/Structures/Mine.png", textureSize * 4 * 4));
+            _textureCache.TryAdd(new TextureKey(typeof(IronSmelter), 0), LoadTexture("Assets/Images/Structures/IronSmelter.png", textureSize * 4 * 4));
+            _textureCache.TryAdd(new TextureKey(typeof(RailFactory), 0), LoadTexture("Assets/Images/Structures/RailFactory.png", textureSize * 4 * 4));
             _textureCache.TryAdd(new TextureKey(typeof(Bus), 0), LoadTexture("Assets/Images/Vehicles/bus.png"));
             _textureCache.TryAdd(new TextureKey(typeof(MetallurgyTruck), 0), LoadTexture("Assets/Images/Vehicles/truck.png"));
             _textureCache.TryAdd(new TextureKey(typeof(RemoveTool), 0), LoadTexture("Assets/Images/Nontiles/discard.png"));

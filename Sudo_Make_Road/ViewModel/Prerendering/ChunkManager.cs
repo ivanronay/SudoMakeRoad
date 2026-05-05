@@ -170,6 +170,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         {
                             if (drawnMultitileObjects.Add(currentTile.StaticObject))
                             {
+                                
                                 // Find the WORLD root coordinates of the entire object
                                 int rootworldX = worldX - currentTile.RelativeOffset.x;
                                 int rootworldY = worldY - currentTile.RelativeOffset.y;
@@ -178,7 +179,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                                 int localRootY = rootworldY - (chunkY * MapViewModel.CHUNK_SIZE_TILES);
 
                                 BitmapSource texture = _gameVM.TextureProvider.GetTexture(currentTile.StaticObject);
-                                dc.DrawImage(texture, new Rect(localRootX * resolution, localRootY * resolution, texture.PixelWidth, texture.PixelHeight));
+                                dc.DrawImage(texture, new Rect(localRootX * resolution, localRootY * resolution, texture.PixelWidth / 4, texture.PixelHeight / 4));
                             }
                         }
                     }

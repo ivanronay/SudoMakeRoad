@@ -52,7 +52,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             BitmapSource[] frames = new BitmapSource[frameCount];
             for (int i = 0; i < frameCount; i++)
             {
-                frames[i] = _baseProvider.LoadTexture($"{pathPrefix}_{i}.png");
+                frames[i] = _baseProvider.LoadTexture($"{pathPrefix}_{i}.png", new(128, 128));
             }
             _animCache.TryAdd(key, frames);
         }

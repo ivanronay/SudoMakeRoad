@@ -55,7 +55,7 @@ namespace Sudo_Make_Road
         }
         public GameMapRenderer()
         {
-            //IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
+            // IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
             //RenderOptions.SetEdgeMode(this, EdgeMode.Aliased);
 
             // Disable blur
@@ -65,7 +65,7 @@ namespace Sudo_Make_Road
 
             CompositionTarget.Rendering += OnCompositionTargetRendering;
         }
-        private void OnCompositionTargetRendering(object sender, EventArgs e)
+        private void OnCompositionTargetRendering(object? sender, EventArgs e)
         {
             if (ViewModel == null || ViewModel.MapVM == null) return;
 
@@ -319,7 +319,7 @@ namespace Sudo_Make_Road
             {
                 for (int chunkX = bounds.firstChunkRenderedX; chunkX <= bounds.lastChunkRenderedX; chunkX++)
                 {
-                    if (ViewModel.MapVM.chunkManager.Chunks.TryGetValue(new Vector<int>(chunkX, chunkY), out ChunkLayers layers))
+                    if (ViewModel.MapVM.chunkManager.Chunks.TryGetValue(new Vector<int>(chunkX, chunkY), out ChunkLayers? layers))
                     {
                         Rect rect = new Rect(chunkX * chunkWorldSize, chunkY * chunkWorldSize, chunkWorldSize, chunkWorldSize);
 
