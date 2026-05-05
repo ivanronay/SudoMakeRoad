@@ -26,8 +26,8 @@ namespace Sudo_Make_Road.ViewModel.Popups
 
             // Define the 3 vehicle types
             AvailableVehicles.Add(new VehicleOption("City Bus", () => new Bus()));
-            AvailableVehicles.Add(new VehicleOption("Agri-Truck", () => new Truck(VehicleIndustryType.Agri_Food)));
-            AvailableVehicles.Add(new VehicleOption("Metal-Truck", () => new Truck(VehicleIndustryType.Metallurgy)));
+            AvailableVehicles.Add(new VehicleOption("Agri-Truck", () => new AgriTruck()));
+            AvailableVehicles.Add(new VehicleOption("Metal-Truck", () => new MetallurgyTruck()));
 
             BuyVehicleCommand = new DelegateCommand(param =>
             {

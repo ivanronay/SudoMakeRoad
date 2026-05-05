@@ -9,6 +9,99 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Assets\Images\Animations\Vehicle\Truck\**" />
+    <EmbeddedResource Remove="Assets\Images\Animations\Vehicle\Truck\**" />
+    <None Remove="Assets\Images\Animations\Vehicle\Truck\**" />
+    <Page Remove="Assets\Images\Animations\Vehicle\Truck\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_12.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_13.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\loading_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_5.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_0.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_1.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\Drive_East_2.png" />
@@ -108,162 +201,162 @@
     <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_3.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_4.png" />
     <None Remove="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_East_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_North_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_South_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Drive_West_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Loading_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_9.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_0.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_1.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_10.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_11.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_2.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_3.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_4.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_5.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_6.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_7.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_8.png" />
-    <None Remove="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_9.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_0.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_1.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_10.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_11.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_2.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_3.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_4.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_5.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_6.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_7.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_8.png" />
+    <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_9.png" />
     <None Remove="Assets\Images\Bridges\bridge_strong_long_vertical.png" />
     <None Remove="Assets\Images\Bridges\bridge_strong_short_vertical.png" />
     <None Remove="Assets\Images\Bridges\bridge_weak_short_vertical.png" />
@@ -308,6 +401,264 @@
 	  </Resource>
     <Resource Include="Assets\Fonts\Firlest-Regular.otf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_North_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_South_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_West_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_10.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_11.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_12.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_13.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_6.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_7.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_8.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\loading_9.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_N_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_E_to_S_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_E_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_N_to_W_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_E_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_S_to_W_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_N_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Turn_W_to_S_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Animations\Vehicle\Bus\Drive_East_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -606,472 +957,472 @@
     <Resource Include="Assets\Images\Animations\Vehicle\Bus\Turn_W_to_S_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_East_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_East_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_North_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_North_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_South_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_South_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Drive_West_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Drive_West_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Loading_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Loading_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_N_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_N_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_E_to_S_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_E_to_S_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_E_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_E_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_N_to_W_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_N_to_W_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_E_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_E_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_S_to_W_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_S_to_W_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_N_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_N_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_0.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_1.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_10.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_10.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_11.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_11.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_2.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_2.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_3.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_3.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_4.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_4.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_5.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_5.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_6.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_6.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_7.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_7.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_8.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_8.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Vehicle\Truck\Turn_W_to_S_9.png">
+    <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Bridges\bridge_strong_long_vertical.png">
