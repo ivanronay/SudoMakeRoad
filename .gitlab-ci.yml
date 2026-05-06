@@ -48,16 +48,16 @@ test:
       $pct = [math]::Round($rate * 100, 2);
       Write-Host \"TOTAL_COVERAGE=$pct\""
   artifacts:
-  when: always
-  reports:
-    junit: test-results.xml
-    coverage_report:
-      coverage_format: cobertura
-      path: TestResults\**\coverage.cobertura.xml
-  paths:
-    - test-results.xml
-    - TestResults\
-  expire_in: 30 days
+    when: always
+    reports:
+      junit: test-results.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: TestResults\**\coverage.cobertura.xml
+    paths:
+      - test-results.xml
+      - TestResults\
+    expire_in: 30 days
   coverage: '/TOTAL_COVERAGE=(\d+(?:\.\d+)?)/'
 
 # report stage
