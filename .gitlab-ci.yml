@@ -1,17 +1,100 @@
 default:
   tags: [windows]
   image: mcr.microsoft.com/dotnet/sdk:8.0-windowsservercore-ltsc2022
+  retry:
+    max: 2
 
 stages:
   - build
   - test
+  - report
 
+variables:
+  NUGET_PACKAGES: "$CI_PROJECT_DIR\\.nuget"
+
+cache:
+  key: "nuget-$CI_COMMIT_REF_SLUG"
+  paths:
+    - .nuget/
+
+# build stage
 build:
   stage: build
   script:
-    - dotnet build Sudo_Make_Road\Sudo_Make_Road.sln
+    - dotnet build Sudo_Make_Road\Sudo_Make_Road.csproj --configuration Release 2>&1 | Tee-Object -FilePath build-warnings.txt
+  artifacts:
+    paths:
+      - build-warnings.txt
+    expire_in: 1 hour
 
+# test stage 
 test:
+  needs:
+    - job: build
+      artifacts: true
   stage: test
   script:
-    - dotnet test Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.csproj
+    - >
+      dotnet test Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.csproj
+      --configuration Release
+      --logger "junit;LogFilePath=test-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
+      --collect:"XPlat Code Coverage"
+      --results-directory TestResults
+    - >
+      powershell -Command
+      "$file = Get-ChildItem -Path TestResults -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1;
+      $xml = [xml](Get-Content $file.FullName);
+      $rate = [double]$xml.coverage.'line-rate';
+      $pct = [math]::Round($rate * 100, 2);
+      Write-Host \"TOTAL_COVERAGE=$pct\""
+  artifacts:
+  when: always
+  reports:
+    junit: test-results.xml
+    coverage_report:
+      coverage_format: cobertura
+      path: TestResults\**\coverage.cobertura.xml
+  paths:
+    - test-results.xml
+    - TestResults\
+  expire_in: 30 days
+coverage: '/TOTAL_COVERAGE=(\d+(?:\.\d+)?)/'
+
+# report stage
+statis_analysis:
+  stage: report
+  needs:
+    - job: build
+      artifacts: true
+  script:
+    - >
+      powershell -Command 
+      " $warnings = (Select-String -Path build-warnings.txt -Pattern ': warning ' | Measure-Object).Count;
+        $errors = (Select-String -Path build-warnings.txt -Pattern ': error ' | Measure-Object).Count;
+        Write-Host \"STATIC_WARNINGS=$warnings\";
+        Write-Host \"STATIC_ERRORS=$errors\""
+
+architecture_analysis:
+  stage: report
+  script:
+    - dotnet tool install --tool-path .tools ELTE.FI.ArchitecturalAnalyzer
+    - .tools\ArchitecturalAnalyzer.exe analyze Sudo_Make_Road\Sudo_Make_Road.sln --architecture MVVM --detailed 2>&1 | Tee-Object -FilePath architecture-analysis.txt
+    - >
+      powershell -Command
+      " $issues = (Select-String -Path architecture-analysis.txt -Pattern 'ARCH[0-9]+' | Measure-Object).Count;
+        Write-Host \"ARCHITECTURE_ISSUES=$issues\";
+        \"ARCHITECTURE_ISSUES=$issues\" | Out-File architecture-quality.env"
+    - >
+      powershell -Command
+        "Write-Host '=== Architecture Issues ===';
+        Select-String -Path architecture-analysis.txt -Pattern 'ARCH[0-9]+' || Write-Host 'No architecture violations found.'"
+
+  artifacts:
+    when: always
+    reports:
+      dotenv: architecture-quality.env
+    paths:
+      - architecture-analysis.txt
+      - architecture-quality.env
+    expire_in: 30 days
+  
