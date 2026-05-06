@@ -7,6 +7,7 @@ using System.Windows.Media.Imaging;
 
 namespace Sudo_Make_Road.View.Controls
 {
+    public enum WeatherType { Clear, Raining, Snowing, HeavyRaining, HeavySnowing }
 
     public class WeatherRenderer
     {
