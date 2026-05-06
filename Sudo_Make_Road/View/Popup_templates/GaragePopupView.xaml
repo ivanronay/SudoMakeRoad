@@ -70,7 +70,6 @@
                                 CommandParameter="{Binding}"
                                 Style="{StaticResource VehicleButtonStyle}"
                                 Content="{Binding Label}"/>
-                        <Button Style="{StaticResource VehicleColorButtonStyle}"/>
                     </StackPanel>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
