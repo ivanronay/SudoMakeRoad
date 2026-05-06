@@ -413,6 +413,11 @@
     <None Remove="Assets\Images\Structures\Station.png" />
     <None Remove="Assets\Images\Vehicles\bus.png" />
 	<None Remove="Assets\Fonts\ARCADECLASSIC.TTF" />
+	<None Remove="Assets\Images\Weather\HeavyRainOverlay.png" />
+	<None Remove="Assets\Images\Weather\HeavySnowOverlay.png" />
+	<None Remove="Assets\Images\Weather\RainOverlay.png" />
+	<None Remove="Assets\Images\Weather\Rain_Asset.png" />
+	<None Remove="Assets\Images\Weather\SnowOverlay.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -1693,6 +1698,21 @@
     </Resource>
     <Resource Include="Assets\Images\Vehicles\truck.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Weather\HeavyRainOverlay.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Weather\HeavySnowOverlay.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Weather\RainOverlay.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Weather\Rain_Asset.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Weather\SnowOverlay.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
 

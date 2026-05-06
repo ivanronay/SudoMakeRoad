@@ -11,6 +11,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.View.Controls;
 using Sudo_Make_Road.ViewModel.Prerendering;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.ViewModels;
@@ -22,6 +23,14 @@ namespace Sudo_Make_Road
 {
     public class GameMapRenderer : FrameworkElement
     {
+        public GameViewModel ViewModel
+        {
+            get { return (GameViewModel)GetValue(ViewModelProperty); }
+            set { SetValue(ViewModelProperty, value); }
+        }
+
+        private WeatherRenderer? _weatherRenderer;
+
         public static readonly DependencyProperty ViewModelProperty =
         DependencyProperty.Register(
             "ViewModel",
@@ -30,7 +39,7 @@ namespace Sudo_Make_Road
             new FrameworkPropertyMetadata(
                 null,
                 FrameworkPropertyMetadataOptions.AffectsRender,
-                OnViewModelChanged // <--- ADD THIS CALLBACK
+                OnViewModelChanged
             ));
 
         // This method runs every time the ViewModel is swapped (e.g., New Game)
@@ -48,11 +57,6 @@ namespace Sudo_Make_Road
             }
         }
 
-        public GameViewModel ViewModel
-        {
-            get { return (GameViewModel)GetValue(ViewModelProperty); }
-            set { SetValue(ViewModelProperty, value); }
-        }
         public GameMapRenderer()
         {
             // IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
@@ -88,6 +92,12 @@ namespace Sudo_Make_Road
             base.OnRender(dc);
 
             if (ViewModel == null || ViewModel._model?.Map == null) return;
+
+            if (_weatherRenderer == null)
+            {
+                _weatherRenderer = new WeatherRenderer(ViewModel.TextureProvider);
+            }
+
             //It clears the screen
             //Parameters: Background color, Border color, the size -> from 0, 0 to ActualWidth, ActualHeight
             //(This fixes images on top of each other!)
@@ -115,6 +125,9 @@ namespace Sudo_Make_Road
             // Cleanup the transforms
             //THIS IS CRUCIAL
             dc.Pop();
+
+            // Weather render
+            _weatherRenderer.DrawDynamicWeather(dc, ActualWidth, ActualHeight, WeatherType.HeavySnowing, ViewModel.MapVM.Zoom);
         }
 
         private void DrawRemoveLayer(DrawingContext dc)
