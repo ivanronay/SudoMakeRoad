@@ -40,7 +40,9 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         
 
         public DelegateCommand NewGameCommand { get; set; }
-        //public DelegateCommand SelectToolCommand { get; set; }
+        public DelegateCommand DecreaseCommand { get; set; }
+        public DelegateCommand IncreaseCommand { get; set; }
+        public DelegateCommand PauseCommand { get; set; }
         public DelegateCommand ClosePopupCommand { get; }
         private IPopup? _selectedPopup;
         public IPopup? SelectedPopup
@@ -74,8 +76,22 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         }
         public bool IsMenuVisible => !IsSelectingStation && !IsPopupVisible;
 
+        private double _speed;
+        public double Speed
+        { 
+            get {  return _speed; }
+            set { _speed = value; OnPropertyChanged(); }
+        }
+        private bool _isPaused;
+        public bool IsPaused
+        { 
+            get {  return _isPaused; }
+            set { _isPaused = value; OnPropertyChanged(); }
+        }
+
         public GameViewModel(GameModel model, int mapSize, int chosenMoney)
         {
+            Speed = model.SpeedMultiplier;
             MapVM = new MapViewModel(model, this);
             _model = model;
             TextureProvider = new TextureProvider();
@@ -130,6 +146,19 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 _model.PauseSimulation();
                 App.TriggerNewGameRequest();
             });
+            IncreaseCommand = new DelegateCommand((_) =>
+            {
+                _model.IncreaseSpeed();
+            });
+            DecreaseCommand = new DelegateCommand((_) =>
+            {
+                _model.DecreaseSpeed();
+            });
+            PauseCommand = new DelegateCommand((_) =>
+            {
+                if (IsPaused) _model.UnPauseSimulation();
+                else _model.PauseSimulation();
+            });
             ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
@@ -139,6 +168,12 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(2);
             _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
             _memoryCleanupTimer.Start();
+            _model.SpeedMultiplierChanged += OnSpeedChanged;
+        }
+
+        public void OnSpeedChanged(object? sender, double speed)
+        {
+           Speed = speed;
         }
 
         private void MemoryCleanupTimer_Tick(object? sender, EventArgs e)

@@ -33,6 +33,7 @@ namespace Sudo_Make_Road.Model
         public System.Timers.Timer Timer => _gameTimer;
         public event EventHandler? MapGenerated;
         public event EventHandler? GameOver;
+        public event EventHandler<double>? SpeedMultiplierChanged;
 
         public GameModel()
         {
@@ -185,17 +186,18 @@ namespace Sudo_Make_Road.Model
             _gameTimer?.Stop();
             IsPaused = true;
             SpeedMultiplier = 0.0;
+            SpeedMultiplierChanged?.Invoke(this, SpeedMultiplier);
         }
         public void UnPauseSimulation()
         {
-// restore last active speed
+            // restore last active speed
             SetSpeed(_lastActiveSpeed);
         }
 
         // 0 = pause, 1 = normal, 2 = fast, 4 = very fast
         // Optimized for a WPF slider of 0-3, because the actual speed at 3 will be 4x
         // The slider knows inbetween values too
-        public void SetSpeed(double sliderValue)
+        private void SetSpeed(double sliderValue)
         {
             if (sliderValue <= 0)
             {
@@ -214,6 +216,18 @@ namespace Sudo_Make_Road.Model
             _gameTimer.Interval = 16.0 / multiplier;
             if (!_gameTimer.Enabled)
                 _gameTimer.Start();
+
+            SpeedMultiplierChanged?.Invoke(this, SpeedMultiplier);
+        }
+        public void IncreaseSpeed()
+        {
+            if (SpeedMultiplier >= 3.0) return;
+            SetSpeed(SpeedMultiplier + 1);
+        }
+        public void DecreaseSpeed()
+        {
+            if (SpeedMultiplier <= 1) return;
+            SetSpeed(SpeedMultiplier / 2.0);
         }
 
         public bool SpawnVehicle(Vehicle vehicle)
