@@ -100,7 +100,9 @@ namespace Sudo_Make_Road
 
             // Draw Map
             DrawBackgroundChunks(dc, bounds);
-
+            
+            // Draw the water
+            DrawDynamicWater(dc);
             // Draw all type of infrastructure animation
             DrawDynamicInfrastructure(dc);
             // Draw the forests 
@@ -292,6 +294,41 @@ namespace Sudo_Make_Road
                         // 3. REMOVE THE CLIP
                         // Crucial! If you don't Pop, the rest of the map will disappear.
                         dc.Pop();
+                    }
+                }
+            }
+        }
+        private void DrawDynamicWater(DrawingContext dc)
+        {
+            if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
+            // LOD: Same logic as in froest drawing
+            if (ViewModel.MapVM.Zoom < 0.27) return;
+
+            var bounds = ViewModel.MapVM.GetVisibleTileBounds();
+            double tileSize = MapViewModel.WORLD_TILE_SIZE;
+
+            BitmapSource waterTexture = ViewModel.AnimationTextureProvider.GetWaterFrame(GlobalWaterAnimator.CurrentFrame);
+
+            for (int y = bounds.startY; y <= bounds.endY; y++)
+            {
+                for (int x = bounds.startX; x <= bounds.endX; x++)
+                {
+                    var staticObj = ViewModel._model.Map.GetTile(new Vector<int>(x, y)).StaticObject;
+
+                    // Draw water
+                    if (staticObj is Water)
+                    {
+                        dc.DrawImage(waterTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                    }
+                    // Draw water Underneath the bridge
+                    else if (staticObj is Bridge bridge)
+                    {
+                        // Draw the animated water first
+                        dc.DrawImage(waterTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+
+                        // Then redraw the static bridge texture
+                        BitmapSource bridgeTexture = ViewModel.TextureProvider.GetTexture(bridge);
+                        dc.DrawImage(bridgeTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
                     }
                 }
             }

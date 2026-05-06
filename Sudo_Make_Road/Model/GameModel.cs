@@ -51,11 +51,11 @@ namespace Sudo_Make_Road.Model
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
             elapsedTime++;
-            double deltaTimeForCars = 0.016 * SpeedMultiplier;
+            double currentDeltaTime = 0.016 * SpeedMultiplier;
             foreach (Vehicle vehicle in Vehicles)
             {
                 vehicle.DegradateCondition(0.01);
-                vehicle.Update(deltaTimeForCars, Map, elapsedTime);
+                vehicle.Update(currentDeltaTime, Map, elapsedTime);
             }
             if (Economy.CurrentBalance < 0)
             {
@@ -82,7 +82,7 @@ namespace Sudo_Make_Road.Model
                 // Update Garages
                 foreach (var garage in Map.GetStructuresSnapshot().OfType<Garage>())
                 {
-                    garage.Update(deltaTimeForCars);
+                    garage.Update(currentDeltaTime);
                 }
             }
             if (_roadNetworkChangedThisTick)
@@ -96,6 +96,8 @@ namespace Sudo_Make_Road.Model
             }
             // Forest animation refresh
             GlobalForestAnimator.UpdateForest(elapsedTime/ 10);
+
+            GlobalWaterAnimator.UpdateWater(currentDeltaTime);
         }
         public async Task<bool> TrySendVehicleToRepairAsync(Vehicle vehicle)
         {
