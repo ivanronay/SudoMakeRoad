@@ -254,7 +254,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
             return chunkImg;
         }
 
-        public void MarkLayerDirty(Vector<int> pos, IStaticObject newObj, IStaticObject oldObj)
+        public void MarkLayerDirty(Vector<int> pos)
         {
             int chunkX = pos.x / MapViewModel.CHUNK_SIZE_TILES;
             int chunkY = pos.y / MapViewModel.CHUNK_SIZE_TILES;

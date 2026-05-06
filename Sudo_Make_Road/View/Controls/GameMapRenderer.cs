@@ -71,7 +71,7 @@ namespace Sudo_Make_Road
 
             var bounds = ViewModel.MapVM.GetVisibleChunksBounds();
 
-            ViewModel.MapVM.chunkManager.UpdateVisibleChunks(
+            ViewModel.MapVM.ChunkManager.UpdateVisibleChunks(
                 bounds.firstChunkRenderedX,
                 bounds.firstChunkRenderedY,
                 bounds.lastChunkRenderedX,
@@ -319,7 +319,7 @@ namespace Sudo_Make_Road
             {
                 for (int chunkX = bounds.firstChunkRenderedX; chunkX <= bounds.lastChunkRenderedX; chunkX++)
                 {
-                    if (ViewModel.MapVM.chunkManager.Chunks.TryGetValue(new Vector<int>(chunkX, chunkY), out ChunkLayers? layers))
+                    if (ViewModel.MapVM.ChunkManager.Chunks.TryGetValue(new Vector<int>(chunkX, chunkY), out ChunkLayers? layers))
                     {
                         Rect rect = new Rect(chunkX * chunkWorldSize, chunkY * chunkWorldSize, chunkWorldSize, chunkWorldSize);
 

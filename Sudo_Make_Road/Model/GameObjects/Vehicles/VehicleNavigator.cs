@@ -41,7 +41,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             _currentStationIndex++;
             if (_currentStationIndex < 0) _currentStationIndex = _route.Count - 1;
         }
-        public void CheckArrival(Vehicle vehicle, double waitingInSec)
+        public void CheckArrival(Vehicle vehicle)
         {
             if (_repairTarget != null)
             {

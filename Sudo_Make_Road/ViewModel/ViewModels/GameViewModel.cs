@@ -191,7 +191,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             var bounds = MapVM.GetVisibleChunksBounds();
 
             // 2. Prune based on those bounds
-            MapVM.chunkManager.PruneFarChunks(
+            MapVM.ChunkManager.PruneFarChunks(
                 bounds.firstChunkRenderedX,
                 bounds.firstChunkRenderedY,
                 bounds.lastChunkRenderedX,

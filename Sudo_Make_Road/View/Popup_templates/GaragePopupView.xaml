@@ -45,10 +45,10 @@
         </Style>
     </UserControl.Resources>
 
-    <!-- This is only to se what I designed (it creates a blank constructor)-->
+    <!-- This is only to se what I designed (it creates a blank constructor)
     <d:UserControl.DataContext>
         <popups:GaragePopup/>
-    </d:UserControl.DataContext>
+    </d:UserControl.DataContext>-->
 
     <Grid Background="#B89047">
         <Grid.RowDefinitions>
