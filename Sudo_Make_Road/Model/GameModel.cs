@@ -94,7 +94,7 @@ namespace Sudo_Make_Road.Model
             }
             // Forest animation refresh
             GlobalForestAnimator.UpdateForest(elapsedTime/ 10);
-            // Is have over?
+            // Is it over?
             if (Economy.CurrentBalance < 0)
             {
                 _ticksInDebt++;
