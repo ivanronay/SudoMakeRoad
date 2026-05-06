@@ -58,7 +58,7 @@ test:
     - test-results.xml
     - TestResults\
   expire_in: 30 days
-coverage: '/TOTAL_COVERAGE=(\d+(?:\.\d+)?)/'
+  coverage: '/TOTAL_COVERAGE=(\d+(?:\.\d+)?)/'
 
 # report stage
 statis_analysis:
