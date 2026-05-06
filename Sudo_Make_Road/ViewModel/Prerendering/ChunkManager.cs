@@ -9,6 +9,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Collections.Concurrent; // IMPORTANT. WHIS NEEDED TO BE ASYNC
 using System.Windows;
@@ -21,7 +22,6 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
     {
         public ImageSource? StaticLayer { get; set; } = null;
         public ImageSource? PlaceableLayer { get; set; } = null;
-        public ImageSource? FoliageLayer { get; set; } = null;
     }
     public class ChunkManager
     {
@@ -29,7 +29,6 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
         private GameViewModel _gameVM;
         public ConcurrentDictionary<Vector<int>, ChunkLayers> Chunks { get; private set; }
         public ConcurrentHashSet<Vector<int>> DirtyPlaceable { get; private set; }
-        public ConcurrentHashSet<Vector<int>> DirtyFoilage { get; private set; }
 
         // Tracks chunks that are CURRENTLY being baked so we don't enqueue them 100 times.
         private ConcurrentDictionary<Vector<int>, byte> _pendingChunks;
@@ -43,7 +42,6 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
             this._gameVM = _gameVM;
             Chunks = new ConcurrentDictionary<Vector<int>, ChunkLayers>();
             DirtyPlaceable = new ConcurrentHashSet<Vector<int>>();
-            DirtyFoilage = new ConcurrentHashSet<Vector<int>>();
             _pendingChunks = new ConcurrentDictionary<Vector<int>, byte>();
             _bakeQueue = new ConcurrentQueue<Vector<int>>();
             _isBaking = 0;
@@ -90,12 +88,10 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         if (!Chunks.ContainsKey(pos))
                         {
                             DirtyPlaceable.TryRemove(pos);
-                            DirtyFoilage.TryRemove(pos);
                             var newLayers = new ChunkLayers
                             {
                                 PlaceableLayer = BakePlaceableLayer(pos.x, pos.y),
-                                StaticLayer = BakeStaticLayer(pos.x, pos.y),
-                                FoliageLayer = BakeFoliageLayer(pos.x, pos.y)
+                                StaticLayer = BakeStaticLayer(pos.x, pos.y)
                             };
                             Chunks[pos] = newLayers;
                         }
@@ -108,13 +104,6 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                                 existingLayers.PlaceableLayer = BakePlaceableLayer(pos.x, pos.y);
                                 // Remove the chunk from diries
                                 DirtyPlaceable.TryRemove(pos);
-                            }
-                            if (DirtyFoilage.Contains(pos))
-                            {
-                                // Rebake the chunk that was changed
-                                existingLayers.FoliageLayer = BakeFoliageLayer(pos.x, pos.y);
-                                // Remove the chunk from diries
-                                DirtyFoilage.TryRemove(pos);
                             }
                         }
                         _pendingChunks.TryRemove(pos, out _);
@@ -181,6 +170,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         {
                             if (drawnMultitileObjects.Add(currentTile.StaticObject))
                             {
+                                
                                 // Find the WORLD root coordinates of the entire object
                                 int rootworldX = worldX - currentTile.RelativeOffset.x;
                                 int rootworldY = worldY - currentTile.RelativeOffset.y;
@@ -189,7 +179,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                                 int localRootY = rootworldY - (chunkY * MapViewModel.CHUNK_SIZE_TILES);
 
                                 BitmapSource texture = _gameVM.TextureProvider.GetTexture(currentTile.StaticObject);
-                                dc.DrawImage(texture, new Rect(localRootX * resolution, localRootY * resolution, texture.PixelWidth, texture.PixelHeight));
+                                dc.DrawImage(texture, new Rect(localRootX * resolution, localRootY * resolution, texture.PixelWidth / 4, texture.PixelHeight / 4));
                             }
                         }
                     }
@@ -215,6 +205,14 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         else
                         {
                             dc.DrawImage(grassTexture, new Rect(x * resolution, y * resolution, resolution, resolution));
+                            // very simple noise pattern
+                            bool hasFlower = Math.Abs((x * 397) ^ (y * 71)) % 100 < 10;
+                            if (hasFlower)
+                            {
+                                int flowerType = Random.Shared.Next(1, 4);
+                                BitmapSource flowerTexture = _gameVM.TextureProvider.GetTexture(typeof(Grass), flowerType);
+                                dc.DrawImage(flowerTexture, new Rect((x * resolution) - flowerType, y * resolution + flowerType, resolution / 3, resolution / 3));
+                            }
                         }
                     }
                 }
@@ -243,44 +241,10 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
                         if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
 
                         var currentObj = _model.Map[worldX, worldY].StaticObject;
-                        if (currentObj is IPlaceable)
+                        if (currentObj is IPlaceable && currentObj is not Garage)
                         {
                             BitmapSource texture = _gameVM.TextureProvider.GetTexture(currentObj);
                             dc.DrawImage(texture, new Rect(x * resolution, y * resolution, resolution, resolution));
-                        }
-                    }
-                }
-            }
-            chunkImg.Render(visual);
-            chunkImg.Freeze();
-            return chunkImg;
-        }
-        private ImageSource BakeFoliageLayer(int chunkX, int chunkY)
-        {
-            if (_model == null || _model.Map == null) throw new ArgumentException("model or map was null in BakeFoliageLayer");
-            int resolution = 32;
-            int imageSizeInPixels = MapViewModel.CHUNK_SIZE_TILES * resolution;
-            RenderTargetBitmap chunkImg = new RenderTargetBitmap(imageSizeInPixels, imageSizeInPixels, 96, 96, PixelFormats.Pbgra32);
-            DrawingVisual visual = new DrawingVisual();
-
-            //Load the texture here, so we save some ram and cpu.
-            BitmapSource Forsttexture = _gameVM.TextureProvider.GetTexture(typeof(Forest));
-            using (DrawingContext dc = visual.RenderOpen())
-            {
-                // Draw every placeable tile (station, garage, road, bridge)
-                for (int y = 0; y < MapViewModel.CHUNK_SIZE_TILES; y++)
-                {
-                    for (int x = 0; x < MapViewModel.CHUNK_SIZE_TILES; x++)
-                    {
-                        int worldX = (chunkX * MapViewModel.CHUNK_SIZE_TILES) + x;
-                        int worldY = (chunkY * MapViewModel.CHUNK_SIZE_TILES) + y;
-                        if (worldX >= _model.Map.Width || worldY >= _model.Map.Height) continue;
-
-                        var currentObj = _model.Map[worldX, worldY].StaticObject;
-                        if (currentObj is Forest)
-                        {
-
-                            dc.DrawImage(Forsttexture, new Rect(x * resolution, y * resolution, resolution, resolution));
                         }
                     }
                 }
@@ -296,14 +260,7 @@ namespace Sudo_Make_Road.ViewModel.Prerendering
             int chunkY = pos.y / MapViewModel.CHUNK_SIZE_TILES;
             Vector<int> chunkPos = new Vector<int>(chunkX, chunkY);
 
-            if (newObj is Forest || oldObj is Forest)
-            {
-                DirtyFoilage.TryAdd(chunkPos);
-            }
-            else
-            {
-                DirtyPlaceable.TryAdd(chunkPos);
-            }
+            DirtyPlaceable.TryAdd(chunkPos);
 
             // THE MAGIC FIX: Only queue it if the chunk is CURRENTLY ON SCREEN (or in the buffer).
             // If it's not in the Chunks dictionary, it means it's far away. Let it stay dirty. 

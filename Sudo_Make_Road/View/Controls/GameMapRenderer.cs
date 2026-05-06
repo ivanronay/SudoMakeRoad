@@ -6,6 +6,9 @@
 // No more pixelated things
 // https://learn.microsoft.com/en-us/dotnet/desktop/wpf/graphics-multimedia/wpf-graphics-rendering-overview
 #endregion
+using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.Prerendering;
@@ -52,7 +55,7 @@ namespace Sudo_Make_Road
         }
         public GameMapRenderer()
         {
-            //IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
+            // IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
             //RenderOptions.SetEdgeMode(this, EdgeMode.Aliased);
 
             // Disable blur
@@ -62,7 +65,7 @@ namespace Sudo_Make_Road
 
             CompositionTarget.Rendering += OnCompositionTargetRendering;
         }
-        private void OnCompositionTargetRendering(object sender, EventArgs e)
+        private void OnCompositionTargetRendering(object? sender, EventArgs e)
         {
             if (ViewModel == null || ViewModel.MapVM == null) return;
 
@@ -86,33 +89,37 @@ namespace Sudo_Make_Road
 
             if (ViewModel == null || ViewModel._model?.Map == null) return;
             //It clears the screen
-            //Parameters: Background color, Border color, the size -> from 0, 0 to ActualWidth, ActualHeight f
+            //Parameters: Background color, Border color, the size -> from 0, 0 to ActualWidth, ActualHeight
             //(This fixes images on top of each other!)
-            dc.DrawRectangle(Brushes.Magenta, null, new Rect(0, 0, ActualWidth, ActualHeight));
+            dc.DrawRectangle(Brushes.Green, null, new Rect(0, 0, ActualWidth, ActualHeight));
 
             PushCameraTransform(dc);
 
             //this is (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) tupple
             var bounds = ViewModel.MapVM.GetVisibleChunksBounds();
 
-            // 4. DRAW! (Map AKA first layer)
+            // Draw Map
             DrawBackgroundChunks(dc, bounds);
 
-            //This part is for the ghost roads, when we dragged roads, but did not accept the changes yet.
+            // Draw all type of infrastructure animation
+            DrawDynamicInfrastructure(dc);
+            // Draw the forests 
+            DrawDynamicForests(dc);
+            // This part is for the ghost roads, when we dragged roads, but did not accept the changes yet.
             DrawGhostLayer(dc);
-
+            // Daraw the cars
             DrawDynamicCars(dc);
 
             DrawStationBlinkLayer(dc);
             DrawRemoveLayer(dc);
             // Cleanup the transforms
             //THIS IS CRUCIAL
-            //dc.Pop();
             dc.Pop();
         }
 
         private void DrawRemoveLayer(DrawingContext dc)
         {
+            if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
             if (!(ViewModel.ToolBar.SelectedTool is RemoveTool)) return;
             dc.PushOpacity(0.5);
 
@@ -162,13 +169,51 @@ namespace Sudo_Make_Road
 
             DrawBlinkingHighlight(dc, validStationPositions, Brushes.Gold, Brushes.Yellow);
         }
+        private void DrawDynamicInfrastructure(DrawingContext dc)
+        {
+            if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
+            var bounds = ViewModel.MapVM.GetVisibleTileBounds();
+            double tileSize = MapViewModel.WORLD_TILE_SIZE;
+
+            // LOD: Same logic as in froest drawing
+            bool drawDetails = ViewModel.MapVM.Zoom >= 0.27;
+            for (int y = bounds.startY; y <= bounds.endY; y++)
+            {
+                for (int x = bounds.startX; x <= bounds.endX; x++)
+                {
+                    var staticObj = ViewModel._model.Map.GetTile(new Vector<int>(x, y)).StaticObject;
+
+                    // 1. Draw Animated Traffic Lights
+                    if (drawDetails && staticObj is TrafficLightJunction trafficLight)
+                    {
+                        BitmapSource lightTexture = ViewModel.AnimationTextureProvider.GetTrafficLightFrame(trafficLight.CurrentVisualFrame);
+                        //dc.DrawImage(ViewModel.TextureProvider.GetTexture(typeof(Road),15), new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                        dc.DrawImage(lightTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                    }
+
+                    // 2. Draw Animated Garages
+                    else if (staticObj is Garage garage)
+                    {
+                        int frame = drawDetails ? garage.Animator.CurrentFrame : 0;
+
+                        BitmapSource garageTexture = ViewModel.AnimationTextureProvider.GetGarageFrame(frame);
+
+                        dc.DrawImage(garageTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                    }
+                }
+            }
+        }
         private void DrawDynamicCars(DrawingContext dc)
         {
             foreach (var vehicle in ViewModel._model.Vehicles)
             {
+                if (vehicle.IsCurrentlyRepairing)
+                {
+                    continue;
+                }
                 // 1. Get the current frame from the Animator state machine
                 string vType = vehicle.GetType().Name;
-                BitmapSource vehicleTexture = ViewModel.AnimationTextureProvider.GetFrame(
+                BitmapSource vehicleTexture = ViewModel.AnimationTextureProvider.GetVehicleFrame(
                     vType,
                     vehicle.Animator.State,
                     vehicle.Animator.CurrentDirection,
@@ -184,6 +229,71 @@ namespace Sudo_Make_Road
                     MapViewModel.WORLD_TILE_SIZE,
                     MapViewModel.WORLD_TILE_SIZE
                 ));
+            }
+        }
+        private void DrawDynamicForests(DrawingContext dc)
+        {
+            if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
+            // LOD: Don't draw animated trees if zoomed out too far
+            if (ViewModel.MapVM.Zoom < 0.27) return;
+
+            var bounds = ViewModel.MapVM.GetVisibleTileBounds();
+            BitmapSource treeTexture = ViewModel.AnimationTextureProvider.GetTreeFrame(GlobalForestAnimator.CurrentFrame);
+
+            double tileSize = MapViewModel.WORLD_TILE_SIZE;
+
+            double treeSize = tileSize * 0.85;
+
+            // The maximum distance we can push a tree before it hits the tile edge
+            double edgeOffset = tileSize - treeSize;
+            double centerOffset = edgeOffset / 2.0;
+
+            for (int y = bounds.startY; y <= bounds.endY; y++)
+            {
+                for (int x = bounds.startX; x <= bounds.endX; x++)
+                {
+                    var staticObj = ViewModel._model.Map.GetTile(new Vector<int>(x, y)).StaticObject;
+
+                    if (staticObj is Forest forest)
+                    {
+                        double pixelX = x * tileSize;
+                        double pixelY = y * tileSize;
+
+                        // 1. CREATE A PERFECT CUT-OFF BOX FOR THIS TILE
+                        // This guarantees NO pixels can bleed into the next tile, even if the trees are huge!
+                        dc.PushClip(new RectangleGeometry(new Rect(pixelX, pixelY, tileSize, tileSize)));
+
+                        // 2. Draw the bigger overlapping trees
+                        switch (forest.NumberOfTrees)
+                        {
+                            case 1: // 1 Huge tree in the center
+                                dc.DrawImage(treeTexture, new Rect(pixelX + centerOffset, pixelY + centerOffset, treeSize, treeSize));
+                                break;
+
+                            case 2: // Left and Right (Overlapping in the middle)
+                                dc.DrawImage(treeTexture, new Rect(pixelX, pixelY + centerOffset, treeSize, treeSize));
+                                dc.DrawImage(treeTexture, new Rect(pixelX + edgeOffset, pixelY + centerOffset, treeSize, treeSize));
+                                break;
+
+                            case 3: // Top-Left, Bottom-Left, Center-Right
+                                dc.DrawImage(treeTexture, new Rect(pixelX, pixelY, treeSize, treeSize)); // TL
+                                dc.DrawImage(treeTexture, new Rect(pixelX, pixelY + edgeOffset, treeSize, treeSize)); // BL
+                                dc.DrawImage(treeTexture, new Rect(pixelX + edgeOffset, pixelY + centerOffset, treeSize, treeSize)); // CR
+                                break;
+
+                            case 4: // All 4 corners (Massive overlap creating a dense forest look)
+                                dc.DrawImage(treeTexture, new Rect(pixelX, pixelY, treeSize, treeSize)); // TL
+                                dc.DrawImage(treeTexture, new Rect(pixelX + edgeOffset, pixelY, treeSize, treeSize)); // TR
+                                dc.DrawImage(treeTexture, new Rect(pixelX, pixelY + edgeOffset, treeSize, treeSize)); // BL
+                                dc.DrawImage(treeTexture, new Rect(pixelX + edgeOffset, pixelY + edgeOffset, treeSize, treeSize)); // BR
+                                break;
+                        }
+
+                        // 3. REMOVE THE CLIP
+                        // Crucial! If you don't Pop, the rest of the map will disappear.
+                        dc.Pop();
+                    }
+                }
             }
         }
 
@@ -209,14 +319,13 @@ namespace Sudo_Make_Road
             {
                 for (int chunkX = bounds.firstChunkRenderedX; chunkX <= bounds.lastChunkRenderedX; chunkX++)
                 {
-                    if (ViewModel.MapVM.chunkManager.Chunks.TryGetValue(new Vector<int>(chunkX, chunkY), out ChunkLayers layers))
+                    if (ViewModel.MapVM.chunkManager.Chunks.TryGetValue(new Vector<int>(chunkX, chunkY), out ChunkLayers? layers))
                     {
                         Rect rect = new Rect(chunkX * chunkWorldSize, chunkY * chunkWorldSize, chunkWorldSize, chunkWorldSize);
 
                         // Draw in Z-Order!
                         if (layers.StaticLayer != null) dc.DrawImage(layers.StaticLayer, rect);
                         if (layers.PlaceableLayer != null) dc.DrawImage(layers.PlaceableLayer, rect);
-                        if (layers.FoliageLayer != null) dc.DrawImage(layers.FoliageLayer, rect);
                     }
                 }
             }

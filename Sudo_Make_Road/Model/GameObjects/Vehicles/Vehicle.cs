@@ -18,12 +18,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public CargoContainer Cargo { get; protected set; }
         // Color (default is dark blue)
         public double HueColor { get; set; }
-        public virtual int DriveFrames => 12;
-        public virtual int TurnFrames => 12;
-        public virtual int LoadFrames => 12;
 
         // Waiting at station
         private int _waitUntilTick = -1;
+        // currently repairing
+        public bool IsCurrentlyRepairing { get; set; } = false;
 
         // Continous cargo transfer timer
         protected double _transferTimer = 0.0;
@@ -37,6 +36,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public event Action? ConditionChanged;
 
         // -- Animation --
+        public virtual int DriveFrames => 12;
+        public virtual int TurnFrames => 12;
+        public virtual int LoadFrames => 12;
         public Vector<int>? PreviousGridPosition { get; private set; } = null;
         public Vehicle(double speed = 3.0, double hueColor = 230)
         {
@@ -49,6 +51,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         public void Update(double deltaTime, Map map, int currentTick)
         {
+            if (IsCurrentlyRepairing)
+            {
+                Animator.UpdateVisuals(this, true, deltaTime);
+                return;
+            }
             // If we're waiting at a station, re-check readiness every tick.
             if (_waitUntilTick >= 0)
             {
@@ -93,6 +100,16 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                     else
                         speedMod = 1.5;
                 }
+
+                if (Navigator.IsHeadingToRepair)
+                {
+                    var staticObj = map.GetTile(nextTile).StaticObject;
+                    if (staticObj is Garage garage && Motor.DistanceToTarget < 3.2)
+                    {
+                        garage.SetVehicleApproaching(true);
+                    }
+                }
+
                 // Motor handles the float math and returns true when we hit the center of the tile
                 bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime * speedMod, map);
 
@@ -110,7 +127,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
                         Station current = Navigator.GetLastArrivedStation();
                         Station next = Navigator.GetNextStation();
-                        if (current != null && next != null)
+
+                        bool isPhysicallyAtStation = current != null &&
+                                 current.Position.x == Motor.GridPosition.x &&
+                                 current.Position.y == Motor.GridPosition.y;
+                        if (current != null && next != null && isPhysicallyAtStation)
                         {
                             StartWaitTicks(currentTick, 100);
                             _transferTimer = 0;
@@ -137,6 +158,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (_waitUntilTick < 0) return false;
             return currentTick < _waitUntilTick;
         }
+        public void IncreaseCondition(double amount)
+        {
+            Condition += amount;
+            if (Condition > 100) Condition = 100;
+
+            ConditionChanged?.Invoke();
+        }
 
         protected virtual bool TransferCargo(Station currentStation, Station nextStation, double deltaTime)
         {
@@ -148,11 +176,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         {
             Condition -= amount;
             if (Condition <= 0) Condition = 0;
-            ConditionChanged?.Invoke();
-        }
-        public void ApplyRepair()
-        {
-            Condition = 100;
             ConditionChanged?.Invoke();
         }
         public double GetRepairCost()

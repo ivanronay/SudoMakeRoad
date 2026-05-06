@@ -16,6 +16,23 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Images\Animations\Forest\Tree_0.png" />
+    <None Remove="Assets\Images\Animations\Forest\Tree_1.png" />
+    <None Remove="Assets\Images\Animations\Forest\Tree_2.png" />
+    <None Remove="Assets\Images\Animations\Forest\Tree_3.png" />
+    <None Remove="Assets\Images\Animations\Forest\Tree_4.png" />
+    <None Remove="Assets\Images\Animations\Forest\Tree_5.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_0.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_1.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_2.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_3.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_4.png" />
+    <None Remove="Assets\Images\Animations\Garage\garage_5.png" />
+    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_0.png" />
+    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_1.png" />
+    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_2.png" />
+    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_3.png" />
+    <None Remove="Assets\Images\Animations\TrafficLight\traffic_light_4.png" />
     <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_0.png" />
     <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_1.png" />
     <None Remove="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_2.png" />
@@ -365,24 +382,35 @@
     <None Remove="Assets\Images\Nontiles\EditSmart.png" />
     <None Remove="Assets\Images\Nontiles\EditWithGrass.png" />
     <None Remove="Assets\Images\Nontiles\EditWithWater.png" />
+    <None Remove="Assets\Images\Nontiles\Flowers\Flower_Orange.png" />
+    <None Remove="Assets\Images\Nontiles\Flowers\Flower_Red.png" />
+    <None Remove="Assets\Images\Nontiles\Flowers\Flower_Red.webp" />
+    <None Remove="Assets\Images\Nontiles\Flowers\Flower_White.png" />
+    <None Remove="Assets\Images\Nontiles\Flowers\Flower_White.webp" />
+    <None Remove="Assets\Images\Nontiles\Flowers\Flower_Yellow.png" />
     <None Remove="Assets\Images\SimpleTiles\cities.png" />
     <None Remove="Assets\Images\SimpleTiles\city.png" />
     <None Remove="Assets\Images\Nontiles\GarageIcon.png" />
     <None Remove="Assets\Images\Nontiles\TrafficLightIcon.png" />
+    <None Remove="Assets\Images\SimpleTiles\Forest_1.png" />
+    <None Remove="Assets\Images\SimpleTiles\Forest_2.png" />
+    <None Remove="Assets\Images\SimpleTiles\Forest_3.png" />
+    <None Remove="Assets\Images\SimpleTiles\Forest_4.png" />
+    <None Remove="Assets\Images\SimpleTiles\grass2.png" />
     <None Remove="Assets\Images\SimpleTiles\tree_without_bgr.png" />
     <None Remove="Assets\Images\SimpleTiles\tree_with_bgr.png" />
     <None Remove="Assets\Images\SimpleTiles\water.png" />
     <None Remove="Assets\Images\SimpleTiles\water2.jpg" />
     <None Remove="Assets\Images\SimpleTiles\water3.png" />
-    <None Remove="Assets\Images\SimpleTiles\water4.png" />
-    <None Remove="Assets\Images\SimpleTiles\water5.png" />
     <None Remove="Assets\Images\Structures\Bakery.jpg" />
     <None Remove="Assets\Images\Structures\Bakery2.png" />
     <None Remove="Assets\Images\Structures\Farm.jpg" />
+    <None Remove="Assets\Images\Structures\garage.png" />
     <None Remove="Assets\Images\Structures\IronSmelter.png" />
     <None Remove="Assets\Images\Structures\Mine.png" />
     <None Remove="Assets\Images\Structures\RailFactory.png" />
     <None Remove="Assets\Images\Structures\Station.jpg" />
+    <None Remove="Assets\Images\Structures\Station.png" />
     <None Remove="Assets\Images\Vehicles\bus.png" />
 	<None Remove="Assets\Fonts\ARCADECLASSIC.TTF" />
   </ItemGroup>
@@ -401,6 +429,57 @@
 	  </Resource>
     <Resource Include="Assets\Fonts\Firlest-Regular.otf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Forest\Tree_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\Garage\garage_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\TrafficLight\traffic_light_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\TrafficLight\traffic_light_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\TrafficLight\traffic_light_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\TrafficLight\traffic_light_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Animations\TrafficLight\traffic_light_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Animations\Vehicle\AgriTruck\Drive_East_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -1452,6 +1531,24 @@
     <Resource Include="Assets\Images\Nontiles\EditWithWater.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Assets\Images\Nontiles\Flowers\Flower_Orange.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\Flowers\Flower_Red.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\Flowers\Flower_Red.webp">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\Flowers\Flower_White.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\Flowers\Flower_White.webp">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Nontiles\Flowers\Flower_Yellow.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\Images\Nontiles\GarageIcon.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -1459,13 +1556,28 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\cities.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\city.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\Forest_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\Forest_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\Forest_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\Forest_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\SimpleTiles\grass2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\tree_without_bgr.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\StartMenu\Logo.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -1474,7 +1586,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\Fog.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Nontiles\check.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -1534,19 +1646,13 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\water.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\water2.jpg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\water3.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\SimpleTiles\water4.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\SimpleTiles\water5.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Structures\Bakery.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -1556,6 +1662,9 @@
     </Resource>
     <Resource Include="Assets\Images\Structures\Farm.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Structures\garage.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Structures\IronSmelter.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -1568,6 +1677,9 @@
     </Resource>
     <Resource Include="Assets\Images\Structures\Station.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Structures\Station.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Vehicles\bus.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

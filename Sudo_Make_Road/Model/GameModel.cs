@@ -1,10 +1,12 @@
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Pathfinding;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using System.Windows.Media.Animation;
 
 namespace Sudo_Make_Road.Model
 {
@@ -17,7 +19,7 @@ namespace Sudo_Make_Road.Model
         private int _ticksInDebt = 0;
         private bool _roadNetworkChangedThisTick = false;
         public bool IsPaused { get; private set; }
-        public double SpeedMultiplier { get; private set; } = 10.0;
+        public double SpeedMultiplier { get; private set; } = 1.0;
         private double _lastActiveSpeed = 1.0;
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
 
@@ -64,16 +66,23 @@ namespace Sudo_Make_Road.Model
                     GameOver?.Invoke(this, EventArgs.Empty);
                 }
             }
-            Map.Forests.Update();
             if (Map != null)
             {
+                Map.Forests?.Update();
+                // Update Factories
                 foreach (var structure in Map.GetStructuresSnapshot().OfType<IndustrialBuilding>())
                 {
                     structure.TryProduce(elapsedTime);
                 }
+                // Update Cities
                 foreach (var city in Map.GetStructuresSnapshot().OfType<City>())
                 {
                     city.GeneratePassengers(elapsedTime);
+                }
+                // Update Garages
+                foreach (var garage in Map.GetStructuresSnapshot().OfType<Garage>())
+                {
+                    garage.Update(deltaTimeForCars);
                 }
             }
             if (_roadNetworkChangedThisTick)
@@ -85,6 +94,8 @@ namespace Sudo_Make_Road.Model
                 }
                 _roadNetworkChangedThisTick = false;
             }
+            // Forest animation refresh
+            GlobalForestAnimator.UpdateForest(elapsedTime/ 10);
         }
         public async Task<bool> TrySendVehicleToRepairAsync(Vehicle vehicle)
         {
@@ -124,9 +135,6 @@ namespace Sudo_Make_Road.Model
             //Check if we afford the repair
             if (vehicle.Condition < 100 && Economy.CurrentBalance >= cost)
             {
-                Economy.Spend((int)cost);
-                vehicle.ApplyRepair();
-
                 return true; // Repair successful
             }
 

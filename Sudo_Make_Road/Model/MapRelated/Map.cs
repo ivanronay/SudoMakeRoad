@@ -26,7 +26,6 @@ namespace Sudo_Make_Road.Model.MapRelated
                 return new List<Structure>(Structures);
             }
         }
-        private HashSet<Vector<int>> _dirtyTilesAtTick = new(1000);
         private Random _rng;
         public Map(int width, int height, Random rng)
         {
@@ -35,7 +34,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             int area = Width * Height;
             Tiles = new Tile[Width, Height];
             Structures = new HashSet<Structure>(50);
-            Forests = new ForestCollection(this, rng, spreadAfterTicks: 60 * 30, maxPercentOfMap: 20d);
+            Forests = new ForestCollection(this, rng, spreadAfterTicks: 60 * 3, maxPercentOfMap: 20d);
             _rng = rng;
 
             // Pálya feltöltése fűvel
