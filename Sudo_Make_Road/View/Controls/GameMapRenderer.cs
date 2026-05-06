@@ -127,7 +127,7 @@ namespace Sudo_Make_Road
             dc.Pop();
 
             // Weather render
-            _weatherRenderer.DrawDynamicWeather(dc, ActualWidth, ActualHeight, WeatherType.HeavySnowing, ViewModel.MapVM.Zoom);
+            _weatherRenderer.DrawDynamicWeather(dc, ActualWidth, ActualHeight, WeatherType.HeavyRaining, ViewModel.MapVM.Zoom);
         }
 
         private void DrawRemoveLayer(DrawingContext dc)
