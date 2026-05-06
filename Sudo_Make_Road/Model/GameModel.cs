@@ -3,6 +3,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.NaturalEffects;
 using Sudo_Make_Road.Model.Pathfinding;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
@@ -29,11 +30,11 @@ namespace Sudo_Make_Road.Model
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
         public List<Station> Stations { get; private set; } = new List<Station>();
         public List<Garage> Garages { get; private set; } = new();
+        public WeatherSystem Weather { get; } = new WeatherSystem();
 
         public System.Timers.Timer Timer => _gameTimer;
         public event EventHandler? MapGenerated;
         public event EventHandler? GameOver;
-
         public GameModel()
         {
             _rng = new Random(_seed);
@@ -48,23 +49,18 @@ namespace Sudo_Make_Road.Model
             StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
-        void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
+        void tmr_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
         {
+            if (Map == null) return;
             elapsedTime++;
-            double deltaTimeForCars = 0.016 * SpeedMultiplier;
+            double currentDeltaTime = 0.016 * SpeedMultiplier;
+            // Update Weather
+            Weather.Update(currentDeltaTime);
+            // Update Cars
             foreach (Vehicle vehicle in Vehicles)
             {
                 vehicle.DegradateCondition(0.01);
-                vehicle.Update(deltaTimeForCars, Map, elapsedTime);
-            }
-            if (Economy.CurrentBalance < 0)
-            {
-                _ticksInDebt++;
-                if (_ticksInDebt >= MaxTickInDebts)
-                {
-                    PauseSimulation();
-                    GameOver?.Invoke(this, EventArgs.Empty);
-                }
+                vehicle.Update(currentDeltaTime, Map, elapsedTime);
             }
             if (Map != null)
             {
@@ -82,7 +78,7 @@ namespace Sudo_Make_Road.Model
                 // Update Garages
                 foreach (var garage in Map.GetStructuresSnapshot().OfType<Garage>())
                 {
-                    garage.Update(deltaTimeForCars);
+                    garage.Update(currentDeltaTime);
                 }
             }
             if (_roadNetworkChangedThisTick)
@@ -96,9 +92,20 @@ namespace Sudo_Make_Road.Model
             }
             // Forest animation refresh
             GlobalForestAnimator.UpdateForest(elapsedTime/ 10);
+            // Is have over?
+            if (Economy.CurrentBalance < 0)
+            {
+                _ticksInDebt++;
+                if (_ticksInDebt >= MaxTickInDebts)
+                {
+                    PauseSimulation();
+                    GameOver?.Invoke(this, EventArgs.Empty);
+                }
+            }
         }
         public async Task<bool> TrySendVehicleToRepairAsync(Vehicle vehicle)
         {
+            if (Map == null) throw new NullReferenceException("Map was null");
             if (vehicle.Navigator.IsHeadingToRepair || vehicle.Condition == 100) return false;
 
             int cost = (int)(100 - vehicle.Condition) * 5;
