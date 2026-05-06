@@ -22,6 +22,7 @@ namespace Sudo_Make_Road.View.Controls
         private double _rainOffsetY = 0;
         private double _snowOffsetY = 0;
         private double _globalTime = 0;
+        private double _textureSize = 512;
 
         public WeatherRenderer(TextureProvider textureProvider)
         {
@@ -84,11 +85,10 @@ namespace Sudo_Make_Road.View.Controls
             if (currentWeather == WeatherType.Raining || currentWeather == WeatherType.HeavyRaining)
             {
                 // Rain falls fast and slightly slanted
-                _rainOffsetY += deltaTime * 1200;
-                if (_rainOffsetY >= 512) _rainOffsetY -= 512;
+                _rainOffsetY = (_rainOffsetY + deltaTime * 1200) % _textureSize;
 
                 _rainOffsetX -= deltaTime * 600;
-                if (_rainOffsetY <= -512) _rainOffsetY += 512;
+                if (_rainOffsetY < 0) _rainOffsetY += _textureSize;
 
                 dc.PushOpacity(0.1);
                 dc.DrawRectangle(Brushes.LightCyan, null, screenRect);
@@ -96,11 +96,13 @@ namespace Sudo_Make_Road.View.Controls
                 
                 if (currentWeather == WeatherType.Raining)
                 {
+                    _rainBrush.Viewport = new Rect(0, 0, _textureSize * cameraZoom, _textureSize * cameraZoom);
                     _rainBrush.Transform = new TranslateTransform(_rainOffsetX * cameraZoom, _rainOffsetY * cameraZoom);
                     dc.DrawRectangle(_rainBrush, null, screenRect);
                 }
                 else if (currentWeather == WeatherType.HeavyRaining)
                 {
+                    _rainBrush.Viewport = new Rect(0, 0, _textureSize * cameraZoom, _textureSize * cameraZoom);
                     _heavyRainBrush.Transform = new TranslateTransform(_rainOffsetX * cameraZoom, _rainOffsetY * cameraZoom);
                     dc.DrawRectangle(_heavyRainBrush, null, screenRect);
                 }
