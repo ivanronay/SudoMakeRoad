@@ -156,8 +156,16 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             });
             PauseCommand = new DelegateCommand((_) =>
             {
-                if (IsPaused) _model.UnPauseSimulation();
-                else _model.PauseSimulation();
+                if (IsPaused)
+                {
+                    _model.UnPauseSimulation();
+                    IsPaused = false;
+                }
+                else
+                {
+                    _model.PauseSimulation(); 
+                    IsPaused = true;
+                }
             });
             ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
