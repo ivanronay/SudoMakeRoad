@@ -16,7 +16,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Terrain
             _timer += deltaTime;
 
             // (total time * speed) % frameCount
-            CurrentFrame = (int)(_timer * 13.0) % 16;
+            CurrentFrame = (int)(_timer * 8.0) % 16;
         }
     }
 }
