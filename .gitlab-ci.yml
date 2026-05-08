@@ -21,7 +21,7 @@ cache:
 build:
   stage: build
   script:
-    - dotnet build Sudo_Make_Road\Sudo_Make_Road.csproj --configuration Release 2>&1 | Tee-Object -FilePath build-warnings.txt
+    - dotnet build Sudo_Make_Road\Sudo_Make_Road.sln --configuration Release 2>&1 | Tee-Object -FilePath build-warnings.txt
   artifacts:
     paths:
       - build-warnings.txt
