@@ -2,7 +2,6 @@ using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types;
-using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 {
@@ -31,7 +30,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void AddStop_NewStation_ReturnsTrue()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             bool result = truck.AddStop(MakeStation(new Vector<int>(0, 0)));
             Assert.True(result);
         }
@@ -39,7 +38,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void AddStop_DuplicateStation_ReturnsFalse()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             var station = MakeStation(new Vector<int>(0, 0));
             truck.AddStop(station);
             Assert.False(truck.AddStop(station));
@@ -48,7 +47,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void AddStop_AddsToRoute()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             var station = MakeStation(new Vector<int>(0, 0));
             truck.AddStop(station);
             Assert.Contains(station, truck.Route);
@@ -57,7 +56,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void AddStop_MultipleStations_AllPresent()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             var s1 = MakeStation(new Vector<int>(0, 0));
             var s2 = MakeStation(new Vector<int>(5, 0));
             truck.AddStop(s1);
@@ -74,7 +73,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void RemoveStop_ExistingStation_ReturnsTrue()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             var station = MakeStation(new Vector<int>(0, 0));
             truck.AddStop(station);
             Assert.True(truck.RemoveStop(station));
@@ -83,7 +82,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void RemoveStop_NonExistentStation_ReturnsFalse()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             bool result = truck.RemoveStop(MakeStation(new Vector<int>(0, 0)));
             Assert.False(result);
         }
@@ -91,7 +90,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void RemoveStop_RemovesFromRoute()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             var station = MakeStation(new Vector<int>(0, 0));
             truck.AddStop(station);
             truck.RemoveStop(station);
@@ -101,7 +100,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void RemoveStop_LeavesOtherStationsIntact()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             var s1 = MakeStation(new Vector<int>(0, 0));
             var s2 = MakeStation(new Vector<int>(5, 0));
             truck.AddStop(s1);
@@ -118,7 +117,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void NewTruck_RouteIsEmpty()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             Assert.Empty(truck.Route);
         }
 
@@ -130,14 +129,14 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void NewTruck_NoStops_NeedsPath_IsFalse()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             Assert.False(truck.Navigator.NeedsPath);
         }
 
         [Fact]
         public void NewTruck_OneStop_NeedsPath_IsTrue()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             truck.AddStop(MakeStation(new Vector<int>(0, 0)));
             Assert.True(truck.Navigator.NeedsPath);
         }
@@ -145,7 +144,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void NewTruck_HasPath_IsFalse()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             Assert.False(truck.Navigator.HasPath);
         }
 
@@ -157,7 +156,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void GetLastArrivedStation_BeforeAnyMovement_ReturnsNull()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             truck.AddStop(MakeStation(new Vector<int>(0, 0)));
             truck.AddStop(MakeStation(new Vector<int>(5, 0)));
             Assert.Null(truck.Navigator.GetLastArrivedStation());
@@ -166,7 +165,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void GetNextStation_WithOneStop_ReturnsThatStop()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             var station = MakeStation(new Vector<int>(0, 0));
             truck.AddStop(station);
             Assert.Equal(station, truck.Navigator.GetNextStation());
@@ -175,14 +174,14 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void GetNextStation_WithNoStops_ReturnsNull()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             Assert.Null(truck.Navigator.GetNextStation());
         }
 
         [Fact]
         public void GetNextStation_WithTwoStops_ReturnsFirstBeforeMoving()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             var s1 = MakeStation(new Vector<int>(0, 0));
             var s2 = MakeStation(new Vector<int>(5, 0));
             truck.AddStop(s1);
@@ -194,7 +193,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void GetLastArrivedStationIndex_Default_IsNegativeOne()
         {
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             Assert.Equal(-1, truck.Navigator.GetLastArrivedStationIndex());
         }
     }
