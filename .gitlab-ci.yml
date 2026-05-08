@@ -31,6 +31,7 @@ build:
 test:
   stage: test
   script:
+    - dotnet add Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.csproj package JunitXml.TestLogger
     - >
       dotnet test Sudo_Make_Road\Sudo_Make_Road.sln
       --configuration Release
