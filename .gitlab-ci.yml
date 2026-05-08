@@ -32,7 +32,8 @@ test:
   stage: test
   script:
     - >
-      dotnet test Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.sln
+      dotnet test Sudo_Make_Road\Sudo_Make_Road.sln
+      --no-restore
       --configuration Release
       --logger "junit;LogFilePath=test-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
       --collect:"XPlat Code Coverage"
