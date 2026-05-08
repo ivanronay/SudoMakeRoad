@@ -111,7 +111,7 @@ namespace Sudo_Make_Road.View.Controls
             else if (currentWeather == WeatherType.Snowing || currentWeather == WeatherType.HeavySnowing)
             {
                 // Snow falls slowly
-                _snowOffsetY += deltaTime * 670;
+                _snowOffsetY += deltaTime * 400;
                 if (_snowOffsetY >= 512) _snowOffsetY -= 512;
 
                 _globalTime += deltaTime;
