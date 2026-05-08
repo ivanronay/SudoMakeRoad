@@ -31,18 +31,18 @@ build:
 test:
   stage: test
   script:
-    - dotnet add Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.csproj package JunitXml.TestLogger
     - >
       dotnet test Sudo_Make_Road\Sudo_Make_Road.sln
       --configuration Release
       --logger "junit;LogFilePath=test-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
       --collect:"XPlat Code Coverage"
       --results-directory TestResults
-    - $file = Get-ChildItem -Path TestResults -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1;
-    - $xml = [xml](Get-Content $file.FullName);
-    - $rate = [double]$xml.coverage.'line-rate';
-    - $pct = [math]::Round($rate * 100, 2);
-    - Write-Host 'TOTAL_COVERAGE=$pct'
+    - |
+      $file = Get-ChildItem -Path TestResults -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1;
+      $xml = [xml](Get-Content $file.FullName);
+      $rate = [double]$xml.coverage.'line-rate';
+      $pct = [math]::Round($rate * 100, 2);
+      Write-Host "TOTAL_COVERAGE=$pct"
   artifacts:
     when: always
     reports:
@@ -63,21 +63,23 @@ static_analysis:
     - job: build
       artifacts: true
   script:
-    - $warnings = (Select-String -Path build-warnings.txt -Pattern ': warning ' | Measure-Object).Count;
-    - $errors = (Select-String -Path build-warnings.txt -Pattern ': error ' | Measure-Object).Count;
-    - Write-Host 'STATIC_WARNINGS=$warnings';
-    - Write-Host 'STATIC_ERRORS=$errors'
+    - |
+      $warnings = (Select-String -Path build-warnings.txt -Pattern ': warning ' | Measure-Object).Count;
+      $errors = (Select-String -Path build-warnings.txt -Pattern ': error ' | Measure-Object).Count;
+      Write-Host "STATIC_WARNINGS=$warnings";
+      Write-Host "STATIC_ERRORS=$errors"
 
 architecture_analysis:
   stage: report
   script:
     - dotnet tool install --tool-path .tools ELTE.FI.ArchitecturalAnalyzer
     - .tools\ArchitecturalAnalyzer.exe analyze Sudo_Make_Road\Sudo_Make_Road.sln --architecture MVVM --detailed 2>&1 | Tee-Object -FilePath architecture-analysis.txt
-    - $issues = (Select-String -Path architecture-analysis.txt -Pattern 'ARCH[0-9]+' | Measure-Object).Count
-    - Write-Host 'ARCHITECTURE_ISSUES=$issues'
-    - 'ARCHITECTURE_ISSUES=$issues' | Out-File architecture-quality.env
-    - Write-Host '=== Architecture Issues ==='
-    - Select-String -Path architecture-analysis.txt -Pattern 'ARCH[0-9]+' || Write-Host 'No architecture violations found.'
+    - |
+      $issues = (Select-String -Path architecture-analysis.txt -Pattern 'ARCH[0-9]+' | Measure-Object).Count
+      Write-Host "ARCHITECTURE_ISSUES=$issues"
+      "ARCHITECTURE_ISSUES=$issues" | Out-File architecture-quality.env
+      Write-Host ""=== Architecture Issues ===""
+      Select-String -Path architecture-analysis.txt -Pattern 'ARCH[0-9]+' || Write-Host 'No architecture violations found.'
 
   artifacts:
     when: always
