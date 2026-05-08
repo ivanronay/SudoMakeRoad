@@ -29,13 +29,10 @@ build:
 
 # test stage 
 test:
-  needs:
-    - job: build
-      artifacts: true
   stage: test
   script:
     - >
-      dotnet test Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.csproj
+      dotnet test Sudo_Make_Road_UnitTests\Sudo_Make_Road_UnitTests.sln
       --configuration Release
       --logger "junit;LogFilePath=test-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
       --collect:"XPlat Code Coverage"
@@ -61,7 +58,7 @@ test:
   coverage: '/TOTAL_COVERAGE=(\d+(?:\.\d+)?)/'
 
 # report stage
-statis_analysis:
+static_analysis:
   stage: report
   needs:
     - job: build
