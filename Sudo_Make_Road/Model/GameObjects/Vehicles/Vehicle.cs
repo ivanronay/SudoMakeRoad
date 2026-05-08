@@ -121,7 +121,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
                     if (!Navigator.HasPath)
                     {
-                        Navigator.CheckArrival(this, 5.0);
+                        Navigator.CheckArrival(this);
 
                         Navigator.UpdateArrivedStationFromPosition(Motor.GridPosition);
 

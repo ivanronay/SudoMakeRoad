@@ -24,6 +24,37 @@
                              From="1.0" To="0.2" Duration="0:0:0.6"
                              AutoReverse="True" />
         </Storyboard>
+        <Style x:Key="ArrowButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#E8D8C8"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Width" Value="25"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#B89047"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.3"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
     
     
@@ -87,7 +118,7 @@
         </Grid>
 
 
-        <!-- 1. FELSŐ MENÜ -->
+        <!-- 1. FELSŐ MENÜ ÉS ALSÓ TIMER-->
         <Border Margin="10,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,1" Padding="10">
             <Grid Visibility="{Binding IsMenuVisible, Converter={StaticResource BoolToVis}}">
                 <Grid.ColumnDefinitions>
@@ -157,7 +188,7 @@
                                         </Border.Background>
                                     </Border>
 
-                                    
+
                                 </ToggleButton>
 
 
@@ -221,7 +252,8 @@
                                                             <DataTrigger.Binding>
                                                                 <MultiBinding Converter="{StaticResource ToolMatchMultiConverter}">
                                                                     <Binding Path="DataContext.ToolBar.SelectedTool" RelativeSource="{RelativeSource AncestorType=Window}"/>
-                                                                    <Binding Path="."/> <!-- The tool itself is the DataContext here -->
+                                                                    <Binding Path="."/>
+                                                                    <!-- The tool itself is the DataContext here -->
                                                                 </MultiBinding>
                                                             </DataTrigger.Binding>
                                                             <DataTrigger.Value>True</DataTrigger.Value>
@@ -237,7 +269,7 @@
 
                                                 </ControlTemplate>
                                             </Button.Template>
-                                            
+
                                             <Button.Resources>
                                                 <Style TargetType="Border">
                                                     <Setter Property="CornerRadius" Value="28"/>
@@ -324,6 +356,23 @@
             </Grid>
         </Border>
 
+        <StackPanel Orientation="Horizontal" Grid.Row="2" VerticalAlignment="Bottom" Margin="15,0,0,15">
+            <Button Grid.Column="1" Content="⏯" FontSize="35" Foreground="#EDB4A1" Width="50"
+                         Command="{Binding PauseCommand}" 
+                         Style="{StaticResource ArrowButtonStyle}"/>
+            <Button Grid.Column="1" Content="⏪︎" FontSize="35" Foreground="#EDB4A1" Width="50"
+                         Command="{Binding DecreaseCommand}" 
+                         Style="{StaticResource ArrowButtonStyle}"/>
+
+            <TextBlock Text="{Binding Speed}" Foreground="#EDB4A1"
+                        VerticalAlignment="Center"
+                        TextAlignment="Center"
+                        FontSize="38"/>
+
+            <Button Content="⏩︎" FontSize="35" Foreground="#EDB4A1" Width="50"
+                        Command="{Binding IncreaseCommand}" 
+                        Style="{StaticResource ArrowButtonStyle}" />
+        </StackPanel>
         <!--<TextBlock Text="Zoom: Mouse Wheel | Pan: Left Click + Drag" Foreground="Black" FontFamily="{StaticResource Firlest_Regular}"
                    FontSize="15" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="30,0,0,0" FontStyle="Italic"/>
         -->

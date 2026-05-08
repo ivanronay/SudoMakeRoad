@@ -16,7 +16,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         private GameViewModel _gameVM;
         private ConcurrentQueue<(Vector<int> pos, IStaticObject oldObj, IStaticObject newObj)> _pendingTileChanges = new();
 
-        public ChunkManager chunkManager;
+        public ChunkManager ChunkManager { get; private set;  }
         public const int CHUNK_SIZE_TILES = 10;// 10x10 tile will be 1 chunk
         public const int WORLD_TILE_SIZE = 64;
 
@@ -36,7 +36,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         {
             _model = model;
             _gameVM = gameVM;
-            chunkManager = new ChunkManager(model, gameVM);
+            ChunkManager = new ChunkManager(model, gameVM);
             _model.MapGenerated += OnMapGenerated;
         }
 
@@ -168,7 +168,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
             while (_pendingTileChanges.TryDequeue(out var change))
             {
-                chunkManager.MarkLayerDirty(change.pos, change.newObj, change.oldObj);
+                ChunkManager.MarkLayerDirty(change.pos);
             }
         }
     }
