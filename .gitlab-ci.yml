@@ -34,9 +34,8 @@ test:
     - >
       dotnet test Sudo_Make_Road\Sudo_Make_Road.sln
       --configuration Release
-      --logger "junit;LogFilePath=test-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
+      --logger "junit;LogFilePath=..\test-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
       --collect:"XPlat Code Coverage"
-      --results-directory TestResults
     - |
       $file = Get-ChildItem -Path TestResults -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1;
       $xml = [xml](Get-Content $file.FullName);
