@@ -60,7 +60,7 @@ namespace Sudo_Make_Road
         public GameMapRenderer()
         {
             // IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
-            //RenderOptions.SetEdgeMode(this, EdgeMode.Aliased);
+            RenderOptions.SetEdgeMode(this, EdgeMode.Aliased);
 
             // Disable blur
             RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);
