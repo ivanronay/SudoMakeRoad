@@ -41,7 +41,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var model = new GameModel();
             model.Economy.Init(10000);
             var garage = new Garage(model, new Vector<int>(5, 5));
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
 
             garage.BuyVehicle(truck);
 
@@ -54,7 +54,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var model = new GameModel();
             model.Economy.Init(10000);
             var garage = new Garage(model, new Vector<int>(5, 5));
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             int price = truck.ActualPrice();
 
             garage.BuyVehicle(truck);
@@ -69,7 +69,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             model.Economy.Init(10000);
             var garagePos = new Vector<int>(5, 5);
             var garage = new Garage(model, garagePos);
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
 
             garage.BuyVehicle(truck);
 
@@ -98,7 +98,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var model = new GameModel();
             model.Economy.Init(10000);
             var garage = new Garage(model, new Vector<int>(5, 5));
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             garage.BuyVehicle(truck);
 
             garage.SellVehicle(truck);
@@ -112,7 +112,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var model = new GameModel();
             model.Economy.Init(10000);
             var garage = new Garage(model, new Vector<int>(5, 5));
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             int price = truck.ActualPrice();
             garage.BuyVehicle(truck);
             int afterBuy = model.Economy.CurrentBalance;
@@ -132,7 +132,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var model = new GameModel();
             model.Economy.Init(10000);
             var garage = new Garage(model, new Vector<int>(5, 5));
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             garage.BuyVehicle(truck);
 
             Assert.True(garage.IsLocked);
@@ -171,7 +171,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var model = new GameModel();
             model.Economy.Init(10000);
             var garage = new Garage(model, new Vector<int>(5, 5));
-            var truck = new MetallurgyTruck(VehicleIndustryType.Agri_Food);
+            var truck = new MetallurgyTruck();
             garage.BuyVehicle(truck);
 
             var copy = garage.DeepCopy();
