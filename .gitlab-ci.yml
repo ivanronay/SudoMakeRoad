@@ -44,7 +44,7 @@ test:
       $xml = [xml](Get-Content $file.FullName);
       $rate = [double]$xml.coverage.'line-rate';
       $pct = [math]::Round($rate * 100, 2);
-      Write-Host \"TOTAL_COVERAGE=$pct\""
+      Write-Host 'TOTAL_COVERAGE=$pct'"
   artifacts:
     when: always
     reports:
@@ -67,10 +67,10 @@ static_analysis:
   script:
     - >
       powershell -Command 
-      " $warnings = (Select-String -Path build-warnings.txt -Pattern ': warning ' | Measure-Object).Count;
-        $errors = (Select-String -Path build-warnings.txt -Pattern ': error ' | Measure-Object).Count;
-        Write-Host \"STATIC_WARNINGS=$warnings\";
-        Write-Host \"STATIC_ERRORS=$errors\""
+      "$warnings = (Select-String -Path build-warnings.txt -Pattern ': warning ' | Measure-Object).Count;
+      $errors = (Select-String -Path build-warnings.txt -Pattern ': error ' | Measure-Object).Count;
+      Write-Host 'STATIC_WARNINGS=$warnings';
+      Write-Host 'STATIC_ERRORS=$errors'"
 
 architecture_analysis:
   stage: report
@@ -79,13 +79,13 @@ architecture_analysis:
     - .tools\ArchitecturalAnalyzer.exe analyze Sudo_Make_Road\Sudo_Make_Road.sln --architecture MVVM --detailed 2>&1 | Tee-Object -FilePath architecture-analysis.txt
     - >
       powershell -Command
-      " $issues = (Select-String -Path architecture-analysis.txt -Pattern 'ARCH[0-9]+' | Measure-Object).Count;
-        Write-Host \"ARCHITECTURE_ISSUES=$issues\";
-        \"ARCHITECTURE_ISSUES=$issues\" | Out-File architecture-quality.env"
+      "$issues = (Select-String -Path architecture-analysis.txt -Pattern 'ARCH[0-9]+' | Measure-Object).Count;
+      Write-Host 'ARCHITECTURE_ISSUES=$issues';
+      'ARCHITECTURE_ISSUES=$issues' | Out-File architecture-quality.env"
     - >
       powershell -Command
-        "Write-Host '=== Architecture Issues ===';
-        Select-String -Path architecture-analysis.txt -Pattern 'ARCH[0-9]+' || Write-Host 'No architecture violations found.'"
+      "Write-Host '=== Architecture Issues ===';
+      Select-String -Path architecture-analysis.txt -Pattern 'ARCH[0-9]+' || Write-Host 'No architecture violations found.'"
 
   artifacts:
     when: always
@@ -95,4 +95,3 @@ architecture_analysis:
       - architecture-analysis.txt
       - architecture-quality.env
     expire_in: 30 days
-  
