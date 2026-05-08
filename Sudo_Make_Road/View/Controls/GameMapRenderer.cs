@@ -155,6 +155,8 @@ namespace Sudo_Make_Road
                     }
                 }
             }
+
+            dc.Pop();
         }
 
         private void DrawBlinkingHighlight(DrawingContext dc, IEnumerable<Vector<int>> tilePositions, Brush fillBrush, Brush borderBrush)
