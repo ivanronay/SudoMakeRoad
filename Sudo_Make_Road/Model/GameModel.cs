@@ -205,7 +205,7 @@ namespace Sudo_Make_Road.Model
         // 0 = pause, 1 = normal, 2 = fast, 4 = very fast
         // Optimized for a WPF slider of 0-3, because the actual speed at 3 will be 4x
         // The slider knows inbetween values too
-        private void SetSpeed(double sliderValue)
+        public void SetSpeed(double sliderValue)
         {
             if (sliderValue <= 0)
             {
