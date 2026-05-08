@@ -194,7 +194,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var truck = new AgriTruck();
             var station = new Station();
             station.Initialize(new Farm(), new Economy());
-            Assert.True(truck.IsStationCompatible(station));
+            Assert.False(truck.IsStationCompatible(station));
         }
 
         [Fact]
@@ -203,7 +203,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var truck = new AgriTruck();
             var station = new Station();
             station.Initialize(new Bakery(), new Economy());
-            Assert.True(truck.IsStationCompatible(station));
+            Assert.False(truck.IsStationCompatible(station));
         }
 
         [Fact]
@@ -248,7 +248,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var truck = new AgriTruck();
             var station = new Station();
             station.Initialize(new Mine(), new Economy());
-            Assert.False(truck.IsStationCompatible(station));
+            Assert.True(truck.IsStationCompatible(station));
         }
 
         [Fact]

@@ -55,7 +55,7 @@ namespace Sudo_Make_Road_UnitTests.Model
         public void SetSpeed_ChangesTimerInterval_And_CurrentSpeed()
         {
             var model = new GameModel();
-            
+
             // Test Normal (slider=1 -> multiplier=1 -> 16ms)
             model.SetSpeed(1.0);
             Assert.Equal(1.0, model.SpeedMultiplier);
@@ -85,7 +85,7 @@ namespace Sudo_Make_Road_UnitTests.Model
         public void UnPauseSimulation_RestoresPreviousSpeed()
         {
             var model = new GameModel();
-            
+
             // Set speed to Fast
             model.SetSpeed(2.0);
             Assert.Equal(2.0, model.SpeedMultiplier);
