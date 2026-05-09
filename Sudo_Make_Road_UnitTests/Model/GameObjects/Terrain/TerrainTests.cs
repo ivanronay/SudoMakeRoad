@@ -110,7 +110,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Terrain
             int before = map.Forests.Count; // 3
 
             // Call Update 4 times: _ticks reaches 4, but threshold is 5 → spread NOT fired
-            for (int i = 0; i < 4; i++) map.Forests.Update();
+            for (int i = 0; i < 4; i++) map.Forests.Update(map);
 
             Assert.Equal(before, map.Forests.Count);
         }
@@ -130,7 +130,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Terrain
 
             // 3 Updates → spread fires once; numberOfNewTrees = 6/3 = 2
             // With a flat Grass map and interior positions, at least 1 new forest is placed
-            for (int i = 0; i < 3; i++) map.Forests.Update();
+            for (int i = 0; i < 3; i++) map.Forests.Update(map);
 
             // Forest count must not have decreased; and with 2 spread attempts it should grow
             Assert.True(map.Forests.Count >= before);
@@ -151,12 +151,12 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Terrain
             int beforeFirstCycle = map.Forests.Count;
 
             // First cycle: 2 Updates → spread fires, _ticks resets to 0
-            map.Forests.Update();
+            map.Forests.Update(map);
             int afterFirstCycle = map.Forests.Count;
 
             // Second cycle: 2 more Updates → spread fires again
-            map.Forests.Update();
-            map.Forests.Update();
+            map.Forests.Update(map);
+            map.Forests.Update(map);
             int afterSecondCycle = map.Forests.Count;
 
             // Both cycles should have produced the same or more forests
@@ -182,7 +182,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Terrain
             int before = map.Forests.Count; // 6
 
             // Fire many spread cycles
-            for (int i = 0; i < 20; i++) map.Forests.Update();
+            for (int i = 0; i < 20; i++) map.Forests.Update(map);
 
             Assert.Equal(before, map.Forests.Count);
         }
@@ -223,7 +223,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Terrain
             int before = map.Forests.Count; // 3
 
             // Fire many spread cycles — none can land on Grass
-            for (int i = 0; i < 30; i++) map.Forests.Update();
+            for (int i = 0; i < 30; i++) map.Forests.Update(map);
 
             Assert.Equal(before, map.Forests.Count);
         }
@@ -243,7 +243,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Terrain
         //    int before = map.Forests.Count;
 
         //    // 10 spread cycles × up to 3 attempts each → ample room to grow
-        //    for (int i = 0; i < 10; i++) map.Forests.Update();
+        //    for (int i = 0; i < 10; i++) map.Forests.Update(map);
 
         //    Assert.True(map.Forests.Count > before,
         //        $"Expected forest count to grow above {before}, but got {map.Forests.Count}");
@@ -262,7 +262,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Terrain
         //    }
 
         //    // Fire enough spread cycles
-        //    for (int i = 0; i < 20; i++) map.Forests.Update();
+        //    for (int i = 0; i < 20; i++) map.Forests.Update(map);
 
         //    // Walk the whole map and count Forest tiles on the map itself
         //    int forestTilesOnMap = 0;

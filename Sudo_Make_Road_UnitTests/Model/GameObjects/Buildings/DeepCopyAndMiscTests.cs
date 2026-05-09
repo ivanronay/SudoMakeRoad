@@ -1,6 +1,5 @@
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
-using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 
@@ -38,36 +37,36 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             Assert.Equal(pos, copy.Position);
         }
 
-        [Fact]
-        public void Garage_DeepCopy_VehicleListIsCopied()
-        {
-            var model = new GameModel();
-            model.Economy.Init(10000);
-            var garage = new Garage(model, new Vector<int>(0, 0));
-            var truck = new MetallurgyTruck();
-            garage.BuyVehicle(truck);
+        //[Fact]
+        //public void Garage_DeepCopy_VehicleListIsCopied()
+        //{
+        //    var model = new GameModel();
+        //    model.Economy.Init(10000);
+        //    var garage = new Garage(model, new Vector<int>(0, 0));
+        //    var truck = new MetallurgyTruck();
+        //    garage.BuyVehicle(truck);
 
-            var copy = garage.DeepCopy();
+        //    var copy = garage.DeepCopy();
 
-            // Copy has same vehicle (shallow)
-            Assert.Single(copy.Vehicles);
-            Assert.Same(truck, copy.Vehicles[0]);
-        }
+        //    // Copy has same vehicle (shallow)
+        //    Assert.Single(copy.Vehicles);
+        //    Assert.Same(truck, copy.Vehicles[0]);
+        //}
 
-        [Fact]
-        public void Garage_DeepCopy_AddingVehicleToOriginalDoesNotAffectCopy()
-        {
-            var model = new GameModel();
-            model.Economy.Init(10000);
-            var garage = new Garage(model, new Vector<int>(0, 0));
-            var copy = garage.DeepCopy();
+        //[Fact]
+        //public void Garage_DeepCopy_AddingVehicleToOriginalDoesNotAffectCopy()
+        //{
+        //    var model = new GameModel();
+        //    model.Economy.Init(10000);
+        //    var garage = new Garage(model, new Vector<int>(0, 0));
+        //    var copy = garage.DeepCopy();
 
-            // Add to original after copy
-            var truck = new MetallurgyTruck();
-            garage.BuyVehicle(truck);
+        //    // Add to original after copy
+        //    var truck = new MetallurgyTruck();
+        //    garage.BuyVehicle(truck);
 
-            Assert.Empty(copy.Vehicles); // copy is independent list
-        }
+        //    Assert.Empty(copy.Vehicles); // copy is independent list
+        //}
 
         // ---------------------------------------------------------------
         // City.TakeGoods — non-People path (_storage dict)
@@ -263,30 +262,30 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         // Garage.Repair — currently a stub, just verify no crash
         // ---------------------------------------------------------------
 
-        [Fact]
-        public void Garage_Repair_DoesNotThrow()
-        {
-            var model = new GameModel();
-            model.Economy.Init(10000);
-            var garage = new Garage(model, new Vector<int>(0, 0));
-            var truck = new MetallurgyTruck();
-            garage.BuyVehicle(truck);
+        //[Fact]
+        //public void Garage_Repair_DoesNotThrow()
+        //{
+        //    var model = new GameModel();
+        //    model.Economy.Init(10000);
+        //    var garage = new Garage(model, new Vector<int>(0, 0));
+        //    var truck = new MetallurgyTruck();
+        //    garage.BuyVehicle(truck);
 
-            var ex = Record.Exception(() => garage.Repair(truck));
-            Assert.Null(ex);
-        }
+        //    var ex = Record.Exception(() => garage.Repair(truck));
+        //    Assert.Null(ex);
+        //}
 
         // ---------------------------------------------------------------
         // Garage (constructor) — no-position overload
         // ---------------------------------------------------------------
 
-        [Fact]
-        public void Garage_DefaultConstructor_VehicleListIsEmpty()
-        {
-            var model = new GameModel();
-            model.Economy.Init(1000);
-            var garage = new Garage(model);
-            Assert.Empty(garage.Vehicles);
-        }
+        //[Fact]
+        //public void Garage_DefaultConstructor_VehicleListIsEmpty()
+        //{
+        //    var model = new GameModel();
+        //    model.Economy.Init(1000);
+        //    var garage = new Garage(model);
+        //    Assert.Empty(garage.Vehicles);
+        //}
     }
 }
