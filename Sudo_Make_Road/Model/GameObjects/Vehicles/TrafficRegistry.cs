@@ -55,5 +55,26 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 }
             }
         }
+
+        // We need rebuild because we can bux and sell vehicles, and that could break the logic
+        // So we rebuild every update
+        public void Rebuild(IEnumerable<Vehicle> vehicles)
+        {
+            _registry.Clear();
+            foreach (var v in vehicles)
+            {
+                var tile = v.Motor.GridPosition;
+                var dir = v.Motor.LastDirection;
+
+                if (dir == Vector.ZERO) continue; // Vehicle hasn't moved yet
+
+                if (!_registry.ContainsKey(tile))
+                {
+                    _registry.Add(tile, new Dictionary<Vector<int>, Vehicle>());
+                }
+
+                _registry[tile].TryAdd(dir, v);
+            }
+        }
     }
 }
