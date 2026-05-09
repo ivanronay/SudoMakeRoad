@@ -98,13 +98,17 @@ namespace Sudo_Make_Road.View.Controls
                 {
                     _rainBrush.Viewport = new Rect(0, 0, scaledSize, scaledSize);
                     _rainBrush.Transform = new TranslateTransform(_rainOffsetX * cameraZoom, _rainOffsetY * cameraZoom);
+                    dc.PushOpacity(0.7);
                     dc.DrawRectangle(_rainBrush, null, screenRect);
+                    dc.Pop();
                 }
                 else if (currentWeather == WeatherType.HeavyRaining)
                 {
                     _rainBrush.Viewport = new Rect(0, 0, scaledSize, scaledSize);
                     _heavyRainBrush.Transform = new TranslateTransform(_rainOffsetX * cameraZoom, _rainOffsetY * cameraZoom);
+                    dc.PushOpacity(0.7);
                     dc.DrawRectangle(_heavyRainBrush, null, screenRect);
+                    dc.Pop();
                 }
 
             }
