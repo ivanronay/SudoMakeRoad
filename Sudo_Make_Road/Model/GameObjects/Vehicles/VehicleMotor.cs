@@ -13,7 +13,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         // Usefull for Render
         public Vector<double> FacingDirection { get; private set; }
         public double DistanceToTarget { get; private set; }
-        protected double Speed;
+        public double Speed;
 
         public Vector<int> LastDirection { get; set; } = Vector.ZERO;
 
@@ -23,7 +23,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Speed = speed;
         }
         // Moves the car slightly towards the target. Returns TRUE if it arrived.
-        public bool DriveTowards(Vector<int> targetGrid, double deltaTime, Map map, TrafficRegistry? traffic = null)
+        public bool DriveTowards(Vector<int> targetGrid, double deltaTime, Map map, Vehicle owner, TrafficRegistry? traffic = null)
         {
             if (map != null && map.GetTile(targetGrid).StaticObject is TrafficLightJunction tj)
                 if (tj.GreenLight != GridPosition - targetGrid)
@@ -31,7 +31,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             // Check if the next tile is free to enter
             Vector<int> intDirection = targetGrid - GridPosition;
-            if (traffic != null && !traffic.TryReserve(targetGrid, intDirection, this))
+            if (traffic != null && !traffic.TryReserve(targetGrid, intDirection, owner))
                 return false; // Waiting in place...
 
             // Convert GRID destination into decimal WORLD coordinates
@@ -51,7 +51,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             {
                 // Release the old tile before moving
                 if (traffic != null && LastDirection != Vector.ZERO)
-                    traffic.Release(GridPosition, LastDirection, this);
+                    traffic.Release(GridPosition, LastDirection, owner);
 
                 LastDirection = targetGrid - GridPosition;
 

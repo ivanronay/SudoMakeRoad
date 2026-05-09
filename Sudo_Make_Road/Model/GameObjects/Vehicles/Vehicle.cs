@@ -111,7 +111,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 }
 
                 // Motor handles the float math and returns true when we hit the center of the tile
-                bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime * speedMod, map);
+                bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime * speedMod, map, this);
 
                 if (arrivedAtTile)
                 {
