@@ -49,7 +49,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             HueColor = hueColor;
         }
 
-        public void Update(double deltaTime, Map map, int currentTick)
+        public void Update(double deltaTime, Map map, int currentTick, TrafficRegistry? traffic = null)
         {
             if (IsCurrentlyRepairing)
             {
@@ -90,15 +90,32 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (Navigator.HasPath)
             {
                 Vector<int> nextTile = Navigator.PeekNextTile();
+
+                // Speed matching logic
+                double followSpeedMod = 1.0;
+                if (traffic != null)
+                {
+                    Vector<int> myDirection = nextTile - Motor.GridPosition;
+                    if (traffic.TryGetBlockingVehicle(nextTile, myDirection, this, out Vehicle? blocker) && blocker != null)
+                    {
+                        // If the blocker is going in the exact same direction, match its speed
+                        if (blocker.Motor.LastDirection == myDirection)
+                        {
+                            if (blocker.Motor.Speed < Motor.Speed)
+                                followSpeedMod = blocker.Motor.Speed / Motor.Speed;
+                        }
+                    }
+                }
+
                 // This is for dynamic turning speed
-                double speedMod = 1.0;
+                double speedMod = followSpeedMod;
                 if (Animator.State == AnimState.Turning)
                 {
                     // Turning fixes
                     if (Animator.CurrentTurn is TurnType.E_to_N or TurnType.N_to_W or TurnType.W_to_S or TurnType.S_to_E)
-                        speedMod = 0.66;
+                        speedMod *= 0.66; // Multiplying now for speed matching !!!
                     else
-                        speedMod = 1.5;
+                        speedMod *= 1.5;
                 }
 
                 if (Navigator.IsHeadingToRepair)
@@ -111,7 +128,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 }
 
                 // Motor handles the float math and returns true when we hit the center of the tile
-                bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime * speedMod, map, this);
+                bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime * speedMod, map, this, traffic);
 
                 if (arrivedAtTile)
                 {
@@ -135,6 +152,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                         {
                             StartWaitTicks(currentTick, 100);
                             _transferTimer = 0;
+
+                            // Release our reservation when parked at a station
+                            if (traffic != null && Motor.LastDirection != Vector.ZERO)
+                                traffic.Release(Motor.GridPosition, Motor.LastDirection, this);
                         }
                     }
                 }
