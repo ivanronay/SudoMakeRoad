@@ -79,6 +79,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
                 // Both conditions satisfied: time elapsed AND no more cargo to transfer.
                 _waitUntilTick = -1;
+
+                if (current != null)
+                {
+                    current.Exit(this);
+                }
             }
 
             // If we dont created pathfinder yet, we make one
@@ -91,6 +96,21 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (Navigator.HasPath)
             {
                 Vector<int> nextTile = Navigator.PeekNextTile();
+
+                // Check occupancy if this is our destination station
+                if (Navigator.IsApproachingDestination && !Navigator.IsHeadingToRepair)
+                {
+                    var staticObj = map.GetTile(nextTile).StaticObject;
+                    if (staticObj is Station destStation)
+                    {
+                        if (!destStation.TryEnter(this))
+                        {
+                            // Station is full, wait here, maybe some signaling animation of waiting??
+                            // Animator.UpdateVisuals(this, true, deltaTime);
+                            return;
+                        }
+                    }
+                }
 
                 // Speed matching logic
                 double followSpeedMod = 1.0;
