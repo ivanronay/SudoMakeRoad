@@ -11,6 +11,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.View.Controls;
 using Sudo_Make_Road.ViewModel.Prerendering;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.ViewModels;
@@ -22,6 +23,14 @@ namespace Sudo_Make_Road
 {
     public class GameMapRenderer : FrameworkElement
     {
+        public GameViewModel ViewModel
+        {
+            get { return (GameViewModel)GetValue(ViewModelProperty); }
+            set { SetValue(ViewModelProperty, value); }
+        }
+
+        private WeatherRenderer? _weatherRenderer;
+
         public static readonly DependencyProperty ViewModelProperty =
         DependencyProperty.Register(
             "ViewModel",
@@ -30,7 +39,7 @@ namespace Sudo_Make_Road
             new FrameworkPropertyMetadata(
                 null,
                 FrameworkPropertyMetadataOptions.AffectsRender,
-                OnViewModelChanged // <--- ADD THIS CALLBACK
+                OnViewModelChanged
             ));
 
         // This method runs every time the ViewModel is swapped (e.g., New Game)
@@ -48,11 +57,6 @@ namespace Sudo_Make_Road
             }
         }
 
-        public GameViewModel ViewModel
-        {
-            get { return (GameViewModel)GetValue(ViewModelProperty); }
-            set { SetValue(ViewModelProperty, value); }
-        }
         public GameMapRenderer()
         {
             // IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
@@ -88,6 +92,12 @@ namespace Sudo_Make_Road
             base.OnRender(dc);
 
             if (ViewModel == null || ViewModel._model?.Map == null) return;
+
+            if (_weatherRenderer == null)
+            {
+                _weatherRenderer = new WeatherRenderer(ViewModel.TextureProvider);
+            }
+
             //It clears the screen
             //Parameters: Background color, Border color, the size -> from 0, 0 to ActualWidth, ActualHeight
             //(This fixes images on top of each other!)
@@ -115,6 +125,10 @@ namespace Sudo_Make_Road
             // Cleanup the transforms
             //THIS IS CRUCIAL
             dc.Pop();
+
+            // Weather render
+            _weatherRenderer.DrawDynamicWeather(dc, ActualWidth, ActualHeight, 
+                                                ViewModel._model.Weather.CurrentWeather, ViewModel.MapVM.Zoom);
         }
 
         private void DrawRemoveLayer(DrawingContext dc)
@@ -141,6 +155,8 @@ namespace Sudo_Make_Road
                     }
                 }
             }
+
+            dc.Pop();
         }
 
         private void DrawBlinkingHighlight(DrawingContext dc, IEnumerable<Vector<int>> tilePositions, Brush fillBrush, Brush borderBrush)
@@ -245,7 +261,7 @@ namespace Sudo_Make_Road
             double treeSize = tileSize * 0.85;
 
             // The maximum distance we can push a tree before it hits the tile edge
-            double edgeOffset = tileSize - treeSize;
+            double edgeOffset = tileSize * 0.30;
             double centerOffset = edgeOffset / 2.0;
 
             for (int y = bounds.startY; y <= bounds.endY; y++)
@@ -260,17 +276,16 @@ namespace Sudo_Make_Road
                         double pixelY = y * tileSize;
 
                         // 1. CREATE A PERFECT CUT-OFF BOX FOR THIS TILE
-                        // This guarantees NO pixels can bleed into the next tile, even if the trees are huge!
                         dc.PushClip(new RectangleGeometry(new Rect(pixelX, pixelY, tileSize, tileSize)));
 
-                        // 2. Draw the bigger overlapping trees
+                        // 2. Draw the trees
                         switch (forest.NumberOfTrees)
                         {
                             case 1: // 1 Huge tree in the center
                                 dc.DrawImage(treeTexture, new Rect(pixelX + centerOffset, pixelY + centerOffset, treeSize, treeSize));
                                 break;
 
-                            case 2: // Left and Right (Overlapping in the middle)
+                            case 2: // Left and Right 
                                 dc.DrawImage(treeTexture, new Rect(pixelX, pixelY + centerOffset, treeSize, treeSize));
                                 dc.DrawImage(treeTexture, new Rect(pixelX + edgeOffset, pixelY + centerOffset, treeSize, treeSize));
                                 break;
@@ -281,7 +296,7 @@ namespace Sudo_Make_Road
                                 dc.DrawImage(treeTexture, new Rect(pixelX + edgeOffset, pixelY + centerOffset, treeSize, treeSize)); // CR
                                 break;
 
-                            case 4: // All 4 corners (Massive overlap creating a dense forest look)
+                            case 4: // All 4 corners 
                                 dc.DrawImage(treeTexture, new Rect(pixelX, pixelY, treeSize, treeSize)); // TL
                                 dc.DrawImage(treeTexture, new Rect(pixelX + edgeOffset, pixelY, treeSize, treeSize)); // TR
                                 dc.DrawImage(treeTexture, new Rect(pixelX, pixelY + edgeOffset, treeSize, treeSize)); // BL

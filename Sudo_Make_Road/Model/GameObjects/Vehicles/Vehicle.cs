@@ -143,7 +143,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Animator.UpdateVisuals(this, false, deltaTime);
         }
 
+        public void IncreaseCondition(double amount)
+        {
+            Condition += amount;
+            if (Condition > 100) Condition = 100;
 
+            ConditionChanged?.Invoke();
+        }
 
         # region WAITING HELPERS
         public void StartWaitTicks(int currentTick, int ticksToWait)
@@ -157,13 +163,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         {
             if (_waitUntilTick < 0) return false;
             return currentTick < _waitUntilTick;
-        }
-        public void IncreaseCondition(double amount)
-        {
-            Condition += amount;
-            if (Condition > 100) Condition = 100;
-
-            ConditionChanged?.Invoke();
         }
 
         protected virtual bool TransferCargo(Station currentStation, Station nextStation, double deltaTime)
