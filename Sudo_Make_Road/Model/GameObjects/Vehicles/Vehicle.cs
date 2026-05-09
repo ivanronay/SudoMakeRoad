@@ -238,7 +238,18 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 Motor.WorldPosition = Vector.IntToDouble(value);
             }
         }
-        public bool AddStop(Station station) => Navigator.AddStop(station);
+        public bool AddStop(Station station)
+        {
+            if (Navigator.AddStop(station))
+            {
+                if (_waitUntilTick >= 0)
+                {
+                    _waitUntilTick = 0; 
+                }
+                return true;
+            }
+            return false;
+        }
         public bool RemoveStop(Station station) => Navigator.RemoveStop(station);
         public abstract bool IsStationCompatible(Station station);
         #endregion
