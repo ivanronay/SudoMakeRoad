@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 
@@ -14,6 +14,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public Vector<double> FacingDirection { get; private set; }
         public double DistanceToTarget { get; private set; }
         protected double Speed;
+
+        public Vector<int> LastDirection { get; set; } = Vector.ZERO;
+
         public VehicleMotor(double speed)
         {
             FacingDirection = new(0, -1);
@@ -42,6 +45,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             // Did we arrive? (0.05 is a tiny buffer to prevent floating-point math errors)
             if (distanceToTarget <= stepDistance || distanceToTarget < 0.05)
             {
+                LastDirection = targetGrid - GridPosition;
+
                 // Snap perfectly to the center of the tile
                 GridPosition = targetGrid;
                 WorldPosition = targetWorld;
