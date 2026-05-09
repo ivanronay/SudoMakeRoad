@@ -201,7 +201,7 @@ namespace Sudo_Make_Road
                 {
                     var staticObj = ViewModel._model.Map.GetTile(new Vector<int>(x, y)).StaticObject;
 
-                    // 1. Draw Animated Traffic Lights
+                    // Draw Animated Traffic Lights
                     if (drawDetails && staticObj is TrafficLightJunction trafficLight)
                     {
                         BitmapSource lightTexture = ViewModel.AnimationTextureProvider.GetTrafficLightFrame(trafficLight.CurrentVisualFrame);
@@ -209,7 +209,7 @@ namespace Sudo_Make_Road
                         dc.DrawImage(lightTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
                     }
 
-                    // 2. Draw Animated Garages
+                    // Draw Animated Garages
                     else if (staticObj is Garage garage)
                     {
                         int frame = drawDetails ? garage.Animator.CurrentFrame : 0;
@@ -229,7 +229,7 @@ namespace Sudo_Make_Road
                 {
                     continue;
                 }
-                // 1. Get the current frame from the Animator state machine
+                // Get the current frame from the Animator state machine
                 string vType = vehicle.GetType().Name;
                 BitmapSource vehicleTexture = ViewModel.AnimationTextureProvider.GetVehicleFrame(
                     vType,
@@ -283,7 +283,7 @@ namespace Sudo_Make_Road
                         // 2. Draw the trees
                         switch (forest.NumberOfTrees)
                         {
-                            case 1: // 1 Huge tree in the center
+                            case 1: // 1 tree in the center
                                 dc.DrawImage(treeTexture, new Rect(pixelX + centerOffset, pixelY + centerOffset, treeSize, treeSize));
                                 break;
 
@@ -306,7 +306,6 @@ namespace Sudo_Make_Road
                                 break;
                         }
 
-                        // 3. REMOVE THE CLIP
                         // Crucial! If you don't Pop, the rest of the map will disappear.
                         dc.Pop();
                     }
