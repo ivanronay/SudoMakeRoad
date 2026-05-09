@@ -1,4 +1,5 @@
 using Sudo_Make_Road.Model.Types;
+using System.Collections.Generic;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
@@ -7,98 +8,86 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
     /// </summary>
     public class TrafficRegistry
     {
-        private readonly Dictionary<Vector<int>, Dictionary<Vector<int>, Vehicle>> _registry = new();
+        private readonly Dictionary<Vector<int>, HashSet<Vehicle>> _registry = new();
 
-        public bool TryReserve(Vector<int> tile, Vector<int> direction, Vehicle vehicle)
+        public bool TryReserve(Vector<int> tile, Vehicle vehicle)
         {
             if (!_registry.ContainsKey(tile))
             {
-                // Create a new entry
-                _registry.Add(tile, new Dictionary<Vector<int>, Vehicle> { [direction] = vehicle });
+                _registry.Add(tile, new HashSet<Vehicle> { vehicle });
                 return true;
             }
 
-            // Get the vehicles currently on this tile
-            Dictionary<Vector<int>, Vehicle> occupants = _registry[tile];
+            HashSet<Vehicle> occupants = _registry[tile];
+            Vector<int> opposite = -vehicle.Motor.CurrentGridDirection;
 
-            Vector<int> opposite = -direction;
-
-            foreach (var (existingDir, existingVehicle) in occupants)
+            foreach (var existingVehicle in occupants)
             {
-                if (existingVehicle == vehicle) continue; // Already holds this tile
+                if (existingVehicle == vehicle) continue;
 
-                if (existingDir != opposite)
-                    return false; // Same or perpendicular direction — blocked
+                Vector<int> existingDir = existingVehicle.Motor.CurrentGridDirection;
+                if (existingDir == Vector.ZERO || existingDir != opposite)
+                    return false; 
             }
 
-            // All other occupants are oncoming — safe to share
-            occupants[direction] = vehicle;
+            occupants.Add(vehicle);
             return true;
         }
 
-        public void Release(Vector<int> tile, Vector<int> direction, Vehicle vehicle)
+        public void Release(Vector<int> tile, Vehicle vehicle)
         {
-            // If the tile is not tracked at all, there's nothing to release
             if (!_registry.ContainsKey(tile)) return;
 
-            Dictionary<Vector<int>, Vehicle> occupants = _registry[tile];
+            HashSet<Vehicle> occupants = _registry[tile];
+            occupants.Remove(vehicle);
 
-            // If this exact vehicle holds the reservation for this direction, remove it
-            if (occupants.ContainsKey(direction) && occupants[direction] == vehicle)
+            if (occupants.Count == 0)
             {
-                occupants.Remove(direction);
-
-                // If the tile is now completely empty, clean it up from the registry
-                if (occupants.Count == 0)
-                {
-                    _registry.Remove(tile);
-                }
+                _registry.Remove(tile);
             }
         }
 
         public bool TryGetBlockingVehicle(Vector<int> tile, Vector<int> direction, Vehicle requester, out Vehicle? blocker)
         {
-            blocker = null; // Default: no one is blocking
-
+            blocker = null;
             if (!_registry.ContainsKey(tile)) return false;
 
-            Dictionary<Vector<int>, Vehicle> occupants = _registry[tile];
+            HashSet<Vehicle> occupants = _registry[tile];
             Vector<int> opposite = -direction;
 
-            foreach (var (existingDir, existingVehicle) in occupants)
+            foreach (var existingVehicle in occupants)
             {
                 if (existingVehicle == requester) continue;
-                
-                if (existingDir != opposite)
+
+                Vector<int> existingDir = existingVehicle.Motor.CurrentGridDirection;
+                if (existingDir == Vector.ZERO || existingDir != opposite)
                 {
-                    // This vehicle is blocking us (same direction or perpendicular)
                     blocker = existingVehicle;
-                    return true; 
+                    return true;
                 }
             }
 
             return false;
         }
 
-        // We need rebuild because we can bux and sell vehicles, and that could break the logic
-        // So we rebuild every update
         public void Rebuild(IEnumerable<Vehicle> vehicles)
         {
             _registry.Clear();
-            foreach (var v in vehicles)
+            foreach (var vehicle in vehicles)
             {
-                var tile = v.Motor.GridPosition;
-                var dir = v.Motor.LastDirection;
-
-                if (dir == Vector.ZERO) continue; // Vehicle hasn't moved yet
-
-                if (!_registry.ContainsKey(tile))
+                RegisterVehicle(vehicle.Motor.GridPosition, vehicle);
+                if (vehicle.Motor.TargetGridPosition.HasValue)
                 {
-                    _registry.Add(tile, new Dictionary<Vector<int>, Vehicle>());
+                    RegisterVehicle(vehicle.Motor.TargetGridPosition.Value, vehicle);
                 }
-
-                _registry[tile].TryAdd(dir, v);
             }
+        }
+
+        private void RegisterVehicle(Vector<int> tile, Vehicle vehicle)
+        {
+            if (!_registry.ContainsKey(tile))
+                _registry[tile] = new HashSet<Vehicle>();
+            _registry[tile].Add(vehicle);
         }
     }
 }

@@ -15,7 +15,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public double DistanceToTarget { get; private set; }
         public double Speed;
 
-        public Vector<int> LastDirection { get; set; } = Vector.ZERO;
+        public Vector<int> CurrentGridDirection { get; set; } = Vector.ZERO;
+        public Vector<int>? TargetGridPosition { get; set; } = null;
 
         public VehicleMotor(double speed)
         {
@@ -31,8 +32,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
             // Check if the next tile is free to enter
             Vector<int> intDirection = targetGrid - GridPosition;
-            if (traffic != null && !traffic.TryReserve(targetGrid, intDirection, owner))
+            CurrentGridDirection = intDirection;
+
+            if (traffic != null && !traffic.TryReserve(targetGrid, owner))
                 return false; // Waiting in place...
+
+            TargetGridPosition = targetGrid;
 
             // Convert GRID destination into decimal WORLD coordinates
             Vector<double> targetWorld = Vector.IntToDouble(targetGrid);
@@ -50,13 +55,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (distanceToTarget <= stepDistance || distanceToTarget < 0.05)
             {
                 // Release the old tile before moving
-                if (traffic != null && LastDirection != Vector.ZERO)
-                    traffic.Release(GridPosition, LastDirection, owner);
-
-                LastDirection = targetGrid - GridPosition;
+                if (traffic != null)
+                    traffic.Release(GridPosition, owner);
 
                 // Snap perfectly to the center of the tile
                 GridPosition = targetGrid;
+                TargetGridPosition = null;
                 WorldPosition = targetWorld;
                 return true;
             }
