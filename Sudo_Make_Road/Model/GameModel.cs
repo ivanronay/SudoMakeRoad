@@ -52,7 +52,7 @@ namespace Sudo_Make_Road.Model
             StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
-        void tmr_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
+        async void tmr_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
         {
             if (Map == null) return;
             elapsedTime++;
@@ -63,6 +63,10 @@ namespace Sudo_Make_Road.Model
             Traffic.Rebuild(Vehicles);
             foreach (Vehicle vehicle in Vehicles)
             {
+                if (!vehicle.Navigator.IsHeadingToRepair && vehicle.Condition == 0.0)
+                {
+                    await TrySendVehicleToRepairAsync(vehicle);
+                }
                 vehicle.DegradateCondition(0.01);
                 vehicle.Update(currentDeltaTime, Map, elapsedTime, Traffic);
             }
