@@ -104,6 +104,8 @@ namespace Sudo_Make_Road.Model
                     GameOver?.Invoke(this, EventArgs.Empty);
                 }
             }
+
+            GlobalWaterAnimator.UpdateWater(currentDeltaTime);
         }
         public async Task<bool> TrySendVehicleToRepairAsync(Vehicle vehicle)
         {
