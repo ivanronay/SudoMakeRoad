@@ -41,7 +41,7 @@ namespace Sudo_Make_Road.View.Controls
                 Viewport = new Rect(0, 0, 512, 512)
             };
 
-            BitmapSource heavyRainTexture = provider.LoadTexture("Assets/Images/Weather/HeavyRainOverlay.png", new(512, 512));
+            BitmapSource heavyRainTexture = provider.LoadTexture("Assets/Images/Weather/HeavyRainOverlay.png", new(1024, 1024));
             _heavyRainBrush = new ImageBrush(heavyRainTexture)
             {
                 TileMode = TileMode.Tile,
@@ -96,13 +96,13 @@ namespace Sudo_Make_Road.View.Controls
                 
                 if (currentWeather == WeatherType.Raining)
                 {
-                    _rainBrush.Viewport = new Rect(0, 0, _textureSize * cameraZoom, _textureSize * cameraZoom);
+                    _rainBrush.Viewport = new Rect(0, 0, scaledSize, scaledSize);
                     _rainBrush.Transform = new TranslateTransform(_rainOffsetX * cameraZoom, _rainOffsetY * cameraZoom);
                     dc.DrawRectangle(_rainBrush, null, screenRect);
                 }
                 else if (currentWeather == WeatherType.HeavyRaining)
                 {
-                    _rainBrush.Viewport = new Rect(0, 0, _textureSize * cameraZoom, _textureSize * cameraZoom);
+                    _rainBrush.Viewport = new Rect(0, 0, scaledSize, scaledSize);
                     _heavyRainBrush.Transform = new TranslateTransform(_rainOffsetX * cameraZoom, _rainOffsetY * cameraZoom);
                     dc.DrawRectangle(_heavyRainBrush, null, screenRect);
                 }
@@ -111,13 +111,13 @@ namespace Sudo_Make_Road.View.Controls
             else if (currentWeather == WeatherType.Snowing || currentWeather == WeatherType.HeavySnowing)
             {
                 // Snow falls slowly
-                _snowOffsetY += deltaTime * 400;
+                _snowOffsetY += deltaTime * 200;
                 if (_snowOffsetY >= 512) _snowOffsetY -= 512;
 
                 _globalTime += deltaTime;
 
                 // Math.Sin makes the snow gently drift left and right!
-                double swayAmount = Math.Sin(_globalTime * 2.0) * 30;
+                double swayAmount = Math.Sin(_globalTime * 2.0) * 10;
                 dc.PushOpacity(0.17);
                 dc.DrawRectangle(Brushes.White, null, screenRect);
                 dc.Pop();
@@ -126,7 +126,7 @@ namespace Sudo_Make_Road.View.Controls
                 {
                     _snowBrush.Viewport = new Rect(0, 0, scaledSize, scaledSize);
                     _snowBrush.Transform = new TranslateTransform(swayAmount * cameraZoom, _snowOffsetY * cameraZoom);
-                    dc.PushOpacity(0.8);
+                    dc.PushOpacity(0.4);
                     dc.DrawRectangle(_snowBrush, null, screenRect);
                     dc.Pop();
                 }
@@ -134,7 +134,7 @@ namespace Sudo_Make_Road.View.Controls
                 {
                     _heavySnowBrush.Viewport = new Rect(0, 0, scaledSize, scaledSize);
                     _heavySnowBrush.Transform = new TranslateTransform(swayAmount * cameraZoom, _snowOffsetY * cameraZoom); 
-                    dc.PushOpacity(0.8);
+                    dc.PushOpacity(0.4);
                     dc.DrawRectangle(_heavySnowBrush, null, screenRect);
                     dc.Pop();
                 }

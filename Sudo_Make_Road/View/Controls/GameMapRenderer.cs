@@ -260,7 +260,7 @@ namespace Sudo_Make_Road
 
             double tileSize = MapViewModel.WORLD_TILE_SIZE;
 
-            double treeSize = tileSize * 0.85;
+            double treeSize = tileSize * 0.65;
 
             // The maximum distance we can push a tree before it hits the tile edge
             double edgeOffset = tileSize * 0.30;
