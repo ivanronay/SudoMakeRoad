@@ -8,5 +8,52 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
     public class TrafficRegistry
     {
         private readonly Dictionary<Vector<int>, Dictionary<Vector<int>, Vehicle>> _registry = new();
+
+        public bool TryReserve(Vector<int> tile, Vector<int> direction, Vehicle vehicle)
+        {
+            if (!_registry.ContainsKey(tile))
+            {
+                // Create a new entry
+                _registry.Add(tile, new Dictionary<Vector<int>, Vehicle> { [direction] = vehicle });
+                return true;
+            }
+
+            // Get the vehicles currently on this tile
+            Dictionary<Vector<int>, Vehicle> occupants = _registry[tile];
+
+            Vector<int> opposite = -direction;
+
+            foreach (var (existingDir, existingVehicle) in occupants)
+            {
+                if (existingVehicle == vehicle) continue; // Already holds this tile
+
+                if (existingDir != opposite)
+                    return false; // Same or perpendicular direction — blocked
+            }
+
+            // All other occupants are oncoming — safe to share
+            occupants[direction] = vehicle;
+            return true;
+        }
+
+        public void Release(Vector<int> tile, Vector<int> direction, Vehicle vehicle)
+        {
+            // If the tile is not tracked at all, there's nothing to release
+            if (!_registry.ContainsKey(tile)) return;
+
+            Dictionary<Vector<int>, Vehicle> occupants = _registry[tile];
+
+            // If this exact vehicle holds the reservation for this direction, remove it
+            if (occupants.ContainsKey(direction) && occupants[direction] == vehicle)
+            {
+                occupants.Remove(direction);
+
+                // If the tile is now completely empty, clean it up from the registry
+                if (occupants.Count == 0)
+                {
+                    _registry.Remove(tile);
+                }
+            }
+        }
     }
 }
