@@ -30,8 +30,8 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void TryReserve_EmptyTile_Succeeds()
         {
-            var direction = Vector.RIGHT; // (1, 0)
-            bool result = _registry.TryReserve(_testTile, direction, _vehicleA);
+            _vehicleA.Motor.CurrentGridDirection = Vector.RIGHT; // (1, 0)
+            bool result = _registry.TryReserve(_testTile, _vehicleA);
 
             Assert.True(result, "Vehicle should be able to reserve an empty tile.");
         }
@@ -40,10 +40,12 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void TryReserve_OncomingTraffic_Succeeds()
         {
             // Vehicle A is going RIGHT
-            _registry.TryReserve(_testTile, Vector.RIGHT, _vehicleA);
+            _vehicleA.Motor.CurrentGridDirection = Vector.RIGHT;
+            _registry.TryReserve(_testTile, _vehicleA);
 
             // Vehicle B wants to go LEFT (exactly opposite)
-            bool result = _registry.TryReserve(_testTile, Vector.LEFT, _vehicleB);
+            _vehicleB.Motor.CurrentGridDirection = Vector.LEFT;
+            bool result = _registry.TryReserve(_testTile, _vehicleB);
 
             Assert.True(result, "Two vehicles going in exact opposite directions should be able to share a tile.");
         }
@@ -52,10 +54,12 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void TryReserve_SameDirectionTraffic_Fails()
         {
             // Vehicle A is going RIGHT
-            _registry.TryReserve(_testTile, Vector.RIGHT, _vehicleA);
+            _vehicleA.Motor.CurrentGridDirection = Vector.RIGHT;
+            _registry.TryReserve(_testTile, _vehicleA);
 
             // Vehicle B wants to go RIGHT (same direction, rear-end collision risk)
-            bool result = _registry.TryReserve(_testTile, Vector.RIGHT, _vehicleB);
+            _vehicleB.Motor.CurrentGridDirection = Vector.RIGHT;
+            bool result = _registry.TryReserve(_testTile, _vehicleB);
 
             Assert.False(result, "Vehicles traveling in the same direction cannot share a tile.");
         }
@@ -64,10 +68,12 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void TryReserve_PerpendicularTraffic_Fails()
         {
             // Vehicle A is going RIGHT
-            _registry.TryReserve(_testTile, Vector.RIGHT, _vehicleA);
+            _vehicleA.Motor.CurrentGridDirection = Vector.RIGHT;
+            _registry.TryReserve(_testTile, _vehicleA);
 
             // Vehicle B wants to go UP (perpendicular, intersection collision risk)
-            bool result = _registry.TryReserve(_testTile, Vector.UP, _vehicleB);
+            _vehicleB.Motor.CurrentGridDirection = Vector.UP;
+            bool result = _registry.TryReserve(_testTile, _vehicleB);
 
             Assert.False(result, "Vehicles traveling perpendicularly cannot share an intersection tile.");
         }
@@ -76,8 +82,9 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void TryReserve_SameVehicleTwice_Succeeds()
         {
             // A vehicle moving across a tile might call TryReserve multiple times for the same tile
-            _registry.TryReserve(_testTile, Vector.RIGHT, _vehicleA);
-            bool result = _registry.TryReserve(_testTile, Vector.RIGHT, _vehicleA);
+            _vehicleA.Motor.CurrentGridDirection = Vector.RIGHT;
+            _registry.TryReserve(_testTile, _vehicleA);
+            bool result = _registry.TryReserve(_testTile, _vehicleA);
 
             Assert.True(result, "A vehicle should not block itself from re-reserving a tile it already holds.");
         }
@@ -86,11 +93,13 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void Release_FreesTileForOtherTraffic()
         {
             // Vehicle A reserves and then leaves
-            _registry.TryReserve(_testTile, Vector.RIGHT, _vehicleA);
-            _registry.Release(_testTile, Vector.RIGHT, _vehicleA);
+            _vehicleA.Motor.CurrentGridDirection = Vector.RIGHT;
+            _registry.TryReserve(_testTile, _vehicleA);
+            _registry.Release(_testTile, _vehicleA);
 
             // Vehicle B should now be able to go UP (which would have been blocked before)
-            bool result = _registry.TryReserve(_testTile, Vector.UP, _vehicleB);
+            _vehicleB.Motor.CurrentGridDirection = Vector.UP;
+            bool result = _registry.TryReserve(_testTile, _vehicleB);
 
             Assert.True(result, "Tile should be free for perpendicular traffic after the previous occupant releases it.");
         }
@@ -98,9 +107,11 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void TryGetBlockingVehicle_ReturnsCorrectBlocker()
         {
-            _registry.TryReserve(_testTile, Vector.RIGHT, _vehicleA);
+            _vehicleA.Motor.CurrentGridDirection = Vector.RIGHT;
+            _registry.TryReserve(_testTile, _vehicleA);
 
             // B wants to go UP (blocked by A going RIGHT)
+            _vehicleB.Motor.CurrentGridDirection = Vector.UP;
             bool isBlocked = _registry.TryGetBlockingVehicle(_testTile, Vector.UP, _vehicleB, out Vehicle blocker);
 
             Assert.True(isBlocked);
@@ -110,9 +121,11 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         [Fact]
         public void TryGetBlockingVehicle_ReturnsFalseForOncoming()
         {
-            _registry.TryReserve(_testTile, Vector.RIGHT, _vehicleA);
+            _vehicleA.Motor.CurrentGridDirection = Vector.RIGHT;
+            _registry.TryReserve(_testTile, _vehicleA);
 
             // B wants to go LEFT (oncoming traffic, allowed)
+            _vehicleB.Motor.CurrentGridDirection = Vector.LEFT;
             bool isBlocked = _registry.TryGetBlockingVehicle(_testTile, Vector.LEFT, _vehicleB, out Vehicle blocker);
 
             Assert.False(isBlocked, "Oncoming traffic does not block.");
@@ -123,11 +136,13 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void Rebuild_PopulatesRegistryFromVehicles()
         {
             _vehicleA.Motor.GridPosition = _testTile;
-            _vehicleA.Motor.LastDirection = Vector.RIGHT;
+            _vehicleA.Motor.CurrentGridDirection = Vector.RIGHT;
+            _vehicleA.Motor.TargetGridPosition = null;
 
             _registry.Rebuild(new[] { _vehicleA });
 
             // If Rebuild worked, Vehicle B going UP should be blocked by A
+            _vehicleB.Motor.CurrentGridDirection = Vector.UP;
             bool isBlocked = _registry.TryGetBlockingVehicle(_testTile, Vector.UP, _vehicleB, out Vehicle blocker);
 
             Assert.True(isBlocked, "Rebuild should have registered Vehicle A on the tile.");

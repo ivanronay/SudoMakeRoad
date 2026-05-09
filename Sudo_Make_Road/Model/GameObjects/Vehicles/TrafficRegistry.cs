@@ -75,6 +75,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             _registry.Clear();
             foreach (var vehicle in vehicles)
             {
+                if (vehicle.IsParked) continue;
+
                 RegisterVehicle(vehicle.Motor.GridPosition, vehicle);
                 if (vehicle.Motor.TargetGridPosition.HasValue)
                 {

@@ -23,6 +23,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         private int _waitUntilTick = -1;
         // currently repairing
         public bool IsCurrentlyRepairing { get; set; } = false;
+        public bool IsParked => _waitUntilTick >= 0 || IsCurrentlyRepairing;
 
         // Continous cargo transfer timer
         protected double _transferTimer = 0.0;
@@ -99,7 +100,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                     if (traffic.TryGetBlockingVehicle(nextTile, myDirection, this, out Vehicle? blocker) && blocker != null)
                     {
                         // If the blocker is going in the exact same direction, match its speed
-                        if (blocker.Motor.LastDirection == myDirection)
+                        if (blocker.Motor.CurrentGridDirection == myDirection)
                         {
                             if (blocker.Motor.Speed < Motor.Speed)
                                 followSpeedMod = blocker.Motor.Speed / Motor.Speed;
@@ -154,8 +155,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                             _transferTimer = 0;
 
                             // Release our reservation when parked at a station
-                            if (traffic != null && Motor.LastDirection != Vector.ZERO)
-                                traffic.Release(Motor.GridPosition, Motor.LastDirection, this);
+                            if (traffic != null)
+                                traffic.Release(Motor.GridPosition, this);
                         }
                     }
                 }
