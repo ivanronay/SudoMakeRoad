@@ -1,16 +1,13 @@
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
-using Sudo_Make_Road.Model.GameObjects.Vehicles;
-using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
+using Sudo_Make_Road.Persistence;
 using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ToolRelated;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.Tools;
-using System.Windows;
-using System.Windows.Media.Imaging;
 
 namespace Sudo_Make_Road.ViewModel.ViewModels
 {
@@ -37,7 +34,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         //}
         #endregion
         public int CurrentBalance => _model.Economy.CurrentBalance;
-        
+
 
         public DelegateCommand NewGameCommand { get; set; }
         public DelegateCommand DecreaseCommand { get; set; }
@@ -78,14 +75,14 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
         private double _speed;
         public double Speed
-        { 
-            get {  return _speed; }
+        {
+            get { return _speed; }
             set { _speed = value; OnPropertyChanged(); }
         }
         private bool _isPaused;
         public bool IsPaused
-        { 
-            get {  return _isPaused; }
+        {
+            get { return _isPaused; }
             set { _isPaused = value; OnPropertyChanged(); }
         }
 
@@ -148,11 +145,13 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             });
             IncreaseCommand = new DelegateCommand((_) =>
             {
-                _model.IncreaseSpeed();
+                FileLoader.SaveModel(model, "Autosave.smr");
+                //_model.IncreaseSpeed();
             });
             DecreaseCommand = new DelegateCommand((_) =>
             {
-                _model.DecreaseSpeed();
+                var delmodel = FileLoader.LoadModel("Autosave.smr");
+                //_model.DecreaseSpeed();
             });
             PauseCommand = new DelegateCommand((_) =>
             {
@@ -163,7 +162,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 }
                 else
                 {
-                    _model.PauseSimulation(); 
+                    _model.PauseSimulation();
                     IsPaused = true;
                 }
             });
@@ -171,7 +170,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
             //BakeTextures();
             _model.GenerateMap(mapSize, chosenMoney);
-            
+
             _memoryCleanupTimer = new System.Windows.Threading.DispatcherTimer();
             _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(2);
             _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
@@ -181,7 +180,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
 
         public void OnSpeedChanged(object? sender, double speed)
         {
-           Speed = speed;
+            Speed = speed;
         }
 
         private void MemoryCleanupTimer_Tick(object? sender, EventArgs e)

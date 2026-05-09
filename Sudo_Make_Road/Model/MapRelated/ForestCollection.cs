@@ -1,25 +1,31 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Terrain;
+﻿using MessagePack;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
-    public class ForestCollection
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class ForestCollection
     {
-        private Map map;
+        [IgnoreMember]
         private Random _rng;
+        [Key(0)]
         private int _spreadAfterTicks;
+        [Key(1)]
         private int _ticks;
+        [Key(2)]
         private double _maxPercentOfMap;
+        [Key(3)]
         public HashSet<Forest> Forests { get; private set; }
-        public ForestCollection(Map map, Random rng, int spreadAfterTicks, double maxPercentOfMap)
+        public ForestCollection(Random rng, int spreadAfterTicks, double maxPercentOfMap)
         {
-            this.map = map;
             _rng = rng;
             _spreadAfterTicks = spreadAfterTicks;
             _maxPercentOfMap = maxPercentOfMap;
             _ticks = 0;
             Forests = new HashSet<Forest>();
         }
+        public ForestCollection() { } // for serialization
         public void Add(Forest forest)
         {
             lock (Forests)
@@ -34,8 +40,9 @@ namespace Sudo_Make_Road.Model.MapRelated
                 Forests.Remove(forest);
             }
         }
+        [IgnoreMember]
         public int Count => Forests.Count;
-        public void Update()
+        public void Update(Map map)
         {
             if (map == null) return;
             lock (Forests)
@@ -44,12 +51,12 @@ namespace Sudo_Make_Road.Model.MapRelated
                 if (_ticks >= _spreadAfterTicks)
                 {
                     if ((double)Forests.Count / (map.Width * map.Height) >= _maxPercentOfMap / 100d) return;
-                    Spread(); // IsInitialized == true
+                    Spread(map); // IsInitialized == true
                     _ticks = 0;
                 }
             }
         }
-        private void Spread()
+        private void Spread(Map map)
         {
 
             int numberOfNewTrees = Forests.Count / 5;

@@ -20,6 +20,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Terrain
             NumberOfTrees = 1;
             map.Forests.Add(this);
         }
+        public Forest() { } // for serialization
         #endregion
 
         #region TreeLogic

@@ -1,10 +1,14 @@
+using MessagePack;
 using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model
 {
-    public class Economy
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class Economy
     {
+        [Key(0)]
         public int CurrentBalance { get; private set; }
+        [Key(1)]
         public bool IsSandbox { get; private set; }
         public event EventHandler<int>? BalanceChanged;
 

@@ -1,3 +1,4 @@
+using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated.Generators;
@@ -6,16 +7,23 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.MapRelated
 {
-    public sealed class Map
+    [MessagePackObject(AllowPrivate = true)]
+    public sealed partial class Map
     {
-        public Tile[,] Tiles { get; private set; }
+        [Key(0)]
         public int Width { get; private set; }
+        [Key(1)]
         public int Height { get; private set; }
+        [Key(2)]
+        public Tile[,] Tiles { get; private set; }
         // Add old and new object to the TileChanged
         public event Action<Vector<int>, IStaticObject, IStaticObject> TileChanged;
+        [Key(3)]
         public HashSet<Structure> Structures { get; private set; }
+        [Key(4)]
         public ForestCollection Forests { get; private set; }
 
+        [IgnoreMember]
         private readonly object _structuresLock = new object();
 
         /// <summary>Returns a thread-safe snapshot of Structures for iteration.</summary>
@@ -26,7 +34,9 @@ namespace Sudo_Make_Road.Model.MapRelated
                 return new List<Structure>(Structures);
             }
         }
+        [IgnoreMember]
         private Random _rng;
+        public Map() { } // for deserialization
         public Map(int width, int height, Random rng)
         {
             Width = width;
@@ -34,7 +44,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             int area = Width * Height;
             Tiles = new Tile[Width, Height];
             Structures = new HashSet<Structure>(50);
-            Forests = new ForestCollection(this, rng, spreadAfterTicks: 60 * 3, maxPercentOfMap: 20d);
+            Forests = new ForestCollection(rng, spreadAfterTicks: 60 * 3, maxPercentOfMap: 20d);
             _rng = rng;
 
             // Pálya feltöltése fűvel
@@ -66,8 +76,6 @@ namespace Sudo_Make_Road.Model.MapRelated
             IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: industrialCount));
             industrialGen.Generate(this, placedCities);
             // Néhány város lerakása véletlenszerűen
-
-
         }
 
         public bool OutOfBounds(Vector<int> pos)

@@ -23,6 +23,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         #endregion
 
         #region Constructors
+        public Garage() : base() { } // for deserialization
         public Garage(GameModel model, Vector<int> position = default) : base(position)
         {
             _economy = model.Economy;

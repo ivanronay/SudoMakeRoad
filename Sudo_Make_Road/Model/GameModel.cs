@@ -1,3 +1,4 @@
+using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
@@ -6,30 +7,47 @@ using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Pathfinding;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using System.Windows.Media.Animation;
 
 namespace Sudo_Make_Road.Model
 {
-    public class GameModel
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class GameModel
     {
+        [Key(0)]
         private int _seed = 104;
+        [IgnoreMember]
         private Random _rng;
+        [IgnoreMember]
         private System.Timers.Timer _gameTimer;
+        [Key(1)]
         private int elapsedTime = 0;
+        [Key(2)]
         private int _ticksInDebt = 0;
+        [Key(3)]
         private bool _roadNetworkChangedThisTick = false;
+        [Key(4)]
         public bool IsPaused { get; private set; }
+        [Key(5)]
         public double SpeedMultiplier { get; private set; } = 1.0;
+        [Key(6)]
         private double _lastActiveSpeed = 1.0;
+        [Key(7)]
         public int MaxTickInDebts { get; private set; } = 10; // 10 sec
 
+        [Key(8)]
         public Map? Map { get; private set; }
+        [Key(9)]
         public Economy Economy { get; private set; } = new Economy();
+        [IgnoreMember]
         public IPathfinder Pathfinder { get; } = new Pathfinder();
+        [Key(10)]
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
+        [Key(11)]
         public List<Station> Stations { get; private set; } = new List<Station>();
+        [Key(12)]
         public List<Garage> Garages { get; private set; } = new();
 
+        [IgnoreMember]
         public System.Timers.Timer Timer => _gameTimer;
         public event EventHandler? MapGenerated;
         public event EventHandler? GameOver;
@@ -69,7 +87,7 @@ namespace Sudo_Make_Road.Model
             }
             if (Map != null)
             {
-                Map.Forests?.Update();
+                Map.Forests?.Update(Map);
                 // Update Factories
                 foreach (var structure in Map.GetStructuresSnapshot().OfType<IndustrialBuilding>())
                 {
@@ -96,7 +114,7 @@ namespace Sudo_Make_Road.Model
                 _roadNetworkChangedThisTick = false;
             }
             // Forest animation refresh
-            GlobalForestAnimator.UpdateForest(elapsedTime/ 10);
+            GlobalForestAnimator.UpdateForest(elapsedTime / 10);
         }
         public async Task<bool> TrySendVehicleToRepairAsync(Vehicle vehicle)
         {
@@ -209,9 +227,9 @@ namespace Sudo_Make_Road.Model
             // sliderValue <= 2 maps 1:1. For > 2, it scales up to 4.
             double multiplier = sliderValue <= 2.0 ? sliderValue : (sliderValue * 2.0) - 2.0;
 
-            _lastActiveSpeed  = sliderValue;
-            SpeedMultiplier   = multiplier;
-            IsPaused          = false;
+            _lastActiveSpeed = sliderValue;
+            SpeedMultiplier = multiplier;
+            IsPaused = false;
 
             _gameTimer.Interval = 16.0 / multiplier;
             if (!_gameTimer.Enabled)

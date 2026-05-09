@@ -12,5 +12,6 @@ namespace Sudo_Make_Road.Model.MapRelated
             StaticObject = so;
             RelativeOffset = ro;
         }
+        public Tile() { } // for serialization
     }
 }

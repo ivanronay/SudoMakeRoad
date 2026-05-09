@@ -1,6 +1,5 @@
 ﻿using Sudo_Make_Road.Model;
 using Sudo_Make_Road.ViewModel.ViewModels;
-using System;
 using System.Windows;
 
 namespace Sudo_Make_Road
@@ -81,7 +80,8 @@ namespace Sudo_Make_Road
 
                 _mainWindow = new MainWindow { DataContext = viewModel, WindowStartupLocation = WindowStartupLocation.CenterScreen };
 
-                gameModel.GameOver += (s, args) => {
+                gameModel.GameOver += (s, args) =>
+                {
                     MessageBox.Show("Game Over");
                     _mainWindow.Dispatcher.Invoke(() => _mainWindow.Close());
                 };
