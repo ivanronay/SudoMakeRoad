@@ -23,11 +23,16 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Speed = speed;
         }
         // Moves the car slightly towards the target. Returns TRUE if it arrived.
-        public bool DriveTowards(Vector<int> targetGrid, double deltaTime, Map map)
+        public bool DriveTowards(Vector<int> targetGrid, double deltaTime, Map map, TrafficRegistry? traffic = null)
         {
             if (map != null && map.GetTile(targetGrid).StaticObject is TrafficLightJunction tj)
                 if (tj.GreenLight != GridPosition - targetGrid)
                     return false;
+
+            // Check if the next tile is free to enter
+            Vector<int> intDirection = targetGrid - GridPosition;
+            if (traffic != null && !traffic.TryReserve(targetGrid, intDirection, this))
+                return false; // Waiting in place...
 
             // Convert GRID destination into decimal WORLD coordinates
             Vector<double> targetWorld = Vector.IntToDouble(targetGrid);
@@ -35,7 +40,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             // Get the raw direction vector pointing from the car to the target
             Vector<double> direction = targetWorld - WorldPosition;
 
-            // Calculate exact distance using Pythagorean theorem (from Vector library)
             double distanceToTarget = Vector.TwoNorm(direction);
             DistanceToTarget = distanceToTarget; // Only for the animatior
 
@@ -45,6 +49,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             // Did we arrive? (0.05 is a tiny buffer to prevent floating-point math errors)
             if (distanceToTarget <= stepDistance || distanceToTarget < 0.05)
             {
+                // Release the old tile before moving
+                if (traffic != null && LastDirection != Vector.ZERO)
+                    traffic.Release(GridPosition, LastDirection, this);
+
                 LastDirection = targetGrid - GridPosition;
 
                 // Snap perfectly to the center of the tile
