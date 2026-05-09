@@ -56,6 +56,30 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             }
         }
 
+        public bool TryGetBlockingVehicle(Vector<int> tile, Vector<int> direction, Vehicle requester, out Vehicle? blocker)
+        {
+            blocker = null; // Default: no one is blocking
+
+            if (!_registry.ContainsKey(tile)) return false;
+
+            Dictionary<Vector<int>, Vehicle> occupants = _registry[tile];
+            Vector<int> opposite = -direction;
+
+            foreach (var (existingDir, existingVehicle) in occupants)
+            {
+                if (existingVehicle == requester) continue;
+                
+                if (existingDir != opposite)
+                {
+                    // This vehicle is blocking us (same direction or perpendicular)
+                    blocker = existingVehicle;
+                    return true; 
+                }
+            }
+
+            return false;
+        }
+
         // We need rebuild because we can bux and sell vehicles, and that could break the logic
         // So we rebuild every update
         public void Rebuild(IEnumerable<Vehicle> vehicles)
