@@ -1,7 +1,9 @@
+using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
+using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 {
