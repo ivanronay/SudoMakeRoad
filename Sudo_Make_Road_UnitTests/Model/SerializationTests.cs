@@ -95,8 +95,13 @@ namespace Sudo_Make_Road_UnitTests.Model
         {
             var model = new GameModel();
             model.GenerateMap(50, 1);
+            var station = new Station(new(5, 5));
+            model.Stations.Add(station);
+            station.PlaceOn(station.Position, model.Map);
+            station.Initialize(station.BoundStructure, model.Economy);
             var serialized = MessagePackSerializer.Serialize(model, _options);
             var deserialized = MessagePackSerializer.Deserialize<GameModel>(serialized, _options);
+            deserialized.GameLoaded();
             Assert.NotNull(deserialized);
             Assert.NotNull(deserialized.Map);
             Assert.Equal(model.Map.Width, deserialized.Map.Width);

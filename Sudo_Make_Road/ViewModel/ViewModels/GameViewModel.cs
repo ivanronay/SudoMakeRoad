@@ -151,6 +151,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             DecreaseCommand = new DelegateCommand((_) =>
             {
                 var delmodel = FileLoader.LoadModel("Autosave.smr");
+                delmodel.GameLoaded();
                 //_model.DecreaseSpeed();
             });
             PauseCommand = new DelegateCommand((_) =>

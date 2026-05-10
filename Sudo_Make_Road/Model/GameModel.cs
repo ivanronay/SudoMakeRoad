@@ -67,6 +67,31 @@ namespace Sudo_Make_Road.Model
             StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
+        public void GameLoaded()
+        {
+            Map.TileChanged += OnTileChanged;
+            foreach (var structure in Map.Structures)
+            {
+                if (structure is Station station)
+                {
+                    station.PlaceOn(station.Position, Map);
+                    station.Initialize(station.BoundStructure, Economy);
+                    Stations.Add(station);
+                }
+                else if (structure is Garage garage)
+                {
+                    garage.PlaceOn(garage.Position, Map);
+                    Garages.Add(garage);
+                }
+            }
+            foreach (var vehicle in Vehicles)
+            {
+                if (vehicle.IsCurrentlyRepairing && Map.GetTile(vehicle.GridPosition).StaticObject is Garage garage)
+                {
+                    garage.EnterForRepair(vehicle);
+                }
+            }
+        }
         void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
             elapsedTime++;
