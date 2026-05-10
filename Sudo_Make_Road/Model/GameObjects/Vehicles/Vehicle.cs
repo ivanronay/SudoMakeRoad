@@ -40,6 +40,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public virtual int DriveFrames => 12;
         public virtual int TurnFrames => 12;
         public virtual int LoadFrames => 12;
+        
         public Vector<int>? PreviousGridPosition { get; private set; } = null;
         private Random random = new Random();
         public Vehicle(double hueColor = 230)
@@ -81,11 +82,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
                 // Both conditions satisfied: time elapsed AND no more cargo to transfer.
                 _waitUntilTick = -1;
-
-                if (current != null)
-                {
-                    current.Exit(this);
-                }
             }
 
             // If we dont created pathfinder yet, we make one
@@ -107,8 +103,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                     {
                         if (!destStation.TryEnter(this))
                         {
-                            // Station is full, wait here, maybe some signaling animation of waiting??
-                            // Animator.UpdateVisuals(this, true, deltaTime);
+                            // Station is full, wait here
+                            Animator.UpdateVisuals(this, false, deltaTime);
                             return;
                         }
                     }
@@ -150,14 +146,23 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                     }
                 }
 
+                Vector<int> oldGridPos = Motor.GridPosition;
+
                 // Motor handles the float math and returns true when we hit the center of the tile
                 bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime * speedMod, map, this, traffic);
 
                 if (arrivedAtTile)
                 {
                     // Save previous position
-                    PreviousGridPosition = Motor.GridPosition;
+                    PreviousGridPosition = oldGridPos;
                     Navigator.PopTile();
+
+                    // If we just left a station, we need to physically exit it so others can enter
+                    var oldStaticObj = map.GetTile(oldGridPos).StaticObject;
+                    if (oldStaticObj is Station oldStation)
+                    {
+                        oldStation.Exit(this);
+                    }
 
                     if (!Navigator.HasPath)
                     {
