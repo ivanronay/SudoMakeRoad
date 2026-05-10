@@ -23,6 +23,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         private int _waitUntilTick = -1;
         // currently repairing
         public bool IsCurrentlyRepairing { get; set; } = false;
+        public bool IsParked => _waitUntilTick >= 0 || IsCurrentlyRepairing;
 
         // Continous cargo transfer timer
         protected double _transferTimer = 0.0;
@@ -39,9 +40,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public virtual int DriveFrames => 12;
         public virtual int TurnFrames => 12;
         public virtual int LoadFrames => 12;
+        
         public Vector<int>? PreviousGridPosition { get; private set; } = null;
-        public Vehicle(double speed = 3.0, double hueColor = 230)
+        private Random random = new Random();
+        public Vehicle(double hueColor = 230)
         {
+            double speed = random.NextDouble() * 3.0 + 2.0;
             Motor = new VehicleMotor(speed);
             Navigator = new VehicleNavigator();
             Condition = 100;
@@ -49,7 +53,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             HueColor = hueColor;
         }
 
-        public void Update(double deltaTime, Map map, int currentTick)
+        public void Update(double deltaTime, Map map, int currentTick, TrafficRegistry? traffic = null)
         {
             if (IsCurrentlyRepairing)
             {
@@ -90,15 +94,47 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (Navigator.HasPath)
             {
                 Vector<int> nextTile = Navigator.PeekNextTile();
+
+                // Check occupancy if this is our destination station
+                if (Navigator.IsApproachingDestination && !Navigator.IsHeadingToRepair)
+                {
+                    var staticObj = map.GetTile(nextTile).StaticObject;
+                    if (staticObj is Station destStation)
+                    {
+                        if (!destStation.TryEnter(this))
+                        {
+                            // Station is full, wait here
+                            Animator.UpdateVisuals(this, false, deltaTime);
+                            return;
+                        }
+                    }
+                }
+
+                // Speed matching logic
+                double followSpeedMod = 1.0;
+                if (traffic != null)
+                {
+                    Vector<int> myDirection = nextTile - Motor.GridPosition;
+                    if (traffic.TryGetBlockingVehicle(nextTile, myDirection, this, out Vehicle? blocker) && blocker != null)
+                    {
+                        // If the blocker is going in the exact same direction, match its speed
+                        if (blocker.Motor.CurrentGridDirection == myDirection)
+                        {
+                            if (blocker.Motor.Speed < Motor.Speed)
+                                followSpeedMod = blocker.Motor.Speed / Motor.Speed;
+                        }
+                    }
+                }
+
                 // This is for dynamic turning speed
-                double speedMod = 1.0;
+                double speedMod = followSpeedMod;
                 if (Animator.State == AnimState.Turning)
                 {
                     // Turning fixes
                     if (Animator.CurrentTurn is TurnType.E_to_N or TurnType.N_to_W or TurnType.W_to_S or TurnType.S_to_E)
-                        speedMod = 0.66;
+                        speedMod *= 0.66; // Multiplying now for speed matching !!!
                     else
-                        speedMod = 1.5;
+                        speedMod *= 1.5;
                 }
 
                 if (Navigator.IsHeadingToRepair)
@@ -110,14 +146,23 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                     }
                 }
 
+                Vector<int> oldGridPos = Motor.GridPosition;
+
                 // Motor handles the float math and returns true when we hit the center of the tile
-                bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime * speedMod, map);
+                bool arrivedAtTile = Motor.DriveTowards(nextTile, deltaTime * speedMod, map, this, traffic);
 
                 if (arrivedAtTile)
                 {
                     // Save previous position
-                    PreviousGridPosition = Motor.GridPosition;
+                    PreviousGridPosition = oldGridPos;
                     Navigator.PopTile();
+
+                    // If we just left a station, we need to physically exit it so others can enter
+                    var oldStaticObj = map.GetTile(oldGridPos).StaticObject;
+                    if (oldStaticObj is Station oldStation)
+                    {
+                        oldStation.Exit(this);
+                    }
 
                     if (!Navigator.HasPath)
                     {
@@ -135,6 +180,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                         {
                             StartWaitTicks(currentTick, 100);
                             _transferTimer = 0;
+
+                            // Release our reservation when parked at a station
+                            if (traffic != null)
+                                traffic.Release(Motor.GridPosition, this);
                         }
                     }
                 }
@@ -196,7 +245,18 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 Motor.WorldPosition = Vector.IntToDouble(value);
             }
         }
-        public bool AddStop(Station station) => Navigator.AddStop(station);
+        public bool AddStop(Station station)
+        {
+            if (Navigator.AddStop(station))
+            {
+                if (_waitUntilTick >= 0)
+                {
+                    _waitUntilTick = 0; 
+                }
+                return true;
+            }
+            return false;
+        }
         public bool RemoveStop(Station station) => Navigator.RemoveStop(station);
         public abstract bool IsStationCompatible(Station station);
         #endregion
