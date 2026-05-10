@@ -42,9 +42,9 @@ namespace Sudo_Make_Road.Model
         public IPathfinder Pathfinder { get; } = new Pathfinder();
         [Key(10)]
         public List<Vehicle> Vehicles { get; private set; } = new List<Vehicle>();
-        [Key(11)]
+        [IgnoreMember]
         public List<Station> Stations { get; private set; } = new List<Station>();
-        [Key(12)]
+        [IgnoreMember]
         public List<Garage> Garages { get; private set; } = new();
 
         [IgnoreMember]
@@ -87,7 +87,7 @@ namespace Sudo_Make_Road.Model
             }
             if (Map != null)
             {
-                Map.Forests?.Update(Map);
+                Map.Forests?.Update(Map, _rng);
                 // Update Factories
                 foreach (var structure in Map.GetStructuresSnapshot().OfType<IndustrialBuilding>())
                 {

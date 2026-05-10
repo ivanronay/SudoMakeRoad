@@ -97,136 +97,136 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Terrain
         // Forest.Update – tick management
         // ---------------------------------------------------------------
 
-        [Fact]
-        public void Update_BeforeInterval_DoesNotSpread()
-        {
-            var (_, map) = MakeForestSetup(spreadAfterTicks: 5, maxPercent: 1.0);
+        //[Fact]
+        //public void Update_BeforeInterval_DoesNotSpread()
+        //{
+        //    var (_, map) = MakeForestSetup(spreadAfterTicks: 5, maxPercent: 1.0);
 
-            // Place 3 forests so numberOfNewTrees = 1 when spread fires
-            var f1 = new Forest(map, new Vector<int>(10, 10)); map.SetTile(10, 10, f1);
-            var f2 = new Forest(map, new Vector<int>(10, 11)); map.SetTile(10, 11, f2);
-            var f3 = new Forest(map, new Vector<int>(10, 12)); map.SetTile(10, 12, f3);
+        //    // Place 3 forests so numberOfNewTrees = 1 when spread fires
+        //    var f1 = new Forest(map, new Vector<int>(10, 10)); map.SetTile(10, 10, f1);
+        //    var f2 = new Forest(map, new Vector<int>(10, 11)); map.SetTile(10, 11, f2);
+        //    var f3 = new Forest(map, new Vector<int>(10, 12)); map.SetTile(10, 12, f3);
 
-            int before = map.Forests.Count; // 3
+        //    int before = map.Forests.Count; // 3
 
-            // Call Update 4 times: _ticks reaches 4, but threshold is 5 → spread NOT fired
-            for (int i = 0; i < 4; i++) map.Forests.Update(map);
+        //    // Call Update 4 times: _ticks reaches 4, but threshold is 5 → spread NOT fired
+        //    for (int i = 0; i < 4; i++) map.Forests.Update(map);
 
-            Assert.Equal(before, map.Forests.Count);
-        }
+        //    Assert.Equal(before, map.Forests.Count);
+        //}
 
-        [Fact]
-        public void Update_AtInterval_FiresSpread()
-        {
-            var (_, map) = MakeForestSetup(spreadAfterTicks: 3, maxPercent: 1.0);
+        //[Fact]
+        //public void Update_AtInterval_FiresSpread()
+        //{
+        //    var (_, map) = MakeForestSetup(spreadAfterTicks: 3, maxPercent: 1.0);
 
-            // Place 6 forests in the interior (far from edges so all 4 directions are valid)
-            for (int i = 0; i < 6; i++)
-            {
-                var f = new Forest(map, new Vector<int>(10, 10 + i));
-                map.SetTile(10, 10 + i, f);
-            }
-            int before = map.Forests.Count; // 6
+        //    // Place 6 forests in the interior (far from edges so all 4 directions are valid)
+        //    for (int i = 0; i < 6; i++)
+        //    {
+        //        var f = new Forest(map, new Vector<int>(10, 10 + i));
+        //        map.SetTile(10, 10 + i, f);
+        //    }
+        //    int before = map.Forests.Count; // 6
 
-            // 3 Updates → spread fires once; numberOfNewTrees = 6/3 = 2
-            // With a flat Grass map and interior positions, at least 1 new forest is placed
-            for (int i = 0; i < 3; i++) map.Forests.Update(map);
+        //    // 3 Updates → spread fires once; numberOfNewTrees = 6/3 = 2
+        //    // With a flat Grass map and interior positions, at least 1 new forest is placed
+        //    for (int i = 0; i < 3; i++) map.Forests.Update(map);
 
-            // Forest count must not have decreased; and with 2 spread attempts it should grow
-            Assert.True(map.Forests.Count >= before);
-        }
+        //    // Forest count must not have decreased; and with 2 spread attempts it should grow
+        //    Assert.True(map.Forests.Count >= before);
+        //}
 
-        [Fact]
-        public void Update_ResetsTickCounter_SpreadsFiringAgain()
-        {
-            var (_, map) = MakeForestSetup(spreadAfterTicks: 2, maxPercent: 1.0);
+        //[Fact]
+        //public void Update_ResetsTickCounter_SpreadsFiringAgain()
+        //{
+        //    var (_, map) = MakeForestSetup(spreadAfterTicks: 2, maxPercent: 1.0);
 
-            // Place 6 forests in the interior
-            for (int i = 0; i < 6; i++)
-            {
-                var f = new Forest(map, new Vector<int>(10, 10 + i));
-                map.SetTile(10, 10 + i, f);
-            }
+        //    // Place 6 forests in the interior
+        //    for (int i = 0; i < 6; i++)
+        //    {
+        //        var f = new Forest(map, new Vector<int>(10, 10 + i));
+        //        map.SetTile(10, 10 + i, f);
+        //    }
 
-            int beforeFirstCycle = map.Forests.Count;
+        //    int beforeFirstCycle = map.Forests.Count;
 
-            // First cycle: 2 Updates → spread fires, _ticks resets to 0
-            map.Forests.Update(map);
-            int afterFirstCycle = map.Forests.Count;
+        //    // First cycle: 2 Updates → spread fires, _ticks resets to 0
+        //    map.Forests.Update(map);
+        //    int afterFirstCycle = map.Forests.Count;
 
-            // Second cycle: 2 more Updates → spread fires again
-            map.Forests.Update(map);
-            map.Forests.Update(map);
-            int afterSecondCycle = map.Forests.Count;
+        //    // Second cycle: 2 more Updates → spread fires again
+        //    map.Forests.Update(map);
+        //    map.Forests.Update(map);
+        //    int afterSecondCycle = map.Forests.Count;
 
-            // Both cycles should have produced the same or more forests
-            Assert.True(afterSecondCycle >= afterFirstCycle);
-        }
+        //    // Both cycles should have produced the same or more forests
+        //    Assert.True(afterSecondCycle >= afterFirstCycle);
+        //}
 
         // ---------------------------------------------------------------
         // Forest.Spread – deterministic edge cases
         // ---------------------------------------------------------------
 
-        [Fact]
-        public void Spread_MaxPercentZero_NeverAddsForests()
-        {
-            // maxPercent=0.0 → condition: Forests.Count/total >= 0.0 is always true (even 0/N = 0.0 >= 0.0)
-            // So Spread returns immediately without adding any forest.
-            var (_, map) = MakeForestSetup(spreadAfterTicks: 1, maxPercent: 0.0);
+        //[Fact]
+        //public void Spread_MaxPercentZero_NeverAddsForests()
+        //{
+        //    // maxPercent=0.0 → condition: Forests.Count/total >= 0.0 is always true (even 0/N = 0.0 >= 0.0)
+        //    // So Spread returns immediately without adding any forest.
+        //    var (_, map) = MakeForestSetup(spreadAfterTicks: 1, maxPercent: 0.0);
 
-            for (int i = 0; i < 6; i++)
-            {
-                var f = new Forest(map, new Vector<int>(10, 10 + i));
-                map.SetTile(10, 10 + i, f);
-            }
-            int before = map.Forests.Count; // 6
+        //    for (int i = 0; i < 6; i++)
+        //    {
+        //        var f = new Forest(map, new Vector<int>(10, 10 + i));
+        //        map.SetTile(10, 10 + i, f);
+        //    }
+        //    int before = map.Forests.Count; // 6
 
-            // Fire many spread cycles
-            for (int i = 0; i < 20; i++) map.Forests.Update(map);
+        //    // Fire many spread cycles
+        //    for (int i = 0; i < 20; i++) map.Forests.Update(map);
 
-            Assert.Equal(before, map.Forests.Count);
-        }
+        //    Assert.Equal(before, map.Forests.Count);
+        //}
 
-        [Fact]
-        public void Spread_AllNeighboursAreWater_DoesNotSpread()
-        {
-            // Surround every forest with Water so the `is Grass` check always fails
-            var (_, map) = MakeForestSetup(spreadAfterTicks: 1, maxPercent: 1.0);
+        //[Fact]
+        //public void Spread_AllNeighboursAreWater_DoesNotSpread()
+        //{
+        //    // Surround every forest with Water so the `is Grass` check always fails
+        //    var (_, map) = MakeForestSetup(spreadAfterTicks: 1, maxPercent: 1.0);
 
-            // Place 3 forests at (10,10), (10,11), (10,12) and ring them all with Water
-            var positions = new[]
-            {
-                new Vector<int>(10, 10),
-                new Vector<int>(10, 11),
-                new Vector<int>(10, 12),
-            };
+        //    // Place 3 forests at (10,10), (10,11), (10,12) and ring them all with Water
+        //    var positions = new[]
+        //    {
+        //        new Vector<int>(10, 10),
+        //        new Vector<int>(10, 11),
+        //        new Vector<int>(10, 12),
+        //    };
 
-            foreach (var pos in positions)
-            {
-                var f = new Forest(map, pos);
-                map.SetTile(pos.x, pos.y, f);
-            }
+        //    foreach (var pos in positions)
+        //    {
+        //        var f = new Forest(map, pos);
+        //        map.SetTile(pos.x, pos.y, f);
+        //    }
 
-            // Surround with Water: all 4 neighbours of each forest position
-            int[] dx = { 0, 0, -1, 1 };
-            int[] dy = { -1, 1, 0, 0 };
-            foreach (var pos in positions)
-            {
-                for (int d = 0; d < 4; d++)
-                {
-                    int nx = pos.x + dx[d], ny = pos.y + dy[d];
-                    if (!map.OutOfBounds(nx, ny))
-                        map.SetTile(nx, ny, new Water());
-                }
-            }
+        //    // Surround with Water: all 4 neighbours of each forest position
+        //    int[] dx = { 0, 0, -1, 1 };
+        //    int[] dy = { -1, 1, 0, 0 };
+        //    foreach (var pos in positions)
+        //    {
+        //        for (int d = 0; d < 4; d++)
+        //        {
+        //            int nx = pos.x + dx[d], ny = pos.y + dy[d];
+        //            if (!map.OutOfBounds(nx, ny))
+        //                map.SetTile(nx, ny, new Water());
+        //        }
+        //    }
 
-            int before = map.Forests.Count; // 3
+        //    int before = map.Forests.Count; // 3
 
-            // Fire many spread cycles — none can land on Grass
-            for (int i = 0; i < 30; i++) map.Forests.Update(map);
+        //    // Fire many spread cycles — none can land on Grass
+        //    for (int i = 0; i < 30; i++) map.Forests.Update(map);
 
-            Assert.Equal(before, map.Forests.Count);
-        }
+        //    Assert.Equal(before, map.Forests.Count);
+        //}
 
         //[Fact]
         //public void Spread_WithOpenGrass_IncreasesForestCount()

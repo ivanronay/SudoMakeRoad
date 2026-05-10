@@ -34,8 +34,6 @@ namespace Sudo_Make_Road.Model.MapRelated
                 return new List<Structure>(Structures);
             }
         }
-        [IgnoreMember]
-        private Random _rng;
         public Map() { } // for deserialization
         public Map(int width, int height, Random rng)
         {
@@ -44,8 +42,7 @@ namespace Sudo_Make_Road.Model.MapRelated
             int area = Width * Height;
             Tiles = new Tile[Width, Height];
             Structures = new HashSet<Structure>(50);
-            Forests = new ForestCollection(rng, spreadAfterTicks: 60 * 3, maxPercentOfMap: 20d);
-            _rng = rng;
+            Forests = new ForestCollection(spreadAfterTicks: 60 * 3, maxPercentOfMap: 20d);
 
             // Pálya feltöltése fűvel
             for (int y = 0; y < Height; y++)
@@ -54,26 +51,26 @@ namespace Sudo_Make_Road.Model.MapRelated
 
             // # 3 Rivers: Start at a lake / random map edge and "randomly" walk towards other water source?
             int riverCount = Math.Max(2, area / 2500);
-            RiverGenerator.Generate(this, new RiverConfig(rng: _rng, MinNumberOfRivers: 1, MaxNumberOfRivers: riverCount, Width: 3));
+            RiverGenerator.Generate(this, new RiverConfig(rng: rng, MinNumberOfRivers: 1, MaxNumberOfRivers: riverCount, Width: 3));
 
             // Random seed points for water and grow them into clumps (cellular approach)
             int lakeCount = Math.Max(1, area / 1300);
-            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: _rng, NumberOfLakes: lakeCount, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.6));
+            LakeGenerator lg = new LakeGenerator(new LakeConfig(rng: rng, NumberOfLakes: lakeCount, MinTiles: 15, MaxTiles: 60, MinDistanceFromLakes: 15, GrowthChance: 0.6));
             lg.Generate(this);
 
 
             // # 4 Forests: Scatter forests across the map (can be in clusters)
-            ForestGenerator fg = new ForestGenerator(new ForestConfig(Rng: _rng, Density: 0.005, BaseSize: 20, SizeVariance: 10, ClusterRadius: 10));
+            ForestGenerator fg = new ForestGenerator(new ForestConfig(Rng: rng, Density: 0.005, BaseSize: 20, SizeVariance: 10, ClusterRadius: 10));
             fg.Generate(this);
 
             // # 5 Cities: Place them on open grass terrain spaced apart
             int cityCount = Math.Max(2, area / 2000);
-            CityGenerator cityGen = new CityGenerator(new CityConfig(rng: _rng, numberOfCities: cityCount));
+            CityGenerator cityGen = new CityGenerator(new CityConfig(rng: rng, numberOfCities: cityCount));
             var placedCities = cityGen.GenerateCities(this); // We take
 
             int industrialCount = Math.Max(3, area / 1000);
             // # 6 Resource Structures: Scattered across the map
-            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: _rng, numberOfBuildings: industrialCount));
+            IndustrialGenerator industrialGen = new IndustrialGenerator(new IndustrialConfig(rng: rng, numberOfBuildings: industrialCount));
             industrialGen.Generate(this, placedCities);
             // Néhány város lerakása véletlenszerűen
         }

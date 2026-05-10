@@ -1,14 +1,18 @@
+using MessagePack;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Terrain
 {
-    public sealed class Forest : IStaticObject, IRemovable
+    [MessagePackObject(AllowPrivate = true)]
+    public sealed partial class Forest : IStaticObject, IRemovable
     {
 
         #region Fields and Properties
+        [Key(0)]
         public Vector<int> Position { get; private set; }
+        [Key(1)]
         public int NumberOfTrees { get; private set; }
         public const int MaxTrees = 4;
         #endregion
@@ -32,6 +36,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Terrain
         #endregion
 
         #region IRemovable
+        [Key(2)]
         public bool IsLocked => false;
         public int CostOfRemoval(Vector<int> pos, Map map) => 5 * NumberOfTrees;
         public void RemoveFrom(Vector<int> pos, Map map)
