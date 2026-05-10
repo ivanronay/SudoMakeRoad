@@ -201,7 +201,7 @@ namespace Sudo_Make_Road
                 {
                     var staticObj = ViewModel._model.Map.GetTile(new Vector<int>(x, y)).StaticObject;
 
-                    // 1. Draw Animated Traffic Lights
+                    // Draw Animated Traffic Lights
                     if (drawDetails && staticObj is TrafficLightJunction trafficLight)
                     {
                         BitmapSource lightTexture = ViewModel.AnimationTextureProvider.GetTrafficLightFrame(trafficLight.CurrentVisualFrame);
@@ -209,7 +209,7 @@ namespace Sudo_Make_Road
                         dc.DrawImage(lightTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
                     }
 
-                    // 2. Draw Animated Garages
+                    // Draw Animated Garages
                     else if (staticObj is Garage garage)
                     {
                         int frame = drawDetails ? garage.Animator.CurrentFrame : 0;
@@ -229,7 +229,7 @@ namespace Sudo_Make_Road
                 {
                     continue;
                 }
-                // 1. Get the current frame from the Animator state machine
+                // Get the current frame from the Animator state machine
                 string vType = vehicle.GetType().Name;
                 BitmapSource vehicleTexture = ViewModel.AnimationTextureProvider.GetVehicleFrame(
                     vType,
@@ -239,13 +239,14 @@ namespace Sudo_Make_Road
                     vehicle.Animator.CurrentFrame,
                     vehicle.HueColor
                 );
+                int tileSizeWithOffset = MapViewModel.WORLD_TILE_SIZE - 5;
 
                 // USE VISUAL POSITION HERE (It has the Right-Side offset and Bezier Curves applied!)
                 dc.DrawImage(vehicleTexture, new Rect(
                     vehicle.Animator.VisualPosition.x * MapViewModel.WORLD_TILE_SIZE,
                     vehicle.Animator.VisualPosition.y * MapViewModel.WORLD_TILE_SIZE,
-                    MapViewModel.WORLD_TILE_SIZE,
-                    MapViewModel.WORLD_TILE_SIZE
+                    tileSizeWithOffset,
+                    tileSizeWithOffset
                 ));
             }
         }
@@ -260,7 +261,7 @@ namespace Sudo_Make_Road
 
             double tileSize = MapViewModel.WORLD_TILE_SIZE;
 
-            double treeSize = tileSize * 0.85;
+            double treeSize = tileSize * 0.65;
 
             // The maximum distance we can push a tree before it hits the tile edge
             double edgeOffset = tileSize * 0.30;
@@ -283,7 +284,7 @@ namespace Sudo_Make_Road
                         // 2. Draw the trees
                         switch (forest.NumberOfTrees)
                         {
-                            case 1: // 1 Huge tree in the center
+                            case 1: // 1 tree in the center
                                 dc.DrawImage(treeTexture, new Rect(pixelX + centerOffset, pixelY + centerOffset, treeSize, treeSize));
                                 break;
 
@@ -306,7 +307,6 @@ namespace Sudo_Make_Road
                                 break;
                         }
 
-                        // 3. REMOVE THE CLIP
                         // Crucial! If you don't Pop, the rest of the map will disappear.
                         dc.Pop();
                     }

@@ -374,22 +374,6 @@
     <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_7.png" />
     <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_8.png" />
     <None Remove="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_9.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_0.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_1.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_10.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_11.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_12.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_13.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_14.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_15.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_2.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_3.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_4.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_5.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_6.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_7.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_8.png" />
-    <None Remove="Assets\Images\Animations\Water\Water_9.png" />
     <None Remove="Assets\Images\Animations\Water\Water__0.png" />
     <None Remove="Assets\Images\Animations\Water\Water__1.png" />
     <None Remove="Assets\Images\Animations\Water\Water__2.png" />
@@ -425,7 +409,6 @@
     <None Remove="Assets\Images\SimpleTiles\tree_with_bgr.png" />
     <None Remove="Assets\Images\SimpleTiles\water.png" />
     <None Remove="Assets\Images\SimpleTiles\water2.jpg" />
-    <None Remove="Assets\Images\SimpleTiles\water3.png" />
     <None Remove="Assets\Images\Structures\Bakery.jpg" />
     <None Remove="Assets\Images\Structures\Bakery2.png" />
     <None Remove="Assets\Images\Structures\Farm.jpg" />
@@ -1540,54 +1523,6 @@
     <Resource Include="Assets\Images\Animations\Vehicle\MetallurgyTruck\Turn_W_to_S_9.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_0.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_1.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_10.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_11.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_12.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_13.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_14.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_15.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_2.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_3.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_4.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_5.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_6.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_7.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_8.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Images\Animations\Water\Water_9.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
     <Resource Include="Assets\Images\Animations\Water\Water__0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -1759,9 +1694,6 @@
     <Resource Include="Assets\Images\SimpleTiles\water2.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Images\SimpleTiles\water3.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Resource>
     <Resource Include="Assets\Images\Structures\Bakery.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
@@ -1810,6 +1742,57 @@
     <Resource Include="Assets\Images\Weather\SnowOverlay.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Assets\Images\Animations\Water\Water_0.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_1.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_10.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_11.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_12.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_13.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_14.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_15.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_4.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_5.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_6.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_7.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_8.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Images\Animations\Water\Water_9.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>
