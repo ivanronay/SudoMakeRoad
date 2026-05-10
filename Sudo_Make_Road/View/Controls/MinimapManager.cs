@@ -58,10 +58,10 @@ namespace Sudo_Make_Road.ViewModel.Renderers
         {
             byte r, g, b;
 
-            if (staticObj is Water) { r = 0; g = 50; b = 200; }
-            else if (staticObj is Grass) { r = 50; g = 180; b = 50; }
-            else if (staticObj is Forest) { r = 20; g = 100; b = 20; }
-            else if (staticObj is Road || staticObj is Bridge) { r = 100; g = 100; b = 100; }
+            if (staticObj is Water) { r = 74; g = 115; b = 158; }
+            else if (staticObj is Grass) { r = 98; g = 102; b = 51; }
+            else if (staticObj is Forest) { r = 100; g = 125; b = 85; }
+            else if (staticObj is Road || staticObj is Bridge) { r = 169; g = 104; b = 104; }
             else { r = 220; g = 100; b = 50; } // Cities, Garages, Stations, Industrial buildings
 
             int index = (y * stride) + (x * 4);
