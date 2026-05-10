@@ -120,6 +120,12 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 }
             }
         }
+
+        public void OnAfterSerialize(Economy economy)
+        {
+            _economy = economy;
+            _closeDelayTimer = 0;
+        }
         #endregion
 
         #region IPlaceable

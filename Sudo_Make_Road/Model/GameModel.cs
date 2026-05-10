@@ -11,7 +11,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 namespace Sudo_Make_Road.Model
 {
     [MessagePackObject(AllowPrivate = true)]
-    public partial class GameModel
+    public partial class GameModel : IMessagePackSerializationCallbackReceiver
     {
         [Key(0)]
         private int _seed = 104;
@@ -67,7 +67,15 @@ namespace Sudo_Make_Road.Model
             StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
-        public void GameLoaded()
+        public void OnBeforeSerialize()
+        {
+            foreach (var vehicle in Vehicles)
+            {
+                vehicle.Navigator.OnBeforeSerialize();
+                vehicle.Cargo.OnBeforeSerialize();
+            }
+        }
+        public void OnAfterDeserialize()
         {
             Map.TileChanged += OnTileChanged;
             foreach (var structure in Map.Structures)
@@ -80,6 +88,7 @@ namespace Sudo_Make_Road.Model
                 }
                 else if (structure is Garage garage)
                 {
+                    garage.OnAfterSerialize(Economy);
                     garage.PlaceOn(garage.Position, Map);
                     Garages.Add(garage);
                 }
@@ -90,6 +99,8 @@ namespace Sudo_Make_Road.Model
             }
             foreach (var vehicle in Vehicles)
             {
+                vehicle.Navigator.OnAfterDeserialize(Map);
+                vehicle.Cargo.OnAfterDeserialize(Map);
                 if (vehicle.IsCurrentlyRepairing && Map.GetTile(vehicle.GridPosition).StaticObject is Garage garage)
                 {
                     garage.EnterForRepair(vehicle);

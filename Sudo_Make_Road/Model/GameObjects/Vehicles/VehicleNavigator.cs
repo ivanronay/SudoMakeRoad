@@ -50,6 +50,17 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             _currentStationIndex = 0;
             _pathfinder = new Pathfinder();
         }
+        public void OnBeforeSerialize()
+        {
+            _repairTargetPos = _repairTarget?.Position ?? new Vector<int>(-1, -1);
+            _routePositions = _route.Select(s => s.Position).ToList();
+        }
+
+        public void OnAfterDeserialize(Map map)
+        {
+            _repairTarget = map.OutOfBounds(_repairTargetPos) ? null : map.GetTile(_repairTargetPos).StaticObject as Garage;
+            _route = _routePositions.Select(pos => map.GetTile(pos).StaticObject as Station).Where(s => s != null).ToList()!;
+        }
         public void SetRepairDetour(Garage garage, Queue<Vector<int>> routeToGarage)
         {
             _repairTarget = garage;

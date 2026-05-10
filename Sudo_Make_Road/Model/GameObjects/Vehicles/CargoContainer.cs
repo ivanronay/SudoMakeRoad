@@ -1,5 +1,7 @@
 using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
@@ -15,8 +17,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public int Capacity { get; private set; }
         [Key(3)]
         public bool HasType { get; private set; }
+        [IgnoreMember]
+        public Station? Origin { get; private set; }
         [Key(4)]
-        public Station Origin { get; private set; }
+        private Vector<int> _originPos; // for serialization
         public event Action CargoChanged;
 
         public CargoContainer(int capacity)
@@ -28,6 +32,15 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public CargoContainer() { } // for serialization
         [IgnoreMember]
         public int FreeSpace => Math.Max(0, Capacity - Count);
+
+        public void OnBeforeSerialize()
+        {
+            _originPos = Origin?.Position ?? new Vector<int>(-1, -1);
+        }
+        public void OnAfterDeserialize(Map map)
+        {
+            Origin = map.OutOfBounds(_originPos) ? null : map.GetTile(_originPos).StaticObject as Station;
+        }
 
         public void Load(GoodsType type, int amount, Station origin)
         {

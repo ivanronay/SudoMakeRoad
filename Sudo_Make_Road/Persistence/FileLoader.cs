@@ -18,7 +18,6 @@ namespace Sudo_Make_Road.Persistence
             fullpath = Path.GetFullPath(fullpath);
             byte[] bytes = File.ReadAllBytes(fullpath);
             var model = MessagePackSerializer.Deserialize<GameModel>(bytes);
-            model.GameLoaded();
             return model;
         }
     }
