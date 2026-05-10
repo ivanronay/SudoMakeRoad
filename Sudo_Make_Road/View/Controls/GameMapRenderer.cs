@@ -239,13 +239,14 @@ namespace Sudo_Make_Road
                     vehicle.Animator.CurrentFrame,
                     vehicle.HueColor
                 );
+                int tileSizeWithOffset = MapViewModel.WORLD_TILE_SIZE - 5;
 
                 // USE VISUAL POSITION HERE (It has the Right-Side offset and Bezier Curves applied!)
                 dc.DrawImage(vehicleTexture, new Rect(
                     vehicle.Animator.VisualPosition.x * MapViewModel.WORLD_TILE_SIZE,
                     vehicle.Animator.VisualPosition.y * MapViewModel.WORLD_TILE_SIZE,
-                    MapViewModel.WORLD_TILE_SIZE,
-                    MapViewModel.WORLD_TILE_SIZE
+                    tileSizeWithOffset,
+                    tileSizeWithOffset
                 ));
             }
         }
