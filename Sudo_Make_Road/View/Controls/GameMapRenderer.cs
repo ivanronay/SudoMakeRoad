@@ -131,6 +131,8 @@ namespace Sudo_Make_Road
             // Weather render
             _weatherRenderer.DrawDynamicWeather(dc, ActualWidth, ActualHeight, 
                                                 ViewModel._model.Weather.CurrentWeather, ViewModel.MapVM.Zoom);
+            // Minimap render
+            DrawMinimap(dc);
         }
 
         private void DrawRemoveLayer(DrawingContext dc)
@@ -381,6 +383,47 @@ namespace Sudo_Make_Road
                     }
                 }
             }
+        }
+        private void DrawMinimap(DrawingContext dc)
+        {
+            if (!ViewModel.IsMinimapVisible || ViewModel.MapVM.MinimapManager.MinimapTexture == null || ViewModel._model.Map ==  null) return;
+
+            double radius = 100;
+            double margin = 30;
+
+            Point center = new Point(ActualWidth - radius - margin, radius + margin);
+            Rect mapRect = new Rect(center.X - radius, center.Y - radius, radius * 2, radius * 2);
+
+            // Make a circle for the minimap
+            dc.PushClip(new EllipseGeometry(center, radius, radius));
+
+            // Draw the lo-res texture
+            dc.DrawImage(ViewModel.MapVM.MinimapManager.MinimapTexture, mapRect);
+
+            double mapWidthTiles = ViewModel._model.Map.Width;
+            double mapHeightTiles = ViewModel._model.Map.Height;
+
+            // Calculate what percentage of the map the camera is looking at
+            double viewWidthPct = ActualWidth / (mapWidthTiles * MapViewModel.WORLD_TILE_SIZE * ViewModel.MapVM.Zoom);
+            double viewHeightPct = ActualHeight / (mapHeightTiles * MapViewModel.WORLD_TILE_SIZE * ViewModel.MapVM.Zoom);
+
+            // Calculate where the camera is located percentage-wise
+            double camXPct = ViewModel.MapVM.CameraX / (mapWidthTiles * MapViewModel.WORLD_TILE_SIZE);
+            double camYPct = ViewModel.MapVM.CameraY / (mapHeightTiles * MapViewModel.WORLD_TILE_SIZE);
+
+            // Convert percentages to minimap pixels
+            Rect cameraBox = new Rect(
+                mapRect.X + (camXPct * mapRect.Width),
+                mapRect.Y + (camYPct * mapRect.Height),
+                viewWidthPct * mapRect.Width,
+                viewHeightPct * mapRect.Height
+            );
+
+            // Draw the minimap
+            dc.DrawRectangle(null, new Pen(Brushes.White, 1), cameraBox);
+            dc.Pop();
+            // Draw a border
+            dc.DrawEllipse(null, new Pen(Brushes.White, 3), center, radius, radius);
         }
 
         private void GameMapRenderer_SizeChanged(object sender, SizeChangedEventArgs e)
