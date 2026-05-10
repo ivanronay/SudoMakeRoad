@@ -53,7 +53,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 {
                     Produce();
                 }
-                
+
                 // new multiplier in the popup
                 OnStorageChanged();
             }

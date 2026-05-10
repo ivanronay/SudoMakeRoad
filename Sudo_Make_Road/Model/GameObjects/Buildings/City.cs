@@ -1,19 +1,25 @@
+using MessagePack;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class City : Structure, IInteractive, IStoreable, IGoodsDemander
+    public partial class City : Structure, IInteractive, IStoreable, IGoodsDemander
     {
+        [Key(0)]
         public int Population { get; private set; }
+        [Key(1)]
         public int WaitingPassengers { get; private set; }
-
+        [Key(2)]
         private Dictionary<GoodsType, int> _storage = new Dictionary<GoodsType, int>();
+        [IgnoreMember]
         private Random _rng;
-        
+
         // A város fejlődéséhez szükséges pontok. Amikor eléri a limitet, nő egyet a population.
+        [Key(3)]
         private double _growthPoints = 0;
+        [IgnoreMember]
         private const double POINTS_PER_POPULATION_GROWTH = 100.0;
         public event Action StorageChanged;
         public City(Vector<int> position, int population) : base(position)
@@ -76,8 +82,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             if (AcceptedGoodsRewards.TryGetValue(type, out int rewardPerUnit))
             {
-                _growthPoints += amount * rewardPerUnit; 
-                
+                _growthPoints += amount * rewardPerUnit;
+
                 // Amíg ki tud tölteni egy szintet, növelje a City population-t
                 while (_growthPoints >= POINTS_PER_POPULATION_GROWTH)
                 {

@@ -94,7 +94,7 @@ namespace Sudo_Make_Road_UnitTests.Model
         public void GameModelSerialization()
         {
             var model = new GameModel();
-            model.GenerateMap(10, 1);
+            model.GenerateMap(50, 1);
             var serialized = MessagePackSerializer.Serialize(model, _options);
             var deserialized = MessagePackSerializer.Deserialize<GameModel>(serialized, _options);
             Assert.NotNull(deserialized);

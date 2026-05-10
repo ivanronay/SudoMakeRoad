@@ -1,27 +1,30 @@
-﻿using Sudo_Make_Road.Model.Types.Enums;
+﻿using MessagePack;
+using Sudo_Make_Road.Model.Types.Enums;
 using System.Numerics;
 
 
 namespace Sudo_Make_Road.Model.Types
 {
     // A simple 2D vector struct that supports common Vector operations
-    public readonly struct Vector<T> where T : INumber<T>
+    [MessagePackObject(AllowPrivate = true)]
+    public struct Vector<T> where T : INumber<T>
     {
         #region Attributes
-        private readonly T _x, _y;
-        public T x { get { return _x; } }
-        public T y { get { return _y; } }
+        [Key(0)]
+        public T x { get; private set; }
+        [Key(1)]
+        public T y { get; private set; }
         #endregion
 
         #region Constructors
         public Vector(T x, T y)
         {
-            _x = x;
-            _y = y;
+            this.x = x;
+            this.y = y;
         }
         public Vector()
         {
-            _x = T.Zero; _y = T.Zero;
+            x = T.Zero; y = T.Zero;
         }
         #endregion
 
@@ -46,7 +49,7 @@ namespace Sudo_Make_Road.Model.Types
         #endregion
 
         #region For Coding Experience
-        public override string ToString() => $"({_x.ToString()}, {_y.ToString()})";
+        public override string ToString() => $"({x.ToString()}, {y.ToString()})";
         public override bool Equals(object? obj)
         {
             if (obj == null) return false;
@@ -66,8 +69,8 @@ namespace Sudo_Make_Road.Model.Types
         #endregion
 
         #region Norms
-        public T OneNorm() => T.Abs(_x) + T.Abs(_y);
-        public T InfNorm() => T.Max(T.Abs(_x), T.Abs(_y));
+        public T OneNorm() => T.Abs(x) + T.Abs(y);
+        public T InfNorm() => T.Max(T.Abs(x), T.Abs(y));
         #endregion
     }
 
