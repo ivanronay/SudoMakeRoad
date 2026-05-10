@@ -1,3 +1,4 @@
+using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated;
@@ -9,14 +10,18 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
-    public class Road : Structure, IPlaceable, IRemovable
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class Road : Structure, IPlaceable, IRemovable
     {
+        [Key(0)]
         public double SpeedMultiplier { get; protected set; }
+        [IgnoreMember]
         public int CostOfRemoval => 5;
+        [Key(1)]
         public Connection Connections { get; set; } // Represents which directions this road connects to other roads
 
         #region Constructors
-        protected Road() { }
+        public Road() { }
         public Road(Connection connections, Vector<int> position = default, bool isLocked = false, double speedMultiplier = 1.0) : base(position)
         {
             IsLocked = isLocked;
@@ -58,7 +63,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         {
             int baseCost = 10; // Base cost for placing a road tile
             var tile = map.GetTile(pos).StaticObject;
-            if (tile is Road road) return 0;
+            if (tile is Road) return 0;
             if (tile is IRemovable r) return r.CostOfRemoval(pos, map) + baseCost;
             return baseCost;
         }
@@ -83,7 +88,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         #endregion
 
         #region IRemoveable
-        public bool IsLocked { get; private set; }
+        [Key(2)]
+        public virtual bool IsLocked { get; protected set; } = false;
         int IRemovable.CostOfRemoval(Vector<int> pos, Map map) => 5;
         public void RemoveFrom(Vector<int> pos, Map map)
         {

@@ -9,7 +9,7 @@ namespace Sudo_Make_Road.Persistence
         private static MessagePackSerializerOptions _options = MessagePackSerializerOptions.Standard.WithResolver(MessagePack.Resolvers.TypelessContractlessStandardResolver.Instance);
         public static void SaveModel(GameModel model, string fullpath)
         {
-            byte[] bytes = MessagePackSerializer.Serialize(model, _options);
+            byte[] bytes = MessagePackSerializer.Serialize(model);
             File.WriteAllBytes(fullpath, bytes);
         }
 
@@ -17,7 +17,8 @@ namespace Sudo_Make_Road.Persistence
         {
             fullpath = Path.GetFullPath(fullpath);
             byte[] bytes = File.ReadAllBytes(fullpath);
-            var model = MessagePackSerializer.Deserialize<GameModel>(bytes, _options);
+            var model = MessagePackSerializer.Deserialize<GameModel>(bytes);
+            model.GameLoaded();
             return model;
         }
     }

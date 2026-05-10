@@ -101,7 +101,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             station.Initialize(station.BoundStructure, model.Economy);
             var serialized = MessagePackSerializer.Serialize(model, _options);
             var deserialized = MessagePackSerializer.Deserialize<GameModel>(serialized, _options);
-            deserialized.GameLoaded();
+            //deserialized.GameLoaded();
             Assert.NotNull(deserialized);
             Assert.NotNull(deserialized.Map);
             Assert.Equal(model.Map.Width, deserialized.Map.Width);

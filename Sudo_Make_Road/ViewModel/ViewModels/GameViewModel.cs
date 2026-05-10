@@ -133,7 +133,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 ),
                 new SingleTool
                 (
-                    new SimpleTool<TrafficLightJunction>(this, new TrafficLightJunction(_model), TextureProvider.GetTexture(typeof(TrafficLightJunction)))
+                    new SimpleTool<TrafficLightJunction>(this, new TrafficLightJunction(), TextureProvider.GetTexture(typeof(TrafficLightJunction)))
                 )
             );
             ToolBar.DefaultTool = new InspectTool(this);
@@ -151,7 +151,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             DecreaseCommand = new DelegateCommand((_) =>
             {
                 var delmodel = FileLoader.LoadModel("Autosave.smr");
-                delmodel.GameLoaded();
                 //_model.DecreaseSpeed();
             });
             PauseCommand = new DelegateCommand((_) =>

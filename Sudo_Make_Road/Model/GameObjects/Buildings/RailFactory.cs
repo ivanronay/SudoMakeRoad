@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.Model.Types;
+﻿using MessagePack;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
@@ -6,9 +7,12 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class RailFactory : IndustrialBuilding, IGoodsDemander
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class RailFactory : IndustrialBuilding, IGoodsDemander
     {
+        [IgnoreMember]
         public override int ProductionInterval => 40; // 20 s
+        [IgnoreMember]
         public override int MaxStorage => 20;
         public RailFactory(Vector<int> position) : base(position)
         {

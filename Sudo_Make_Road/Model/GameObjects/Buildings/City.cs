@@ -5,6 +5,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
+    [MessagePackObject(AllowPrivate = true)]
     public partial class City : Structure, IInteractive, IStoreable, IGoodsDemander
     {
         [Key(0)]
@@ -93,6 +94,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             }
         }
 
+        [IgnoreMember]
         public int GenerationInterval => 60; // kb. 1 másodperc (60 FPS mellett)
 
         public void GeneratePassengers(int elapsedTick)

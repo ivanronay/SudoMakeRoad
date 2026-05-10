@@ -1,3 +1,4 @@
+using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
@@ -6,12 +7,17 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class Station : Structure, IInteractive, IPlaceable, IDeepCopy<Station>
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class Station : Structure, IInteractive, IPlaceable, IDeepCopy<Station>
     {
+        [IgnoreMember]
         private IStoreable _boundStructure;
+        [IgnoreMember]
         private Economy _economy;
 
+        [IgnoreMember]
         public IStoreable BoundStructure => _boundStructure;
+        public Station() : base() { }
         public Station(Vector<int> position = default) : base(position) { }
         public Station(GameModel model, Vector<int> position = default) : base(position)
         {

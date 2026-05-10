@@ -1,15 +1,12 @@
+using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
-    public class AgriTruck : Truck
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class AgriTruck : Truck
     {
         public AgriTruck() : base() { }
 

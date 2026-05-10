@@ -1,10 +1,11 @@
+using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
-using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
-    public class MetallurgyTruck : Truck
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class MetallurgyTruck : Truck
     {
         public MetallurgyTruck() : base() { }
 

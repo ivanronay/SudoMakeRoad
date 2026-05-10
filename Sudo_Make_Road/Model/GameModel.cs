@@ -83,6 +83,10 @@ namespace Sudo_Make_Road.Model
                     garage.PlaceOn(garage.Position, Map);
                     Garages.Add(garage);
                 }
+                else if (structure is TrafficLightJunction trafficLightJunction)
+                {
+                    Timer.Elapsed += trafficLightJunction.Update;
+                }
             }
             foreach (var vehicle in Vehicles)
             {
@@ -213,11 +217,21 @@ namespace Sudo_Make_Road.Model
                 {
                     Garages.Add(newGarage);
                 }
+                if (obj is TrafficLightJunction trafficLightJunction)
+                {
+                    Timer.Elapsed += trafficLightJunction.Update;
+                }
                 return true;
             }
 
             return false;
         }
+
+        private void Timer_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
         public void StartSimulation()
         {
             _gameTimer.Start();

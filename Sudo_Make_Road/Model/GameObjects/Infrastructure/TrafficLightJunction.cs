@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.Model.MapRelated;
+﻿using MessagePack;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
@@ -6,27 +7,33 @@ using System.Timers;
 
 namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
-    public class TrafficLightJunction : Road, IStaticObject, IPlaceable, IRemovable, IInteractive, IDeepCopy<TrafficLightJunction>
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class TrafficLightJunction : Road, IStaticObject, IPlaceable, IRemovable, IInteractive, IDeepCopy<TrafficLightJunction>
     {
         #region Fields and Properties
+        [Key(10)]
         private int _ticks;
+        [Key(11)]
         private int _dirIndex;
+        [Key(12)]
         private int[] _timeControl;
-        private Road? _baseRoad; // The underlying road tile this traffic light is on (for connectivity)
-        private GameModel _model;
+        [Key(13)]
+        public Road? _baseRoad { get; private set; } // The underlying road tile this traffic light is on (for connectivity)
+        [IgnoreMember]
         public Vector<int> GreenLight => Vector.Directions[_dirIndex];
+        [Key(14)]
         public int CurrentVisualFrame { get; private set; } = 0;
 
         #endregion
 
         #region Constructor
-        public TrafficLightJunction(GameModel model)
+        public TrafficLightJunction()
         {
-            _model = model;
             _ticks = 0;
             _dirIndex = 0;
-            _timeControl = new int[4] { 0, 0, 0, 0 };
+            _timeControl = new int[4] { 90, 90, 90, 90 };
         }
+        //public TrafficLightJunction() { } // for deserialization
         #endregion
 
         #region Traffic Light Logic
@@ -81,13 +88,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
             _baseRoad = (Road)map.GetTile(pos).StaticObject;
             Connections = _baseRoad.Connections;
             SpeedMultiplier = _baseRoad.SpeedMultiplier;
-            _model.Timer.Elapsed += Update;
             map.SetTile(pos, this);
         }
         #endregion
 
         #region IRemovable
-        public new bool IsLocked { get; private set; } = false;
+        [IgnoreMember]
+        public override bool IsLocked { get; protected set; } = false;
         public new int CostOfRemoval(Vector<int> pos, Map map) => 20;
         public new void RemoveFrom(Vector<int> pos, Map map)
         {
@@ -98,7 +105,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         #region DeepCopy
         public TrafficLightJunction DeepCopy()
         {
-            TrafficLightJunction copy = new TrafficLightJunction(_model);
+            TrafficLightJunction copy = new TrafficLightJunction();
             copy._ticks = this._ticks;
             copy._dirIndex = this._dirIndex;
             copy._timeControl = (int[])_timeControl.Clone();

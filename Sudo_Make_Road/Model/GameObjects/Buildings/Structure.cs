@@ -1,11 +1,26 @@
+using MessagePack;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public abstract class Structure : IStaticObject
+    [MessagePackObject(AllowPrivate = true)]
+    [Union(0, typeof(Road))]
+    [Union(1, typeof(Bridge))]
+    [Union(2, typeof(TrafficLightJunction))]
+    [Union(3, typeof(City))]
+    [Union(4, typeof(Garage))]
+    [Union(5, typeof(Station))]
+    [Union(6, typeof(Bakery))]
+    [Union(7, typeof(Farm))]
+    [Union(8, typeof(IronSmelter))]
+    [Union(9, typeof(Mine))]
+    [Union(10, typeof(RailFactory))]
+    public abstract partial class Structure : IStaticObject
     {
+        [Key(20)]
         public Vector<int> Position { get; protected set; }
 
         protected Structure(Vector<int> position)
@@ -21,17 +36,29 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         }
     }
 
-    public abstract class IndustrialBuilding : Structure, IStoreable, IInteractive
+    [MessagePackObject(AllowPrivate = true)]
+    [Union(0, typeof(Bakery))]
+    [Union(1, typeof(Farm))]
+    [Union(2, typeof(IronSmelter))]
+    [Union(3, typeof(Mine))]
+    [Union(4, typeof(RailFactory))]
+    public abstract partial class IndustrialBuilding : Structure, IStoreable, IInteractive
     {
+        [Key(21)]
         protected Dictionary<GoodsType, int> _storage = new();
-        private ProductivityCurve _productivityCurve = new();
-        private double _productionProgress = 0.0;
-        public double CurrentMultiplier { get; private set; } = 1.0;
+        [Key(22)]
+        protected ProductivityCurve _productivityCurve = new();
+        [Key(23)]
+        protected double _productionProgress = 0.0;
+        [Key(24)]
+        public double CurrentMultiplier { get; protected set; } = 1.0;
 
         public event Action StorageChanged;
+        [IgnoreMember]
         public virtual int ProductionInterval => 20;
+        [IgnoreMember]
         public virtual int MaxStorage => 50;
-
+        [IgnoreMember]
         public virtual int ProductionRate => 1;
 
         protected IndustrialBuilding(Vector<int> position) : base(position) { }

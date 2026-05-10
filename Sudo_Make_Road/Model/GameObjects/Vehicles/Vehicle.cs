@@ -1,3 +1,4 @@
+using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
@@ -7,38 +8,58 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
+    [MessagePackObject(AllowPrivate = true)]
+    [Union(0, typeof(Bus))]
+    [Union(1, typeof(AgriTruck))]
+    [Union(2, typeof(MetallurgyTruck))]
     public abstract class Vehicle : IInteractive
     {
         // -- Pathfinding related --
-        public VehicleMotor Motor { get; }
-        public VehicleNavigator Navigator { get; } = new();
-        public VehicleAnimator Animator { get; } = new();
+        [Key(0)]
+        public VehicleMotor Motor { get; protected set; }
+        [Key(1)]
+        public VehicleNavigator Navigator { get; protected set; } = new();
+        [IgnoreMember]
+        public VehicleAnimator Animator { get; protected set; } = new();
         // Cargo container
+        [Key(3)]
         public CargoContainer Cargo { get; protected set; }
         // Color (default is dark blue)
+        [Key(4)]
         public double HueColor { get; set; }
 
         // Waiting at station
-        private int _waitUntilTick = -1;
+        [Key(5)]
+        protected int _waitUntilTick = -1;
         // currently repairing
+        [Key(6)]
         public bool IsCurrentlyRepairing { get; set; } = false;
 
         // Continous cargo transfer timer
+        [Key(7)]
         protected double _transferTimer = 0.0;
+        [IgnoreMember]
         protected virtual double TransferInterval => 0.1;
 
         // -- Stats --
+        [Key(8)]
         public double Condition { get; protected set; } = 100;
+        [Key(9)]
         protected int _initialCost;
         public int ActualPrice() => _initialCost;
+        [Key(10)]
         public VehicleType Type { get; protected set; }
         public event Action? ConditionChanged;
 
         // -- Animation --
+        [IgnoreMember]
         public virtual int DriveFrames => 12;
+        [IgnoreMember]
         public virtual int TurnFrames => 12;
+        [IgnoreMember]
         public virtual int LoadFrames => 12;
-        public Vector<int>? PreviousGridPosition { get; private set; } = null;
+        [Key(11)]
+        public Vector<int>? PreviousGridPosition { get; protected set; } = null;
         public Vehicle(double speed = 3.0, double hueColor = 230)
         {
             Motor = new VehicleMotor(speed);
@@ -47,7 +68,6 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Cargo = new CargoContainer(0);
             HueColor = hueColor;
         }
-
         public void Update(double deltaTime, Map map, int currentTick)
         {
             if (IsCurrentlyRepairing)
@@ -185,8 +205,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public void SendToRepair(Garage garage, Queue<Vector<int>> path) => Navigator.SetRepairDetour(garage, path);
         #endregion
         #region HELPER METHODS FOR VM
+        [Key(12)]
         public int Count { get; }
+        [IgnoreMember]
         public IReadOnlyList<Station> Route => Navigator.Route;
+        [IgnoreMember]
         public Vector<int> GridPosition
         {
             get => Motor.GridPosition;

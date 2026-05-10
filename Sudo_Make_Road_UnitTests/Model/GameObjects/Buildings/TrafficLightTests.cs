@@ -26,7 +26,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         public void TrafficLightJunction_InitialGreenLight_IsFirstDirection()
         {
             var model = MakeModel();
-            var junction = new TrafficLightJunction(model);
+            var junction = new TrafficLightJunction();
             // _dirIndex starts at 0 → GreenLight == Vector.Directions[0]
             Assert.NotNull(junction.GreenLight);
         }
@@ -39,7 +39,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         public void SetTimeControl_Up_StoresValue()
         {
             var model = MakeModel();
-            var junction = new TrafficLightJunction(model);
+            var junction = new TrafficLightJunction();
             junction.SetTimeControl(Directions.UP, 30);
             Assert.Equal(30, junction.GetTimeControl(Directions.UP));
         }
@@ -48,10 +48,10 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         public void SetTimeControl_AllDirections_StoresValues()
         {
             var model = MakeModel();
-            var junction = new TrafficLightJunction(model);
-            junction.SetTimeControl(Directions.UP,    10);
-            junction.SetTimeControl(Directions.LEFT,  20);
-            junction.SetTimeControl(Directions.DOWN,  30);
+            var junction = new TrafficLightJunction();
+            junction.SetTimeControl(Directions.UP, 10);
+            junction.SetTimeControl(Directions.LEFT, 20);
+            junction.SetTimeControl(Directions.DOWN, 30);
             junction.SetTimeControl(Directions.RIGHT, 40);
             Assert.Equal(10, junction.GetTimeControl(Directions.UP));
             Assert.Equal(20, junction.GetTimeControl(Directions.LEFT));
@@ -63,7 +63,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         public void SetTimeControl_OverwritesPreviousValue()
         {
             var model = MakeModel();
-            var junction = new TrafficLightJunction(model);
+            var junction = new TrafficLightJunction();
             junction.SetTimeControl(Directions.LEFT, 15);
             junction.SetTimeControl(Directions.LEFT, 99);
             Assert.Equal(99, junction.GetTimeControl(Directions.LEFT));
@@ -73,7 +73,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         public void GetTimeControl_DefaultValue_IsZero()
         {
             var model = MakeModel();
-            var junction = new TrafficLightJunction(model);
+            var junction = new TrafficLightJunction();
             // No SetTimeControl called → default should be 0
             Assert.Equal(0, junction.GetTimeControl(Directions.UP));
         }
@@ -85,8 +85,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         [Fact]
         public void Update_AfterEnoughTicks_GreenLightChanges()
         {
-            var model = MakeModel();
-            var junction = new TrafficLightJunction(model);
+            var junction = new TrafficLightJunction();
             junction.SetTimeControl(Directions.UP, 2); // rotate after 2 ticks
 
             var initialGreen = junction.GreenLight;
@@ -103,7 +102,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         public void Update_InsufficientTicks_GreenLightDoesNotChange()
         {
             var model = MakeModel();
-            var junction = new TrafficLightJunction(model);
+            var junction = new TrafficLightJunction();
             junction.SetTimeControl(Directions.UP, 5);
 
             var initialGreen = junction.GreenLight;
@@ -122,7 +121,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         public void DeepCopy_PreservesTimeControl()
         {
             var model = MakeModel();
-            var junction = new TrafficLightJunction(model);
+            var junction = new TrafficLightJunction();
             junction.SetTimeControl(Directions.DOWN, 42);
 
             var copy = junction.DeepCopy();
@@ -133,7 +132,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         public void DeepCopy_IsIndependentFromOriginal()
         {
             var model = MakeModel();
-            var junction = new TrafficLightJunction(model);
+            var junction = new TrafficLightJunction();
             junction.SetTimeControl(Directions.RIGHT, 10);
 
             var copy = junction.DeepCopy();

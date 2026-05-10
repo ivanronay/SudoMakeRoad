@@ -14,6 +14,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Terrain
         public Vector<int> Position { get; private set; }
         [Key(1)]
         public int NumberOfTrees { get; private set; }
+        [IgnoreMember]
         public const int MaxTrees = 4;
         #endregion
 

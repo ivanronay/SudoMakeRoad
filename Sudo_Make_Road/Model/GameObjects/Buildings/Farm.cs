@@ -1,9 +1,11 @@
-﻿using Sudo_Make_Road.Model.Types;
+﻿using MessagePack;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class Farm : IndustrialBuilding
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class Farm : IndustrialBuilding
     {
         public Farm(Vector<int> position) : base(position)
         {

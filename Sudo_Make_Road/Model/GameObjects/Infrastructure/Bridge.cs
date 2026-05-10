@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+﻿using MessagePack;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
@@ -8,14 +9,19 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
 {
     public enum Orientation { HORIZONTAL, VERTICAL }
     public enum BridgeType { WEAK_SHORT, STRONG_SHORT, STRONG_LONG }
-    public class Bridge : Structure, IPlaceable, IRemovable, IStaticObject
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class Bridge : Structure, IPlaceable, IRemovable, IStaticObject
     {
-        public int Size { get; }
-        public double speedMultiplier { get; }
+        [Key(0)]
+        public int Size { get; private set; }
+        [Key(1)]
+        public double speedMultiplier { get; private set; }
+        [Key(2)]
         public BridgeType BridgeType { get; set; }
+        [Key(3)]
         public Orientation Orientation { get; set; }
-
-        public int BaseCost { get; }
+        [Key(4)]
+        public int BaseCost { get; private set; }
 
 
         public Bridge(BridgeType bridgeType, Orientation orientation = Orientation.HORIZONTAL, Vector<int> position = default) : base(position)
@@ -42,6 +48,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
                     break;
             }
         }
+        public Bridge() { } // for deserialization
         public void Rotate()
         {
             Orientation = Orientation == Orientation.HORIZONTAL ? Orientation.VERTICAL : Orientation.HORIZONTAL;
@@ -116,6 +123,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         }
         #region IRemoveable
         //Copied from Road
+        [Key(5)]
         public bool IsLocked { get; private set; }
         public int CostOfRemoval(Vector<int> pos, Map map) => 5;
         public void RemoveFrom(Vector<int> pos, Map map) => map.SetTile(pos, new Water());

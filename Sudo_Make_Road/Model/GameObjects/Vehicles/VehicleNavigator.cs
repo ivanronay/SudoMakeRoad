@@ -1,3 +1,4 @@
+using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Pathfinding;
@@ -6,25 +7,41 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
-    public class VehicleNavigator
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class VehicleNavigator
     {
+        [IgnoreMember]
         private Garage? _repairTarget = null;
+        [Key(0)]
+        private Vector<int> _repairTargetPos; // for serialization
+        [IgnoreMember]
         public bool IsHeadingToRepair => _repairTarget != null;
+        [IgnoreMember]
         private List<Station> _route = new();
+        [Key(2)]
+        private List<Vector<int>> _routePositions; // for serialization
+        [IgnoreMember]
         public IReadOnlyList<Station> Route => _route;
 
         // The Physical Path (A* output)
+        [Key(3)]
         private Queue<Vector<int>> _currentPath = new();
+        [Key(4)]
         private int _currentStationIndex = 0;
+        [IgnoreMember]
         private IPathfinder _pathfinder;
 
+        [Key(5)]
         public bool IsCalculatingPath { get; private set; }
 
         // Tells the vehicle if it's currently holding a path to follow
+        [IgnoreMember]
         public bool HasPath => _currentPath.Count > 0;
 
         // Tells the vehicle if it needs to ask A* for a new path
+        [IgnoreMember]
         public bool NeedsPath => (_currentPath?.Count ?? 0) == 0 && (_route?.Count ?? 0) >= 1 && !IsCalculatingPath;
+        [Key(6)]
         public double WaitTimeRemaining { get; set; } = 0;
 
         public VehicleNavigator()
@@ -87,7 +104,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         }
         public void InvalidatePath()
         {
-            if(_currentPath.Count > 2)
+            if (_currentPath.Count > 2)
             {
                 // Save the 2 tiles the car is physically driving towards right now
                 Vector<int> immediateTarget = _currentPath.ElementAt(0);
@@ -108,6 +125,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public void PopTile() => _currentPath.Dequeue();
 
         // --- Station-arrival tracking ---
+        [Key(7)]
         private int _lastArrivedStationIndex = -1;
 
         public void UpdateArrivedStationFromPosition(Vector<int> gridPosition)

@@ -1,24 +1,32 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+﻿using MessagePack;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
-    public class VehicleMotor
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class VehicleMotor
     {
         // Position on the grid
+        [Key(0)]
         public Vector<int> GridPosition { get; set; }
         // Position on the world (for smooth animation)
+        [Key(1)]
         public Vector<double> WorldPosition { get; set; }
         // Usefull for Render
+        [Key(2)]
         public Vector<double> FacingDirection { get; private set; }
+        [Key(3)]
         public double DistanceToTarget { get; private set; }
+        [Key(4)]
         protected double Speed;
         public VehicleMotor(double speed)
         {
             FacingDirection = new(0, -1);
             Speed = speed;
         }
+        public VehicleMotor() { } // for deserialization
         // Moves the car slightly towards the target. Returns TRUE if it arrived.
         public bool DriveTowards(Vector<int> targetGrid, double deltaTime, Map map)
         {

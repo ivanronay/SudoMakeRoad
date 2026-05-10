@@ -1,16 +1,14 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+﻿using MessagePack;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http.Headers;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
-    public abstract class Truck : Vehicle
+    [MessagePackObject(AllowPrivate = true)]
+    [Union(0, typeof(AgriTruck))]
+    [Union(1, typeof(MetallurgyTruck))]
+    public abstract partial class Truck : Vehicle
     {
         public Truck()
         {

@@ -65,7 +65,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
         }
         public TrafficLightPopup() //Just for the view. (for xaml design time)
         {
-            TrafficLightJunction junction = new TrafficLightJunction(new Model.GameModel());
+            TrafficLightJunction junction = new TrafficLightJunction();
             Timers.Add(new DirectionTimerViewModel("North (Up)", Directions.UP, junction));
             Timers.Add(new DirectionTimerViewModel("West (Left)", Directions.LEFT, junction));
             Timers.Add(new DirectionTimerViewModel("South (Down)", Directions.DOWN, junction));

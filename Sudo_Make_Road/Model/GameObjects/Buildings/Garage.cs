@@ -1,4 +1,5 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Infrastructure;
+﻿using MessagePack;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
@@ -7,18 +8,25 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
-    public class Garage : Structure, IPlaceable, IRemovable, IInteractive, IDeepCopy<Garage>
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class Garage : Structure, IPlaceable, IRemovable, IInteractive, IDeepCopy<Garage>
     {
         #region Fields And Properties
+        [IgnoreMember]
         private Economy _economy;
-
+        [IgnoreMember]
         private readonly HashSet<Vehicle> _repairingVehicles = new();
+        [Key(0)]
         private double _accumulatedCost = 0;
         // Helpers for animation
+        [IgnoreMember]
         public int VehiclesInside { get; set; } = 0;
+        [IgnoreMember]
         public GarageAnimator Animator { get; } = new();
         // TIMING HELPERS
+        [Key(1)]
         private bool _isVehicleApproaching = false;
+        [Key(2)]
         private double _closeDelayTimer = 0;
         #endregion
 
@@ -142,6 +150,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         #endregion
 
         #region IRemoveable
+        [Key(3)]
         public bool IsLocked => VehiclesInside != 0;
         public int CostOfRemoval(Vector<int> pos, Map map) => 20;
         public void RemoveFrom(Vector<int> pos, Map map)

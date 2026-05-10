@@ -1,15 +1,21 @@
+using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types.Enums;
-using System;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
-    public class CargoContainer
+    [MessagePackObject(AllowPrivate = true)]
+    public partial class CargoContainer
     {
+        [Key(0)]
         public GoodsType Type { get; private set; }
+        [Key(1)]
         public int Count { get; private set; }
+        [Key(2)]
         public int Capacity { get; private set; }
+        [Key(3)]
         public bool HasType { get; private set; }
+        [Key(4)]
         public Station Origin { get; private set; }
         public event Action CargoChanged;
 
@@ -19,7 +25,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Count = 0;
             HasType = false;
         }
-
+        public CargoContainer() { } // for serialization
+        [IgnoreMember]
         public int FreeSpace => Math.Max(0, Capacity - Count);
 
         public void Load(GoodsType type, int amount, Station origin)
