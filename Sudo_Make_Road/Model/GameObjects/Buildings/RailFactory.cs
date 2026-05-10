@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
 
@@ -19,10 +19,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 
         public override void Produce()
         {
-            if (TakeGoods(GoodsType.Iron, ProductionRate))
+            if (GetStock(GoodsType.Rail) + ProductionRate <= MaxStorage)
             {
-                AddToStorage(GoodsType.Rail, ProductionRate);
-                OnStorageChanged();
+                if (TakeGoods(GoodsType.Iron, ProductionRate))
+                {
+                    AddToStorage(GoodsType.Rail, ProductionRate);
+                    OnStorageChanged();
+                }
             }
         }
     }
