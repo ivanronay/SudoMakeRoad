@@ -168,12 +168,13 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             {
                 App.TriggerLoadGameRequest();
             });
-            _model.Economy.BalanceChanged += Economy_BalanceChanged;
 
             _memoryCleanupTimer = new System.Windows.Threading.DispatcherTimer();
             _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(2);
             _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
             _memoryCleanupTimer.Start();
+
+            _model.Economy.BalanceChanged += Economy_BalanceChanged;
             _model.SpeedMultiplierChanged += OnSpeedChanged;
             if (isLoading)
                 MapVM.OnMapGenerated(null, EventArgs.Empty);
@@ -233,6 +234,11 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public void Cleanup()
         {
             _model.Economy.BalanceChanged -= Economy_BalanceChanged;
+            _model.SpeedMultiplierChanged -= OnSpeedChanged;
+            _model.MapGenerated -= MapVM.OnMapGenerated;
+            _memoryCleanupTimer.Stop();
+            _memoryCleanupTimer.Tick -= MemoryCleanupTimer_Tick;
+            _model.Dispose();
         }
     }
 }

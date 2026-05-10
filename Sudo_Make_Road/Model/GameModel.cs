@@ -12,7 +12,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 namespace Sudo_Make_Road.Model
 {
     [MessagePackObject(AllowPrivate = true)]
-    public partial class GameModel : IMessagePackSerializationCallbackReceiver
+    public partial class GameModel : IMessagePackSerializationCallbackReceiver, IDisposable
     {
         [Key(0)]
         private int _seed = 104;
@@ -29,8 +29,7 @@ namespace Sudo_Make_Road.Model
         [Key(4)]
         public bool IsPaused { get; private set; }
         [Key(5)]
-        private double _speedMul = 1.0;
-        public double SpeedMultiplier { get { return _speedMul; } set { _speedMul = value} } = 1.0;
+        public double SpeedMultiplier { get; private set; } = 1.0;
         [Key(6)]
         private double _lastActiveSpeed = 1.0;
         [Key(7)]
@@ -269,11 +268,6 @@ namespace Sudo_Make_Road.Model
             return false;
         }
 
-        private void Timer_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
         public void StartSimulation()
         {
             _gameTimer.Start();
@@ -343,5 +337,21 @@ namespace Sudo_Make_Road.Model
                 _roadNetworkChangedThisTick = true;
             }
         }
+
+        public void Dispose()
+        {
+            _gameTimer.Stop();
+            _gameTimer.Elapsed -= tmr_Elapsed;
+            _gameTimer.Dispose();
+            Map.TileChanged -= OnTileChanged;
+            foreach (var structure in Map.GetStructuresSnapshot())
+            {
+                if (structure is TrafficLightJunction trafficLightJunction)
+                {
+                    Timer.Elapsed -= trafficLightJunction.Update;
+                }
+            }
+        }
+
     }
 }
