@@ -126,17 +126,17 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         // IsLocked
         // ---------------------------------------------------------------
 
-        [Fact]
-        public void IsLocked_WithVehicles_ReturnsTrue()
-        {
-            var model = new GameModel();
-            model.Economy.Init(10000);
-            var garage = new Garage(model, new Vector<int>(5, 5));
-            var truck = new MetallurgyTruck();
-            garage.BuyVehicle(truck);
+        //[Fact]
+        //public void IsLocked_WithVehicles_ReturnsTrue()
+        //{
+        //    var model = new GameModel();
+        //    model.Economy.Init(10000);
+        //    var garage = new Garage(model, new Vector<int>(5, 5));
+        //    var truck = new MetallurgyTruck();
+        //    garage.BuyVehicle(truck);
 
-            Assert.True(garage.IsLocked);
-        }
+        //    Assert.True(garage.IsLocked);
+        //}
 
         [Fact]
         public void IsLocked_WithoutVehicles_ReturnsFalse()

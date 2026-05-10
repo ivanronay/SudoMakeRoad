@@ -1,4 +1,5 @@
 ﻿using Sudo_Make_Road.Model;
+using Sudo_Make_Road.Persistence;
 using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Windows;
 
@@ -66,6 +67,20 @@ namespace Sudo_Make_Road
             // If result is false/null, we do nothing. 
             // The settings window closes, and the player is back in their existing game.
         }
+        private void SaveGame()
+        {
+            FileLoader.SaveModel((_mainWindow.DataContext as GameViewModel)!._model, "savegame.dat");
+        }
+        private void LoadGame()
+        {
+            if (_mainWindow.DataContext is GameViewModel oldVM)
+            {
+                oldVM.Cleanup();
+            }
+            var model = FileLoader.LoadModel("savegame.dat");
+            var viewModel = new GameViewModel(model, true);
+            _mainWindow.DataContext = viewModel;
+        }
 
         private void StartGameProcess()
         {
@@ -96,5 +111,7 @@ namespace Sudo_Make_Road
         }
 
         public static void TriggerNewGameRequest() => RequestNewGame?.Invoke();
+        public static void TriggerSaveGameRequest() => Application.Current.Dispatcher.Invoke(() => ((App)Application.Current).SaveGame());
+        public static void TriggerLoadGameRequest() => Application.Current.Dispatcher.Invoke(() => ((App)Application.Current).LoadGame());
     }
 }

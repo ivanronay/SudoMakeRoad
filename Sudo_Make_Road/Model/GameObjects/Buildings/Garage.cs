@@ -90,24 +90,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             {
                 if (Animator.CurrentFrame == 3) // ONLY repair if door is fully open!
                 {
-                    if (vehicle.Condition < 100)
-                    {
-                        double actualRepair = Math.Min(amountToRepair, 100 - vehicle.Condition);
-
-                        // Increase health
-                        vehicle.IncreaseCondition(actualRepair);
-
-                        // Drain economy smoothly (Cost is 0.5 per 1 Condition)
-                        _accumulatedCost += actualRepair * 0.5;
-
-                        if (_accumulatedCost >= 1.0)
-                        {
-                            int costToSpend = (int)_accumulatedCost;
-                            _economy.Spend(costToSpend);
-                            _accumulatedCost -= costToSpend; // Keep remainder!
-                        }
-                    }
-
+                    ApplyRepair(vehicle, amountToRepair);
                     // Kick the car out when fully repaired!
                     if (vehicle.Condition >= 100)
                     {
@@ -125,6 +108,26 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             _economy = economy;
             _closeDelayTimer = 0;
+        }
+        public void ApplyRepair(Vehicle vehicle, double amountToRepair = 100)
+        {
+            if (vehicle.Condition < 100)
+            {
+                double actualRepair = Math.Min(amountToRepair, 100 - vehicle.Condition);
+
+                // Increase health
+                vehicle.IncreaseCondition(actualRepair);
+
+                // Drain economy smoothly (Cost is 0.5 per 1 Condition)
+                _accumulatedCost += actualRepair * 0.5;
+
+                if (_accumulatedCost >= 1.0)
+                {
+                    int costToSpend = (int)_accumulatedCost;
+                    _economy.Spend(costToSpend);
+                    _accumulatedCost -= costToSpend; // Keep remainder!
+                }
+            }
         }
         #endregion
 

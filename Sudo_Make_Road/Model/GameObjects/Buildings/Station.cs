@@ -1,5 +1,6 @@
 using MessagePack;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
@@ -17,6 +18,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 
         [IgnoreMember]
         public IStoreable BoundStructure => _boundStructure;
+        [IgnoreMember]
+        public Vehicle? Occupant { get; private set; }
+        [Key(25)]
+        private Vector<int> _occupantPos;
         public Station() : base() { }
         public Station(Vector<int> position = default) : base(position) { }
         public Station(GameModel model, Vector<int> position = default) : base(position)
@@ -29,11 +34,37 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
             _boundStructure = boundStructure;
             _economy = economy;
         }
+        public void OnBeforeSerialize()
+        {
+            _occupantPos = Occupant?.GridPosition ?? default;
+        }
+        public void OnAfterDeserialize(List<Vehicle> vehicles)
+        {
+            Occupant = vehicles.FirstOrDefault(v => v.GridPosition == _occupantPos, null);
+        }
 
         public void Initialize(IStoreable boundStructure, Economy economy) // Do we need this?
         {
             _boundStructure = boundStructure;
             _economy = economy;
+        }
+
+        public bool TryEnter(Vehicle vehicle)
+        {
+            if (Occupant == null || Occupant == vehicle)
+            {
+                Occupant = vehicle;
+                return true;
+            }
+            return false;
+        }
+
+        public void Exit(Vehicle vehicle)
+        {
+            if (Occupant == vehicle)
+            {
+                Occupant = null;
+            }
         }
 
         public static List<Vector<int>> GetNeighbourPositions(Vector<int> pos)

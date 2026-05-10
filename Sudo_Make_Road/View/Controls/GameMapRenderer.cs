@@ -11,6 +11,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.View.Controls;
 using Sudo_Make_Road.ViewModel.Prerendering;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.ViewModels;
@@ -22,6 +23,14 @@ namespace Sudo_Make_Road
 {
     public class GameMapRenderer : FrameworkElement
     {
+        public GameViewModel ViewModel
+        {
+            get { return (GameViewModel)GetValue(ViewModelProperty); }
+            set { SetValue(ViewModelProperty, value); }
+        }
+
+        private WeatherRenderer? _weatherRenderer;
+
         public static readonly DependencyProperty ViewModelProperty =
         DependencyProperty.Register(
             "ViewModel",
@@ -30,7 +39,7 @@ namespace Sudo_Make_Road
             new FrameworkPropertyMetadata(
                 null,
                 FrameworkPropertyMetadataOptions.AffectsRender,
-                OnViewModelChanged // <--- ADD THIS CALLBACK
+                OnViewModelChanged
             ));
 
         // This method runs every time the ViewModel is swapped (e.g., New Game)
@@ -48,15 +57,10 @@ namespace Sudo_Make_Road
             }
         }
 
-        public GameViewModel ViewModel
-        {
-            get { return (GameViewModel)GetValue(ViewModelProperty); }
-            set { SetValue(ViewModelProperty, value); }
-        }
         public GameMapRenderer()
         {
             // IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
-            //RenderOptions.SetEdgeMode(this, EdgeMode.Aliased);
+            RenderOptions.SetEdgeMode(this, EdgeMode.Aliased);
 
             // Disable blur
             RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);
@@ -88,6 +92,12 @@ namespace Sudo_Make_Road
             base.OnRender(dc);
 
             if (ViewModel == null || ViewModel._model?.Map == null) return;
+
+            if (_weatherRenderer == null)
+            {
+                _weatherRenderer = new WeatherRenderer(ViewModel.TextureProvider);
+            }
+
             //It clears the screen
             //Parameters: Background color, Border color, the size -> from 0, 0 to ActualWidth, ActualHeight
             //(This fixes images on top of each other!)
@@ -100,7 +110,9 @@ namespace Sudo_Make_Road
 
             // Draw Map
             DrawBackgroundChunks(dc, bounds);
-
+            
+            // Draw the water
+            DrawDynamicWater(dc);
             // Draw all type of infrastructure animation
             DrawDynamicInfrastructure(dc);
             // Draw the forests 
@@ -115,6 +127,12 @@ namespace Sudo_Make_Road
             // Cleanup the transforms
             //THIS IS CRUCIAL
             dc.Pop();
+
+            // Weather render
+            _weatherRenderer.DrawDynamicWeather(dc, ActualWidth, ActualHeight, 
+                                                ViewModel._model.Weather.CurrentWeather, ViewModel.MapVM.Zoom);
+            // Minimap render
+            DrawMinimap(dc);
         }
 
         private void DrawRemoveLayer(DrawingContext dc)
@@ -141,6 +159,8 @@ namespace Sudo_Make_Road
                     }
                 }
             }
+
+            dc.Pop();
         }
 
         private void DrawBlinkingHighlight(DrawingContext dc, IEnumerable<Vector<int>> tilePositions, Brush fillBrush, Brush borderBrush)
@@ -183,7 +203,7 @@ namespace Sudo_Make_Road
                 {
                     var staticObj = ViewModel._model.Map.GetTile(new Vector<int>(x, y)).StaticObject;
 
-                    // 1. Draw Animated Traffic Lights
+                    // Draw Animated Traffic Lights
                     if (drawDetails && staticObj is TrafficLightJunction trafficLight)
                     {
                         BitmapSource lightTexture = ViewModel.AnimationTextureProvider.GetTrafficLightFrame(trafficLight.CurrentVisualFrame);
@@ -191,7 +211,7 @@ namespace Sudo_Make_Road
                         dc.DrawImage(lightTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
                     }
 
-                    // 2. Draw Animated Garages
+                    // Draw Animated Garages
                     else if (staticObj is Garage garage)
                     {
                         int frame = drawDetails ? garage.Animator.CurrentFrame : 0;
@@ -211,7 +231,7 @@ namespace Sudo_Make_Road
                 {
                     continue;
                 }
-                // 1. Get the current frame from the Animator state machine
+                // Get the current frame from the Animator state machine
                 string vType = vehicle.GetType().Name;
                 BitmapSource vehicleTexture = ViewModel.AnimationTextureProvider.GetVehicleFrame(
                     vType,
@@ -221,13 +241,14 @@ namespace Sudo_Make_Road
                     vehicle.Animator.CurrentFrame,
                     vehicle.HueColor
                 );
+                int tileSizeWithOffset = MapViewModel.WORLD_TILE_SIZE - 5;
 
                 // USE VISUAL POSITION HERE (It has the Right-Side offset and Bezier Curves applied!)
                 dc.DrawImage(vehicleTexture, new Rect(
                     vehicle.Animator.VisualPosition.x * MapViewModel.WORLD_TILE_SIZE,
                     vehicle.Animator.VisualPosition.y * MapViewModel.WORLD_TILE_SIZE,
-                    MapViewModel.WORLD_TILE_SIZE,
-                    MapViewModel.WORLD_TILE_SIZE
+                    tileSizeWithOffset,
+                    tileSizeWithOffset
                 ));
             }
         }
@@ -242,10 +263,10 @@ namespace Sudo_Make_Road
 
             double tileSize = MapViewModel.WORLD_TILE_SIZE;
 
-            double treeSize = tileSize * 0.85;
+            double treeSize = tileSize * 0.65;
 
             // The maximum distance we can push a tree before it hits the tile edge
-            double edgeOffset = tileSize - treeSize;
+            double edgeOffset = tileSize * 0.30;
             double centerOffset = edgeOffset / 2.0;
 
             for (int y = bounds.startY; y <= bounds.endY; y++)
@@ -260,17 +281,16 @@ namespace Sudo_Make_Road
                         double pixelY = y * tileSize;
 
                         // 1. CREATE A PERFECT CUT-OFF BOX FOR THIS TILE
-                        // This guarantees NO pixels can bleed into the next tile, even if the trees are huge!
                         dc.PushClip(new RectangleGeometry(new Rect(pixelX, pixelY, tileSize, tileSize)));
 
-                        // 2. Draw the bigger overlapping trees
+                        // 2. Draw the trees
                         switch (forest.NumberOfTrees)
                         {
-                            case 1: // 1 Huge tree in the center
+                            case 1: // 1 tree in the center
                                 dc.DrawImage(treeTexture, new Rect(pixelX + centerOffset, pixelY + centerOffset, treeSize, treeSize));
                                 break;
 
-                            case 2: // Left and Right (Overlapping in the middle)
+                            case 2: // Left and Right 
                                 dc.DrawImage(treeTexture, new Rect(pixelX, pixelY + centerOffset, treeSize, treeSize));
                                 dc.DrawImage(treeTexture, new Rect(pixelX + edgeOffset, pixelY + centerOffset, treeSize, treeSize));
                                 break;
@@ -281,7 +301,7 @@ namespace Sudo_Make_Road
                                 dc.DrawImage(treeTexture, new Rect(pixelX + edgeOffset, pixelY + centerOffset, treeSize, treeSize)); // CR
                                 break;
 
-                            case 4: // All 4 corners (Massive overlap creating a dense forest look)
+                            case 4: // All 4 corners 
                                 dc.DrawImage(treeTexture, new Rect(pixelX, pixelY, treeSize, treeSize)); // TL
                                 dc.DrawImage(treeTexture, new Rect(pixelX + edgeOffset, pixelY, treeSize, treeSize)); // TR
                                 dc.DrawImage(treeTexture, new Rect(pixelX, pixelY + edgeOffset, treeSize, treeSize)); // BL
@@ -289,9 +309,43 @@ namespace Sudo_Make_Road
                                 break;
                         }
 
-                        // 3. REMOVE THE CLIP
                         // Crucial! If you don't Pop, the rest of the map will disappear.
                         dc.Pop();
+                    }
+                }
+            }
+        }
+        private void DrawDynamicWater(DrawingContext dc)
+        {
+            if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
+            // LOD: Same logic as in froest drawing
+            if (ViewModel.MapVM.Zoom < 0.27) return;
+
+            var bounds = ViewModel.MapVM.GetVisibleTileBounds();
+            double tileSize = MapViewModel.WORLD_TILE_SIZE;
+
+            BitmapSource waterTexture = ViewModel.AnimationTextureProvider.GetWaterFrame(GlobalWaterAnimator.CurrentFrame);
+
+            for (int y = bounds.startY; y <= bounds.endY; y++)
+            {
+                for (int x = bounds.startX; x <= bounds.endX; x++)
+                {
+                    var staticObj = ViewModel._model.Map.GetTile(new Vector<int>(x, y)).StaticObject;
+
+                    // Draw water
+                    if (staticObj is Water)
+                    {
+                        dc.DrawImage(waterTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+                    }
+                    // Draw water Underneath the bridge
+                    else if (staticObj is Bridge bridge)
+                    {
+                        // Draw the animated water first
+                        dc.DrawImage(waterTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
+
+                        // Then redraw the static bridge texture
+                        BitmapSource bridgeTexture = ViewModel.TextureProvider.GetTexture(bridge);
+                        dc.DrawImage(bridgeTexture, new Rect(x * tileSize, y * tileSize, tileSize, tileSize));
                     }
                 }
             }
@@ -329,6 +383,55 @@ namespace Sudo_Make_Road
                     }
                 }
             }
+        }
+        private void DrawMinimap(DrawingContext dc)
+        {
+            if (!ViewModel.IsMinimapVisible || ViewModel.MapVM.MinimapManager.MinimapTexture == null || ViewModel._model.Map == null) return;
+
+            double mapWidthTiles = ViewModel._model.Map.Width;
+            double mapHeightTiles = ViewModel._model.Map.Height;
+
+            // Maximum width or height of the minimap
+            double maxSize = 250; 
+            double margin = 30;
+
+            // Calculate rectangle size (Maintains Aspect Ratio)
+            double aspect = mapWidthTiles / mapHeightTiles;
+            double drawnWidth = maxSize;
+            double drawnHeight = maxSize / aspect;
+
+            if (drawnHeight > maxSize)
+            {
+                drawnHeight = maxSize;
+                drawnWidth = maxSize * aspect;
+            }
+
+            // Position it in the Top-Right, but 50 pixels below
+            Rect mapRect = new Rect(ActualWidth - drawnWidth - margin, 80, drawnWidth, drawnHeight);
+
+            // Draw background
+            dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(15, 20, 35)), null, mapRect);
+            dc.DrawImage(ViewModel.MapVM.MinimapManager.MinimapTexture, mapRect);
+
+            // Calculate camera indicator size, position
+            double viewWidthPct = ActualWidth / (mapWidthTiles * MapViewModel.WORLD_TILE_SIZE * ViewModel.MapVM.Zoom);
+            double viewHeightPct = ActualHeight / (mapHeightTiles * MapViewModel.WORLD_TILE_SIZE * ViewModel.MapVM.Zoom);
+
+            double camXPct = ViewModel.MapVM.CameraX / (mapWidthTiles * MapViewModel.WORLD_TILE_SIZE);
+            double camYPct = ViewModel.MapVM.CameraY / (mapHeightTiles * MapViewModel.WORLD_TILE_SIZE);
+
+            Rect cameraBox = new Rect(
+                mapRect.X + (camXPct * drawnWidth),
+                mapRect.Y + (camYPct * drawnHeight),
+                viewWidthPct * drawnWidth,
+                viewHeightPct * drawnHeight
+            );
+
+            // Draw the white camera box
+            dc.DrawRectangle(null, new Pen(Brushes.White, 1), cameraBox);
+
+            // 4. DRAW A NICE BORDER AROUND THE MINIMAP
+            dc.DrawRectangle(null, new Pen(Brushes.White, 2), mapRect);
         }
 
         private void GameMapRenderer_SizeChanged(object sender, SizeChangedEventArgs e)

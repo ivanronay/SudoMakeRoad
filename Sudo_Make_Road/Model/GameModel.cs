@@ -4,6 +4,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
+using Sudo_Make_Road.Model.NaturalEffects;
 using Sudo_Make_Road.Model.Pathfinding;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
@@ -28,7 +29,8 @@ namespace Sudo_Make_Road.Model
         [Key(4)]
         public bool IsPaused { get; private set; }
         [Key(5)]
-        public double SpeedMultiplier { get; private set; } = 1.0;
+        private double _speedMul = 1.0;
+        public double SpeedMultiplier { get { return _speedMul; } set { _speedMul = value} } = 1.0;
         [Key(6)]
         private double _lastActiveSpeed = 1.0;
         [Key(7)]
@@ -46,6 +48,10 @@ namespace Sudo_Make_Road.Model
         public List<Station> Stations { get; private set; } = new List<Station>();
         [IgnoreMember]
         public List<Garage> Garages { get; private set; } = new();
+        [IgnoreMember]
+        public WeatherSystem Weather { get; } = new WeatherSystem();
+        [IgnoreMember]
+        public TrafficRegistry Traffic { get; } = new TrafficRegistry();
 
         [IgnoreMember]
         public System.Timers.Timer Timer => _gameTimer;
@@ -74,6 +80,13 @@ namespace Sudo_Make_Road.Model
                 vehicle.Navigator.OnBeforeSerialize();
                 vehicle.Cargo.OnBeforeSerialize();
             }
+            foreach (var structure in Map.Structures)
+            {
+                if (structure is Station station)
+                {
+                    station.OnBeforeSerialize();
+                }
+            }
         }
         public void OnAfterDeserialize()
         {
@@ -84,6 +97,7 @@ namespace Sudo_Make_Road.Model
                 {
                     station.PlaceOn(station.Position, Map);
                     station.Initialize(station.BoundStructure, Economy);
+                    station.OnAfterDeserialize(Vehicles);
                     Stations.Add(station);
                 }
                 else if (structure is Garage garage)
@@ -106,24 +120,28 @@ namespace Sudo_Make_Road.Model
                     garage.EnterForRepair(vehicle);
                 }
             }
+            Traffic.Rebuild(Vehicles);
         }
-        void tmr_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
+        async void tmr_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
         {
+            if (SpeedMultiplier == 1)
+            {
+            }
+            if (Map == null) return;
             elapsedTime++;
-            double deltaTimeForCars = 0.016 * SpeedMultiplier;
+            double currentDeltaTime = 0.016 * SpeedMultiplier;
+            // Update Weather
+            Weather.Update(currentDeltaTime);
+            // Update Cars
+            Traffic.Rebuild(Vehicles);
             foreach (Vehicle vehicle in Vehicles)
             {
-                vehicle.DegradateCondition(0.01);
-                vehicle.Update(deltaTimeForCars, Map, elapsedTime);
-            }
-            if (Economy.CurrentBalance < 0)
-            {
-                _ticksInDebt++;
-                if (_ticksInDebt >= MaxTickInDebts)
+                if (!vehicle.Navigator.IsHeadingToRepair && vehicle.Condition == 0.0)
                 {
-                    PauseSimulation();
-                    GameOver?.Invoke(this, EventArgs.Empty);
+                    await TrySendVehicleToRepairAsync(vehicle);
                 }
+                vehicle.DegradateCondition(0.01);
+                vehicle.Update(currentDeltaTime, Map, elapsedTime, Traffic);
             }
             if (Map != null)
             {
@@ -141,7 +159,7 @@ namespace Sudo_Make_Road.Model
                 // Update Garages
                 foreach (var garage in Map.GetStructuresSnapshot().OfType<Garage>())
                 {
-                    garage.Update(deltaTimeForCars);
+                    garage.Update(currentDeltaTime);
                 }
             }
             if (_roadNetworkChangedThisTick)
@@ -154,10 +172,23 @@ namespace Sudo_Make_Road.Model
                 _roadNetworkChangedThisTick = false;
             }
             // Forest animation refresh
+
             GlobalForestAnimator.UpdateForest(elapsedTime / 10);
+            // Is it over?
+            if (Economy.CurrentBalance < 0)
+            {
+                _ticksInDebt++;
+                if (_ticksInDebt >= MaxTickInDebts)
+                {
+                    PauseSimulation();
+                    GameOver?.Invoke(this, EventArgs.Empty);
+                }
+            }
+            GlobalWaterAnimator.UpdateWater(currentDeltaTime);
         }
         public async Task<bool> TrySendVehicleToRepairAsync(Vehicle vehicle)
         {
+            if (Map == null) throw new NullReferenceException("Map was null");
             if (vehicle.Navigator.IsHeadingToRepair || vehicle.Condition == 100) return false;
 
             int cost = (int)(100 - vehicle.Condition) * 5;
@@ -265,7 +296,7 @@ namespace Sudo_Make_Road.Model
         // 0 = pause, 1 = normal, 2 = fast, 4 = very fast
         // Optimized for a WPF slider of 0-3, because the actual speed at 3 will be 4x
         // The slider knows inbetween values too
-        private void SetSpeed(double sliderValue)
+        public void SetSpeed(double sliderValue)
         {
             if (sliderValue <= 0)
             {

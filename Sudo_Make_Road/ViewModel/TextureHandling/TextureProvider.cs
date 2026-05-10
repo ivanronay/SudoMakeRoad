@@ -24,7 +24,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             _textureCache.TryAdd(new TextureKey(typeof(void), 0), LoadTexture("Assets/Images/SimpleTiles/Fog.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Grass), 0), LoadTexture("Assets/Images/SimpleTiles/grass.png"));
             _textureCache.TryAdd(new TextureKey(typeof(City), 0), LoadTexture("Assets/Images/SimpleTiles/cities.png", textureSize * 4 * 4));
-            _textureCache.TryAdd(new TextureKey(typeof(Water), 0), LoadTexture("Assets/Images/SimpleTiles/water3.png"));
+            _textureCache.TryAdd(new TextureKey(typeof(Water), 0), LoadTexture("Assets/Images/SimpleTiles/Water.png"));
 
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.WEAK_SHORT + (int)Orientation.HORIZONTAL), LoadTexture("Assets/Images/Bridges/bridge_weak_short.png"));
             _textureCache.TryAdd(new TextureKey(typeof(Bridge), 10 * (int)BridgeType.STRONG_SHORT + (int)Orientation.HORIZONTAL), LoadTexture("Assets/Images/Bridges/bridge_strong_short.png"));

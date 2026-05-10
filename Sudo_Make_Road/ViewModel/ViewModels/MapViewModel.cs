@@ -4,6 +4,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
 using Sudo_Make_Road.ViewModel.Prerendering;
+using Sudo_Make_Road.ViewModel.Renderers;
 using System.Collections.Concurrent;
 using System.Windows;
 using System.Windows.Media;
@@ -30,8 +31,11 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             set { _viewportSize = value; OnPropertyChanged(); }
         }
 
-        //For station blinking when we want to select route.
+        // For station blinking when we want to select route.
         public HashSet<Station>? InvalidStationsForSelection { get; set; } = null; //This may not be here
+        // Minimap
+        public MinimapManager MinimapManager { get; } = new MinimapManager();
+
         public MapViewModel(GameModel model, GameViewModel gameVM)
         {
             _model = model;
@@ -53,9 +57,12 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             CameraY = 0;
             Zoom = 1;
 
+            MinimapManager.GenerateMinimap(_model.Map);
+
             _model.Map.TileChanged += (pos, oldObj, newObj) =>
             {
                 _pendingTileChanges.Enqueue((pos, oldObj, newObj));
+                MinimapManager.UpdateTile(pos, newObj);
             };
         }
         public (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) GetVisibleChunksBounds()

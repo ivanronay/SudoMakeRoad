@@ -47,11 +47,9 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         //    garage.BuyVehicle(truck);
 
         //    var copy = garage.DeepCopy();
-
-        //    // Copy has same vehicle (shallow)
-        //    Assert.Single(copy.Vehicles);
-        //    Assert.Same(truck, copy.Vehicles[0]);
-        //}
+        // Copy has same vehicle (shallow)
+        //Assert.Single(copy.Vehicles);
+        //Assert.Same(truck, copy.Vehicles[0]);
 
         //[Fact]
         //public void Garage_DeepCopy_AddingVehicleToOriginalDoesNotAffectCopy()
@@ -65,8 +63,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         //    var truck = new MetallurgyTruck();
         //    garage.BuyVehicle(truck);
 
-        //    Assert.Empty(copy.Vehicles); // copy is independent list
-        //}
+        //Assert.Empty(copy.Vehicles); // copy is independent list
 
         // ---------------------------------------------------------------
         // City.TakeGoods — non-People path (_storage dict)
@@ -270,8 +267,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         //    var garage = new Garage(model, new Vector<int>(0, 0));
         //    var truck = new MetallurgyTruck();
         //    garage.BuyVehicle(truck);
-
-        //    var ex = Record.Exception(() => garage.Repair(truck));
+        //    var ex = Record.Exception(() => garage.ApplyRepair(truck));
         //    Assert.Null(ex);
         //}
 

@@ -2,7 +2,6 @@ using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.Types.Enums;
-using Sudo_Make_Road.Persistence;
 using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ToolRelated;
@@ -19,28 +18,15 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public TextureProvider TextureProvider { get; private set; }
         public AnimationTextureProvider AnimationTextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
-
-        #region UI elements
-
-        //public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/check.png");
-        //public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/discard.png");
-
-        //private string _roadPopUp_text;
-
-        //public string RoadPopUp_text
-        //{
-        //    get => _roadPopUp_text;
-        //    set { _roadPopUp_text = value; OnPropertyChanged(); }
-        //}
-        #endregion
         public int CurrentBalance => _model.Economy.CurrentBalance;
-
 
         public DelegateCommand NewGameCommand { get; set; }
         public DelegateCommand DecreaseCommand { get; set; }
         public DelegateCommand IncreaseCommand { get; set; }
         public DelegateCommand PauseCommand { get; set; }
-        public DelegateCommand ClosePopupCommand { get; }
+        public DelegateCommand ClosePopupCommand { get; set; }
+        public DelegateCommand SaveGame { get; set; }
+        public DelegateCommand LoadGame { get; set; }
         private IPopup? _selectedPopup;
         public IPopup? SelectedPopup
         {
@@ -85,8 +71,17 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             get { return _isPaused; }
             set { _isPaused = value; OnPropertyChanged(); }
         }
-
-        public GameViewModel(GameModel model, int mapSize, int chosenMoney)
+        private bool _isMinimapVisible = false;
+        public bool IsMinimapVisible
+        {
+            get => _isMinimapVisible;
+            set
+            {
+                _isMinimapVisible = value;
+                OnPropertyChanged(nameof(IsMinimapVisible));
+            }
+        }
+        public GameViewModel(GameModel model, bool isLoading = false)
         {
             Speed = model.SpeedMultiplier;
             MapVM = new MapViewModel(model, this);
@@ -145,15 +140,11 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             });
             IncreaseCommand = new DelegateCommand((_) =>
             {
-                FileLoader.SaveModel(model, "Autosave.smr");
-                //_model.IncreaseSpeed();
+                _model.IncreaseSpeed();
             });
             DecreaseCommand = new DelegateCommand((_) =>
             {
-                var delmodel = FileLoader.LoadModel("Autosave.smr");
-                _model = delmodel;
-                MapVM = new MapViewModel(_model, this);
-                //_model.DecreaseSpeed();
+                _model.DecreaseSpeed();
             });
             PauseCommand = new DelegateCommand((_) =>
             {
@@ -169,15 +160,28 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 }
             });
             ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
+            SaveGame = new DelegateCommand((_) =>
+            {
+                App.TriggerSaveGameRequest();
+            });
+            LoadGame = new DelegateCommand((_) =>
+            {
+                App.TriggerLoadGameRequest();
+            });
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
-            //BakeTextures();
-            _model.GenerateMap(mapSize, chosenMoney);
 
             _memoryCleanupTimer = new System.Windows.Threading.DispatcherTimer();
             _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(2);
             _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
             _memoryCleanupTimer.Start();
             _model.SpeedMultiplierChanged += OnSpeedChanged;
+            if (isLoading)
+                MapVM.OnMapGenerated(null, EventArgs.Empty);
+        }
+
+        public GameViewModel(GameModel model, int mapSize, int chosenMoney) : this(model)
+        {
+            _model!.GenerateMap(mapSize, chosenMoney);
         }
 
         public void OnSpeedChanged(object? sender, double speed)

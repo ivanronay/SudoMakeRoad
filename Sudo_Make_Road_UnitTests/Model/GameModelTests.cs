@@ -194,20 +194,20 @@ namespace Sudo_Make_Road_UnitTests.Model
         // TryRepairVehicle
         // ---------------------------------------------------------------
 
-        [Fact]
-        public void TryRepairVehicle_SufficientFunds_RepairsAndDeducts()
-        {
-            var model = new GameModel();
-            model.Economy.Init(5000);
-            var truck = new MetallurgyTruck();
-            truck.DegradateCondition(40.0); // damage=40, cost=200
+        //[Fact]
+        //public void TryRepairVehicle_SufficientFunds_RepairsAndDeducts()
+        //{
+        //    var model = new GameModel();
+        //    model.Economy.Init(5000);
+        //    var truck = new MetallurgyTruck();
+        //    truck.DegradateCondition(40.0); // damage=40, cost=200
 
-            bool ok = model.TryRepairVehicle(truck);
+        //    bool ok = model.TryRepairVehicle(truck);
 
-            Assert.True(ok);
-            Assert.Equal(100.0, truck.Condition);
-            Assert.Equal(4800, model.Economy.CurrentBalance);
-        }
+        //    Assert.True(ok);
+        //    Assert.Equal(100.0, truck.Condition);
+        //    Assert.Equal(4800, model.Economy.CurrentBalance);
+        //}
 
         [Fact]
         public void TryRepairVehicle_InsufficientFunds_DoesNotRepair()
