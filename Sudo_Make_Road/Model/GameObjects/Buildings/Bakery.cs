@@ -6,7 +6,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class Bakery : IndustrialBuilding, IGoodsDemander
     {
-        public override int ProductionInterval => 24; // 12 s
+        public override int ProductionInterval => 720; // 12 s
         public override int MaxStorage => 30;
         public Bakery(Vector<int> position) : base(position)
         {
