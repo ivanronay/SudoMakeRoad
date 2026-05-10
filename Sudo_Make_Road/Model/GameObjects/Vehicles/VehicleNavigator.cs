@@ -22,6 +22,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         // Tells the vehicle if it's currently holding a path to follow
         public bool HasPath => _currentPath.Count > 0;
+        
+        // Tells the vehicle if the very next tile is the end of its current route segment
+        public bool IsApproachingDestination => _currentPath.Count == 1;
 
         // Tells the vehicle if it needs to ask A* for a new path
         public bool NeedsPath => (_currentPath?.Count ?? 0) == 0 && (_route?.Count ?? 0) >= 1 && !IsCalculatingPath;
@@ -61,6 +64,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         {
             if (_route.Contains(stop)) return false;
             _route.Add(stop);
+
+            if (_currentStationIndex == 0 && _currentStationIndex == _lastArrivedStationIndex)
+            {
+                _currentPath.Clear();
+            }
             return true;
         }
 
@@ -68,6 +76,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         {
             if (!_route.Contains(stop)) return false;
             _route.Remove(stop);
+
+            _currentPath.Clear();
             return true;
         }
 
@@ -76,14 +86,24 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         {
             IsCalculatingPath = true;
 
-            // Target the next station in the loop
-            _currentStationIndex = (_currentStationIndex + 1) % _route.Count;
-            Vector<int> end = _route[_currentStationIndex].Position;
+            try
+            {
+                if (_route == null || _route.Count == 0) return;
+                if (_currentStationIndex >= _route.Count)
+                    _currentStationIndex = 0;
 
-            // Wait for background thread to calculate roads
-            _currentPath = await _pathfinder.FindPathAsync(map, currentGridPosition, end);
+                // Target the next station in the loop
+                _currentStationIndex = (_currentStationIndex + 1) % _route.Count;
+                Vector<int> end = _route[_currentStationIndex].Position;
 
-            IsCalculatingPath = false;
+                // Wait for background thread to calculate roads
+                _currentPath = await _pathfinder.FindPathAsync(map, currentGridPosition, end);
+
+            }
+            finally
+            {
+                IsCalculatingPath = false;
+            }
         }
         public void InvalidatePath()
         {

@@ -3,6 +3,7 @@ using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
+using Sudo_Make_Road.Model.GameObjects.Vehicles;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
@@ -12,6 +13,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         private Economy _economy;
 
         public IStoreable BoundStructure => _boundStructure;
+        public Vehicle? Occupant { get; private set; }
         public Station(Vector<int> position = default) : base(position) { }
         public Station(GameModel model, Vector<int> position = default) : base(position)
         {
@@ -28,6 +30,24 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             _boundStructure = boundStructure;
             _economy = economy;
+        }
+
+        public bool TryEnter(Vehicle vehicle)
+        {
+            if (Occupant == null || Occupant == vehicle)
+            {
+                Occupant = vehicle;
+                return true;
+            }
+            return false;
+        }
+
+        public void Exit(Vehicle vehicle)
+        {
+            if (Occupant == vehicle)
+            {
+                Occupant = null;
+            }
         }
 
         public static List<Vector<int>> GetNeighbourPositions(Vector<int> pos)

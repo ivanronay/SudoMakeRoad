@@ -31,6 +31,7 @@ namespace Sudo_Make_Road.Model
         public List<Station> Stations { get; private set; } = new List<Station>();
         public List<Garage> Garages { get; private set; } = new();
         public WeatherSystem Weather { get; } = new WeatherSystem();
+        public TrafficRegistry Traffic { get; } = new TrafficRegistry();
 
         public System.Timers.Timer Timer => _gameTimer;
         public event EventHandler? MapGenerated;
@@ -51,7 +52,7 @@ namespace Sudo_Make_Road.Model
             StartSimulation();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
-        void tmr_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
+        async void tmr_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
         {
             if (Map == null) return;
             elapsedTime++;
@@ -59,10 +60,15 @@ namespace Sudo_Make_Road.Model
             // Update Weather
             Weather.Update(currentDeltaTime);
             // Update Cars
+            Traffic.Rebuild(Vehicles);
             foreach (Vehicle vehicle in Vehicles)
             {
+                if (!vehicle.Navigator.IsHeadingToRepair && vehicle.Condition == 0.0)
+                {
+                    await TrySendVehicleToRepairAsync(vehicle);
+                }
                 vehicle.DegradateCondition(0.01);
-                vehicle.Update(currentDeltaTime, Map, elapsedTime);
+                vehicle.Update(currentDeltaTime, Map, elapsedTime, Traffic);
             }
             if (Map != null)
             {
