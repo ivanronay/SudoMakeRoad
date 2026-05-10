@@ -386,55 +386,52 @@ namespace Sudo_Make_Road
         }
         private void DrawMinimap(DrawingContext dc)
         {
-            if (!ViewModel.IsMinimapVisible || ViewModel.MapVM.MinimapManager.MinimapTexture == null || ViewModel._model.Map ==  null) return;
-
-            double radius = 100;
-            double margin = 30;
-
-            Point center = new Point(ActualWidth - radius - margin, radius + margin);
-
-            // Background, so we can see if we are at a corner
-            dc.DrawEllipse(new SolidColorBrush(Color.FromRgb(50, 180, 50)), null, center, radius, radius);
-
-            // Make a circle for the minimap
-            dc.PushClip(new EllipseGeometry(center, radius, radius));
+            if (!ViewModel.IsMinimapVisible || ViewModel.MapVM.MinimapManager.MinimapTexture == null || ViewModel._model.Map == null) return;
 
             double mapWidthTiles = ViewModel._model.Map.Width;
             double mapHeightTiles = ViewModel._model.Map.Height;
 
-            // Fit the entire map inside the circle
-            double mapDiagonal = Math.Sqrt((mapWidthTiles * mapWidthTiles) + (mapHeightTiles * mapHeightTiles));
-            double scale = (radius * 2) / mapDiagonal;
+            // Maximum width or height of the minimap
+            double maxSize = 250; 
+            double margin = 30;
 
-            double drawnWidth = mapWidthTiles * scale;
-            double drawnHeight = mapHeightTiles * scale;
+            // Calculate rectangle size (Maintains Aspect Ratio)
+            double aspect = mapWidthTiles / mapHeightTiles;
+            double drawnWidth = maxSize;
+            double drawnHeight = maxSize / aspect;
 
-            Rect mapRect = new Rect(center.X - (drawnWidth / 2), center.Y - (drawnHeight / 2), drawnWidth, drawnHeight);
-            
-            // Draw the lo-res texture
+            if (drawnHeight > maxSize)
+            {
+                drawnHeight = maxSize;
+                drawnWidth = maxSize * aspect;
+            }
+
+            // Position it in the Top-Right, but 50 pixels below
+            Rect mapRect = new Rect(ActualWidth - drawnWidth - margin, 80, drawnWidth, drawnHeight);
+
+            // Draw background
+            dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(15, 20, 35)), null, mapRect);
             dc.DrawImage(ViewModel.MapVM.MinimapManager.MinimapTexture, mapRect);
 
-            // Calculate what percentage of the map the camera is looking at
+            // Calculate camera indicator size, position
             double viewWidthPct = ActualWidth / (mapWidthTiles * MapViewModel.WORLD_TILE_SIZE * ViewModel.MapVM.Zoom);
             double viewHeightPct = ActualHeight / (mapHeightTiles * MapViewModel.WORLD_TILE_SIZE * ViewModel.MapVM.Zoom);
 
-            // Calculate where the camera is located percentage-wise
             double camXPct = ViewModel.MapVM.CameraX / (mapWidthTiles * MapViewModel.WORLD_TILE_SIZE);
             double camYPct = ViewModel.MapVM.CameraY / (mapHeightTiles * MapViewModel.WORLD_TILE_SIZE);
 
-            // Convert percentages to minimap pixels
             Rect cameraBox = new Rect(
-                mapRect.X + (camXPct * mapRect.Width),
-                mapRect.Y + (camYPct * mapRect.Height),
-                viewWidthPct * mapRect.Width,
-                viewHeightPct * mapRect.Height
+                mapRect.X + (camXPct * drawnWidth),
+                mapRect.Y + (camYPct * drawnHeight),
+                viewWidthPct * drawnWidth,
+                viewHeightPct * drawnHeight
             );
 
-            // Draw the minimap
+            // Draw the white camera box
             dc.DrawRectangle(null, new Pen(Brushes.White, 1), cameraBox);
-            dc.Pop();
-            // Draw a border
-            dc.DrawEllipse(null, new Pen(Brushes.White, 3), center, radius, radius);
+
+            // 4. DRAW A NICE BORDER AROUND THE MINIMAP
+            dc.DrawRectangle(null, new Pen(Brushes.White, 2), mapRect);
         }
 
         private void GameMapRenderer_SizeChanged(object sender, SizeChangedEventArgs e)
