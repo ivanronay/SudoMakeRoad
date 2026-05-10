@@ -47,7 +47,10 @@ namespace Sudo_Make_Road.ViewModel.Renderers
             // Update exactly 1 pixel instantly
             Application.Current.Dispatcher.InvokeAsync(() =>
             {
-                MinimapTexture.WritePixels(new Int32Rect(pos.x, pos.y, 1, 1), pixel, 4, 0);
+                if (MinimapTexture != null)
+                {
+                    MinimapTexture.WritePixels(new Int32Rect(pos.x, pos.y, 1, 1), pixel, 4, 0);
+                }
             });
         }
 
@@ -55,9 +58,9 @@ namespace Sudo_Make_Road.ViewModel.Renderers
         {
             byte r, g, b;
 
-            if (staticObj is Water) { b = 200; g = 50; r = 0; }
-            else if (staticObj is Grass) { g = 180; r = 50; b = 50; }
-            else if (staticObj is Forest) { g = 100; r = 20; b = 20; }
+            if (staticObj is Water) { r = 0; g = 50; b = 200; }
+            else if (staticObj is Grass) { r = 50; g = 180; b = 50; }
+            else if (staticObj is Forest) { r = 20; g = 100; b = 20; }
             else if (staticObj is Road || staticObj is Bridge) { r = 100; g = 100; b = 100; }
             else { r = 220; g = 100; b = 50; } // Cities, Garages, Stations, Industrial buildings
 

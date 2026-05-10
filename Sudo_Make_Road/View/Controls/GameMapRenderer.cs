@@ -392,16 +392,27 @@ namespace Sudo_Make_Road
             double margin = 30;
 
             Point center = new Point(ActualWidth - radius - margin, radius + margin);
-            Rect mapRect = new Rect(center.X - radius, center.Y - radius, radius * 2, radius * 2);
+
+            // Background, so we can see if we are at a corner
+            dc.DrawEllipse(new SolidColorBrush(Color.FromRgb(50, 180, 50)), null, center, radius, radius);
 
             // Make a circle for the minimap
             dc.PushClip(new EllipseGeometry(center, radius, radius));
 
-            // Draw the lo-res texture
-            dc.DrawImage(ViewModel.MapVM.MinimapManager.MinimapTexture, mapRect);
-
             double mapWidthTiles = ViewModel._model.Map.Width;
             double mapHeightTiles = ViewModel._model.Map.Height;
+
+            // Fit the entire map inside the circle
+            double mapDiagonal = Math.Sqrt((mapWidthTiles * mapWidthTiles) + (mapHeightTiles * mapHeightTiles));
+            double scale = (radius * 2) / mapDiagonal;
+
+            double drawnWidth = mapWidthTiles * scale;
+            double drawnHeight = mapHeightTiles * scale;
+
+            Rect mapRect = new Rect(center.X - (drawnWidth / 2), center.Y - (drawnHeight / 2), drawnWidth, drawnHeight);
+            
+            // Draw the lo-res texture
+            dc.DrawImage(ViewModel.MapVM.MinimapManager.MinimapTexture, mapRect);
 
             // Calculate what percentage of the map the camera is looking at
             double viewWidthPct = ActualWidth / (mapWidthTiles * MapViewModel.WORLD_TILE_SIZE * ViewModel.MapVM.Zoom);
