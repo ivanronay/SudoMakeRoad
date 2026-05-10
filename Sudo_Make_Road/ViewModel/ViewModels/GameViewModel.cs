@@ -220,6 +220,10 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
                 MapVM.InvalidStationsForSelection = null;
                 vehiclePopup.Cleanup();
             }
+            else if ( SelectedPopup is CityPopup cityPopup)
+            {
+                cityPopup.Cleanup();
+            }
             if (ToolBar.SelectedTool is InspectTool)
             {
                 ToolBar.SelectedTool = new InspectTool(this);

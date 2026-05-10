@@ -1,4 +1,5 @@
 using Sudo_Make_Road.Model.GameObjects.Buildings;
+using System.Windows.Automation;
 
 namespace Sudo_Make_Road.ViewModel.Popups
 {
@@ -28,6 +29,10 @@ namespace Sudo_Make_Road.ViewModel.Popups
         private void OnStorageChanged()
         {
             OnPropertyChanged();
+        }
+        public void Cleanup()
+        {
+            _city.StorageChanged -= OnStorageChanged;
         }
     }
 }
