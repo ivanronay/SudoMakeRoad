@@ -58,15 +58,18 @@ namespace Sudo_Make_Road
                 _mainWindow.DataContext = viewModel;
 
                 // Re-subscribe to Game Over event for the new model
-                gameModel.GameOver += (s, args) =>
-                {
-                    MessageBox.Show("Game Over");
-                    _mainWindow.Dispatcher.Invoke(() => _mainWindow.Close());
-                };
+                gameModel.GameOver += OnGameOver;
             }
             // If result is false/null, we do nothing. 
             // The settings window closes, and the player is back in their existing game.
         }
+
+        private void OnGameOver(object? sender, EventArgs e)
+        {
+            MessageBox.Show("Game Over");
+            _mainWindow.Dispatcher.Invoke(() => _mainWindow.Close());
+        }
+
         private void SaveGame()
         {
             FileLoader.SaveModel((_mainWindow.DataContext as GameViewModel)!._model, "savegame.dat");
@@ -75,6 +78,7 @@ namespace Sudo_Make_Road
         {
             if (_mainWindow.DataContext is GameViewModel oldVM)
             {
+                oldVM._model.GameOver -= OnGameOver;
                 oldVM.Cleanup();
             }
             var model = FileLoader.LoadModel("savegame.dat");

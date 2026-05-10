@@ -89,6 +89,9 @@ namespace Sudo_Make_Road.Model
         }
         public void OnAfterDeserialize()
         {
+            Stations = new List<Station>();
+            Garages = new List<Garage>();
+
             Map.TileChanged += OnTileChanged;
             foreach (var structure in Map.Structures)
             {
@@ -120,6 +123,14 @@ namespace Sudo_Make_Road.Model
                 }
             }
             Traffic.Rebuild(Vehicles);
+            if (IsPaused)
+            {
+                PauseSimulation();
+            }
+            else
+            {
+                UnPauseSimulation();
+            }
         }
         async void tmr_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
         {
@@ -237,6 +248,10 @@ namespace Sudo_Make_Road.Model
             {
                 Economy.Spend(obj.CostOfRemoval(position, Map));
                 obj.RemoveFrom(position, Map);
+                if (obj is TrafficLightJunction trafficLightJunction)
+                {
+                    Timer.Elapsed -= trafficLightJunction.Update;
+                }
             }
         }
         public bool PlaceObject<T>(T obj, Vector<int> position)
@@ -342,15 +357,15 @@ namespace Sudo_Make_Road.Model
         {
             _gameTimer.Stop();
             _gameTimer.Elapsed -= tmr_Elapsed;
-            _gameTimer.Dispose();
             Map.TileChanged -= OnTileChanged;
-            foreach (var structure in Map.GetStructuresSnapshot())
+            foreach (var structure in Map.Structures)
             {
                 if (structure is TrafficLightJunction trafficLightJunction)
                 {
                     Timer.Elapsed -= trafficLightJunction.Update;
                 }
             }
+            _gameTimer.Dispose();
         }
 
     }
