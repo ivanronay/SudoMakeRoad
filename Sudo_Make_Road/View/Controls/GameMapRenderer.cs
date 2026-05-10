@@ -131,6 +131,8 @@ namespace Sudo_Make_Road
             // Weather render
             _weatherRenderer.DrawDynamicWeather(dc, ActualWidth, ActualHeight, 
                                                 ViewModel._model.Weather.CurrentWeather, ViewModel.MapVM.Zoom);
+            // Minimap render
+            DrawMinimap(dc);
         }
 
         private void DrawRemoveLayer(DrawingContext dc)
@@ -381,6 +383,55 @@ namespace Sudo_Make_Road
                     }
                 }
             }
+        }
+        private void DrawMinimap(DrawingContext dc)
+        {
+            if (!ViewModel.IsMinimapVisible || ViewModel.MapVM.MinimapManager.MinimapTexture == null || ViewModel._model.Map == null) return;
+
+            double mapWidthTiles = ViewModel._model.Map.Width;
+            double mapHeightTiles = ViewModel._model.Map.Height;
+
+            // Maximum width or height of the minimap
+            double maxSize = 250; 
+            double margin = 30;
+
+            // Calculate rectangle size (Maintains Aspect Ratio)
+            double aspect = mapWidthTiles / mapHeightTiles;
+            double drawnWidth = maxSize;
+            double drawnHeight = maxSize / aspect;
+
+            if (drawnHeight > maxSize)
+            {
+                drawnHeight = maxSize;
+                drawnWidth = maxSize * aspect;
+            }
+
+            // Position it in the Top-Right, but 50 pixels below
+            Rect mapRect = new Rect(ActualWidth - drawnWidth - margin, 80, drawnWidth, drawnHeight);
+
+            // Draw background
+            dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(15, 20, 35)), null, mapRect);
+            dc.DrawImage(ViewModel.MapVM.MinimapManager.MinimapTexture, mapRect);
+
+            // Calculate camera indicator size, position
+            double viewWidthPct = ActualWidth / (mapWidthTiles * MapViewModel.WORLD_TILE_SIZE * ViewModel.MapVM.Zoom);
+            double viewHeightPct = ActualHeight / (mapHeightTiles * MapViewModel.WORLD_TILE_SIZE * ViewModel.MapVM.Zoom);
+
+            double camXPct = ViewModel.MapVM.CameraX / (mapWidthTiles * MapViewModel.WORLD_TILE_SIZE);
+            double camYPct = ViewModel.MapVM.CameraY / (mapHeightTiles * MapViewModel.WORLD_TILE_SIZE);
+
+            Rect cameraBox = new Rect(
+                mapRect.X + (camXPct * drawnWidth),
+                mapRect.Y + (camYPct * drawnHeight),
+                viewWidthPct * drawnWidth,
+                viewHeightPct * drawnHeight
+            );
+
+            // Draw the white camera box
+            dc.DrawRectangle(null, new Pen(Brushes.White, 1), cameraBox);
+
+            // 4. DRAW A NICE BORDER AROUND THE MINIMAP
+            dc.DrawRectangle(null, new Pen(Brushes.White, 2), mapRect);
         }
 
         private void GameMapRenderer_SizeChanged(object sender, SizeChangedEventArgs e)

@@ -23,14 +23,6 @@ namespace Sudo_Make_Road
             InitializeComponent();
         }
 
-        private void RecenterCamera()
-        {
-            if (DataContext is GameViewModel viewModel)
-            {
-                viewModel.MapVM.ClampCamera(ViewportContainer.ActualWidth, ViewportContainer.ActualHeight);
-            }
-        }
-
         private void RedrawScreen()
         {
             Application.Current.Dispatcher.InvokeAsync(() =>
@@ -59,7 +51,7 @@ namespace Sudo_Make_Road
                 e.Handled = true;// We have to say WPF we got the focus
             }
             //esc -> Cancel station selectiong
-            if (e.Key == Key.Escape && DataContext is GameViewModel viewModel)
+            else if (e.Key == Key.Escape && DataContext is GameViewModel viewModel)
             {
                 //The combobx stole our esc. So we dont give it to him :D
                 this.Focus();
@@ -80,10 +72,14 @@ namespace Sudo_Make_Road
                 }
                 e.Handled = true; // We have to say WPF we got the focus
             }
-            if ((e.Key == Key.LeftShift || e.Key == Key.RightShift) && DataContext is GameViewModel vm)
+            else if ((e.Key == Key.LeftShift || e.Key == Key.RightShift) && DataContext is GameViewModel viewModel1)
             {
-                vm.ToolBar.SelectedTool?.OnModifierKeyDown(sender, e);
+                viewModel1.ToolBar.SelectedTool?.OnModifierKeyDown(sender, e);
                 e.Handled = true;
+            }
+            else if (e.Key == Key.M && DataContext is GameViewModel viewModel2)
+            {
+                viewModel2.IsMinimapVisible = !viewModel2.IsMinimapVisible;
             }
         }
         private void ToggleFullscreen()
