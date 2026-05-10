@@ -8,7 +8,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class RailFactory : IndustrialBuilding, IGoodsDemander
     {
-        public override int ProductionInterval => 1200; // 20 s
+        public override int ProductionInterval => 900; // 15 s
         public override int MaxStorage => 20;
         public RailFactory(Vector<int> position) : base(position)
         {
