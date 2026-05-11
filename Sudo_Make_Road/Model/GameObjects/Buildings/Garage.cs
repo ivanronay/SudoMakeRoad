@@ -44,6 +44,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             _economy.Earn(vehicle.ActualPrice());
             _isVehicleApproaching = false;
+            _closeDelayTimer = 2;
         }
         // A car reached the grage, starts to repair.
         public void EnterForRepair(Vehicle vehicle)
