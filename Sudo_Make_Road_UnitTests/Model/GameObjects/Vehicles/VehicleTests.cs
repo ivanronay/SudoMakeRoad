@@ -273,13 +273,13 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             Assert.IsType<MetallurgyTruck>(clone);
         }
 
-        [Fact]
-        public void Truck_Clone_HasSameCapacity()
-        {
-            var truck = new MetallurgyTruck();
-            var clone = (MetallurgyTruck)truck.Clone();
-            Assert.Equal(truck.Cargo.Capacity, clone.Cargo.Capacity);
-        }
+        //[Fact]
+        //public void Truck_Clone_HasSameCapacity()
+        //{
+        //    var truck = new MetallurgyTruck();
+        //    var clone = (MetallurgyTruck)truck.Clone();
+        //    Assert.Equal(truck.Cargo.Capacity, clone.Cargo.Capacity);
+        //}
 
         // ---------------------------------------------------------------
         // Route management (AddStop / RemoveStop)

@@ -257,6 +257,8 @@ namespace Sudo_Make_Road.Model
         {
             if (IsPaused) return false;
             Vehicles.Add(vehicle);
+            Vector<double> worldPosition = Vector.IntToDouble(vehicle.GridPosition);
+            Economy.Spend(vehicle.ActualPrice(), worldPosition);
             return true;
         }
         private void OnTileChanged(Vector<int> pos, IStaticObject oldObj, IStaticObject newObj)
