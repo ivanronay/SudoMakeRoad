@@ -9,7 +9,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class Garage : Structure, IPlaceable, IRemovable, IInteractive, IDeepCopy<Garage>
     {
-        private GameModel _model;
+        private GameModel? _model;
         #region Fields And Properties
         private Economy _economy;
 

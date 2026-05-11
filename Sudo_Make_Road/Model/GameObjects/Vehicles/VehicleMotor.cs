@@ -13,7 +13,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         // Usefull for Render
         public Vector<double> FacingDirection { get; private set; }
         public double DistanceToTarget { get; private set; }
-        public double Speed;
+        public double Speed { get; private set; }
 
         public Vector<int> CurrentGridDirection { get; set; } = Vector.ZERO;
         public Vector<int>? TargetGridPosition { get; set; } = null;

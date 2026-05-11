@@ -11,11 +11,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 
         private Dictionary<GoodsType, int> _storage = new Dictionary<GoodsType, int>();
         private Random _rng;
-        
+
         // A város fejlődéséhez szükséges pontok. Amikor eléri a limitet, nő egyet a population.
         private double _growthPoints = 0;
         private const double POINTS_PER_POPULATION_GROWTH = 100.0;
-        public event Action StorageChanged;
+        public event Action? StorageChanged;
         public City(Vector<int> position, int population) : base(position)
         {
             _rng = new Random();
@@ -76,8 +76,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             if (AcceptedGoodsRewards.TryGetValue(type, out int rewardPerUnit))
             {
-                _growthPoints += amount * rewardPerUnit; 
-                
+                _growthPoints += amount * rewardPerUnit;
+
                 // Amíg ki tud tölteni egy szintet, növelje a City population-t
                 while (_growthPoints >= POINTS_PER_POPULATION_GROWTH)
                 {

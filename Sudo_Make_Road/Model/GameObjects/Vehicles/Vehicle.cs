@@ -63,8 +63,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (_waitUntilTick >= 0)
             {
                 Navigator.UpdateArrivedStationFromPosition(Motor.GridPosition);
-                Station current = Navigator.GetLastArrivedStation();
-                Station next = Navigator.GetNextStation();
+                Station? current = Navigator.LastArrivedStation;
+                Station? next = Navigator.NextStation;
 
                 bool activelyTransferring = false;
                 if (current != null && next != null)
@@ -169,8 +169,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
                         Navigator.UpdateArrivedStationFromPosition(Motor.GridPosition);
 
-                        Station current = Navigator.GetLastArrivedStation();
-                        Station next = Navigator.GetNextStation();
+                        Station? current = Navigator.LastArrivedStation;
+                        Station? next = Navigator.NextStation;
 
                         bool isPhysicallyAtStation = current != null &&
                                  current.Position.x == Motor.GridPosition.x &&

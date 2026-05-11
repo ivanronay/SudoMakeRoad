@@ -159,7 +159,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var truck = new MetallurgyTruck();
             truck.AddStop(MakeStation(new Vector<int>(0, 0)));
             truck.AddStop(MakeStation(new Vector<int>(5, 0)));
-            Assert.Null(truck.Navigator.GetLastArrivedStation());
+            Assert.Null(truck.Navigator.LastArrivedStation);
         }
 
         [Fact]
@@ -168,14 +168,14 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var truck = new MetallurgyTruck();
             var station = MakeStation(new Vector<int>(0, 0));
             truck.AddStop(station);
-            Assert.Equal(station, truck.Navigator.GetNextStation());
+            Assert.Equal(station, truck.Navigator.NextStation);
         }
 
         [Fact]
         public void GetNextStation_WithNoStops_ReturnsNull()
         {
             var truck = new MetallurgyTruck();
-            Assert.Null(truck.Navigator.GetNextStation());
+            Assert.Null(truck.Navigator.NextStation);
         }
 
         [Fact]
@@ -187,14 +187,14 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             truck.AddStop(s1);
             truck.AddStop(s2);
             // _lastArrivedStationIndex = -1 → nextIndex = 0 → s1
-            Assert.Equal(s1, truck.Navigator.GetNextStation());
+            Assert.Equal(s1, truck.Navigator.NextStation);
         }
 
         [Fact]
         public void GetLastArrivedStationIndex_Default_IsNegativeOne()
         {
             var truck = new MetallurgyTruck();
-            Assert.Equal(-1, truck.Navigator.GetLastArrivedStationIndex());
+            Assert.Equal(-1, truck.Navigator.LastArrivedStationIndex);
         }
     }
 }

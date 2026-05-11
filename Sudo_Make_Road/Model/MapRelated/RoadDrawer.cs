@@ -26,7 +26,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         public Dictionary<Vector<int>, Road> RoadPath { get; private set; }
         public bool IsActive { get; private set; } = false; // Safe guard for invalid placement
 
-        private Map _map;
+        private Map? _map;
         private GameModel _model;
         public RoadDrawer(GameModel model)
         {
@@ -68,6 +68,8 @@ namespace Sudo_Make_Road.Model.MapRelated
         }
         private bool TryPlaceRoad(Vector<int> position, Vector<int> stepDirection)
         {
+            if (!IsActive) return false;
+            if (_map == null) throw new InvalidOperationException("Map reference is not set in RoadDrawer.");
             if (RoadPath.TryGetValue(position, out var existingRoad))
             {
                 existingRoad.Connect(stepDirection);
@@ -87,6 +89,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         }
         public void Accept()
         {
+            if (_map == null) throw new InvalidOperationException("Map reference is not set in RoadDrawer.");
             IsActive = false;
             foreach (var kvp in RoadPath)
             {

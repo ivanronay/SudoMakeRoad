@@ -28,7 +28,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         private double _productionProgress = 0.0;
         public double CurrentMultiplier { get; private set; } = 1.0;
 
-        public event Action StorageChanged;
+        public event Action? StorageChanged;
         public virtual int ProductionInterval => 200;
         public virtual int MaxStorage => 50;
 
@@ -53,7 +53,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 {
                     Produce();
                 }
-                
+
                 // new multiplier in the popup
                 OnStorageChanged();
             }

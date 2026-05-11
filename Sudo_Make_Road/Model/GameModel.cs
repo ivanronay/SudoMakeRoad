@@ -10,7 +10,7 @@ using Sudo_Make_Road.Model.Types.Interfaces;
 
 namespace Sudo_Make_Road.Model
 {
-    public class GameModel
+    public class GameModel : IDisposable
     {
         private int _seed = 104;
         private Random _rng;
@@ -62,7 +62,7 @@ namespace Sudo_Make_Road.Model
             Traffic.Rebuild(Vehicles);
             foreach (Vehicle vehicle in Vehicles.ToList())
             {
-                if (!vehicle.Navigator.IsHeadingToRepair && vehicle.Condition == 0.0)
+                if (!vehicle.Navigator.IsHeadingToRepair && vehicle.Condition <= 0.0)
                 {
                     await TrySendVehicleToRepairAsync(vehicle);
                 }
@@ -74,17 +74,17 @@ namespace Sudo_Make_Road.Model
             {
                 Map.Forests?.Update();
                 // Update Factories
-                foreach (var structure in Map.GetStructuresSnapshot().OfType<IndustrialBuilding>())
+                foreach (var structure in Map.StructuresSnapshot.OfType<IndustrialBuilding>())
                 {
                     structure.TryProduce(elapsedTime);
                 }
                 // Update Cities
-                foreach (var city in Map.GetStructuresSnapshot().OfType<City>())
+                foreach (var city in Map.StructuresSnapshot.OfType<City>())
                 {
                     city.GeneratePassengers(elapsedTime);
                 }
                 // Update Garages
-                foreach (var garage in Map.GetStructuresSnapshot().OfType<Garage>())
+                foreach (var garage in Map.StructuresSnapshot.OfType<Garage>())
                 {
                     garage.Update(currentDeltaTime);
                 }
@@ -99,7 +99,7 @@ namespace Sudo_Make_Road.Model
                 _roadNetworkChangedThisTick = false;
             }
             // Forest animation refresh
-            GlobalForestAnimator.UpdateForest(elapsedTime / 10);
+            GlobalForestAnimator.UpdateForest(elapsedTime / 10d);
             // Is it over?
             if (Economy.CurrentBalance < 0)
             {
@@ -116,7 +116,7 @@ namespace Sudo_Make_Road.Model
         public async Task<bool> TrySendVehicleToRepairAsync(Vehicle vehicle)
         {
             if (Map == null) throw new NullReferenceException("Map was null");
-            if (vehicle.Navigator.IsHeadingToRepair || vehicle.Condition == 100) return false;
+            if (vehicle.Navigator.IsHeadingToRepair || vehicle.Condition >= 100) return false;
 
             int cost = (int)(100 - vehicle.Condition) * 5;
             if (Economy.CurrentBalance < cost) return false;
@@ -137,7 +137,7 @@ namespace Sudo_Make_Road.Model
             }
 
             if (bestGarage == null) return false;
-            if (Economy.CurrentBalance < cost || vehicle.Condition == 100) return false;
+            if (Economy.CurrentBalance < cost || vehicle.Condition >= 100) return false;
 
             TryRepairVehicle(vehicle);
 
@@ -286,6 +286,12 @@ namespace Sudo_Make_Road.Model
             vehicle.SendToRepair(bestGarage, bestPath);
 
             return true;
+        }
+
+        public void Dispose()
+        {
+            _gameTimer.Stop();
+            _gameTimer.Dispose();
         }
     }
 }

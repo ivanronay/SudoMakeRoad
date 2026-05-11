@@ -395,7 +395,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void NewTruck_Navigator_GetLastArrivedStationIndex_IsNegativeOne()
         {
             var truck = new MetallurgyTruck();
-            Assert.Equal(-1, truck.Navigator.GetLastArrivedStationIndex());
+            Assert.Equal(-1, truck.Navigator.LastArrivedStationIndex);
         }
     }
 }
