@@ -7,7 +7,6 @@ using Sudo_Make_Road.Model.NaturalEffects;
 using Sudo_Make_Road.Model.Pathfinding;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using System.Windows.Media.Animation;
 
 namespace Sudo_Make_Road.Model
 {
@@ -70,6 +69,7 @@ namespace Sudo_Make_Road.Model
                 vehicle.DegradateCondition(0.01);
                 vehicle.Update(currentDeltaTime, Map, elapsedTime, Traffic);
             }
+            Vehicles.RemoveAll(v => v.Navigator.ToBeSelled && v.Navigator.ArrivedAtSell);
             if (Map != null)
             {
                 Map.Forests?.Update();
@@ -99,7 +99,7 @@ namespace Sudo_Make_Road.Model
                 _roadNetworkChangedThisTick = false;
             }
             // Forest animation refresh
-            GlobalForestAnimator.UpdateForest(elapsedTime/ 10);
+            GlobalForestAnimator.UpdateForest(elapsedTime / 10);
             // Is it over?
             if (Economy.CurrentBalance < 0)
             {
@@ -227,9 +227,9 @@ namespace Sudo_Make_Road.Model
             // sliderValue <= 2 maps 1:1. For > 2, it scales up to 4.
             double multiplier = sliderValue <= 2.0 ? sliderValue : (sliderValue * 2.0) - 2.0;
 
-            _lastActiveSpeed  = sliderValue;
-            SpeedMultiplier   = multiplier;
-            IsPaused          = false;
+            _lastActiveSpeed = sliderValue;
+            SpeedMultiplier = multiplier;
+            IsPaused = false;
 
             _gameTimer.Interval = 16.0 / multiplier;
             if (!_gameTimer.Enabled)
@@ -260,6 +260,32 @@ namespace Sudo_Make_Road.Model
             {
                 _roadNetworkChangedThisTick = true;
             }
+        }
+
+        public async Task<bool> SellCar(Vehicle vehicle)
+        {
+            if (Map == null) throw new NullReferenceException("Map was null");
+
+            Garage? bestGarage = null;
+            Queue<Vector<int>> bestPath = new();
+            int shortestDistance = int.MaxValue;
+
+            foreach (Garage garage in Garages)
+            {
+                var path = await Pathfinder.FindPathAsync(Map, vehicle.Motor.GridPosition, garage.Position);
+                if (path.Count > 0 && path.Count < shortestDistance)
+                {
+                    shortestDistance = path.Count;
+                    bestGarage = garage;
+                    bestPath = path;
+                }
+            }
+
+            if (bestGarage == null) return false;
+            vehicle.Navigator.ToBeSelled = true;
+            vehicle.SendToRepair(bestGarage, bestPath);
+
+            return true;
         }
     }
 }
