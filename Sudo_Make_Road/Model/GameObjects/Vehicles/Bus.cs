@@ -9,18 +9,16 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public override int DriveFrames => 6;
         public override int TurnFrames => 6;
         public override int LoadFrames => 27;
-        public Bus() : base()
-        {
-            Type = VehicleType.BUS;
-            Cargo = new CargoContainer(30);
-        }
+        public Bus() : base(){ }
         public override bool IsStationCompatible(Station station)
         {
             return station.BoundStructure is City;
         }
         public override Vehicle Clone()
         {
-            return new Bus();
+            var newBuss = new Bus();
+
+            return newBuss;
         }
 
         protected override bool TransferCargo(Station currentStation, Station nextStation, double deltaTime)

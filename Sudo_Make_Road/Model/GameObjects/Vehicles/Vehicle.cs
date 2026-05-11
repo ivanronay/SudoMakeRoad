@@ -41,14 +41,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public virtual int LoadFrames => 12;
 
         public Vector<int>? PreviousGridPosition { get; private set; } = null;
-        private Random random = new Random();
         public Vehicle(double hueColor = 230)
         {
-            double speed = random.NextDouble() * 3.0 + 2.0;
+            double speed = Random.Shared.NextDouble() * 3.0 + 2.0;
             Motor = new VehicleMotor(speed);
             Navigator = new VehicleNavigator();
             Condition = 100;
-            Cargo = new CargoContainer(random.Next(15, 30));
+            Cargo = new CargoContainer(Random.Shared.Next(15, 30));
             HueColor = hueColor;
         }
 

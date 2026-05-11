@@ -104,7 +104,7 @@ namespace Sudo_Make_Road.Model
                 _roadNetworkChangedThisTick = false;
             }
             // Forest animation refresh
-            GlobalForestAnimator.UpdateForest(elapsedTime / 10d);
+            GlobalForestAnimator.UpdateForest(elapsedTime / 100d);
             // Is it over?
             if (Economy.CurrentBalance < 0)
             {

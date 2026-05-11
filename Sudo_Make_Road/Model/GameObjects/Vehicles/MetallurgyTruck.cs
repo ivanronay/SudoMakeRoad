@@ -32,7 +32,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         }
         public override Vehicle Clone()
         {
-            return new MetallurgyTruck();
+            MetallurgyTruck newTruck= new MetallurgyTruck();
+            newTruck.Cargo = new CargoContainer(Random.Shared.Next(15, 31));
+
+            return newTruck;
         }
     }
 }
