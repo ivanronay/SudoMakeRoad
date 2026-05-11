@@ -1,5 +1,4 @@
 using Sudo_Make_Road.Model.GameObjects.Buildings;
-using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
@@ -31,7 +30,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         // -- Stats --
         public double Condition { get; protected set; } = 100;
-        protected int _initialCost;
+        protected int _initialCost = 50;
         public int ActualPrice() => _initialCost;
         public VehicleType Type { get; protected set; }
         public event Action? ConditionChanged;
@@ -40,7 +39,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public virtual int DriveFrames => 12;
         public virtual int TurnFrames => 12;
         public virtual int LoadFrames => 12;
-        
+
         public Vector<int>? PreviousGridPosition { get; private set; } = null;
         private Random random = new Random();
         public Vehicle(double hueColor = 230)
@@ -251,7 +250,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             {
                 if (_waitUntilTick >= 0)
                 {
-                    _waitUntilTick = 0; 
+                    _waitUntilTick = 0;
                 }
                 return true;
             }

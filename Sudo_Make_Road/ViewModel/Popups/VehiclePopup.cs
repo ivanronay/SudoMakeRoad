@@ -1,9 +1,8 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
-using Sudo_Make_Road.ViewModel.ViewModels;
-using Sudo_Make_Road.ViewModel.Tools;
-using System.Collections.ObjectModel;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
+using Sudo_Make_Road.ViewModel.ViewModels;
+using System.Collections.ObjectModel;
 
 namespace Sudo_Make_Road.ViewModel.Popups
 {
@@ -18,6 +17,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
         public ObservableCollection<RouteStation> Stops { get; } = new();
         public DelegateCommand AddStopCommand { get; }
         public DelegateCommand RepairCommand { get; }
+        public DelegateCommand SellCommand { get; }
 
         public VehiclePopup(Vehicle vehicle, GameViewModel gameViewModel)
         {
@@ -42,6 +42,14 @@ namespace Sudo_Make_Road.ViewModel.Popups
                 {
                     _gameVM.SelectedPopup = new MessagePopup("ERROR", "Cannot reach garage or money is less than 0", _gameVM, this);
                 }
+            });
+            SellCommand = new DelegateCommand(async _ =>
+            {
+                bool success = await _gameVM._model.SellCar(_vehicle);
+                if (!success)
+                    _gameVM.SelectedPopup = new MessagePopup("ERROR", "Cannot reach garage or money is less than 0", _gameVM, this);
+                else
+                    _gameVM.SelectedPopup = null;
             });
         }
         private void OnVehicleCargoChanged()
