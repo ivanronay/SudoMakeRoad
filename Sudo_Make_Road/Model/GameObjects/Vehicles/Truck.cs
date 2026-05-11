@@ -1,12 +1,6 @@
 ﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http.Headers;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
@@ -85,7 +79,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                 // II. if we can Load (else if for priority)
                 else if (canLoad)
                 {
-                    if (currentStation.LoadGoods(producedHere.Value, 1))
+                    if (currentStation.LoadGoods(producedHere!.Value, 1))
                     {
                         Cargo.Load(producedHere.Value, 1, currentStation);
                         _transferTimer = 0;
