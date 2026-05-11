@@ -295,6 +295,7 @@ namespace Sudo_Make_Road.Model
 
         public void Dispose()
         {
+            Audio.Dispose();
             _gameTimer.Stop();
             _gameTimer.Dispose();
         }

@@ -74,7 +74,11 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             {
                 _isStandardSelected = value;
                 OnPropertyChanged();
-                if (value) UpdateStartingMoney();
+                if (value)
+                {
+                    _isSandboxSelected = false;
+                    UpdateStartingMoney();
+                }
             }
         }
 
@@ -86,7 +90,11 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             {
                 _isSandboxSelected = value;
                 OnPropertyChanged();
-                if (value) UpdateStartingMoney();
+                if (value)
+                {
+                    IsStandardSelected = false;
+                    UpdateStartingMoney();
+                }
             }
         }
 

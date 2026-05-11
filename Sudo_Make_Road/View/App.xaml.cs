@@ -47,6 +47,7 @@ namespace Sudo_Make_Road
                 if (_mainWindow.DataContext is GameViewModel oldVM)
                 {
                     oldVM.Cleanup();
+                    oldVM._model.Dispose();
                 }
 
                 // Create new Model and ViewModel
