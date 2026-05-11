@@ -15,6 +15,7 @@ using Sudo_Make_Road.View.Controls;
 using Sudo_Make_Road.ViewModel.Prerendering;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.ViewModels;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -23,6 +24,8 @@ namespace Sudo_Make_Road
 {
     public class GameMapRenderer : FrameworkElement
     {
+        // Load the font style
+        private static readonly Typeface ArcadeTypeface = new Typeface(new FontFamily(new Uri("pack://application:,,,/"), "./Assets/Fonts/#ArcadeClassic"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
         public GameViewModel ViewModel
         {
             get { return (GameViewModel)GetValue(ViewModelProperty); }
@@ -42,21 +45,9 @@ namespace Sudo_Make_Road
                 OnViewModelChanged
             ));
 
-        // This method runs every time the ViewModel is swapped (e.g., New Game)
-        private static void OnViewModelChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-        {
-            // 'd' is the GameMapRenderer instance
-            if (d is GameMapRenderer renderer && e.NewValue is GameViewModel newVM)
-            {
-                // IMMEDIATELY push the current ActualSize to the new ViewModel
-                // This prevents the (0,0) size bug on New Game
-                if (newVM.MapVM != null)
-                {
-                    newVM.MapVM.ViewportSize = renderer.RenderSize;
-                }
-            }
-        }
-
+        // Variables for floating Economy text
+        private readonly Stopwatch _stopwatch;
+        private TimeSpan _lastRenderTime;
         public GameMapRenderer()
         {
             // IF WANT TO SEE TILE BORDERS COMMENT THE BELOW.
@@ -66,13 +57,27 @@ namespace Sudo_Make_Road
             RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);
             this.SizeChanged += GameMapRenderer_SizeChanged;
 
+            // Initialize and start the Stopwatch
+            _stopwatch = Stopwatch.StartNew();
+            _lastRenderTime = _stopwatch.Elapsed;
 
             CompositionTarget.Rendering += OnCompositionTargetRendering;
         }
         private void OnCompositionTargetRendering(object? sender, EventArgs e)
         {
-            if (ViewModel == null || ViewModel.MapVM == null) return;
+            if (ViewModel == null || ViewModel.MapVM == null || ViewModel.EffectsManager == null) return;
 
+            // Folating economy text animations
+            TimeSpan currentTime = _stopwatch.Elapsed;
+
+            // Calculate the time passed since the last frame
+            TimeSpan deltaTimeSpan = currentTime - _lastRenderTime;
+            double deltaTime = deltaTimeSpan.TotalSeconds;
+            _lastRenderTime = currentTime;
+
+            ViewModel.EffectsManager.Update(deltaTime);
+
+            // Virtualizatin with chunking
             var bounds = ViewModel.MapVM.GetVisibleChunksBounds();
 
             ViewModel.MapVM.ChunkManager.UpdateVisibleChunks(
@@ -122,8 +127,13 @@ namespace Sudo_Make_Road
             // Daraw the cars
             DrawDynamicCars(dc);
 
+            // Draw blinking layer when selecting station
             DrawStationBlinkLayer(dc);
+            // Draw blinking layer when remove tool selected
             DrawRemoveLayer(dc);
+
+            // Draw folating text when we buy/sell something
+            DrawFloatingTexts(dc);
             // Cleanup the transforms
             //THIS IS CRUCIAL
             dc.Pop();
@@ -433,7 +443,33 @@ namespace Sudo_Make_Road
             // 4. DRAW A NICE BORDER AROUND THE MINIMAP
             dc.DrawRectangle(null, new Pen(Brushes.White, 2), mapRect);
         }
+        private void DrawFloatingTexts(DrawingContext dc)
+        {
+            if (ViewModel.EffectsManager == null) return;
 
+            foreach (var ft in ViewModel.EffectsManager.ActiveTexts.ToList())
+            {
+                // 1. Create the formatted text
+                FormattedText formattedText = new FormattedText(
+                    ft.Text,
+                    System.Globalization.CultureInfo.CurrentCulture,
+                    FlowDirection.LeftToRight,
+                    ArcadeTypeface,
+                    20,
+                    ft.Color,
+                    VisualTreeHelper.GetDpi(this).PixelsPerDip);
+
+                // 2. Position the text
+                // We multiply by WORLD_TILE_SIZE because ft.Position is in grid coordinates
+                double x = ft.Position.x * MapViewModel.WORLD_TILE_SIZE - (formattedText.Width / 2);
+                double y = ft.Position.y * MapViewModel.WORLD_TILE_SIZE - formattedText.Height;
+
+                // 3. Draw with opacity
+                dc.PushOpacity(ft.Opacity);
+                dc.DrawText(formattedText, new Point(x, y));
+                dc.Pop();
+            }
+        }
         private void GameMapRenderer_SizeChanged(object sender, SizeChangedEventArgs e)
         {
             // Push the current actual size of the renderer to the ViewModel
@@ -451,6 +487,21 @@ namespace Sudo_Make_Road
             cameraTransform.Children.Add(new TranslateTransform(-ViewModel.MapVM.CameraX, -ViewModel.MapVM.CameraY));
             cameraTransform.Children.Add(new ScaleTransform(ViewModel.MapVM.Zoom, ViewModel.MapVM.Zoom));
             dc.PushTransform(cameraTransform);
+        }
+
+        // This method runs every time the ViewModel is swapped (e.g., New Game)
+        private static void OnViewModelChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            // 'd' is the GameMapRenderer instance
+            if (d is GameMapRenderer renderer && e.NewValue is GameViewModel newVM)
+            {
+                // IMMEDIATELY push the current ActualSize to the new ViewModel
+                // This prevents the (0,0) size bug on New Game
+                if (newVM.MapVM != null)
+                {
+                    newVM.MapVM.ViewportSize = renderer.RenderSize;
+                }
+            }
         }
     }
 }
