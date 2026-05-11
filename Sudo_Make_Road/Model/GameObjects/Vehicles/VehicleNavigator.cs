@@ -135,7 +135,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public Vector<int> PeekNextTile() => _currentPath.Peek();
 
         // Removes the tile from the queue once the car physically reaches it
-        public void PopTile() => _currentPath.Dequeue();
+        public void PopTile() => _currentPath.TryDequeue(out var _);
 
         // --- Station-arrival tracking ---
         private int _lastArrivedStationIndex = -1;
@@ -155,25 +155,31 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             }
         }
 
-        public int GetLastArrivedStationIndex() => _lastArrivedStationIndex;
+        public int LastArrivedStationIndex => _lastArrivedStationIndex;
 
-        public Station GetLastArrivedStation()
+        public Station? LastArrivedStation
         {
-            if (_route == null) return null;
-            if (_lastArrivedStationIndex < 0) return null;
-            if (_lastArrivedStationIndex >= _route.Count) return null;
-            return _route[_lastArrivedStationIndex];
+            get
+            {
+                if (_route == null) return null;
+                if (_lastArrivedStationIndex < 0) return null;
+                if (_lastArrivedStationIndex >= _route.Count) return null;
+                return _route[_lastArrivedStationIndex];
+            }
         }
 
-        public Station GetNextStation()
+        public Station? NextStation
         {
-            if (_route == null || _route.Count == 0) return null;
-            if (_route.Count == 1) return _route[0];
+            get
+            {
+                if (_route == null || _route.Count == 0) return null;
+                if (_route.Count == 1) return _route[0];
 
-            int nextIndex = _lastArrivedStationIndex >= 0
-                ? (_lastArrivedStationIndex + 1) % _route.Count
-                : 0;
-            return _route[nextIndex];
+                int nextIndex = _lastArrivedStationIndex >= 0
+                    ? (_lastArrivedStationIndex + 1) % _route.Count
+                    : 0;
+                return _route[nextIndex];
+            }
         }
 
         // Predict corners

@@ -1,32 +1,32 @@
 using Sudo_Make_Road.Model.GameObjects.Terrain;
+using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
-using Sudo_Make_Road.Model.GameObjects.Vehicles;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class Station : Structure, IInteractive, IPlaceable, IDeepCopy<Station>
     {
-        private IStoreable _boundStructure;
-        private Economy _economy;
+        private IStoreable? _boundStructure;
+        private Economy? _economy;
 
-        public IStoreable BoundStructure => _boundStructure;
+        public IStoreable? BoundStructure => _boundStructure;
         public Vehicle? Occupant { get; private set; }
         public Station(Vector<int> position = default) : base(position) { }
         public Station(GameModel model, Vector<int> position = default) : base(position)
         {
             _economy = model.Economy;
         }
-        private Station(IStoreable boundStructure, Economy economy, Vector<int> position)
+        private Station(IStoreable? boundStructure, Economy? economy, Vector<int> position)
         {
             Position = position;
             _boundStructure = boundStructure;
             _economy = economy;
         }
 
-        public void Initialize(IStoreable boundStructure, Economy economy) // Do we need this?
+        public void Initialize(IStoreable? boundStructure, Economy? economy) // Do we need this?
         {
             _boundStructure = boundStructure;
             _economy = economy;
@@ -69,9 +69,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         // Vehicle.Cargo -= stationB.UnloadGoods(type, amount) || UNLOAD + MO
         public bool LoadGoods(GoodsType type, int amount)
         {
+            if (_boundStructure == null) return false;
             return _boundStructure.TakeGoods(type, amount);
         }
-        public bool UnloadGoods(GoodsType type, int amount, Station origin = null)
+        public bool UnloadGoods(GoodsType type, int amount, Station? origin = null)
         {
             if (amount <= 0) return false;
             if (_boundStructure == null) return false;
@@ -93,8 +94,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 int dist = (this.Position - origin.Position).OneNorm();
                 distMultiplier = 1.0 + (dist * 0.1); // +10% per tile
             }
-
-            _economy.EarnForGoods(type, amount, distMultiplier);
+            Vector<double> worldPosition = Vector.IntToDouble(this.Position);
+            _economy?.EarnForGoods(type, amount, worldPosition, distMultiplier);
             return true;
         }
 

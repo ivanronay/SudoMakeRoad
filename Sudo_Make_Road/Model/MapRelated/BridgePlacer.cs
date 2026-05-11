@@ -11,7 +11,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         public Orientation Orientation { get; private set; }
 
         private GameModel _model;
-        private Map _map;
+        private Map? _map;
 
         public BridgePlacer(GameModel model)
         {
@@ -19,9 +19,9 @@ namespace Sudo_Make_Road.Model.MapRelated
             _map = model.Map;
             PlannedBridgeTiles = new List<Vector<int>>();
         }
-        private Bridge GetBestBridgeFor(Vector<int> pos)
+        private Bridge? GetBestBridgeFor(Vector<int> pos)
         {
-
+            if (_map == null) return null;
             BridgeType[] priorities = { BridgeType.WEAK_SHORT, BridgeType.STRONG_SHORT, BridgeType.STRONG_LONG };
 
             foreach (var type in priorities)
@@ -67,7 +67,8 @@ namespace Sudo_Make_Road.Model.MapRelated
             if (PlannedBridgeTiles.Count > 0)
             {
                 var bridge = GetBestBridgeFor(PlannedBridgeTiles[0]);
-                _model.PlaceObject(bridge, PlannedBridgeTiles[0]);
+                if (bridge == null) return; // This should never happen
+                _model.PlaceObject<Bridge>(bridge, PlannedBridgeTiles[0]);
                 Discard();
             }
         }

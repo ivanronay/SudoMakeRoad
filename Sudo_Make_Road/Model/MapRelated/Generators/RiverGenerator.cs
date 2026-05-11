@@ -52,7 +52,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 // rotate by +- 45 degrees
                 // or not at all
                 int randomState = config.rng.Next(-1, 1); // 1: rotateright, 0: no rotation, -1: rotateleft
-                direction += randomState == 0 ? direction.Rotate90(randomState == 1 ? true : false) : Vector.ZERO;
+                direction += randomState == 0 ? Vector.ZERO : direction.Rotate90(randomState == 1 ? true : false);
 
                 // add thickness
                 // could optimize but I don't think its necessary

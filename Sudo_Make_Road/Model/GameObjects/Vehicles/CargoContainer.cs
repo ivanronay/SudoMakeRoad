@@ -1,6 +1,5 @@
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.Types.Enums;
-using System;
 
 namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
@@ -10,8 +9,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public int Count { get; private set; }
         public int Capacity { get; private set; }
         public bool HasType { get; private set; }
-        public Station Origin { get; private set; }
-        public event Action CargoChanged;
+        public Station? Origin { get; private set; }
+        public event Action? CargoChanged;
 
         public CargoContainer(int capacity)
         {

@@ -26,7 +26,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         // Continous cargo transfer timer
         protected double _transferTimer = 0.0;
-        protected virtual double TransferInterval => 0.1;
+        protected virtual double TransferInterval => 0.5;
 
         // -- Stats --
         public double Condition { get; protected set; } = 100;
@@ -63,8 +63,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (_waitUntilTick >= 0)
             {
                 Navigator.UpdateArrivedStationFromPosition(Motor.GridPosition);
-                Station current = Navigator.GetLastArrivedStation();
-                Station next = Navigator.GetNextStation();
+                Station? current = Navigator.LastArrivedStation;
+                Station? next = Navigator.NextStation;
 
                 bool activelyTransferring = false;
                 if (current != null && next != null)
@@ -169,8 +169,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
                         Navigator.UpdateArrivedStationFromPosition(Motor.GridPosition);
 
-                        Station current = Navigator.GetLastArrivedStation();
-                        Station next = Navigator.GetNextStation();
+                        Station? current = Navigator.LastArrivedStation;
+                        Station? next = Navigator.NextStation;
 
                         bool isPhysicallyAtStation = current != null &&
                                  current.Position.x == Motor.GridPosition.x &&
@@ -225,11 +225,15 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (Condition <= 0) Condition = 0;
             ConditionChanged?.Invoke();
         }
-        public double GetRepairCost()
+        public double RepairCost
         {
-            double damage = 100 - Condition;
-            return damage * 5;
+            get
+            {
+                double damage = 100 - Condition;
+                return damage * 5;
+            }
         }
+
         public void SendToRepair(Garage garage, Queue<Vector<int>> path) => Navigator.SetRepairDetour(garage, path);
         #endregion
         #region HELPER METHODS FOR VM

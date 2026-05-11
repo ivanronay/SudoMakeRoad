@@ -26,7 +26,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
             this._industrialBuilding = industrialBuilding;
             Name = industrialBuilding.GetType().Name; //Maybe ToString can work too
             _industrialBuilding.StorageChanged += UpdateGoodsString;
-            Goods = string.Join("\n", industrialBuilding.GetStorage().Select(goods => $"{goods.Key} : {goods.Value}"));
+            Goods = string.Join("\n", industrialBuilding.Storage.Select(goods => $"{goods.Key} : {goods.Value}"));
         }
         public IndustryPopup()
         {
@@ -38,7 +38,7 @@ namespace Sudo_Make_Road.ViewModel.Popups
 
         private void UpdateGoodsString()
         {
-            Goods = string.Join("\n", _industrialBuilding.GetStorage().Select(goods => $"{goods.Key} : {goods.Value}"));
+            Goods = string.Join("\n", _industrialBuilding.Storage.Select(goods => $"{goods.Key} : {goods.Value}"));
             ProductionRate = $"Efficiency: {_industrialBuilding.CurrentMultiplier:0.00}x";
         }
 
