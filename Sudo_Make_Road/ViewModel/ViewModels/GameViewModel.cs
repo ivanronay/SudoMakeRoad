@@ -10,6 +10,7 @@ using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ToolRelated;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.Tools;
+using Sudo_Make_Road.ViewModel.Visuals;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
@@ -23,19 +24,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public TextureProvider TextureProvider { get; private set; }
         public AnimationTextureProvider AnimationTextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
-        #region UI elements
-
-        //public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/check.png");
-        //public BitmapSource RoadPopUp_cancelBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/discard.png");
-
-        //private string _roadPopUp_text;
-
-        //public string RoadPopUp_text
-        //{
-        //    get => _roadPopUp_text;
-        //    set { _roadPopUp_text = value; OnPropertyChanged(); }
-        //}
-        #endregion
+        public VisualEffectsManager EffectsManager { get; } = new();
         public int CurrentBalance => _model.Economy.CurrentBalance;
 
         public DelegateCommand NewGameCommand { get; set; }
@@ -178,9 +167,11 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             });
             ClosePopupCommand = new DelegateCommand(_ => ClosePopup());
             _model.Economy.BalanceChanged += Economy_BalanceChanged;
-            //BakeTextures();
             _model.GenerateMap(mapSize, chosenMoney);
-            
+            _model.Economy.OnTransactionVisualRequested += (position, amount, isPositive) =>
+            {
+                EffectsManager.SpawnEconomyText(position, amount, isPositive);
+            };
             _memoryCleanupTimer = new System.Windows.Threading.DispatcherTimer();
             _memoryCleanupTimer.Interval = TimeSpan.FromSeconds(2);
             _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
@@ -237,6 +228,9 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public void Cleanup()
         {
             _model.Economy.BalanceChanged -= Economy_BalanceChanged;
+            _memoryCleanupTimer.Stop();
+            _memoryCleanupTimer.Tick -= MemoryCleanupTimer_Tick;
+            _model.SpeedMultiplierChanged -= OnSpeedChanged;
         }
     }
 }

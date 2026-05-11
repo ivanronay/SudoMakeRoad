@@ -1,3 +1,4 @@
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model
@@ -7,6 +8,7 @@ namespace Sudo_Make_Road.Model
         public int CurrentBalance { get; private set; }
         public bool IsSandbox { get; private set; }
         public event EventHandler<int>? BalanceChanged;
+        public event Action<Vector<double>, int, bool>? OnTransactionVisualRequested;
 
 
         private static readonly Dictionary<GoodsType, int> GoodsValue = new()
@@ -26,22 +28,24 @@ namespace Sudo_Make_Road.Model
             CurrentBalance = isSandbox ? 999999 : startingBalance;
             BalanceChanged?.Invoke(this, CurrentBalance);
         }
-        public void Spend(int price)
+        public void Spend(int amount, Vector<double> worldPosition)
         {
-            CurrentBalance -= price;
+            CurrentBalance -= amount;
             BalanceChanged?.Invoke(this, CurrentBalance);
+            OnTransactionVisualRequested?.Invoke(worldPosition, amount, false);
         }
 
-        public void Earn(int amount)
+        public void Earn(int amount, Vector<double> worldPosition)
         {
             CurrentBalance += amount;
             BalanceChanged?.Invoke(this, CurrentBalance);
+            OnTransactionVisualRequested?.Invoke(worldPosition, amount, true);
         }
 
-        public void EarnForGoods(GoodsType type, int amount, double multiplier = 1.0)
+        public void EarnForGoods(GoodsType type, int amount, Vector<double> worldPosition, double multiplier = 1.0)
         {
             double baseValue = GoodsValue.GetValueOrDefault(type, 0) * amount;
-            Earn((int)(baseValue * multiplier));
+            Earn((int)(baseValue * multiplier), worldPosition);
         }
 
     }
