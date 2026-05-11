@@ -44,6 +44,23 @@ The core gameplay loop:
 
 ---
 
+## 📈 Project Complexity
+
+The base project value is **2.0 units**. With the implemented extra features, the total complexity is **6.5 units**.
+
+| Feature | Complexity | Status |
+| :--- | :---: | :---: |
+| **Core Requirements** (2D simulator, economy, roads) | 2.0 | [x] Completed |
+| **Forests** (Growth, spreading, clearing costs) | 0.5 | [x] Completed |
+| **Waterbodies** (Rivers/Lakes, 3 bridge types) | 0.5 | [x] Completed |
+| **Garage** (Buying, selling, auto-maintenance) | 0.5 | [x] Completed |
+| **Traffic Lights** (Interactive junction control) | 1.0 | [x] Completed |
+| **Minimap** (Navigable real-time minimap) | 0.5 | [x] Completed |
+| **Map Generation** (Procedural algorithm) | 0.5 | [x] Completed |
+| **Smooth Movement** (Sub-tile animation & interpolation) | 0.5 | [x] Completed |
+
+---
+
 ## ⚡ Performance & Rendering
 
 The rendering engine (`GameMapRenderer`) is custom-built on top of WPF's `DrawingContext` / `FrameworkElement` for maximum control and performance on large maps.
