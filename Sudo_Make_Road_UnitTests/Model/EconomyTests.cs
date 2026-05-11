@@ -43,7 +43,7 @@ namespace Sudo_Make_Road_UnitTests.Model
         {
             var economy = new Economy();
             economy.Init(1000);
-            economy.Spend(300);
+            economy.Spend(300, new(0,0));
             Assert.Equal(700, economy.CurrentBalance);
         }
 
@@ -52,7 +52,7 @@ namespace Sudo_Make_Road_UnitTests.Model
         {
             var economy = new Economy();
             economy.Init(100);
-            economy.Spend(200);
+            economy.Spend(200, new(0,0));
             Assert.Equal(-100, economy.CurrentBalance);
         }
 
@@ -65,7 +65,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             int? received = null;
             economy.BalanceChanged += (_, val) => received = val;
 
-            economy.Spend(400);
+            economy.Spend(400, new(0,0));
 
             Assert.Equal(600, received);
         }
@@ -79,7 +79,7 @@ namespace Sudo_Make_Road_UnitTests.Model
         {
             var economy = new Economy();
             economy.Init(500);
-            economy.Earn(250);
+            economy.Earn(250, new(0,0));
             Assert.Equal(750, economy.CurrentBalance);
         }
 
@@ -92,7 +92,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             int? received = null;
             economy.BalanceChanged += (_, val) => received = val;
 
-            economy.Earn(100);
+            economy.Earn(100, new(0,0));
 
             Assert.Equal(100, received);
         }
@@ -107,7 +107,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             // Wood base value = 10; amount = 3 => 30
             var economy = new Economy();
             economy.Init(0);
-            economy.EarnForGoods(GoodsType.Wood, 3);
+            economy.EarnForGoods(GoodsType.Wood, 3, new(0,0));
             Assert.Equal(30, economy.CurrentBalance);
         }
 
@@ -117,7 +117,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             // People base value = 15; amount = 2 => 30
             var economy = new Economy();
             economy.Init(0);
-            economy.EarnForGoods(GoodsType.People, 2);
+            economy.EarnForGoods(GoodsType.People, 2, new(0,0));
             Assert.Equal(30, economy.CurrentBalance);
         }
 
@@ -127,7 +127,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             // Bread base = 20; amount = 5; multiplier = 2.0 => 200
             var economy = new Economy();
             economy.Init(0);
-            economy.EarnForGoods(GoodsType.Bread, 5, multiplier: 2.0);
+            economy.EarnForGoods(GoodsType.Bread, 5, new(0, 0), multiplier: 2.0);
             Assert.Equal(200, economy.CurrentBalance);
         }
 
@@ -137,7 +137,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             // Rail base value = 50; amount = 1 => 50
             var economy = new Economy();
             economy.Init(0);
-            economy.EarnForGoods(GoodsType.Rail, 1);
+            economy.EarnForGoods(GoodsType.Rail, 1, new(0,0));
             Assert.Equal(50, economy.CurrentBalance);
         }
 
@@ -147,7 +147,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             // (int)999 is not in the dictionary; should earn 0
             var economy = new Economy();
             economy.Init(100);
-            economy.EarnForGoods((GoodsType)999, 10);
+            economy.EarnForGoods((GoodsType)999, 10, new(0,0));
             Assert.Equal(100, economy.CurrentBalance);
         }
 
@@ -160,8 +160,8 @@ namespace Sudo_Make_Road_UnitTests.Model
         {
             var economy = new Economy();
             economy.Init(1000);
-            economy.Spend(600);
-            economy.Earn(200);
+            economy.Spend(600, new(0,0));
+            economy.Earn(200, new(0,0));
             Assert.Equal(600, economy.CurrentBalance);
         }
     }
