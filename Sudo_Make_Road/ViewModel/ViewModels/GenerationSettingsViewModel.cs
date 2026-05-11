@@ -98,9 +98,9 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             }
             else if (IsStandardSelected)
             {
-                if (IsSmallSelected) StartingMoney = 400;
-                else if (IsMediumSelected) StartingMoney = 800;
-                else if (IsLargeSelected) StartingMoney = 1500;
+                if (IsSmallSelected) StartingMoney = 2500;
+                else if (IsMediumSelected) StartingMoney = 5000;
+                else if (IsLargeSelected) StartingMoney = 10000;
             }
         }
         #endregion

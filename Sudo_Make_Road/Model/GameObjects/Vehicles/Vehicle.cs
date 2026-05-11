@@ -27,7 +27,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         // Continous cargo transfer timer
         protected double _transferTimer = 0.0;
-        protected virtual double TransferInterval => 0.1;
+        protected virtual double TransferInterval => 0.5;
 
         // -- Stats --
         public double Condition { get; protected set; } = 100;
