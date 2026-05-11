@@ -4,6 +4,7 @@ using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
+using Sudo_Make_Road.ViewModel.Audio;
 using Sudo_Make_Road.ViewModel.Popups;
 using Sudo_Make_Road.ViewModel.Renderers;
 using Sudo_Make_Road.ViewModel.TextureHandling;
@@ -23,6 +24,7 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public TextureProvider TextureProvider { get; private set; }
         public AnimationTextureProvider AnimationTextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
+        public AudioManager Audio { get; } = new AudioManager();
         #region UI elements
 
         //public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/check.png");
@@ -186,6 +188,8 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
             _memoryCleanupTimer.Tick += MemoryCleanupTimer_Tick;
             _memoryCleanupTimer.Start();
             _model.SpeedMultiplierChanged += OnSpeedChanged;
+
+            Audio.PlayTheme();
         }
 
         public void OnSpeedChanged(object? sender, double speed)
