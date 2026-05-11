@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
@@ -114,11 +114,42 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
                 map.SetTile(tile, this);
             }
         }
+        public List<Vector<int>> GetCoveredTilesForRemoving(Vector<int> pos, Map map)
+        {
+            List<Vector<int>> tiles = new List<Vector<int>>();
+            if (map.OutOfBounds(pos)) return tiles;
+
+            Vector<int> dir = Orientation == Orientation.HORIZONTAL ? Vector.RIGHT : Vector.DOWN;
+            tiles.Add(pos);
+
+            // Look backwards
+            Vector<int> current = pos - dir;
+            while (!map.OutOfBounds(current) && map.GetTile(current).StaticObject == this)
+            {
+                tiles.Add(current);
+                current -= dir;
+            }
+            // Look forwards
+            current = pos + dir;
+            while (!map.OutOfBounds(current) && map.GetTile(current).StaticObject == this)
+            {
+                tiles.Add(current);
+                current += dir;
+            }
+            return tiles;
+        }
+
         #region IRemoveable
         //Copied from Road
         public bool IsLocked { get; private set; }
         public int CostOfRemoval(Vector<int> pos, Map map) => 5;
-        public void RemoveFrom(Vector<int> pos, Map map) => map.SetTile(pos, new Water());
+        public void RemoveFrom(Vector<int> pos, Map map)
+        {
+            foreach (var tile in GetCoveredTilesForRemoving(pos, map))
+            {
+                map.SetTile(tile, new Water());
+            }
+        }
         #endregion
 
     }
