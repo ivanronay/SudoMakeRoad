@@ -16,9 +16,13 @@ using Sudo_Make_Road.ViewModel.Prerendering;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
 using Sudo_Make_Road.ViewModel.ViewModels;
 using System.Diagnostics;
+using System.Drawing;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Color = System.Windows.Media.Color;
+using ColorConverter = System.Windows.Media.ColorConverter;
+using Point = System.Windows.Point;
 
 namespace Sudo_Make_Road
 {
@@ -31,9 +35,6 @@ namespace Sudo_Make_Road
             get { return (GameViewModel)GetValue(ViewModelProperty); }
             set { SetValue(ViewModelProperty, value); }
         }
-
-        private WeatherRenderer? _weatherRenderer;
-
         public static readonly DependencyProperty ViewModelProperty =
         DependencyProperty.Register(
             "ViewModel",
@@ -45,6 +46,10 @@ namespace Sudo_Make_Road
                 OnViewModelChanged
             ));
 
+
+        private WeatherRenderer? _weatherRenderer;
+
+        private double _LODOffset = 0.34;
         // Variables for floating Economy text
         private readonly Stopwatch _stopwatch;
         private TimeSpan _lastRenderTime;
@@ -106,8 +111,9 @@ namespace Sudo_Make_Road
             //It clears the screen
             //Parameters: Background color, Border color, the size -> from 0, 0 to ActualWidth, ActualHeight
             //(This fixes images on top of each other!)
-            dc.DrawRectangle(Brushes.Green, null, new Rect(0, 0, ActualWidth, ActualHeight));
-
+            Color color = (Color)ColorConverter.ConvertFromString("#626633");
+            SolidColorBrush brush = new SolidColorBrush(color);
+            dc.DrawRectangle(brush, null, new Rect(0, 0, ActualWidth, ActualHeight));
             PushCameraTransform(dc);
 
             //this is (int firstChunkRenderedX, int firstChunkRenderedY, int lastChunkRenderedX, int lastChunkRenderedY) tupple
@@ -202,11 +208,12 @@ namespace Sudo_Make_Road
         private void DrawDynamicInfrastructure(DrawingContext dc)
         {
             if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
+
             var bounds = ViewModel.MapVM.GetVisibleTileBounds();
             double tileSize = MapViewModel.WORLD_TILE_SIZE;
 
             // LOD: Same logic as in froest drawing
-            bool drawDetails = ViewModel.MapVM.Zoom >= 0.27;
+            bool drawDetails = ViewModel.MapVM.Zoom >= _LODOffset;
             for (int y = bounds.startY; y <= bounds.endY; y++)
             {
                 for (int x = bounds.startX; x <= bounds.endX; x++)
@@ -266,7 +273,7 @@ namespace Sudo_Make_Road
         {
             if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
             // LOD: Don't draw animated trees if zoomed out too far
-            if (ViewModel.MapVM.Zoom < 0.27) return;
+            if (ViewModel.MapVM.Zoom < _LODOffset) return;
 
             var bounds = ViewModel.MapVM.GetVisibleTileBounds();
             BitmapSource treeTexture = ViewModel.AnimationTextureProvider.GetTreeFrame(GlobalForestAnimator.CurrentFrame);
@@ -329,7 +336,7 @@ namespace Sudo_Make_Road
         {
             if (ViewModel?._model == null || ViewModel?._model.Map == null) return;
             // LOD: Same logic as in froest drawing
-            if (ViewModel.MapVM.Zoom < 0.27) return;
+            if (ViewModel.MapVM.Zoom < _LODOffset) return;
 
             var bounds = ViewModel.MapVM.GetVisibleTileBounds();
             double tileSize = MapViewModel.WORLD_TILE_SIZE;
