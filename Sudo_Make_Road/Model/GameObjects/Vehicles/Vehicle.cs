@@ -226,11 +226,15 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (Condition <= 0) Condition = 0;
             ConditionChanged?.Invoke();
         }
-        public double GetRepairCost()
+        public double RepairCost
         {
-            double damage = 100 - Condition;
-            return damage * 5;
+            get
+            {
+                double damage = 100 - Condition;
+                return damage * 5;
+            }
         }
+
         public void SendToRepair(Garage garage, Queue<Vector<int>> path) => Navigator.SetRepairDetour(garage, path);
         #endregion
         #region HELPER METHODS FOR VM

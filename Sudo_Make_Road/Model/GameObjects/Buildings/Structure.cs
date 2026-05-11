@@ -60,10 +60,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         }
 
         public abstract void Produce();
-        public Dictionary<GoodsType, int> GetStorage()
-        {
-            return _storage;
-        }
+        public Dictionary<GoodsType, int> Storage => _storage;
 
         protected void AddToStorage(GoodsType type, int amount)
         {

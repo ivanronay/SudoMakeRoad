@@ -39,7 +39,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         public void GetStorage_ReturnsEmptyDictionaryInitially()
         {
             var mine = new Mine();
-            var storage = mine.GetStorage();
+            var storage = mine.Storage;
             Assert.NotNull(storage);
             Assert.Empty(storage);
         }
@@ -49,7 +49,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         {
             var mine = new Mine();
             mine.Produce();
-            var storage = mine.GetStorage();
+            var storage = mine.Storage;
             Assert.True(storage.ContainsKey(GoodsType.IronOre));
             Assert.Equal(1, storage[GoodsType.IronOre]);
         }
@@ -59,8 +59,8 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         {
             // GetStorage returns the internal dict directly (documented behaviour)
             var mine = new Mine();
-            var storage1 = mine.GetStorage();
-            var storage2 = mine.GetStorage();
+            var storage1 = mine.Storage;
+            var storage2 = mine.Storage;
             Assert.Same(storage1, storage2);
         }
 

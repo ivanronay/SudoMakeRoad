@@ -123,8 +123,6 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
             int diceroll = Config.rng.Next(totalWeight);
 
-            IStaticObject[,] selected = null;
-
             // Random choosing logic: We substract the weight from the random number
             // until the remainder is smaller than the actual weight
 

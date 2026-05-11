@@ -148,7 +148,7 @@ namespace Sudo_Make_Road.Model
         }
         public bool TryRepairVehicle(Vehicle vehicle)
         {
-            double cost = vehicle.GetRepairCost();
+            double cost = vehicle.RepairCost;
             //Check if we afford the repair
             if (vehicle.Condition < 100 && Economy.CurrentBalance >= cost)
             {
@@ -170,7 +170,7 @@ namespace Sudo_Make_Road.Model
         public bool PlaceObject<T>(T obj, Vector<int> position)
         where T : IPlaceable
         {
-            if (IsPaused || Map == null || obj == null) return false; // Invalid state
+            if (IsPaused || Map == null || object.Equals(obj, default(T))) return false; // Invalid state
 
             if (obj.CanPlaceOn(position, Map))
             {
