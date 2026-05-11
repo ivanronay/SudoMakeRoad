@@ -1,3 +1,4 @@
+using Sudo_Make_Road.Model.Audio;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.GameObjects.Terrain;
@@ -32,6 +33,7 @@ namespace Sudo_Make_Road.Model
         public List<Garage> Garages { get; private set; } = new();
         public WeatherSystem Weather { get; } = new WeatherSystem();
         public TrafficRegistry Traffic { get; } = new TrafficRegistry();
+        public AudioManager Audio { get; } = new AudioManager();
 
         public System.Timers.Timer Timer => _gameTimer;
         public event EventHandler? MapGenerated;
@@ -50,6 +52,7 @@ namespace Sudo_Make_Road.Model
             Map = new Map(size, size, _rng);
             Map.TileChanged += OnTileChanged;
             StartSimulation();
+            Audio.PlayTheme();
             MapGenerated?.Invoke(this, EventArgs.Empty);
         }
         async void tmr_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
@@ -59,6 +62,8 @@ namespace Sudo_Make_Road.Model
             double currentDeltaTime = 0.016 * SpeedMultiplier;
             // Update Weather
             Weather.Update(currentDeltaTime);
+            // Update audio based on wather
+            Audio.Update(Weather.CurrentWeather);
             // Update Cars
             Traffic.Rebuild(Vehicles);
             foreach (Vehicle vehicle in Vehicles)
@@ -259,6 +264,10 @@ namespace Sudo_Make_Road.Model
             {
                 _roadNetworkChangedThisTick = true;
             }
+        }
+        public void Shutdown()
+        {
+            Audio.Dispose();
         }
     }
 }
