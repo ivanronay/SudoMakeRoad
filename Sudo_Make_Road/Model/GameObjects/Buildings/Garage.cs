@@ -9,7 +9,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class Garage : Structure, IPlaceable, IRemovable, IInteractive, IDeepCopy<Garage>
     {
-        private GameModel _model;
+        private GameModel? _model;
         #region Fields And Properties
         private Economy _economy;
 
@@ -47,6 +47,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             Vector<double> worldPosition = Vector.IntToDouble(vehicle.GridPosition);
             _economy.Earn(vehicle.ActualPrice(), worldPosition);
+            _isVehicleApproaching = false;
+            _closeDelayTimer = 2.0;
         }
         // A car reached the grage, starts to repair.
         public void EnterForRepair(Vehicle vehicle)

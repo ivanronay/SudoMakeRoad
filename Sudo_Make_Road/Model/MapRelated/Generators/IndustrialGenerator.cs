@@ -16,7 +16,8 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
     );
 
-    public static class IndustrialBlueprints    {
+    public static class IndustrialBlueprints
+    {
         private static readonly IStaticObject M = new Mine();
         private static readonly IStaticObject I = new IronSmelter();
         private static readonly IStaticObject R = new RailFactory();
@@ -63,7 +64,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
            { F,  F,  F,  F }
        };
 
-        public static readonly Dictionary<IStaticObject[,], int> Distribution = new Dictionary<IStaticObject[,], int>
+        public static readonly IReadOnlyDictionary<IStaticObject[,], int> Distribution = new Dictionary<IStaticObject[,], int>
         {
             { Farm, 3 },
             { Bakery, 1 },
@@ -72,7 +73,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             { Mine, 3 }
         };
     }
-        public class IndustrialGenerator
+    public class IndustrialGenerator
     {
         public IndustrialConfig Config { get; set; }
 
@@ -96,7 +97,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                 int x = Config.rng.Next(Config.padding, map.Width - Config.padding - 1);
                 int y = Config.rng.Next(Config.padding, map.Height - Config.padding - 1);
 
-                var pos = new Vector<int>(x,y);
+                var pos = new Vector<int>(x, y);
 
                 IStaticObject[,] selected = SelectBlueprint();
                 int sizeW = selected.GetLength(1);
@@ -115,7 +116,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
         }
 
-    private IStaticObject[,] SelectBlueprint()
+        private IStaticObject[,] SelectBlueprint()
         {
             var distributionDict = IndustrialBlueprints.Distribution;
 
@@ -126,7 +127,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             // Random choosing logic: We substract the weight from the random number
             // until the remainder is smaller than the actual weight
 
-            foreach (var (blueprint,weight) in distributionDict)
+            foreach (var (blueprint, weight) in distributionDict)
             {
                 if (diceroll < weight) // Weight
                 {
@@ -138,9 +139,9 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             throw new InvalidOperationException("The foolproof algorithm has failed.... But how???"); // Fallback
         }
 
-            private void PlaceIndustry(Map map, Vector<int> pos, IStaticObject[,] selected, int sizeW, int sizeH)
-            {
-            IndustrialBuilding buildingInstance = null;
+        private void PlaceIndustry(Map map, Vector<int> pos, IStaticObject[,] selected, int sizeW, int sizeH)
+        {
+            IndustrialBuilding? buildingInstance = null;
             // Keressük meg a bal felső sarkot
 
             int minX = int.MaxValue;
@@ -149,7 +150,7 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
             {
                 for (int j = 0; j < sizeW; j++)
                 {
-                    if (selected[i,j] is IndustrialBuilding ind)
+                    if (selected[i, j] is IndustrialBuilding ind)
                     {
                         buildingInstance = ind switch
                         {
@@ -172,10 +173,10 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
 
 
             for (int i = 0; i < sizeH; i++) // Horizontal (Y)
+            {
+                for (int j = 0; j < sizeW; j++) // Vertical (X)
                 {
-                    for (int j = 0; j < sizeW; j++) // Vertical (X)
-                    {
-                    if (selected[i,j] is IndustrialBuilding)
+                    if (selected[i, j] is IndustrialBuilding)
                     {
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), buildingInstance, new Vector<int>(j - minX, i - minY));
                     }
@@ -183,12 +184,12 @@ namespace Sudo_Make_Road.Model.MapRelated.Generators
                     {
                         map.SetTile(new Vector<int>(pos.x + j, pos.y + i), selected[i, j]);
                     }
-                        
-                    }
+
                 }
+            }
         }
 
-            private bool IsValidLocation(Map map, Vector<int> pos, List<Vector<int>> cities, List<Vector<int>> industries, int sizeW, int sizeH)
+        private bool IsValidLocation(Map map, Vector<int> pos, List<Vector<int>> cities, List<Vector<int>> industries, int sizeW, int sizeH)
         {
 
             // Grass check

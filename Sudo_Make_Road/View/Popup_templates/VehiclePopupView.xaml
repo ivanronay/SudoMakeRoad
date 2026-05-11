@@ -59,7 +59,7 @@
             <Button Height="25" Width="80" 
                     Command="{Binding AddStopCommand}"
                     Content="Add  station" FontFamily="{StaticResource Arcade_Classic}" FontSize="12" Background="#E8D8C8"
-                    HorizontalAlignment="Left" Margin="20,0,0,0">
+                    HorizontalAlignment="Left" Margin="10,0,0,0">
                 <Button.Resources>
                     <Style TargetType="Border">
                         <Setter Property="CornerRadius" Value="10"/>
@@ -69,6 +69,16 @@
             <Button Height="25" Width="80" 
                     Command="{Binding RepairCommand}"
                     Content="Repair  car" FontFamily="{StaticResource Arcade_Classic}" FontSize="12" Background="#E8D8C8"
+                    HorizontalAlignment="Left" Margin="10,0,0,0">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="10"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            <Button Height="25" Width="80" 
+                    Command="{Binding SellCommand}"
+                    Content="Sell  car" FontFamily="{StaticResource Arcade_Classic}" FontSize="12" Background="#E8D8C8"
                     HorizontalAlignment="Left" Margin="10,0,0,0">
                 <Button.Resources>
                     <Style TargetType="Border">

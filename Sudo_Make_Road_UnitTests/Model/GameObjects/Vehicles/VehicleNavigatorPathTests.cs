@@ -206,7 +206,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             truck.AddStop(s2);
 
             // _lastArrivedStationIndex = -1 → nextIndex = 0 → s1
-            Assert.Equal(s1, truck.Navigator.GetNextStation());
+            Assert.Equal(s1, truck.Navigator.NextStation);
         }
 
 
@@ -222,7 +222,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var truck = new MetallurgyTruck();
             truck.AddStop(MakeStation(new Vector<int>(0, 0)));
             truck.AddStop(MakeStation(new Vector<int>(5, 0)));
-            Assert.Equal(-1, truck.Navigator.GetLastArrivedStationIndex());
+            Assert.Equal(-1, truck.Navigator.LastArrivedStationIndex);
         }
 
         [Fact]
@@ -230,7 +230,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         {
             var truck = new MetallurgyTruck();
             // No route entries → GetLastArrivedStation returns null (index = -1)
-            Assert.Null(truck.Navigator.GetLastArrivedStation());
+            Assert.Null(truck.Navigator.LastArrivedStation);
         }
 
         [Fact]
@@ -241,7 +241,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             truck.AddStop(s1);
 
             truck.Navigator.UpdateArrivedStationFromPosition(s1.Position);
-            Assert.Equal(0, truck.Navigator.GetLastArrivedStationIndex());
+            Assert.Equal(0, truck.Navigator.LastArrivedStationIndex);
         }
 
     }

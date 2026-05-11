@@ -8,8 +8,10 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 {
     public class VehicleNavigator
     {
-        private Garage? _repairTarget = null;
-        public bool IsHeadingToRepair => _repairTarget != null;
+        public Garage? RepairTarget { get; private set; } = null;
+        public bool IsHeadingToRepair => RepairTarget != null;
+        public bool ToBeSold { get; set; } = false;
+        public bool ArrivedAtSell { get; set; } = false;
         private List<Station> _route = new();
         public IReadOnlyList<Station> Route => _route;
 
@@ -22,7 +24,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         // Tells the vehicle if it's currently holding a path to follow
         public bool HasPath => _currentPath.Count > 0;
-        
+
         // Tells the vehicle if the very next tile is the end of its current route segment
         public bool IsApproachingDestination => _currentPath.Count == 1;
 
@@ -38,7 +40,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         }
         public void SetRepairDetour(Garage garage, Queue<Vector<int>> routeToGarage)
         {
-            _repairTarget = garage;
+            RepairTarget = garage;
             _currentPath = routeToGarage;
 
             _currentStationIndex++;
@@ -46,13 +48,21 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         }
         public void CheckArrival(Vehicle vehicle)
         {
-            if (_repairTarget != null)
+            if (RepairTarget != null)
             {
-                _repairTarget.EnterForRepair(vehicle);
-                _repairTarget = null;
-
-                InvalidatePath();
-
+                // Sell
+                if (ToBeSold)
+                {
+                    ArrivedAtSell = true;
+                    RepairTarget.SellVehicle(vehicle);
+                }
+                else
+                {
+                    // Repair
+                    RepairTarget.EnterForRepair(vehicle);
+                    RepairTarget = null;
+                    InvalidatePath();
+                }
                 return;
             }
             else
@@ -107,7 +117,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         }
         public void InvalidatePath()
         {
-            if(_currentPath.Count > 2)
+            if (_currentPath.Count > 2)
             {
                 // Save the 2 tiles the car is physically driving towards right now
                 Vector<int> immediateTarget = _currentPath.ElementAt(0);
@@ -125,7 +135,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public Vector<int> PeekNextTile() => _currentPath.Peek();
 
         // Removes the tile from the queue once the car physically reaches it
-        public void PopTile() => _currentPath.Dequeue();
+        public void PopTile() => _currentPath.TryDequeue(out var _);
 
         // --- Station-arrival tracking ---
         private int _lastArrivedStationIndex = -1;
@@ -145,25 +155,31 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             }
         }
 
-        public int GetLastArrivedStationIndex() => _lastArrivedStationIndex;
+        public int LastArrivedStationIndex => _lastArrivedStationIndex;
 
-        public Station GetLastArrivedStation()
+        public Station? LastArrivedStation
         {
-            if (_route == null) return null;
-            if (_lastArrivedStationIndex < 0) return null;
-            if (_lastArrivedStationIndex >= _route.Count) return null;
-            return _route[_lastArrivedStationIndex];
+            get
+            {
+                if (_route == null) return null;
+                if (_lastArrivedStationIndex < 0) return null;
+                if (_lastArrivedStationIndex >= _route.Count) return null;
+                return _route[_lastArrivedStationIndex];
+            }
         }
 
-        public Station GetNextStation()
+        public Station? NextStation
         {
-            if (_route == null || _route.Count == 0) return null;
-            if (_route.Count == 1) return _route[0];
+            get
+            {
+                if (_route == null || _route.Count == 0) return null;
+                if (_route.Count == 1) return _route[0];
 
-            int nextIndex = _lastArrivedStationIndex >= 0
-                ? (_lastArrivedStationIndex + 1) % _route.Count
-                : 0;
-            return _route[nextIndex];
+                int nextIndex = _lastArrivedStationIndex >= 0
+                    ? (_lastArrivedStationIndex + 1) % _route.Count
+                    : 0;
+                return _route[nextIndex];
+            }
         }
 
         // Predict corners
