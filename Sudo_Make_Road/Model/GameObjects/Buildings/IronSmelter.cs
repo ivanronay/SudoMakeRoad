@@ -9,7 +9,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class IronSmelter : IndustrialBuilding, IGoodsDemander
     {
-        public override int ProductionInterval => 200; // 6 s
+        public override int ProductionInterval => 600; // 6 s
         public override int MaxStorage => 30;
         public IronSmelter(Vector<int> position) : base(position)
         {
