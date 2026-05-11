@@ -5,6 +5,7 @@ using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.ViewModel.Popups;
+using Sudo_Make_Road.ViewModel.Renderers;
 using Sudo_Make_Road.ViewModel.TextureHandling;
 using Sudo_Make_Road.ViewModel.ToolRelated;
 using Sudo_Make_Road.ViewModel.ToolRelated.Tools;
@@ -22,7 +23,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         public TextureProvider TextureProvider { get; private set; }
         public AnimationTextureProvider AnimationTextureProvider { get; private set; }
         public ToolBar ToolBar { get; set; }
-
         #region UI elements
 
         //public BitmapSource RoadPopUp_acceptBtnTexture => ImageLoader.Load("Assets/Images/Nontiles/check.png");
@@ -37,7 +37,6 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         //}
         #endregion
         public int CurrentBalance => _model.Economy.CurrentBalance;
-        
 
         public DelegateCommand NewGameCommand { get; set; }
         public DelegateCommand DecreaseCommand { get; set; }
@@ -87,6 +86,16 @@ namespace Sudo_Make_Road.ViewModel.ViewModels
         { 
             get {  return _isPaused; }
             set { _isPaused = value; OnPropertyChanged(); }
+        }
+        private bool _isMinimapVisible = false;
+        public bool IsMinimapVisible
+        {
+            get => _isMinimapVisible;
+            set
+            {
+                _isMinimapVisible = value;
+                OnPropertyChanged(nameof(IsMinimapVisible));
+            }
         }
 
         public GameViewModel(GameModel model, int mapSize, int chosenMoney)
