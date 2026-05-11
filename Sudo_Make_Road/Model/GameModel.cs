@@ -60,7 +60,7 @@ namespace Sudo_Make_Road.Model
             Weather.Update(currentDeltaTime);
             // Update Cars
             Traffic.Rebuild(Vehicles);
-            foreach (Vehicle vehicle in Vehicles)
+            foreach (Vehicle vehicle in Vehicles.ToList())
             {
                 if (!vehicle.Navigator.IsHeadingToRepair && vehicle.Condition == 0.0)
                 {

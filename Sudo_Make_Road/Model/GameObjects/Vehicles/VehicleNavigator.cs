@@ -135,7 +135,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public Vector<int> PeekNextTile() => _currentPath.Peek();
 
         // Removes the tile from the queue once the car physically reaches it
-        public void PopTile() => _currentPath.Dequeue();
+        public void PopTile() => _currentPath.TryDequeue(out var _);
 
         // --- Station-arrival tracking ---
         private int _lastArrivedStationIndex = -1;
