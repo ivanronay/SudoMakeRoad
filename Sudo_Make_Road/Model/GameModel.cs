@@ -140,7 +140,7 @@ namespace Sudo_Make_Road.Model
             if (Economy.CurrentBalance < cost || vehicle.Condition == 100) return false;
 
             TryRepairVehicle(vehicle);
-            Economy.Spend(cost);
+
 
             vehicle.SendToRepair(bestGarage, bestPath);
 
@@ -163,7 +163,8 @@ namespace Sudo_Make_Road.Model
             if (IsPaused || Map == null) return;
             if (!obj.IsLocked)
             {
-                Economy.Spend(obj.CostOfRemoval(position, Map));
+                Vector<double> worldPosition = Vector.IntToDouble(position);
+                Economy.Spend(obj.CostOfRemoval(position, Map), worldPosition);
                 obj.RemoveFrom(position, Map);
             }
         }
@@ -174,7 +175,8 @@ namespace Sudo_Make_Road.Model
 
             if (obj.CanPlaceOn(position, Map))
             {
-                Economy.Spend(obj.CostOfPlacement(position, Map));
+                Vector<double> worldPosition = Vector.IntToDouble(position);
+                Economy.Spend(obj.CostOfPlacement(position, Map), worldPosition);
                 obj.PlaceOn(position, Map);
                 // Ensure Station always has an Economy reference, regardless of how it was constructed.
                 if (obj is Station newStation)
@@ -249,7 +251,6 @@ namespace Sudo_Make_Road.Model
         public bool SpawnVehicle(Vehicle vehicle)
         {
             if (IsPaused) return false;
-            //Economy.Spend(vehicle.ActualPrice());
             Vehicles.Add(vehicle);
             return true;
         }

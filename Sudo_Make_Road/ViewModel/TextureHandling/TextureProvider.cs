@@ -55,7 +55,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
 
             // Road texture depends on connections, which can be thought of as a
             // bitmask of (UP,LEFT,DOWN,RIGHT)
-            for (int i = 1; i < 16; i++)
+            for (int i = 0; i < 16; i++)
             {
                 _textureCache.TryAdd(new TextureKey(typeof(Road), i), LoadTexture($"Assets/Images/Roads/road_{i}.png"));
             }

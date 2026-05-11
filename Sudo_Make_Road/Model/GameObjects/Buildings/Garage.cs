@@ -9,6 +9,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 {
     public class Garage : Structure, IPlaceable, IRemovable, IInteractive, IDeepCopy<Garage>
     {
+        private GameModel _model;
         #region Fields And Properties
         private Economy _economy;
 
@@ -25,6 +26,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         #region Constructors
         public Garage(GameModel model, Vector<int> position = default) : base(position)
         {
+            _model = model;
             _economy = model.Economy;
         }
         private Garage(Economy economy, Vector<int> position) : base(position)
@@ -37,12 +39,14 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         public void BuyVehicle(Vehicle vehicle)
         {
             if (vehicle == null) return;
-            _economy.Spend(vehicle.ActualPrice());
+            Vector<double> worldPosition = Vector.IntToDouble(vehicle.GridPosition);
+            _economy.Spend(vehicle.ActualPrice(), worldPosition);
             vehicle.GridPosition = Position;
         }
         public void SellVehicle(Vehicle vehicle)
         {
-            _economy.Earn(vehicle.ActualPrice());
+            Vector<double> worldPosition = Vector.IntToDouble(vehicle.GridPosition);
+            _economy.Earn(vehicle.ActualPrice(), worldPosition);
         }
         // A car reached the grage, starts to repair.
         public void EnterForRepair(Vehicle vehicle)
@@ -110,8 +114,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 if (_accumulatedCost >= 1.0)
                 {
                     int costToSpend = (int)_accumulatedCost;
-                    _economy.Spend(costToSpend);
                     _accumulatedCost -= costToSpend; // Keep remainder!
+
+                    Vector<double> garageWorldPos = Vector.IntToDouble(this.Position);
+                    _economy.Spend(costToSpend, garageWorldPos);
+
                 }
             }
         }

@@ -12,7 +12,9 @@
         Background="Black" WindowStartupLocation="CenterScreen" KeyDown="Window_PreviewKeyDown">
 
     <Window.Resources>
-        <FontFamily x:Key="Firlest_Regular"> /Assets/Fonts/#Firlest </FontFamily>
+        <FontFamily x:Key="Firlest_Regular" >/Assets//Fonts/#Firlest</FontFamily>
+        <FontFamily x:Key="Arcade_Classic" >/Assets/Fonts/#ArcadeClassic</FontFamily>
+        
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
 
         <!-- 1. The Converter (it needed because we cant compare Singletool to Grooptool) -->
@@ -333,7 +335,7 @@
                         Width="128" Height="64" Content="New Game" 
                         Command="{Binding NewGameCommand}"
                         HorizontalAlignment="Center" VerticalAlignment="Center"
-                        FontFamily="{StaticResource Firlest_Regular}" FontSize="25" Foreground="Black" 
+                        FontFamily="{StaticResource Arcade_Classic}" FontSize="30" Foreground="Black" 
                         Background="#824a3c" BorderBrush="#5d352b" BorderThickness="1,0,1,5">
                     <Button.Resources>
                         <Style TargetType="Border">
@@ -359,22 +361,23 @@
         <StackPanel Orientation="Horizontal" Grid.Row="2" VerticalAlignment="Bottom" Margin="15,0,0,15">
             <Button Grid.Column="1" Content="⏯" FontSize="35" Foreground="#EDB4A1" Width="50"
                          Command="{Binding PauseCommand}" 
-                         Style="{StaticResource ArrowButtonStyle}"/>
+                         Style="{StaticResource ArrowButtonStyle}"
+                         FontFamily="{StaticResource Arcade_Classic}"/>
             <Button Grid.Column="1" Content="⏪︎" FontSize="35" Foreground="#EDB4A1" Width="50"
                          Command="{Binding DecreaseCommand}" 
-                         Style="{StaticResource ArrowButtonStyle}"/>
+                         Style="{StaticResource ArrowButtonStyle}"
+                         FontFamily="{StaticResource Arcade_Classic}"/>
 
             <TextBlock Text="{Binding Speed}" Foreground="#EDB4A1"
                         VerticalAlignment="Center"
                         TextAlignment="Center"
-                        FontSize="38"/>
+                        FontSize="38"
+                        FontFamily="{StaticResource Arcade_Classic}"/>
 
             <Button Content="⏩︎" FontSize="35" Foreground="#EDB4A1" Width="50"
                         Command="{Binding IncreaseCommand}" 
-                        Style="{StaticResource ArrowButtonStyle}" />
+                        Style="{StaticResource ArrowButtonStyle}" 
+                        FontFamily="{StaticResource Arcade_Classic}"/>
         </StackPanel>
-        <!--<TextBlock Text="Zoom: Mouse Wheel | Pan: Left Click + Drag" Foreground="Black" FontFamily="{StaticResource Firlest_Regular}"
-                   FontSize="15" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="30,0,0,0" FontStyle="Italic"/>
-        -->
     </Grid>
 </Window>

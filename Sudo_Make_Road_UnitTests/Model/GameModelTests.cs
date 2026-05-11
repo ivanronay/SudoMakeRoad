@@ -519,7 +519,7 @@ namespace Sudo_Make_Road_UnitTests.Model
 
             // Balance is 0 after GenerateMap (GenerateMap re-inits economy internally,
             // so we push it negative manually right after).
-            model.Economy.Spend(1); // balance = -1
+            model.Economy.Spend(1, new(0, 0)); // balance = -1
 
             // Wait enough wall-clock time for MaxTickInDebts timer ticks to elapse.
             // Timer interval = 16 ms; 10 ticks = 160 ms. Give it 500 ms headroom.
