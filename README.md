@@ -44,6 +44,40 @@ The core gameplay loop:
 
 ---
 
+## ⚡ Performance & Rendering
+
+The rendering engine (`GameMapRenderer`) is custom-built on top of WPF's `DrawingContext` / `FrameworkElement` for maximum control and performance on large maps.
+
+### 🗂️ Chunking & Lazy Rendering
+The map is divided into fixed-size **chunks** (tiles × `CHUNK_SIZE_TILES`). Each chunk is **pre-baked** asynchronously into a frozen `RenderTargetBitmap` (`BakeStaticLayer` / `BakePlaceableLayer`) and cached. Only chunks that fall within the current camera viewport (plus a 2-chunk lookahead buffer) are ever baked or rendered — chunks far off-screen are never touched.
+
+When infrastructure changes (e.g. a road is placed), only the **affected chunk** is marked dirty (`MarkLayerDirty`) and re-baked in the background. Chunks that are too far from the viewport stay dirty and are simply re-baked the next time the player scrolls there (**amortized rebaking**).
+
+### 🎞️ Render Layers (Z-Order)
+Each frame, the renderer draws the following layers in strict Z-order:
+1. **Static layer** — terrain, cities, industrial buildings (pre-baked per chunk, never changes)
+2. **Placeable layer** — roads, stations, bridges (per chunk, rebaked on change)
+3. **Dynamic water** — animated water tiles & bridges
+4. **Dynamic infrastructure** — animated garages and traffic lights
+5. **Dynamic forests** — animated trees with variable density (1–4 trees per tile with clipping)
+6. **Ghost layer** — semi-transparent road preview while dragging
+7. **Vehicles** — smooth sub-tile interpolated positions via Bézier curves
+8. **UI overlays** — station selection blink, remove-tool highlight, floating economy text
+9. **Weather & minimap** — drawn outside the camera transform
+
+### 🔍 LOD (Level of Detail)
+Animated details (trees, water ripples, traffic light frames, garage animations) are **only rendered above a zoom threshold** (`_LODOffset = 0.34`). When zoomed out, the engine skips all animated tile rendering entirely — the static pre-baked chunk image is sufficient at that scale.
+
+### 🧵 Async Chunk Baking (Virtualization)
+Chunk baking runs on a **background thread** via `Task.Run`. An atomic integer flag (`_isBaking`) ensures only one baking task runs at a time. A `ConcurrentQueue` + `ConcurrentDictionary` guard against duplicate bake requests for the same chunk. Each chunk yields (`await Task.Yield()`) between bakes to avoid starving the UI thread.
+
+Memory is managed by periodically pruning chunks that have scrolled too far from the viewport (`PruneFarChunks`, 10-chunk margin).
+
+### 🎬 Animation System
+All animations are driven by frame counters decoupled from any fixed frame-rate. The engine hooks into WPF's `CompositionTarget.Rendering` event (fires every display refresh) and computes a real `deltaTime` via a `Stopwatch`. Sprite sheets support **any number of frames** — there is no hardcoded frame limit anywhere in the animation pipeline. Global animators (`GlobalForestAnimator`, `GlobalWaterAnimator`) are shared across all tiles of the same type to avoid redundant per-tile updates.
+
+---
+
 ## 🖥️ Requirements
 
 - **OS:** Windows 10 or later (WPF — Windows only)
