@@ -36,8 +36,6 @@ namespace Sudo_Make_Road.ViewModel.ToolRelated.Tools
                 Vehicle newVehicle = BoundItem.Clone();
 
                 newVehicle.GridPosition = position;
-
-                bool success = _gameVM._model.SpawnVehicle(newVehicle);
             }
         }
     }

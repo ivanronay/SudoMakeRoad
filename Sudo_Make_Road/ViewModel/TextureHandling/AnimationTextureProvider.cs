@@ -1,10 +1,5 @@
 ﻿using Sudo_Make_Road.Model.Types;
-using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 
 namespace Sudo_Make_Road.ViewModel.TextureHandling
@@ -24,7 +19,6 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             LoadSequence("Forest_Tree", "Assets/Images/Animations/Forest/Tree", 6);
             LoadSequence("Garage_Anim", "Assets/Images/Animations/Garage/garage", 6);
             LoadSequence("TrafficLight", "Assets/Images/Animations/TrafficLight/traffic_light", 5);
-            //LoadSequence("Water_Anim", "Assets/Images/Animations/Water/water", 16);
             LoadSequence("Water_Anim", "Assets/Images/Animations/Water/water_", 8);
         }
 
@@ -33,13 +27,13 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             string basePath = $"Assets/Images/Animations/Vehicle/{vehicleName}";
 
             // 1. Driving (4 directions)
-            foreach (Direction dir in Enum.GetValues(typeof(Direction)))
+            foreach (Direction dir in Enum.GetValues<Direction>())
             {
                 LoadSequence($"{vehicleName}_Hue230_{AnimState.Driving}_{dir}", $"{basePath}/Drive_{dir}", driveFrameCount);
             }
 
             // 2. Turning (8 types)
-            foreach (TurnType turn in Enum.GetValues(typeof(TurnType)))
+            foreach (TurnType turn in Enum.GetValues<TurnType>())
             {
                 if (turn == TurnType.None) continue;
                 LoadSequence($"{vehicleName}_Hue230_{AnimState.Turning}_{turn}", $"{basePath}/Turn_{turn}", turnFrameCount);
@@ -76,7 +70,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             // If we already generated this color before, just return it!
             if (_animCache.TryGetValue(fullKey, out var frames))
             {
-                return frames[Math.Clamp(frameIndex, 0, frames.Length-1)];
+                return frames[Math.Clamp(frameIndex, 0, frames.Length - 1)];
             }
 
             // IF WE ARE HERE: The player just bought a brand new color! 

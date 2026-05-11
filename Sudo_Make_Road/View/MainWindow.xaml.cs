@@ -16,8 +16,6 @@ namespace Sudo_Make_Road
         private bool _isPanning = false;
         private Point _lastMousePosition;
 
-        private Point _startPoint;
-
         public MainWindow()
         {
             InitializeComponent();
