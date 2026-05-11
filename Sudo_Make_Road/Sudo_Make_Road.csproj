@@ -402,6 +402,7 @@
     <None Remove="Assets\Images\Nontiles\Flowers\Flower_White.png" />
     <None Remove="Assets\Images\Nontiles\Flowers\Flower_White.webp" />
     <None Remove="Assets\Images\Nontiles\Flowers\Flower_Yellow.png" />
+    <None Remove="Assets\Images\Roads\road_0.png" />
     <None Remove="Assets\Images\SimpleTiles\cities.png" />
     <None Remove="Assets\Images\SimpleTiles\city.png" />
     <None Remove="Assets\Images\Nontiles\GarageIcon.png" />
@@ -1623,6 +1624,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\Nontiles\TrafficLightIcon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Images\Roads\road_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Assets\Images\SimpleTiles\cities.png">

@@ -71,7 +71,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             return _boundStructure.TakeGoods(type, amount);
         }
-        public bool UnloadGoods(GoodsType type, int amount, Station origin = null)
+        public bool UnloadGoods(GoodsType type, int amount, Station? origin = null)
         {
             if (amount <= 0) return false;
             if (_boundStructure == null) return false;
@@ -93,8 +93,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
                 int dist = (this.Position - origin.Position).OneNorm();
                 distMultiplier = 1.0 + (dist * 0.1); // +10% per tile
             }
-
-            _economy.EarnForGoods(type, amount, distMultiplier);
+            Vector<double> worldPosition = Vector.IntToDouble(this.Position);
+            _economy.EarnForGoods(type, amount, worldPosition, distMultiplier);
             return true;
         }
 

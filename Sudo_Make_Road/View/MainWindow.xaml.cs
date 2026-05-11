@@ -125,7 +125,7 @@ namespace Sudo_Make_Road
                 //Zoom in/out 10 percent
                 viewModel.MapVM.Zoom += e.Delta > 0 ? 0.02 : -0.02;
 
-                if (viewModel.MapVM.Zoom < 0.2) viewModel.MapVM.Zoom = 0.2;//zoom out max
+                if (viewModel.MapVM.Zoom < 0.25) viewModel.MapVM.Zoom = 0.25;//zoom out max
                 if (viewModel.MapVM.Zoom > 4.0) viewModel.MapVM.Zoom = 4.0;//zoom in max
 
                 viewModel.MapVM.CameraX = worldXBeforeZoom - (mousePos.X / viewModel.MapVM.Zoom);
@@ -153,8 +153,8 @@ namespace Sudo_Make_Road
 
                     //MATH
                     //How far the mouse moved
-                    double deltaX = (_lastMousePosition.X - currentPos.X) / viewModel.MapVM.Zoom;
-                    double deltaY = (_lastMousePosition.Y - currentPos.Y) / viewModel.MapVM.Zoom;
+                    double deltaX = (_lastMousePosition.X - currentPos.X) / (viewModel.MapVM.Zoom * 1.5);
+                    double deltaY = (_lastMousePosition.Y - currentPos.Y) / (viewModel.MapVM.Zoom * 1.5);
 
                     viewModel.MapVM.CameraX += deltaX;
                     viewModel.MapVM.CameraY += deltaY;

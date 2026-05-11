@@ -44,12 +44,26 @@ namespace Sudo_Make_Road.ViewModel.Renderers
             byte[] pixel = new byte[4];
             SetPixelColor(pixel, 0, 0, 4, newObj); // Write to a 1x1 array
 
+            var textureToUpdate = MinimapTexture;
             // Update exactly 1 pixel instantly
-            Application.Current.Dispatcher.InvokeAsync(() =>
+            textureToUpdate.Dispatcher?.InvokeAsync(() =>
             {
-                if (MinimapTexture != null)
+                // Ensure the texture still exists 
+                if (textureToUpdate != null)
                 {
-                    MinimapTexture.WritePixels(new Int32Rect(pos.x, pos.y, 1, 1), pixel, 4, 0);
+                    try
+                    {
+                        // Ensure coordinates are not negative and within bounds
+                        if (pos.x >= 0 && pos.x < textureToUpdate.PixelWidth &&
+                            pos.y >= 0 && pos.y < textureToUpdate.PixelHeight)
+                        {
+                            textureToUpdate.WritePixels(new Int32Rect(pos.x, pos.y, 1, 1), pixel, 4, 0);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Minimap Write Error: {ex.Message}");
+                    }
                 }
             });
         }
