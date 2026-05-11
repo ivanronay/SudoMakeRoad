@@ -68,8 +68,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         }
         private bool TryPlaceRoad(Vector<int> position, Vector<int> stepDirection)
         {
-            if (!IsActive) return false;
-            if (_map == null) throw new InvalidOperationException("Map reference is not set in RoadDrawer.");
+            if (_map == null) return false;
             if (RoadPath.TryGetValue(position, out var existingRoad))
             {
                 existingRoad.Connect(stepDirection);
@@ -89,7 +88,7 @@ namespace Sudo_Make_Road.Model.MapRelated
         }
         public void Accept()
         {
-            if (_map == null) throw new InvalidOperationException("Map reference is not set in RoadDrawer.");
+            if (_map == null) return;
             IsActive = false;
             foreach (var kvp in RoadPath)
             {
