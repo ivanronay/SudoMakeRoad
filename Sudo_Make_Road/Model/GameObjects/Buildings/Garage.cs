@@ -47,6 +47,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         {
             Vector<double> worldPosition = Vector.IntToDouble(vehicle.GridPosition);
             _economy.Earn(vehicle.ActualPrice(), worldPosition);
+            _isVehicleApproaching = false;
+            _closeDelayTimer = 2.0;
         }
         // A car reached the grage, starts to repair.
         public void EnterForRepair(Vehicle vehicle)

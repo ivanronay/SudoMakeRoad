@@ -69,7 +69,7 @@ namespace Sudo_Make_Road.Model
                 vehicle.DegradateCondition(0.01);
                 vehicle.Update(currentDeltaTime, Map, elapsedTime, Traffic);
             }
-            Vehicles.RemoveAll(v => v.Navigator.ToBeSelled && v.Navigator.ArrivedAtSell);
+            Vehicles.RemoveAll(v => v.Navigator.ToBeSold && v.Navigator.ArrivedAtSell);
             if (Map != null)
             {
                 Map.Forests?.Update();
@@ -282,7 +282,7 @@ namespace Sudo_Make_Road.Model
             }
 
             if (bestGarage == null) return false;
-            vehicle.Navigator.ToBeSelled = true;
+            vehicle.Navigator.ToBeSold = true;
             vehicle.SendToRepair(bestGarage, bestPath);
 
             return true;

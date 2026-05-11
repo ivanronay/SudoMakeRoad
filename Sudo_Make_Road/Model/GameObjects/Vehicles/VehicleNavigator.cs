@@ -10,7 +10,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
     {
         public Garage? RepairTarget { get; private set; } = null;
         public bool IsHeadingToRepair => RepairTarget != null;
-        public bool ToBeSelled { get; set; } = false;
+        public bool ToBeSold { get; set; } = false;
         public bool ArrivedAtSell { get; set; } = false;
         private List<Station> _route = new();
         public IReadOnlyList<Station> Route => _route;
@@ -51,7 +51,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             if (RepairTarget != null)
             {
                 // Sell
-                if (ToBeSelled)
+                if (ToBeSold)
                 {
                     ArrivedAtSell = true;
                     RepairTarget.SellVehicle(vehicle);
