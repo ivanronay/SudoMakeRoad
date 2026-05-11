@@ -48,7 +48,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Motor = new VehicleMotor(speed);
             Navigator = new VehicleNavigator();
             Condition = 100;
-            Cargo = new CargoContainer(0);
+            Cargo = new CargoContainer(random.Next(15, 30));
             HueColor = hueColor;
         }
 
