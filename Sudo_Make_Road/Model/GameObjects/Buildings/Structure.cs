@@ -29,7 +29,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         public double CurrentMultiplier { get; private set; } = 1.0;
 
         public event Action StorageChanged;
-        public virtual int ProductionInterval => 20;
+        public virtual int ProductionInterval => 200;
         public virtual int MaxStorage => 50;
 
         public virtual int ProductionRate => 1;
@@ -60,10 +60,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
         }
 
         public abstract void Produce();
-        public Dictionary<GoodsType, int> GetStorage()
-        {
-            return _storage;
-        }
+        public Dictionary<GoodsType, int> Storage => _storage;
 
         protected void AddToStorage(GoodsType type, int amount)
         {

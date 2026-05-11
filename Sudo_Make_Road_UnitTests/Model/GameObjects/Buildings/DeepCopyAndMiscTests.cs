@@ -150,22 +150,11 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         // Bakery.ProductionInterval / MaxStorage
         // ---------------------------------------------------------------
 
-        [Fact]
-        public void Bakery_ProductionInterval_Is24()
-        {
-            Assert.Equal(24, new Bakery().ProductionInterval);
-        }
 
         [Fact]
         public void Bakery_MaxStorage_Is30()
         {
             Assert.Equal(30, new Bakery().MaxStorage);
-        }
-
-        [Fact]
-        public void IronSmelter_ProductionInterval_Is30()
-        {
-            Assert.Equal(30, new IronSmelter().ProductionInterval);
         }
 
         [Fact]

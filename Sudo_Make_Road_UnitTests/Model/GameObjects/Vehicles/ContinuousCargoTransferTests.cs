@@ -36,14 +36,14 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             // At start, bus is empty
             Assert.Equal(0, bus.Cargo.Count);
 
-            // deltaTime = 0.05, not enough to trigger TransferInterval (0.1)
-            bool isWaiting = bus.CallTransferCargo(city1, city2, 0.05);
+            // deltaTime = 0.4, not enough to trigger TransferInterval (0.5)
+            bool isWaiting = bus.CallTransferCargo(city1, city2, 0.4);
             
             Assert.True(isWaiting); // Still working
             Assert.Equal(0, bus.Cargo.Count); // Nothing loaded yet
 
-            // Another 0.05, timer hits 0.1, exactly 1 unit should load
-            isWaiting = bus.CallTransferCargo(city1, city2, 0.05);
+            // Another 0.1, timer hits 0.5, exactly 1 unit should load
+            isWaiting = bus.CallTransferCargo(city1, city2, 0.1);
 
             Assert.True(isWaiting);
             Assert.Equal(1, bus.Cargo.Count);
@@ -61,8 +61,8 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             bus.Cargo.Load(GoodsType.People, 5, city2);
             Assert.Equal(5, bus.Cargo.Count);
 
-            // deltaTime = 0.1, enough to trigger one unload
-            bool isWaiting = bus.CallTransferCargo(city1, city2, 0.1);
+            // deltaTime = 0.5, enough to trigger one unload (TransferInterval = 0.5)
+            bool isWaiting = bus.CallTransferCargo(city1, city2, 0.5);
             
             Assert.True(isWaiting); 
             Assert.Equal(4, bus.Cargo.Count); // Exactly 1 unloaded
@@ -80,16 +80,16 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             bus.Cargo.Load(GoodsType.People, 1, city2);
 
             // 1. Unload the 1 person
-            bus.CallTransferCargo(city1, city2, 0.1);
+            bus.CallTransferCargo(city1, city2, 0.5);
             Assert.Equal(0, bus.Cargo.Count); // Bus is now empty!
             
             // Since it became empty, timer should be -0.5
-            // So if we pass 0.5 seconds, it should NOT load yet
+            // So if we pass 0.5 seconds, it should NOT load yet (timer hits 0.0)
             bus.CallTransferCargo(city1, city2, 0.5);
             Assert.Equal(0, bus.Cargo.Count); // Still empty due to delay
 
-            // Pass another 0.1s to trigger the actual load
-            bus.CallTransferCargo(city1, city2, 0.1);
+            // Pass another 0.5s to trigger the actual load (TransferInterval = 0.5)
+            bus.CallTransferCargo(city1, city2, 0.5);
             Assert.Equal(1, bus.Cargo.Count); // Loaded 1 person!
         }
 
@@ -102,7 +102,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             var city2 = MakeCityStation(new Vector<int>(5, 0), 20);
             
             // Empty bus arrives at empty city
-            bool isWaiting = bus.CallTransferCargo(city1, city2, 0.1);
+            bool isWaiting = bus.CallTransferCargo(city1, city2, 0.5);
             
             // Should return false because there is nothing to unload and nothing to load
             Assert.False(isWaiting); 

@@ -1,4 +1,4 @@
-﻿using Sudo_Make_Road.Model.Types;
+using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 
 namespace Sudo_Make_Road.Model.GameObjects.Buildings
@@ -13,8 +13,11 @@ namespace Sudo_Make_Road.Model.GameObjects.Buildings
 
         public override void Produce()
         {
-            AddToStorage(GoodsType.IronOre, ProductionRate);
-            OnStorageChanged();
+            if (GetStock(GoodsType.IronOre) + ProductionRate <= MaxStorage)
+            {
+                AddToStorage(GoodsType.IronOre, ProductionRate);
+                OnStorageChanged();
+            }
         }
     }
 }

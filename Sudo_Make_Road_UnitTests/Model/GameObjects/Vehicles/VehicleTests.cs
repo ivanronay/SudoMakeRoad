@@ -82,7 +82,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         public void GetRepairCost_FullCondition_ReturnsZero()
         {
             var truck = new MetallurgyTruck();
-            Assert.Equal(0.0, truck.GetRepairCost());
+            Assert.Equal(0.0, truck.RepairCost);
         }
 
         [Fact]
@@ -90,7 +90,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         {
             var truck = new MetallurgyTruck();
             truck.DegradateCondition(50.0); // damage = 50 → cost = 250
-            Assert.Equal(250.0, truck.GetRepairCost());
+            Assert.Equal(250.0, truck.RepairCost);
         }
 
         [Fact]
@@ -98,7 +98,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         {
             var truck = new MetallurgyTruck();
             truck.DegradateCondition(100.0); // damage = 100 → cost = 500
-            Assert.Equal(500.0, truck.GetRepairCost());
+            Assert.Equal(500.0, truck.RepairCost);
         }
 
         [Fact]
