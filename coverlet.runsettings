@@ -8,12 +8,22 @@
 
           <!-- Exclude View and ViewModel folders -->
           <ExcludeByFile>
+            **\View\**\*.cs,
             **\View\*.cs,
-            **\Views\*.cs,
+            **\ViewModel\**\*.cs,
             **\ViewModel\*.cs,
-            **\ViewModels\*.cs
+            **\Controls\**\*.cs,
+            **\*.xaml,
+            **\*.xaml.cs
           </ExcludeByFile>
 
+          <ExcludeByAttribute>
+            Obsolete,
+            GeneratedCodeAttribute,
+            CompilerGeneratedAttribute,
+            ExcludeFromCodeCoverageAttribute
+          </ExcludeByAttribute>
+          
           <IncludeTestAssembly>false</IncludeTestAssembly>
         </Configuration>
       </DataCollector>
