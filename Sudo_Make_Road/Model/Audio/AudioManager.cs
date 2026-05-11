@@ -1,5 +1,4 @@
 ﻿using Sudo_Make_Road.Model.Types.Enums;
-using System;
 using System.Windows;
 using System.Windows.Media;
 
@@ -24,10 +23,17 @@ namespace Sudo_Make_Road.Model.Audio
         private MultiMediaPlayer? _fadingInPlayer = null;
         private double _fadeSpeed = 0.02; // Lower value = slower fade
 
+        private bool _isHeadless = false;
         public AudioManager()
         {
+            if (Application.Current == null)
+            {
+                _isHeadless = true;
+                return;
+            }
+
             // Must be called on the UI thread due to MediaPlayer creation
-            Application.Current?.Dispatcher?.Invoke(() =>
+            Application.Current.Dispatcher?.Invoke(() =>
             {
                 // Single player for theme music
                 _themePlayer = new MediaPlayer();
@@ -51,6 +57,7 @@ namespace Sudo_Make_Road.Model.Audio
         }
         public void PlayTheme()
         {
+            if (_isHeadless) return;
             Application.Current.Dispatcher.Invoke(() => _themePlayer?.Play());
         }
 
@@ -111,6 +118,7 @@ namespace Sudo_Make_Road.Model.Audio
 
         public void Dispose()
         {
+            if (_isHeadless) return;
             Application.Current?.Dispatcher?.Invoke(() =>
             {
                 _themePlayer?.Stop();
