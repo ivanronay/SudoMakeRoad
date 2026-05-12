@@ -40,7 +40,7 @@ namespace Sudo_Make_Road.Model.Audio
                 _themePlayer.Open(THEME_SONG);
                 _themePlayer.MediaEnded += (s, e) => { _themePlayer.Position = TimeSpan.Zero; _themePlayer.Play(); };
                 _themePlayer.Volume = 1.0;
-
+     
                 // Initialize Weather Players and their target volumes
                 AddWeatherSound(WeatherType.Raining, RAIN_SOUND, 0.6);
                 AddWeatherSound(WeatherType.HeavyRaining, HEAVY_RAIN_SOUND, 0.7);
