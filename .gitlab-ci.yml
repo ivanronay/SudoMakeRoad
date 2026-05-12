@@ -34,9 +34,9 @@ test:
     - >
       dotnet test Sudo_Make_Road\Sudo_Make_Road.sln
       --configuration Release
-      --logger "junit;LogFilePath=..\test-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
+      --logger "junit;LogFilePath=TestResults\test-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
       --collect:"XPlat Code Coverage"
-      --options coverlet.runsettings
+      --settings coverlet.runsettings
       --results-directory TestResults
     - |
       $file = Get-ChildItem -Path TestResults -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1;
@@ -47,13 +47,12 @@ test:
   artifacts:
     when: always
     reports:
-      junit: test-results.xml
+      junit: TestResults/test-results.xml
       coverage_report:
         coverage_format: cobertura
-        path: TestResults\**\*.xml
+        path: TestResults/**/coverage.cobertura.xml
     paths:
-      - test-results.xml
-      - TestResults\
+      - TestResults/
     expire_in: 30 days
   coverage: '/TOTAL_COVERAGE=(\d+(?:\.\d+)?)/'
 
