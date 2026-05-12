@@ -36,7 +36,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
 
         public override Vehicle Clone()
         {
-            return new AgriTruck();
+            AgriTruck newTruck = new AgriTruck();
+
+            return newTruck;
         }
     }
 }

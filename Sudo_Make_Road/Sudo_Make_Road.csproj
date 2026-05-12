@@ -16,6 +16,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Audio\HeavyRain.mp3" />
+    <None Remove="Assets\Audio\HeavyWind.mp3" />
+    <None Remove="Assets\Audio\Rain.mp3" />
+    <None Remove="Assets\Audio\Theme.mp3" />
+    <None Remove="Assets\Audio\Tunderstorm.mp3" />
+    <None Remove="Assets\Audio\Wind.mp3" />
     <None Remove="Assets\Images\Animations\Forest\Tree_0.png" />
     <None Remove="Assets\Images\Animations\Forest\Tree_1.png" />
     <None Remove="Assets\Images\Animations\Forest\Tree_2.png" />
@@ -434,6 +440,27 @@
 
   <ItemGroup>
     <ApplicationDefinition Include="View\App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\Audio\HeavyRain.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audio\HeavyWind.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audio\Rain.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audio\Theme.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audio\Tunderstorm.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Audio\Wind.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
@@ -1749,6 +1776,21 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Assets\Audio\Heavy_rain.mp3">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Audio\Heavy_wind.mp3">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Audio\Light_rain.mp3">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Audio\Light_wind.mp3">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Audio\Tunder.mp3">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
     <None Update="Assets\Images\Animations\Water\Water_0.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

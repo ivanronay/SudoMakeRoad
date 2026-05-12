@@ -1,15 +1,14 @@
 ﻿using Sudo_Make_Road.Model;
 using Sudo_Make_Road.ViewModel.ViewModels;
-using System;
 using System.Windows;
 
 namespace Sudo_Make_Road
 {
     public partial class App : Application
     {
-        public static event Action RequestNewGame;
+        public static event Action? RequestNewGame;
 
-        private MainWindow _mainWindow;
+        private MainWindow? _mainWindow;
 
         public App()
         {
@@ -25,6 +24,7 @@ namespace Sudo_Make_Road
 
         private void App_RequestNewGame()
         {
+            if (_mainWindow == null) return;
             // 1. Show the settings window as a dialog
             var settingVM = new GenerationSettingsViewModel();
             var settingsView = new GenerationSettingsWindow
@@ -47,6 +47,7 @@ namespace Sudo_Make_Road
                 if (_mainWindow.DataContext is GameViewModel oldVM)
                 {
                     oldVM.Cleanup();
+                    oldVM._model.Dispose();
                 }
 
                 // Create new Model and ViewModel
@@ -81,7 +82,8 @@ namespace Sudo_Make_Road
 
                 _mainWindow = new MainWindow { DataContext = viewModel, WindowStartupLocation = WindowStartupLocation.CenterScreen };
 
-                gameModel.GameOver += (s, args) => {
+                gameModel.GameOver += (s, args) =>
+                {
                     MessageBox.Show("Game Over");
                     _mainWindow.Dispatcher.Invoke(() => _mainWindow.Close());
                 };

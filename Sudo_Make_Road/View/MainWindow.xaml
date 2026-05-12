@@ -346,15 +346,9 @@
 
                 <Label Grid.Column="2"
                        HorizontalAlignment="Right" VerticalAlignment="Center"
-                       FontSize="25" Foreground="Black" 
-                       Background="#e28743" BorderBrush="#5d352b"
-                       Content="{Binding CurrentBalance}">
-                    <Label.Resources>
-                        <Style TargetType="Border">
-                            <Setter Property="CornerRadius" Value="28"/>
-                        </Style>
-                    </Label.Resources>
-                </Label>
+                       FontSize="40" Foreground="Gold" 
+                       Content="{Binding CurrentBalance}"
+                       FontFamily="{StaticResource Arcade_Classic}"/>
             </Grid>
         </Border>
 
