@@ -101,7 +101,9 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             State = AnimState.Driving;
             CurrentTurn = TurnType.None;
 
-            Vector<double> rightOffset = new Vector<double>(y: -travelDir.y, x: travelDir.x) * 0.25;
+            double offsetX = -travelDir.y;
+            double offsetY = travelDir.x;
+            Vector<double> rightOffset = new Vector<double>(offsetX, offsetY) * 0.25;
             VisualPosition = _motor.WorldPosition + rightOffset;
 
             // Rolling wheels animation based on pure map distance covered
@@ -116,8 +118,13 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             t = Math.Clamp(t, 0.0, 1.0);
 
             // Calculate Right-Side lanes for entry and exit
-            Vector<double> rightIn = new Vector<double>(y: -_turnDirIn.y, x: _turnDirIn.x) * 0.25;
-            Vector<double> rightOut = new Vector<double>(y: -_turnDirOut.y, x: _turnDirOut.x) * 0.25;
+            double inX = -_turnDirIn.y;
+            double inY = _turnDirIn.x;
+            Vector<double> rightIn = new Vector<double>(inX, inY) * 0.25;
+
+            double outX = -_turnDirOut.y;
+            double outY = _turnDirOut.x;
+            Vector<double> rightOut = new Vector<double>(outX, outY) * 0.25;
 
             // Define Bezier Control Points
             Vector<double> P0 = _turnCenter - (_turnDirIn * 0.5) + rightIn;   // Entry point
