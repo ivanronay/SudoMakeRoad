@@ -31,19 +31,24 @@ build:
 test:
   stage: test
   script:
-    - >
-      dotnet test Sudo_Make_Road\Sudo_Make_Road.sln
-      --configuration Release
-      --logger "junit;LogFilePath=TestResults\test-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
-      --collect:"XPlat Code Coverage"
-      --settings coverlet.runsettings
-      --results-directory TestResults
-    - |
-      $file = Get-ChildItem -Path TestResults -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1;
-      $xml = [xml](Get-Content $file.FullName);
-      $rate = [double]$xml.coverage.'line-rate';
-      $pct = [math]::Round($rate * 100, 2);
-      Write-Host "TOTAL_COVERAGE=$pct"
+      - dotnet tool install -g dotnet-reportgenerator-globaltool
+      - $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
+      - >
+        dotnet test Sudo_Make_Road\Sudo_Make_Road.sln
+        --configuration Release
+        --logger "junit;LogFilePath=TestResults\test-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
+        --collect:"XPlat Code Coverage"
+        --settings coverlet.runsettings
+        --results-directory TestResults
+
+      - reportgenerator -reports:"TestResults\**\coverage.cobertura.xml" -targetdir:"CoverageReport" -reporttypes:Html
+
+      - |
+        $file = Get-ChildItem -Path TestResults -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1;
+        $xml = [xml](Get-Content $file.FullName);
+        $rate = [double]$xml.coverage.'line-rate';
+        $pct = [math]::Round($rate * 100, 2);
+        Write-Host "TOTAL_COVERAGE=$pct"
   artifacts:
     when: always
     reports:
@@ -53,6 +58,7 @@ test:
         path: TestResults/**/coverage.cobertura.xml
     paths:
       - TestResults/
+      - CoverageReport\
     expire_in: 30 days
   coverage: '/TOTAL_COVERAGE=(\d+(?:\.\d+)?)/'
 
