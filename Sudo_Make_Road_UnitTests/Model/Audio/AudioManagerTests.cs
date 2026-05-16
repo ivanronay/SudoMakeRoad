@@ -1,138 +1,94 @@
-﻿//using Sudo_Make_Road.Model.Audio;
-//using Sudo_Make_Road.Model.Types.Enums;
-//using Sudo_Make_Road.ViewModel.Renderers;
-//using System;
-//using System.Threading;
-//using System.Windows;
-//using System.Windows.Threading;
-//using Xunit;
+﻿using Sudo_Make_Road.Model.Audio;
+using Sudo_Make_Road.Model.Types.Enums;
+using System;
+using System.Runtime.ExceptionServices;
+using System.Threading;
+using Xunit;
 
-//namespace Sudo_Make_Road_UnitTests.Model.Audio
-//{
-//    public class AudioManagerTests
-//    {
-//        private static readonly object _appLock = new object();
-//        private void RunOnUIThread(Action action)
-//        {
-//            Exception? exception = null;
-//            var thread = new Thread(() =>
-//            {
-//                try
-//                {
-//                    lock (_appLock)
-//                    {
-//                        if (Application.Current == null)
-//                        {
-//                            new Application();
-//                        }
-//                    }
-//                    action();
-//                }
-//                catch (Exception ex)
-//                {
-//                    exception = ex;
-//                }
-//            });
-//            thread.SetApartmentState(ApartmentState.STA);
-//            thread.Start();
-//            thread.Join();
+namespace Sudo_Make_Road_UnitTests.Model.Audio
+{
+    public static class StaTestHelper
+    {
+        public static void Run(Action action, int timeoutMs = 5000)
+        {
+            Exception? error = null;
 
-//            if (exception != null)
-//            {
-//                throw exception;
-//            }
-//        }
-//        private void FlushDispatcher()
-//        {
-//            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
-//        }
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    action();
+                }
+                catch (Exception ex)
+                {
+                    error = ex;
+                }
+            });
 
-//        private void DoEvents()
-//        {
-//            DispatcherFrame frame = new DispatcherFrame();
-//            Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.Background, new DispatcherOperationCallback(ExitFrame), frame);
-//            Dispatcher.PushFrame(frame);
-//        }
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.IsBackground = true;
+            thread.Start();
 
-//        private object? ExitFrame(object frame)
-//        {
-//            ((DispatcherFrame)frame).Continue = false;
-//            return null;
-//        }
+            if (!thread.Join(timeoutMs))
+            {
+                throw new TimeoutException($"Test timed out after {timeoutMs} ms.");
+            }
 
-//        [Fact]
-//        public void Constructor_InitializesWithoutException()
-//        {
-//            RunOnUIThread(() =>
-//            {
-//                using var audio = new AudioManager();
-//                Assert.NotNull(audio);
-//            });
-//        }
+            if (error != null)
+            {
+                ExceptionDispatchInfo.Capture(error).Throw();
+            }
+        }
+    }
 
-//        [Fact]
-//        public void PlayTheme_ExecutesWithoutException()
-//        {
-//            RunOnUIThread(() =>
-//            {
-//                using var audio = new AudioManager();
-//                audio.PlayTheme();
-//                DoEvents();
-//            });
-//        }
+    public class AudioManagerTests
+    {
+        [Fact]
+        public void Constructor_InitializesWithoutException()
+        {
+            StaTestHelper.Run(() =>
+            {
+                using var audio = new AudioManager();
+                Assert.NotNull(audio);
+            });
+        }
 
-//        [Fact]
-//        public void Update_TransitionsWeatherAndDucksVolume()
-//        {
-//            RunOnUIThread(() =>
-//            {
-//                using var audio = new AudioManager();
+        [Fact]
+        public void PlayTheme_ExecutesWithoutException()
+        {
+            StaTestHelper.Run(() =>
+            {
+                using var audio = new AudioManager();
+                audio.PlayTheme();
+            });
+        }
 
-//                // 1. Switch to Rain
-//                audio.Update(WeatherType.Raining);
-//                FlushDispatcher();
+        [Fact]
+        public void Update_TransitionsWeatherAndDucksVolume()
+        {
+            StaTestHelper.Run(() =>
+            {
+                using var audio = new AudioManager();
 
-//                // Process a few ticks of fading
-//                for (int i = 0; i < 3; i++)
-//                {
-//                    audio.Update(WeatherType.Raining);
-//                    FlushDispatcher();
-//                }
+                audio.Update(WeatherType.Raining);
+                audio.Update(WeatherType.Raining);
+                audio.Update(WeatherType.Raining);
+                audio.Update(WeatherType.Raining);
 
-//                // 2. Switch to Heavy Rain
-//                audio.Update(WeatherType.HeavyRaining);
-//                FlushDispatcher();
+                audio.Update(WeatherType.HeavyRaining);
+                audio.Update(WeatherType.Clear);
+            });
+        }
 
-//                for (int i = 0; i < 3; i++)
-//                {
-//                    audio.Update(WeatherType.HeavyRaining);
-//                    FlushDispatcher();
-//                }
-
-//                // 3. Switch to Clear
-//                audio.Update(WeatherType.Clear);
-//                FlushDispatcher();
-
-//                for (int i = 0; i < 3; i++)
-//                {
-//                    audio.Update(WeatherType.Clear);
-//                    FlushDispatcher();
-//                }
-//            });
-//        }
-
-//        [Fact]
-//        public void Dispose_ClosesAllPlayers()
-//        {
-//            RunOnUIThread(() =>
-//            {
-//                var audio = new AudioManager();
-//                audio.Update(WeatherType.Snowing);
-//                DoEvents();
-
-//                audio.Dispose();
-//                DoEvents();
-//            });
-//        }
-//    }
-//}
+        [Fact]
+        public void Dispose_ClosesAllPlayers()
+        {
+            StaTestHelper.Run(() =>
+            {
+                var audio = new AudioManager();
+                audio.Update(WeatherType.Snowing);
+                audio.Dispose();
+            });
+        }
+    }
+}
