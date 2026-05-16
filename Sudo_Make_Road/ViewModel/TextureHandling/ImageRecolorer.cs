@@ -8,6 +8,7 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
     public static class ImageRecolorer
     {
         private static Random random = new Random();
+        private static double Epsilon = 0.0000000001;
         // The blacklist (dark and purple colors)
         private static readonly HashSet<string> Blacklist = new(StringComparer.OrdinalIgnoreCase)
         {
@@ -84,11 +85,24 @@ namespace Sudo_Make_Road.ViewModel.TextureHandling
             double min = Math.Min(rd, Math.Min(gd, bd));
             double delta = max - min;
             v = max;
-            s = max == 0 ? 0 : delta / max;
-            if (delta == 0) h = 0;
-            else if (max == rd) h = 60 * (((gd - bd) / delta) % 6);
-            else if (max == gd) h = 60 * (((bd - rd) / delta) + 2);
-            else h = 60 * (((rd - gd) / delta) + 4);
+            s = max < Epsilon ? 0 : delta / max;
+            if (delta < Epsilon)
+            {
+                h = 0;
+            }
+            else if (Math.Abs(max - rd) < Epsilon)
+            {
+                h = 60 * (((gd - bd) / delta) % 6);
+            }
+            else if (Math.Abs(max - gd) < Epsilon)
+            {
+                h = 60 * (((bd - rd) / delta) + 2);
+            }
+            else
+            {
+                h = 60 * (((rd - gd) / delta) + 4);
+            }
+
             if (h < 0) h += 360;
         }
 

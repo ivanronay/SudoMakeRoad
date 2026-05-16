@@ -18,6 +18,7 @@ namespace Sudo_Make_Road.View.Converters
 
             if (values[0] != null && values[0] is Tool tool)
             {
+                if (tool.Icon == null) throw new Exception("Tool's icon was null");
                 return tool.Icon; // Show the specific tool icon
             }
 
