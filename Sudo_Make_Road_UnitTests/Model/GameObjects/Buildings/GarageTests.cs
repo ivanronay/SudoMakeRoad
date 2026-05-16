@@ -84,7 +84,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var garage = new Garage(model, new Vector<int>(5, 5));
 
             // Should do nothing gracefully
-            garage.BuyVehicle(null);
+            garage.BuyVehicle(null!);
             //Assert.Empty(garage.Vehicles);
         }
 

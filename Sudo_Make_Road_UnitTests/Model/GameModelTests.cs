@@ -390,7 +390,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             Vector<int>? grassPos = null;
             for (int y = 0; y < 90 && grassPos == null; y++)
                 for (int x = 0; x < 90 && grassPos == null; x++)
-                    if (map.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
+                    if (map?.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
                         grassPos = new Vector<int>(x, y);
 
             if (grassPos == null) { model.PauseSimulation(); return; }
@@ -418,7 +418,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             Vector<int>? grassPos = null;
             for (int y = 0; y < 90 && grassPos == null; y++)
                 for (int x = 0; x < 90 && grassPos == null; x++)
-                    if (map.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
+                    if (map?.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
                         grassPos = new Vector<int>(x, y);
 
             if (grassPos == null) { model.PauseSimulation(); return; }
@@ -446,7 +446,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             Vector<int>? grassPos = null;
             for (int y = 0; y < 90 && grassPos == null; y++)
                 for (int x = 0; x < 90 && grassPos == null; x++)
-                    if (map.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
+                    if (map?.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
                         grassPos = new Vector<int>(x, y);
 
             if (grassPos == null) { model.PauseSimulation(); return; }
@@ -456,7 +456,7 @@ namespace Sudo_Make_Road_UnitTests.Model
             model.RemoveObject(road, grassPos.Value);
 
             Assert.IsType<Sudo_Make_Road.Model.GameObjects.Terrain.Grass>(
-                map.GetTile(grassPos.Value).StaticObject);
+                map?.GetTile(grassPos.Value).StaticObject);
             model.PauseSimulation();
         }
 
@@ -474,7 +474,7 @@ namespace Sudo_Make_Road_UnitTests.Model
 
             // Find a City on the map and a Grass tile adjacent to it
             Vector<int>? stationPos = null;
-            foreach (var structure in map.Structures)
+            foreach (var structure in map!.Structures)
             {
                 if (structure is not Sudo_Make_Road.Model.GameObjects.Buildings.City) continue;
                 foreach (var n in Station.GetNeighbourPositions(structure.Position))

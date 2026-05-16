@@ -112,7 +112,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 
             // B wants to go UP (blocked by A going RIGHT)
             _vehicleB.Motor.CurrentGridDirection = Vector.UP;
-            bool isBlocked = _registry.TryGetBlockingVehicle(_testTile, Vector.UP, _vehicleB, out Vehicle blocker);
+            bool isBlocked = _registry.TryGetBlockingVehicle(_testTile, Vector.UP, _vehicleB, out Vehicle? blocker);
 
             Assert.True(isBlocked);
             Assert.Equal(_vehicleA, blocker);
@@ -126,7 +126,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 
             // B wants to go LEFT (oncoming traffic, allowed)
             _vehicleB.Motor.CurrentGridDirection = Vector.LEFT;
-            bool isBlocked = _registry.TryGetBlockingVehicle(_testTile, Vector.LEFT, _vehicleB, out Vehicle blocker);
+            bool isBlocked = _registry.TryGetBlockingVehicle(_testTile, Vector.LEFT, _vehicleB, out Vehicle? blocker);
 
             Assert.False(isBlocked, "Oncoming traffic does not block.");
             Assert.Null(blocker);
@@ -143,7 +143,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 
             // If Rebuild worked, Vehicle B going UP should be blocked by A
             _vehicleB.Motor.CurrentGridDirection = Vector.UP;
-            bool isBlocked = _registry.TryGetBlockingVehicle(_testTile, Vector.UP, _vehicleB, out Vehicle blocker);
+            bool isBlocked = _registry.TryGetBlockingVehicle(_testTile, Vector.UP, _vehicleB, out Vehicle? blocker);
 
             Assert.True(isBlocked, "Rebuild should have registered Vehicle A on the tile.");
             Assert.Equal(_vehicleA, blocker);

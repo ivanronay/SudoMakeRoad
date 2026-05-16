@@ -183,7 +183,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
                     bool clear = true;
                     for (int dy = -1; dy <= 1 && clear; dy++)
                         for (int dx = -1; dx <= 1 && clear; dx++)
-                            if (model.Map.GetTile(x + dx, y + dy).StaticObject
+                            if (model?.Map?.GetTile(x + dx, y + dy).StaticObject
                                 is not Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
                                 clear = false;
                     if (clear) start = new Vector<int>(x, y);
@@ -191,7 +191,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
 
             if (start == null) return;
 
-            var drawer = new RoadDrawer(model);
+            var drawer = new RoadDrawer(model!);
             drawer.Begin(start.Value);
             // Diagonal step (2,1) — should step right twice then up once
             drawer.Step(new Vector<int>(2, 1));
@@ -211,13 +211,13 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             Vector<int>? grassNextToWater = null;
             for (int y = 1; y < 89 && grassNextToWater == null; y++)
                 for (int x = 1; x < 89 && grassNextToWater == null; x++)
-                    if (model.Map.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass &&
+                    if (model?.Map?.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass &&
                         model.Map.GetTile(x + 1, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Water)
                         grassNextToWater = new Vector<int>(x, y);
 
             if (grassNextToWater == null) return; // no water on this seed
 
-            var drawer = new RoadDrawer(model);
+            var drawer = new RoadDrawer(model!);
             drawer.Begin(grassNextToWater.Value);
             drawer.Step(new Vector<int>(1, 0)); // step INTO water
 
@@ -234,7 +234,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             Vector<int>? gs = null;
             for (int y = 1; y < 88 && gs == null; y++)
                 for (int x = 1; x < 88 && gs == null; x++)
-                    if (model.Map.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass &&
+                    if (model.Map?.GetTile(x, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass &&
                         model.Map.GetTile(x + 1, y).StaticObject is Sudo_Make_Road.Model.GameObjects.Terrain.Grass)
                         gs = new Vector<int>(x, y);
 

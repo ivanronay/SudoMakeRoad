@@ -31,7 +31,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             return map;
         }
 
-        private static Station MakeStation(Vector<int> pos, Economy economy = null)
+        private static Station MakeStation(Vector<int> pos, Economy economy = null!)
         {
             economy ??= new Economy();
             var city = new City(pos, 5);

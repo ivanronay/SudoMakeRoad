@@ -47,7 +47,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 
             Assert.True(isWaiting);
             Assert.Equal(1, bus.Cargo.Count);
-            Assert.Equal(9, city1.BoundStructure.GetStock(GoodsType.People)); // Stock reduced
+            Assert.Equal(9, city1?.BoundStructure?.GetStock(GoodsType.People)); // Stock reduced
         }
 
         [Fact]

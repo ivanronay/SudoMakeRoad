@@ -16,12 +16,12 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
 
             for (int y = 0; y < 20; y++)
                 for (int x = 0; x < 20; x++)
-                    model.Map.SetTile(x, y, new Grass());
+                    model?.Map?.SetTile(x, y, new Grass());
 
             for (int x = 5; x <= 8; x++)
-                model.Map.SetTile(x, 10, new Water());
+                model?.Map?.SetTile(x, 10, new Water());
 
-            return model;
+            return model!;
         }
 
         [Fact]
@@ -74,7 +74,7 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
             model.PauseSimulation();
 
             Assert.Empty(placer.PlannedBridgeTiles);
-            Assert.All(plannedTiles, tile => Assert.IsType<Bridge>(model.Map.GetTile(tile).StaticObject));
+            Assert.All(plannedTiles, tile => Assert.IsType<Bridge>(model?.Map?.GetTile(tile).StaticObject));
         }
     }
 }

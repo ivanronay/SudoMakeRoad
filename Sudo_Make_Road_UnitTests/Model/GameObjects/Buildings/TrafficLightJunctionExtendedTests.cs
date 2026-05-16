@@ -38,7 +38,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
         {
             var junction = new TrafficLightJunction(MakeModel());
             // _timeControl all 0 → Update always sets frame 0
-            junction.Update(null, null);
+            junction.Update(null, null!);
             Assert.Equal(0, junction.CurrentVisualFrame);
         }
 
@@ -56,7 +56,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             // Just verify that for some direction with timeControl > 1, frame != 0
             junction.SetTimeControl(Directions.UP, 100);
 
-            junction.Update(null, null); // remainingTicks = 99 > 1 → frame set by switch
+            junction.Update(null, null!); // remainingTicks = 99 > 1 → frame set by switch
 
             // Frame should be non-zero when there is time remaining
             // (exact value depends on _dirIndex = 0 = UP → frame 4)
@@ -69,7 +69,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var junction = new TrafficLightJunction(MakeModel());
             // timeControl = 1 → remaining = 1 - 1 = 0 ≤ 1 → All Red
             junction.SetTimeControl(Directions.UP, 1);
-            junction.Update(null, null);
+            junction.Update(null, null!);
             Assert.Equal(0, junction.CurrentVisualFrame);
         }
 
@@ -80,8 +80,8 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             junction.SetTimeControl(Directions.UP, 2);
 
             var dir0 = junction.GreenLight;
-            junction.Update(null, null); // tick 1 of 2
-            junction.Update(null, null); // tick 2 → remaining <= 0 → rotate
+            junction.Update(null, null!); // tick 1 of 2
+            junction.Update(null, null!); // tick 2 → remaining <= 0 → rotate
 
             var dir1 = junction.GreenLight;
             Assert.NotEqual(dir0, dir1);
@@ -100,7 +100,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var startDir = junction.GreenLight;
 
             // 4 rotations × 2 ticks = 8 updates
-            for (int i = 0; i < 8; i++) junction.Update(null, null);
+            for (int i = 0; i < 8; i++) junction.Update(null, null!);
 
             Assert.Equal(startDir, junction.GreenLight);
         }
