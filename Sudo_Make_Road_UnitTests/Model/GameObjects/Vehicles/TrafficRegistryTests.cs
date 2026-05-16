@@ -11,7 +11,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
         {
             public TestVehicle(double speed = 3.0) : base(speed) { }
             public override bool IsStationCompatible(Station s) => true;
-            public override Vehicle Clone() => new TestVehicle(Motor.Speed);
+            public override Vehicle Clone() => new TestVehicle(Motor.BaseSpeed);
         }
 
         private TrafficRegistry _registry;

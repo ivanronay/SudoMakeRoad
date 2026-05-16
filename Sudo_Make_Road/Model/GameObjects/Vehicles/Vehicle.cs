@@ -1,4 +1,5 @@
 using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Infrastructure;
 using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
@@ -118,8 +119,8 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                         // If the blocker is going in the exact same direction, match its speed
                         if (blocker.Motor.CurrentGridDirection == myDirection)
                         {
-                            if (blocker.Motor.Speed < Motor.Speed)
-                                followSpeedMod = blocker.Motor.Speed / Motor.Speed;
+                            if (blocker.Motor.BaseSpeed < Motor.BaseSpeed)
+                                followSpeedMod = blocker.Motor.BaseSpeed / Motor.BaseSpeed;
                         }
                     }
                 }
@@ -133,6 +134,29 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
                         speedMod *= 0.66; // Multiplying now for speed matching !!!
                     else
                         speedMod *= 1.5;
+                }
+
+                var currentObj = map.GetTile(Motor.GridPosition).StaticObject;
+                var nextObj = map.GetTile(nextTile).StaticObject;
+
+
+                Bridge? activeBridge = currentObj as Bridge ?? nextObj as Bridge;
+
+                if (activeBridge != null)
+                {
+                    double maxSpeed = activeBridge.BridgeType switch
+                    {
+                        BridgeType.WEAK_SHORT => 1.0,
+                        BridgeType.STRONG_SHORT => 2.0,
+                        BridgeType.STRONG_LONG => 5.0,
+                        _ => 999.0 // Fallback
+                    };
+
+                    // If the car is too fast for the bridge, calculate the slow-down ratio
+                    if (Motor.BaseSpeed > maxSpeed)
+                    {
+                        speedMod *= (maxSpeed / Motor.BaseSpeed);
+                    }
                 }
 
                 if (Navigator.IsHeadingToRepair)

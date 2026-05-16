@@ -13,7 +13,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         // Usefull for Render
         public Vector<double> FacingDirection { get; private set; }
         public double DistanceToTarget { get; private set; }
-        public double Speed { get; private set; }
+        public double BaseSpeed { get; private set; }
 
         public Vector<int> CurrentGridDirection { get; set; } = Vector.ZERO;
         public Vector<int>? TargetGridPosition { get; set; } = null;
@@ -21,7 +21,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
         public VehicleMotor(double speed)
         {
             FacingDirection = new(0, -1);
-            Speed = speed;
+            BaseSpeed = speed;
         }
         // Moves the car slightly towards the target. Returns TRUE if it arrived.
         public bool DriveTowards(Vector<int> targetGrid, double deltaTime, Map map, Vehicle owner, TrafficRegistry? traffic = null)
@@ -51,7 +51,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             DistanceToTarget = distanceToTarget; // Only for the animatior
 
             // Calculate how far the car wants to move this frame
-            double stepDistance = Speed * deltaTime;
+            double stepDistance = BaseSpeed * deltaTime;
 
             // Did we arrive? (0.05 is a tiny buffer to prevent floating-point math errors)
             if (distanceToTarget <= stepDistance || distanceToTarget < 0.05)
@@ -72,7 +72,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             FacingDirection = direction / distanceToTarget;
 
             // Move the car smoothly based on time passed
-            WorldPosition += FacingDirection * (Speed * deltaTime);
+            WorldPosition += FacingDirection * (BaseSpeed * deltaTime);
 
 
             return false; // Still driving
