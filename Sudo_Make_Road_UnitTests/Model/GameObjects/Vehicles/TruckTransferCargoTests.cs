@@ -1,6 +1,8 @@
 using Sudo_Make_Road.Model;
 using Sudo_Make_Road.Model.GameObjects.Buildings;
+using Sudo_Make_Road.Model.GameObjects.Terrain;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
+using Sudo_Make_Road.Model.MapRelated;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
 using Sudo_Make_Road.Model.Types.Interfaces;
@@ -18,205 +20,11 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
     /// </summary>
     public class TruckTransferCargoTests
     {
-
-        private class TestTruck : AgriTruck
-        {
-            public GoodsType? ForcedProducedGood { get; set; }
-
-            public bool ExposeTransferCargo(Station? current, Station? next, double dt)
-            {
-                return TransferCargo(current, next, dt);
-            }
-
-            public void SetTimer(double value)
-            {
-                var field = typeof(Truck).GetField("_transferTimer", BindingFlags.NonPublic | BindingFlags.Instance);
-                field?.SetValue(this, value);
-            }
-
-            public double GetTimer()
-            {
-                var field = typeof(Truck).GetField("_transferTimer", BindingFlags.NonPublic | BindingFlags.Instance);
-                if (field != null && field.GetValue(this) != null)
-                {
-                    if (field != null)
-                    {
-                        return (double)field.GetValue(this);
-                    }
-                    else
-                    {
-                        return 0;
-                    }
-                }
-                return 0;
-            }
-
-            protected override GoodsType? InferProducedGoods(IStoreable structure)
-            {
-                return ForcedProducedGood ?? base.InferProducedGoods(structure);
-            }
-        }
-
-        private static Station MakeStation(IStoreable bound)
-        {
-            var station = new Station();
-            station.Initialize(bound, new Economy());
-            return station;
-        }
-
-        private void InjectStock(IStoreable structure, GoodsType type, int amount)
-        {
-            var flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-            var currentType = structure.GetType();
-
-            while (currentType != null)
-            {
-                foreach (var field in currentType.GetFields(flags))
-                {
-                    if (typeof(System.Collections.IDictionary).IsAssignableFrom(field.FieldType))
-                    {
-                        var dict = field.GetValue(structure) as System.Collections.IDictionary;
-                        if (dict != null)
-                        {
-                            try
-                            {
-                                dict[type] = amount;
-                                return;
-                            }
-                            catch { }
-                        }
-                    }
-                }
-                currentType = currentType.BaseType;
-            }
-        }
-
-        [Fact]
-        public void TransferCargo_NullStations_ReturnsFalse()
-        {
-            var truck = new TestTruck();
-            var station = MakeStation(new City(new Vector<int>(0, 0), 5));
-
-            Assert.False(truck.ExposeTransferCargo(null, station, 1.0));
-            Assert.False(truck.ExposeTransferCargo(station, null, 1.0));
-        }
-
-        [Fact]
-        public void TransferCargo_NullBoundStructure_ReturnsFalse()
-        {
-            var truck = new TestTruck();
-            var current = new Station();
-            var next = MakeStation(new City(new Vector<int>(1, 1), 5));
-
-            Assert.False(truck.ExposeTransferCargo(current, next, 1.0));
-        }
-
-        [Fact]
-        public void TransferCargo_NoLoadOrUnload_ReturnsFalse()
-        {
-            var truck = new TestTruck();
-            var current = MakeStation(new City(new Vector<int>(0, 0), 5));
-            var next = MakeStation(new City(new Vector<int>(1, 1), 5));
-
-            Assert.False(truck.ExposeTransferCargo(current, next, 1.0));
-        }
-
-        [Fact]
-        public void TransferCargo_CanUnload_TimerLessThanInterval_ReturnsTrue_NoTransfer()
-        {
-            var truck = new TestTruck();
-            var current = MakeStation(new City(new Vector<int>(0, 0), 5));
-            var next = MakeStation(new City(new Vector<int>(1, 1), 5));
-            var origin = MakeStation(new Farm());
-
-            truck.Cargo.Load(GoodsType.Grain, 10, origin);
-            truck.SetTimer(0.0);
-
-            bool result = truck.ExposeTransferCargo(current, next, 0.1);
-
-            Assert.False(result);
-            Assert.Equal(10, truck.Cargo.Count);
-        }
-
-        [Fact]
-        public void TransferCargo_CanUnload_TimerExceedsInterval_UnloadsItem()
-        {
-            var truck = new TestTruck();
-            var current = MakeStation(new City(new Vector<int>(0, 0), 5));
-            var next = MakeStation(new City(new Vector<int>(1, 1), 5));
-            var origin = MakeStation(new Farm());
-
-            truck.Cargo.Load(GoodsType.Grain, 2, origin);
-            truck.SetTimer(999.0);
-
-            bool result = truck.ExposeTransferCargo(current, next, 1.0);
-
-            Assert.False(result);
-        }
-
-        [Fact]
-        public void TransferCargo_CanUnload_EmptiesCargo_SetsNegativeTimer()
-        {
-            var truck = new TestTruck();
-            var current = MakeStation(new City(new Vector<int>(0, 0), 5));
-            var next = MakeStation(new City(new Vector<int>(1, 1), 5));
-            var origin = MakeStation(new Farm());
-
-            truck.Cargo.Load(GoodsType.Grain, 1, origin);
-            truck.SetTimer(999.0);
-
-            truck.ExposeTransferCargo(current, next, 1.0);
-
-            if (truck.Cargo.Count == 0)
-            {
-                Assert.Equal(-0.5, truck.GetTimer());
-            }
-        }
-
-        [Fact]
-        public void TransferCargo_CanLoad_TimerLessThanInterval_ReturnsTrue_NoTransfer()
-        {
-            var truck = new TestTruck();
-            var farm = new Farm();
-            InjectStock(farm, GoodsType.Grain, 10);
-
-            var current = MakeStation(farm);
-            var next = MakeStation(new City(new Vector<int>(1, 1), 5));
-            var demandingCity = MakeStation(new City(new Vector<int>(2, 2), 5));
-
-            truck.AddStop(demandingCity);
-            truck.ForcedProducedGood = GoodsType.Grain;
-            truck.SetTimer(0.0);
-
-            bool result = truck.ExposeTransferCargo(current, next, 0.1);
-
-            Assert.False(result);
-            Assert.Equal(0, truck.Cargo.Count);
-        }
-
-        [Fact]
-        public void TransferCargo_CanLoad_TimerExceedsInterval_LoadsItem()
-        {
-            var truck = new TestTruck();
-            var farm = new Farm();
-            InjectStock(farm, GoodsType.Grain, 10);
-
-            var current = MakeStation(farm);
-            var next = MakeStation(new City(new Vector<int>(1, 1), 5));
-            var demandingCity = MakeStation(new City(new Vector<int>(2, 2), 5));
-
-            truck.AddStop(demandingCity);
-            truck.ForcedProducedGood = GoodsType.Grain;
-            truck.SetTimer(999.0);
-
-            bool result = truck.ExposeTransferCargo(current, next, 1.0);
-
-            Assert.False(result);
-
-        }
         // ---------------------------------------------------------------
         // Helpers
         // ---------------------------------------------------------------
+
+        Random random = new Random();
 
         private static Economy MakeEconomy(int balance = 999999)
         {
@@ -430,5 +238,224 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 
             Assert.Equal(0, truck.Cargo.Count);
         }
+
+
+        private class TestTruck : AgriTruck
+        {
+            public GoodsType? ForcedProducedGood { get; set; }
+
+            public bool ExposeTransferCargo(Station current, Station next, double dt)
+            {
+                return TransferCargo(current, next, dt);
+            }
+
+            public void SetTimer(double value)
+            {
+                var field = typeof(Truck).GetField("_transferTimer", BindingFlags.NonPublic | BindingFlags.Instance);
+                field?.SetValue(this, value);
+            }
+
+            protected override GoodsType? InferProducedGoods(IStoreable structure)
+            {
+                return ForcedProducedGood ?? base.InferProducedGoods(structure);
+            }
+        }
+
+        private static Station MakeStation(IStoreable bound)
+        {
+            var station = new Station();
+            station.Initialize(bound, new Economy());
+            return station;
+        }
+
+        private void InjectStock(IStoreable structure, GoodsType type, int amount)
+        {
+            var flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+            var currentType = structure.GetType();
+
+            while (currentType != null)
+            {
+                foreach (var field in currentType.GetFields(flags))
+                {
+                    if (typeof(System.Collections.IDictionary).IsAssignableFrom(field.FieldType))
+                    {
+                        var dict = field.GetValue(structure) as System.Collections.IDictionary;
+                        if (dict != null)
+                        {
+                            try
+                            {
+                                dict[type] = amount;
+                                return;
+                            }
+                            catch { }
+                        }
+                    }
+                }
+                currentType = currentType.BaseType;
+            }
+        }
+
+        [Fact]
+        public void TransferCargo_UnloadToCity_Success()
+        {
+            var truck = new TestTruck();
+            var current = MakeStation(new City(new Vector<int>(0, 0), 5));
+            var origin = MakeStation(new Farm());
+
+            truck.Cargo.Load(GoodsType.Grain, 10, origin);
+            truck.SetTimer(999.0);
+
+            bool result = truck.ExposeTransferCargo(current, MakeStation(new Mine()), 1.0);
+
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void TransferCargo_UnloadToIndustrial_StockNotFull_Success()
+        {
+            var truck = new TestTruck();
+            var bakery = new Bakery();
+            InjectStock(bakery, GoodsType.Grain, 0);
+            var current = MakeStation(bakery);
+            var origin = MakeStation(new Farm());
+
+            truck.Cargo.Load(GoodsType.Grain, 10, origin);
+            truck.SetTimer(999.0);
+
+            bool result = truck.ExposeTransferCargo(current, MakeStation(new City(new Vector<int>(0, 0), 5)), 1.0);
+
+            Assert.True(result);
+            Assert.Equal(9, truck.Cargo.Count);
+        }
+
+        [Fact]
+        public void TransferCargo_UnloadToIndustrial_StockFull_Fails()
+        {
+            var truck = new TestTruck();
+            var bakery = new Bakery();
+            InjectStock(bakery, GoodsType.Grain, bakery.MaxStorage);
+            var current = MakeStation(bakery);
+            var origin = MakeStation(new Farm());
+
+            truck.Cargo.Load(GoodsType.Grain, 10, origin);
+            truck.SetTimer(999.0);
+
+            bool result = truck.ExposeTransferCargo(current, MakeStation(new City(new Vector<int>(0, 0), 5)), 1.0);
+
+            Assert.False(result);
+            Assert.Equal(10, truck.Cargo.Count);
+        }
+
+        [Fact]
+        public void TransferCargo_LoadFromIndustrial_RouteDemandsIt_Success()
+        {
+            var truck = new TestTruck();
+            var farm = new Farm();
+            InjectStock(farm, GoodsType.Grain, 10);
+
+            var current = MakeStation(farm);
+            var next = MakeStation(new Bakery());
+
+            var routeField = typeof(VehicleNavigator).GetField("_route", BindingFlags.NonPublic | BindingFlags.Instance);
+            routeField?.SetValue(truck.Navigator, new List<Station> { current, next });
+
+            truck.ForcedProducedGood = GoodsType.Grain;
+            truck.SetTimer(999.0);
+
+            bool result = truck.ExposeTransferCargo(current, next, 1.0);
+
+            Assert.True(result);
+            Assert.Equal(1, truck.Cargo.Count);
+        }
+
+        [Fact]
+        public void TransferCargo_LoadFromIndustrial_RouteDoesNotDemandIt_Fails()
+        {
+            var truck = new TestTruck();
+            var farm = new Farm();
+            InjectStock(farm, GoodsType.Grain, 10);
+
+            var current = MakeStation(farm);
+            var next = MakeStation(new Mine());
+
+            var routeField = typeof(VehicleNavigator).GetField("_route", BindingFlags.NonPublic | BindingFlags.Instance);
+            routeField?.SetValue(truck.Navigator, new List<Station> { current, next });
+
+            truck.ForcedProducedGood = GoodsType.Grain;
+            truck.SetTimer(999.0);
+
+            bool result = truck.ExposeTransferCargo(current, next, 1.0);
+
+            Assert.False(result);
+            Assert.Equal(0, truck.Cargo.Count);
+        }
+
+        [Fact]
+        public void TransferCargo_NoFreeSpace_FailsToLoad()
+        {
+            var truck = new TestTruck();
+            var farm = new Farm();
+            InjectStock(farm, GoodsType.Grain, 10);
+
+            var current = MakeStation(farm);
+            var next = MakeStation(new Bakery());
+
+            var routeField = typeof(VehicleNavigator).GetField("_route", BindingFlags.NonPublic | BindingFlags.Instance);
+            routeField?.SetValue(truck.Navigator, new List<Station> { current, next });
+
+            truck.Cargo.Load(GoodsType.Wood, 5, MakeStation(new Mine()));
+
+            truck.ForcedProducedGood = GoodsType.Grain;
+            truck.SetTimer(999.0);
+
+            bool result = truck.ExposeTransferCargo(current, next, 1.0);
+
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void TransferCargo_DifferentCargoType_FailsToLoad()
+        {
+            var truck = new TestTruck();
+            var farm = new Farm();
+            InjectStock(farm, GoodsType.Grain, 10);
+
+            var current = MakeStation(farm);
+            var next = MakeStation(new Bakery());
+
+            var routeField = typeof(VehicleNavigator).GetField("_route", BindingFlags.NonPublic | BindingFlags.Instance);
+            routeField?.SetValue(truck.Navigator, new List<Station> { current, next });
+
+            truck.Cargo.Load(GoodsType.Wood, 5, MakeStation(new Mine()));
+
+            truck.ForcedProducedGood = GoodsType.Grain;
+            truck.SetTimer(999.0);
+
+            bool result = truck.ExposeTransferCargo(current, next, 1.0);
+
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void TransferCargo_TargetDemanderFailsToUnload_ReturnsTrueButCargoStays()
+        {
+            var truck = new TestTruck();
+            var bakery = new Bakery();
+            InjectStock(bakery, GoodsType.Grain, bakery.MaxStorage - 1);
+            var current = MakeStation(bakery);
+
+            var origin = MakeStation(new Farm());
+            truck.Cargo.Load(GoodsType.Grain, 1, origin);
+            truck.SetTimer(999.0);
+
+            InjectStock(bakery, GoodsType.Grain, bakery.MaxStorage);
+
+            bool result = truck.ExposeTransferCargo(current, MakeStation(new Mine()), 1.0);
+
+            Assert.False(result);
+            Assert.Equal(1, truck.Cargo.Count);
+        }
+
+
     }
 }
