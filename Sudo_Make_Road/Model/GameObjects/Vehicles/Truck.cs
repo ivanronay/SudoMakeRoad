@@ -11,7 +11,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Vehicles
             Cargo = new CargoContainer(20);
         }
 
-        protected override bool TransferCargo(Station currentStation, Station nextStation, double deltaTime)
+        protected override bool TransferCargo(Station? currentStation, Station? nextStation, double deltaTime)
         {
             if (currentStation?.BoundStructure == null || nextStation?.BoundStructure == null) return false;
 
