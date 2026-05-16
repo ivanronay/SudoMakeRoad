@@ -103,13 +103,13 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
             Vector<int>? grassStart = null;
             for (int y = 1; y < 88 && grassStart == null; y++)
                 for (int x = 1; x < 88 && grassStart == null; x++)
-                    if (model.Map.GetTile(x, y).StaticObject is Grass &&
+                    if (model?.Map?.GetTile(x, y).StaticObject is Grass &&
                         model.Map.GetTile(x + 1, y).StaticObject is Grass)
                         grassStart = new Vector<int>(x, y);
 
             if (grassStart == null) return; // map had no adjacent grass tiles (rare)
 
-            var drawer = new RoadDrawer(model);
+            var drawer = new RoadDrawer(model!);
             drawer.Begin(grassStart.Value);
             drawer.Step(new Vector<int>(1, 0)); // step right
 
@@ -128,14 +128,14 @@ namespace Sudo_Make_Road_UnitTests.Model.MapRelated
             Vector<int>? grassStart = null;
             for (int y = 1; y < 88 && grassStart == null; y++)
                 for (int x = 1; x < 88 && grassStart == null; x++)
-                    if (model.Map.GetTile(x, y).StaticObject is Grass &&
+                    if (model?.Map?.GetTile(x, y).StaticObject is Grass &&
                         model.Map.GetTile(x + 1, y).StaticObject is Grass)
                         grassStart = new Vector<int>(x, y);
 
             if (grassStart == null) return;
 
-            var drawer = new RoadDrawer(model);
-            model.UnPauseSimulation(); // PlaceObject checks !IsPaused
+            var drawer = new RoadDrawer(model!);
+            model?.UnPauseSimulation(); // PlaceObject checks !IsPaused
             drawer.Begin(grassStart.Value);
             drawer.Step(new Vector<int>(1, 0));
             drawer.Accept();

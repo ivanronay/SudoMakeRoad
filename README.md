@@ -17,6 +17,14 @@ The core gameplay loop:
 4. **Earn money** from each successful delivery (longer routes = higher revenue)
 5. **Grow cities** by supplying them with goods — more population means more passengers to transport
 
+---
+
+## 🎬 Demo Video
+
+[![Sudo Make Road – Demo](https://img.youtube.com/vi/kVHk-r--tEk/maxresdefault.jpg)](https://www.youtube.com/watch?v=kVHk-r--tEk)
+
+---
+
 ### 🏭 Production Chains
 
 | Chain | Flow |

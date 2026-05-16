@@ -33,7 +33,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition  = target;
             motor.WorldPosition = Vector.IntToDouble(target);
 
-            bool arrived = motor.DriveTowards(target, 0.016, null, new TestVehicle());
+            bool arrived = motor.DriveTowards(target, 0.016, null!, new TestVehicle());
             Assert.True(arrived);
         }
 
@@ -46,7 +46,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition  = new Vector<int>(0, 0);
             motor.WorldPosition = new Vector<double>(0.96, 0); // distance = 0.04 < 0.05
 
-            bool arrived = motor.DriveTowards(target, 0.016, null, new TestVehicle());
+            bool arrived = motor.DriveTowards(target, 0.016, null!, new TestVehicle());
             Assert.True(arrived);
         }
 
@@ -58,7 +58,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition  = new Vector<int>(0, 0);
             motor.WorldPosition = new Vector<double>(0, 0);
 
-            bool arrived = motor.DriveTowards(new Vector<int>(5, 0), 0.016, null, new TestVehicle());
+            bool arrived = motor.DriveTowards(new Vector<int>(5, 0), 0.016, null!, new TestVehicle());
             Assert.False(arrived);
         }
 
@@ -71,7 +71,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition  = new Vector<int>(0, 0);
             motor.WorldPosition = new Vector<double>(0.96, 0); // close enough
 
-            motor.DriveTowards(target, 0.016, null, new TestVehicle());
+            motor.DriveTowards(target, 0.016, null!, new TestVehicle());
 
             Assert.Equal(target, motor.GridPosition);
         }
@@ -84,7 +84,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition  = new Vector<int>(2, 3);
             motor.WorldPosition = Vector.IntToDouble(target);
 
-            motor.DriveTowards(target, 0.016, null, new TestVehicle());
+            motor.DriveTowards(target, 0.016, null!, new TestVehicle());
 
             Assert.Equal(2.0, motor.WorldPosition.x);
             Assert.Equal(3.0, motor.WorldPosition.y);
@@ -98,7 +98,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.WorldPosition = new Vector<double>(0, 0);
 
             var target = new Vector<int>(10, 0);
-            motor.DriveTowards(target, 0.1, null, new TestVehicle());
+            motor.DriveTowards(target, 0.1, null!, new TestVehicle());
 
             // WorldPosition.x must have increased towards x = 10
             Assert.True(motor.WorldPosition.x > 0);
@@ -115,7 +115,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition  = new Vector<int>(0, 0);
             motor.WorldPosition = new Vector<double>(0, 0);
 
-            motor.DriveTowards(new Vector<int>(5, 0), 0.016, null, new TestVehicle());
+            motor.DriveTowards(new Vector<int>(5, 0), 0.016, null!, new TestVehicle());
 
             Assert.True(motor.FacingDirection.x > 0);
         }
@@ -127,7 +127,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition  = new Vector<int>(0, 0);
             motor.WorldPosition = new Vector<double>(0, 0);
 
-            motor.DriveTowards(new Vector<int>(0, 5), 0.016, null, new TestVehicle());
+            motor.DriveTowards(new Vector<int>(0, 5), 0.016, null!, new TestVehicle());
 
             Assert.True(motor.FacingDirection.y > 0);
         }
@@ -139,7 +139,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
             motor.GridPosition  = new Vector<int>(0, 0);
             motor.WorldPosition = new Vector<double>(0, 0);
 
-            motor.DriveTowards(new Vector<int>(3, 4), 0.01, null, new TestVehicle());
+            motor.DriveTowards(new Vector<int>(3, 4), 0.01, null!, new TestVehicle());
 
             double length = Vector.TwoNorm(motor.FacingDirection);
             Assert.InRange(length, 0.99, 1.01); // unit vector
@@ -162,8 +162,8 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 
             var target = new Vector<int>(10, 0);
             var vehicle = new TestVehicle();
-            slow.DriveTowards(target, 0.1, null, vehicle);
-            fast.DriveTowards(target, 0.1, null, vehicle);
+            slow.DriveTowards(target, 0.1, null!, vehicle);
+            fast.DriveTowards(target, 0.1, null!, vehicle);
 
             Assert.True(fast.WorldPosition.x > slow.WorldPosition.x);
         }
