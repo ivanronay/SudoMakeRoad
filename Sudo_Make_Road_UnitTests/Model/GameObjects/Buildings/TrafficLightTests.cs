@@ -28,7 +28,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var model = MakeModel();
             var junction = new TrafficLightJunction(model);
             // _dirIndex starts at 0 → GreenLight == Vector.Directions[0]
-            Assert.NotNull(junction.GreenLight);
+            Assert.NotNull(junction?.GreenLight);
         }
 
         // ---------------------------------------------------------------
@@ -92,8 +92,8 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var initialGreen = junction.GreenLight;
 
             // Simulate 2 elapsed events
-            junction.Update(null, null);
-            junction.Update(null, null);
+            junction.Update(null, null!);
+            junction.Update(null, null!);
 
             // After 2 ticks the direction index should have advanced
             Assert.NotEqual(initialGreen, junction.GreenLight);
@@ -109,7 +109,7 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Buildings
             var initialGreen = junction.GreenLight;
 
             // Only 1 tick → not enough to rotate
-            junction.Update(null, null);
+            junction.Update(null, null!);
 
             Assert.Equal(initialGreen, junction.GreenLight);
         }
