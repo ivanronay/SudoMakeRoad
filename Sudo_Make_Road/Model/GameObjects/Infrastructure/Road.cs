@@ -58,7 +58,7 @@ namespace Sudo_Make_Road.Model.GameObjects.Infrastructure
         {
             int baseCost = 10; // Base cost for placing a road tile
             var tile = map.GetTile(pos).StaticObject;
-            if (tile is Road road) return 0;
+            if (tile is Road) return 0;
             if (tile is IRemovable r) return r.CostOfRemoval(pos, map) + baseCost;
             return baseCost;
         }

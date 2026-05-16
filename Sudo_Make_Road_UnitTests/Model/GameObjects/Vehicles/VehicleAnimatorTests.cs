@@ -2,6 +2,7 @@ using Sudo_Make_Road.Model.GameObjects.Buildings;
 using Sudo_Make_Road.Model.GameObjects.Vehicles;
 using Sudo_Make_Road.Model.Types;
 using Sudo_Make_Road.Model.Types.Enums;
+using System.Reflection;
 
 namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 {
@@ -127,6 +128,97 @@ namespace Sudo_Make_Road_UnitTests.Model.GameObjects.Vehicles
 
             Assert.Equal(5.0, truck.Animator.VisualPosition.x, precision: 5);
             Assert.Equal(2.0, truck.Animator.VisualPosition.y, precision: 5);
+        }
+
+        // ---------------------------------------------------------------
+        // Testing turning
+        // ---------------------------------------------------------------
+
+        private class TestVehicle : Vehicle
+        {
+            public override Vehicle Clone() => new TestVehicle();
+            public override bool IsStationCompatible(Sudo_Make_Road.Model.GameObjects.Buildings.Station station) => true;
+            public override int DriveFrames => 6;
+            public override int TurnFrames => 6;
+            public override int LoadFrames => 6;
+        }
+
+        [Fact]
+        public void UpdateVisuals_IsWaitingTrue_SetsLoadingState()
+        {
+            var vehicle = new TestVehicle();
+            var animator = new VehicleAnimator();
+
+            animator.UpdateVisuals(vehicle, true, 0.1);
+
+            Assert.Equal(AnimState.Loading, animator.State);
+            Assert.Equal(TurnType.None, animator.CurrentTurn);
+        }
+
+        [Fact]
+        public void UpdateVisuals_NoPath_SetsIdleState()
+        {
+            var vehicle = new TestVehicle();
+            var animator = new VehicleAnimator();
+
+            animator.UpdateVisuals(vehicle, false, 0.1);
+
+            Assert.Equal(AnimState.Idle, animator.State);
+            Assert.Equal(TurnType.None, animator.CurrentTurn);
+            Assert.Equal(0, animator.CurrentFrame);
+        }
+
+        [Fact]
+        public void UpdateVisuals_DrivingStraight_SetsDrivingState()
+        {
+            var vehicle = new TestVehicle();
+            var animator = new VehicleAnimator();
+
+            SetHasPath(vehicle.Navigator, true);
+            SetPathQueue(vehicle.Navigator, new Queue<Vector<int>>(new[] { new Vector<int>(0, 1) }));
+            vehicle.Motor.GridPosition = new Vector<int>(0, 0);
+            vehicle.Motor.WorldPosition = new Vector<double>(0, 0);
+
+            animator.UpdateVisuals(vehicle, false, 0.1);
+
+            Assert.Equal(AnimState.Driving, animator.State);
+            Assert.Equal(TurnType.None, animator.CurrentTurn);
+            Assert.Equal(Direction.South, animator.CurrentDirection);
+        }
+
+        [Fact]
+        public void UpdateVisuals_EnteringIntersection_SetsTurningState()
+        {
+            var vehicle = new TestVehicle();
+            var animator = new VehicleAnimator();
+
+            SetHasPath(vehicle.Navigator, true);
+            SetPathQueue(vehicle.Navigator, new Queue<Vector<int>>(new[] { new Vector<int>(0, 1), new Vector<int>(1, 1) }));
+            vehicle.Motor.GridPosition = new Vector<int>(0, 0);
+            vehicle.Motor.WorldPosition = new Vector<double>(0, 0.6);
+
+            animator.UpdateVisuals(vehicle, false, 0.1);
+
+            Assert.Equal(AnimState.Turning, animator.State);
+            Assert.Equal(TurnType.S_to_E, animator.CurrentTurn);
+        }
+
+        private void SetHasPath(VehicleNavigator navigator, bool hasPath)
+        {
+            if (hasPath)
+            {
+                SetPathQueue(navigator, new Queue<Vector<int>>(new[] { new Vector<int>(1, 1) }));
+            }
+            else
+            {
+                SetPathQueue(navigator, new Queue<Vector<int>>());
+            }
+        }
+
+        private void SetPathQueue(VehicleNavigator navigator, Queue<Vector<int>> queue)
+        {
+            var field = typeof(VehicleNavigator).GetField("_currentPath", BindingFlags.NonPublic | BindingFlags.Instance);
+            field?.SetValue(navigator, queue);
         }
     }
 }
