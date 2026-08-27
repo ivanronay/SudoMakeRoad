@@ -165,6 +165,6 @@ Sudo_Make_Road_UnitTests/
 
 - **Abay Dániel**
 - **Rónay Iván**
-- **(Kiss Márton)[https://github.com/KissMarton123456789]**
+- **[Kiss Márton](https://github.com/KissMarton123456789)**
 
 *ELTE IK — Software Technology Project, 2025/26 Spring Semester*
