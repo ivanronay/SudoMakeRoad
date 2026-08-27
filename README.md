@@ -163,7 +163,7 @@ Sudo_Make_Road_UnitTests/
 
 ## 👥 Authors
 
-- **Abay Dániel**
+- **[Abay Dániel](https://github.com/Kocsihh)**
 - **Rónay Iván**
 - **[Kiss Márton](https://github.com/KissMarton123456789)**
 
